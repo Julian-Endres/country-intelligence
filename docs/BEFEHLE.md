@@ -4,7 +4,7 @@
 
 **Platzhalter:** `<lauf>`, `<datei>` usw. vor dem Ausführen durch den echten Namen ersetzen. Bleiben sie stehen, liest die Shell `<` als Umleitung und bricht ab; es passiert nichts. Wo ein Befehl schreibt, stehen stattdessen Variablen mit Prüfung.
 
-**Wo läuft was:** *Shell* = Terminal auf dem Mac, im Repo-Stamm `~/Projekte/country-intelligence`, mit aktivem venv (Prompt zeigt `(venv)`). *psql* = innerhalb von `psql` nach dem Verbinden. Python-Skripte immer mit `python3 scripts/…` starten.
+**Wo läuft was:** *Shell* = Terminal auf dem Mac, im Repo-Stamm `~/Projekte/country-intelligence`, mit aktivem venv (Prompt zeigt `(venv)`). *psql* = innerhalb von `psql` nach dem Verbinden. Loader und Agent mit `python3 -m ci.…` starten, Betriebsskripte mit `python3 scripts/…`.
 
 > **Vorsicht, zwei Arten von Loadern.** Die neuen Loader (Tabelle in Abschnitt 4) machen ohne Option nur einen **Trockenlauf** und schreiben erst mit `--schreiben`. **Die übrigen 50 Loader haben keine Optionen und schreiben sofort** (alle enthalten `commit()`). 17 Loader sind wegen CI-172 gesperrt und brechen mit Meldung ab.
 
@@ -44,23 +44,23 @@ Muster seit 24.11.: Die Datei setzt `ON_ERROR_STOP`, öffnet `BEGIN` selbst und 
 - Danach: Log lesen, die mitgelieferte Kontrollabfrage laufen lassen, `REFRESH MATERIALIZED VIEW indicator_coverage;`, Readiness-Check.
 - *Ältere Migrationen bis 15.11.* stehen mit `-v ON_ERROR_STOP=1 --single-transaction` im Kopf; für die gilt ihr eigener Kopf.
 
-## 4. Loader (`scripts/pipeline/`)
+## 4. Loader (`src/ci/loader/`)
 **Neue Loader mit Trockenlauf** (ohne Option: lesen, mit der DB vergleichen, nichts schreiben):
 
-| Loader (`scripts/pipeline/…`) | Schreiben | weitere Optionen |
+| Loader (`python3 -m ci.loader.…`) | Schreiben | weitere Optionen |
 |---|---|---|
-| `governance/load_freedom_house.py` | `--schreiben` | `--datei`, `--ohne-1982-1989` (Altverhalten) |
-| `international/load_henley.py`, `international/load_kof.py` | `--schreiben` | `--datei` |
-| `governance/load_fsi.py`, `governance/load_gitoc.py`, `governance/load_polity5.py` | `--schreiben` | `--datei` |
-| `economy/load_cpi.py` (TI), `culture/load_whr.py`, `culture/load_hofstede.py`, `health/load_ghi.py` | `--schreiben` | `--datei` |
-| `health/load_who.py` (CI-174, noch nicht gegen die API getestet) | `--schreiben` | `--codes`, `--rohdaten` |
+| `fh` | `--schreiben` | `--datei`, `--ohne-1982-1989` (Altverhalten) |
+| `henley`, `kof` | `--schreiben` | `--datei` |
+| `fsi`, `gitoc`, `polity5` | `--schreiben` | `--datei` |
+| `ti`, `whr`, `hofstede`, `ghi` | `--schreiben` | `--datei` |
+| `who.who` (CI-174, noch nicht gegen die API getestet) | `--schreiben` | `--codes`, `--rohdaten` |
 
 **Mit eigenem Ablauf:**
-- `python3 scripts/pipeline/economy/load_ilostat.py --trocken` – lädt Rohdaten nach `data/raw/ilo/<datum>/` und vergleicht mit der DB. `… --trocken --rohdaten <datum>` vergleicht erneut mit schon geladenen Rohdaten, `… --rohdaten <datum>` schreibt aus genau diesen Rohdaten.
-- `python3 scripts/pipeline/economy/load_comtrade_v2.py --laender USA,DEU,BOL --jahre 2008-2012 --trocken` – Testlauf (Beispiel vom 11.11.); weitere Optionen `--pipeline`, `--state`. Tageslimit der API, Fortsetzung über `.comtrade_state_v2.json`.
-- `history/load_cow.py` (`--interstate`, `--intrastate`), `environment/load_ndgain.py` (`--gain`, `--vulnerability`, `--readiness`): Optionen wählen Dateien, **kein Trockenlauf**.
+- `python3 -m ci.loader.ilo --trocken` – lädt Rohdaten nach `data/raw/ilo/<datum>/` und vergleicht mit der DB. `… --trocken --rohdaten <datum>` vergleicht erneut mit schon geladenen Rohdaten, `… --rohdaten <datum>` schreibt aus genau diesen Rohdaten.
+- `python3 -m ci.loader.comtrade --laender USA,DEU,BOL --jahre 2008-2012 --trocken` – Testlauf (Beispiel vom 11.11.); weitere Optionen `--pipeline`, `--state`. Tageslimit der API, Fortsetzung über `.comtrade_state_v2.json`.
+- `ci.loader.cow` (`--interstate`, `--intrastate`), `ci.loader.ndgain` (`--gain`, `--vulnerability`, `--readiness`): Optionen wählen Dateien, **kein Trockenlauf**.
 
-**Tests** (Länder-Modul und WHO) – Shell: `python3 -m pytest tests/laender scripts/pipeline/health/test_load_who.py -q`
+**Tests** (Länder-Modul und WHO) – Shell: `python3 -m pytest tests/laender tests/loader/test_who.py -q`
 
 ## 5. Sekretär-Agent (`src/ci/agent/`, liest die DB nur als `ci_agent_readonly`)
 Ablauf: **Lauf → Auto-Prüfung → `review.py` (Julian) → `apply.py` (Julian)**. Der Lauf-Name ist der Ordnername unter `runs/`; ein eindeutiger Anfang reicht (z. B. `2026-11-25_2116`).
@@ -75,7 +75,7 @@ Ablauf: **Lauf → Auto-Prüfung → `review.py` (Julian) → `apply.py` (Julian
 - `python3 -m ci.agent.beschreibung <lauf>` – nur `description` eines Laufs neu formulieren; `… --uebernehmen` übernimmt sie.
 - `python3 -m ci.agent.helpers.leitfaden_notion <lauf>` – Leitfaden in Notion-Format umwandeln.
 - **Serien** (mehrere Läufe nacheinander, nie zwei parallel): `caffeinate -i bash scripts/serie_<datum>.sh`. Jede Serie beschreibt im Kopf, was sie tut; Log in `logs/sekretaer_serie_<datum>.log`. Vorlage mit den Bausteinen: `src/ci/agent/README.md`, Abschnitt „Serien (Vorlage)“ (die alten sechs Serien-Skripte sind seit 29.11.2026 entfernt).
-- Helfer, nur lesend: `python3 scripts/agent/helpers/wb_abgleich.py` (WB-Werte gegen API; `--von 2015 --bis 2024 --limit --neu`), `python3 scripts/agent/helpers/who_dims_check.py [CODE …]` (WHO-Dimensionen je Code).
+- Helfer, nur lesend: `python3 -m ci.loader.wb.abgleich` (WB-Werte gegen API; `--von 2015 --bis 2024 --limit --neu`), `python3 -m ci.loader.who.dims_check [CODE …]` (WHO-Dimensionen je Code).
 
 ## 6. Quellenverzeichnis
 - `python3 scripts/check_sources.py` – prüft `docs/SOURCES_AVAILABLE.md` und `SOURCES_CANDIDATES.md` (Aufbau, Eindeutigkeit); `--db` gleicht zusätzlich mit der DB ab (nur lesend).

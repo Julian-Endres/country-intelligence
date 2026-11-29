@@ -179,14 +179,14 @@ def test_ungenutzte_listenzeile_im_bericht(tmp_path):
 
 def test_neue_loader_ohne_unscharfe_wege():
     """Abnahme CI-177: umgestellte Loader enthalten keinen Fuzzy-, Paket- oder Teilstring-Weg."""
-    pipeline = REPO_ROOT / "scripts" / "pipeline"
+    loader = REPO_ROOT / "src" / "ci" / "loader"
     verboten = ["search_fuzzy(", "import pycountry", "countrycode", ".str.contains(", " in name.lower()"]
-    for rel in ["governance/load_freedom_house.py", "international/load_henley.py",
-                "economy/load_cpi.py", "culture/load_whr.py",
-                "governance/load_gitoc.py", "governance/load_fsi.py",
-                "international/load_kof.py"]:
-        assert (pipeline / rel).exists(), f"{rel} fehlt – Pfad in diesem Test nachziehen"
-        text = (pipeline / rel).read_text(encoding="utf-8")
+    for rel in ["fh.py", "henley.py",
+                "ti.py", "whr.py",
+                "gitoc.py", "fsi.py",
+                "kof.py"]:
+        assert (loader / rel).exists(), f"{rel} fehlt – Pfad in diesem Test nachziehen"
+        text = (loader / rel).read_text(encoding="utf-8")
         if 'raise SystemExit("CI-172: Loader gesperrt' in text:
             continue        # noch nicht übernommen und weiter gesperrt – läuft nicht, also kein Risiko
         treffer = [v for v in verboten if v in text]

@@ -141,7 +141,7 @@ def verify_beleg(m: re.Match, ref_cache: dict, what: str) -> tuple[str, list[str
     page = int(m.group("page")) if m.group("page") else None
     info = {"datei": fname, "seite": page, "zeilen": nums, "zitat": quote}
     # Gleiche Regel wie die Lesewerkzeuge (tools._ref_file): Name im Referenzordner oder Pfad ab Repo-Wurzel
-    # innerhalb der Suchordner (z. B. scripts/pipeline/..., data/raw/...). 19.11.2026
+    # innerhalb der Suchordner (z. B. src/ci/loader/..., data/raw/...). 19.11.2026
     ref_path = tools._ref_file(given)
     if ref_path is None:
         return FAIL, [f"{what}: Referenzdatei {given} nicht gefunden"], info

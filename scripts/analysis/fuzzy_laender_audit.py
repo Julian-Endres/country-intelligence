@@ -42,7 +42,7 @@ import requests
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 OUT = os.path.join(ROOT, "reports", "migrations", "ci172", "fuzzy_audit")
-PIPE = os.path.join(ROOT, "scripts", "pipeline")
+LOADER_DIR = os.path.join(ROOT, "src", "ci", "loader")
 
 # ─── Fuzzy-Aufzeichnung ──────────────────────────────────────────────────────
 _orig_fuzzy = pycountry.countries.search_fuzzy
@@ -82,7 +82,7 @@ def literal_from_file(path, varname):
 
 
 def import_loader(relpath):
-    path = os.path.join(PIPE, relpath)
+    path = os.path.join(LOADER_DIR, relpath)
     spec = importlib.util.spec_from_file_location("ldr_" + os.path.basename(relpath)[:-3], path)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
@@ -127,7 +127,7 @@ def run_module_loader(relpath, names_with_counts, resolve_call, overrides_attr, 
 
 
 def names_caf(maps):
-    mod = import_loader("social/load_caf_wgi.py")
+    mod = import_loader("caf_wgi.py")
     rows = mod.load_from_zip(find_raw("archive_CAF World Giving Index.zip"))
     rows += mod.load_from_csv(find_raw("world_giving_2023_complete.csv"), 2023)
     rows += mod.load_from_csv(find_raw("world_giving_2024_complete.csv"), 2024)
@@ -136,13 +136,13 @@ def names_caf(maps):
         if v is not None:
             cnt[country] += 1
     iso3, names = maps
-    return run_module_loader("social/load_caf_wgi.py", cnt,
+    return run_module_loader("caf_wgi.py", cnt,
                              lambda m, n: m.resolve_country(n, iso3, names),
                              "CAF_NAME_OVERRIDES", names)
 
 
 def names_edelman(maps):
-    mod = import_loader("social/load_edelman.py")
+    mod = import_loader("edelman.py")
     cnt = defaultdict(int)
     files = glob.glob(os.path.join(ROOT, "data", "raw", "**", "Edelman", "*.csv"), recursive=True)
     if not files:
@@ -152,7 +152,7 @@ def names_edelman(maps):
             if seg:
                 cnt[country] += 1
     iso3, names = maps
-    return run_module_loader("social/load_edelman.py", cnt,
+    return run_module_loader("edelman.py", cnt,
                              lambda m, n: m.resolve(n, iso3, names), "OVERRIDES", names)
 
 
@@ -179,7 +179,7 @@ def names_coldat(maps):
     df = df[df["col"] == 1]
     cnt = df["country"].astype(str).value_counts().to_dict()
     iso3, names = maps
-    return run_module_loader("history/load_coldat.py", cnt,
+    return run_module_loader("coldat.py", cnt,
                              lambda m, n: m.resolve(n, iso3, names), "OVERRIDES", names)
 
 
@@ -190,7 +190,7 @@ def names_marpor(maps):
         for k, v in df["countryname"].astype(str).value_counts().items():
             cnt[k] += int(v)
     iso3, names = maps
-    return run_module_loader("governance/load_marpor.py", cnt,
+    return run_module_loader("marpor.py", cnt,
                              lambda m, n: m.resolve_country(n, iso3), "MARPOR_COUNTRY_MAP", names)
 
 
@@ -219,7 +219,7 @@ def chain_name_then_fuzzy(name, names, iso3):
 
 def names_freedom_house(maps):
     iso3, names = maps
-    manual = literal_from_file(os.path.join(PIPE, "governance/load_freedom_house.py"), "manual_mapping")
+    manual = literal_from_file(os.path.join(LOADER_DIR, "fh.py"), "manual_mapping")
     df = pd.read_excel(find_raw("Country_and_Territory_Ratings_and_Statuses_FIW_1973-2024.xlsx"),
                        sheet_name="Country Ratings, Statuses ", header=[0, 1])
     col = df.iloc[:, 0].dropna().astype(str).str.strip()
@@ -233,7 +233,7 @@ def names_freedom_house(maps):
 
 def names_cpi(maps):
     iso3, names = maps
-    manual = literal_from_file(os.path.join(PIPE, "economy/load_cpi.py"), "manual_mapping")
+    manual = literal_from_file(os.path.join(LOADER_DIR, "ti.py"), "manual_mapping")
     from owid.catalog import search, fetch      # wie im Loader; braucht Netz
     df = fetch(search("corruption").to_frame().iloc[0]["url"]).reset_index()
     df = df[df["cpi_score"].notna()]
@@ -273,7 +273,7 @@ def names_dishes(maps):
 
 def names_samayo(maps):
     iso3, names = maps
-    files = literal_from_file(os.path.join(PIPE, "culture/load_samayo.py"), "FILES")
+    files = literal_from_file(os.path.join(LOADER_DIR, "samayo/fakten.py"), "FILES")
     cnt = defaultdict(int)
     for fn in files.values():
         for e in _samayo_json(fn):
@@ -288,7 +288,7 @@ def names_samayo(maps):
 
 def names_epr(maps):
     iso3, names = maps
-    gw_manual = literal_from_file(os.path.join(PIPE, "history/load_epr.py"), "GW_MANUAL")
+    gw_manual = literal_from_file(os.path.join(LOADER_DIR, "epr.py"), "GW_MANUAL")
     r = requests.get("https://icr.ethz.ch/data/epr/core/EPR-2023.csv", timeout=60)
     r.raise_for_status()
     rows = list(csv.DictReader(io.StringIO(r.text)))
@@ -312,18 +312,18 @@ def names_epr(maps):
 
 
 LOADERS = [
-    ("economy/load_cpi.py", names_cpi),
-    ("social/load_caf_wgi.py", names_caf),
-    ("social/load_edelman.py", names_edelman),
-    ("history/load_coups.py", lambda m: names_ddr(m, "history/load_coups.py")),
-    ("history/load_epr.py", names_epr),
-    ("history/load_coldat.py", names_coldat),
-    ("governance/load_marpor.py", names_marpor),
-    ("governance/load_freedom_house.py", names_freedom_house),
-    ("international/load_ddr.py", lambda m: names_ddr(m, "international/load_ddr.py")),
-    ("international/load_henley.py", names_henley),
-    ("culture/load_national_dishes.py", names_dishes),
-    ("culture/load_samayo.py", names_samayo),
+    ("ti.py", names_cpi),
+    ("caf_wgi.py", names_caf),
+    ("edelman.py", names_edelman),
+    ("coups.py", lambda m: names_ddr(m, "coups.py")),
+    ("epr.py", names_epr),
+    ("coldat.py", names_coldat),
+    ("marpor.py", names_marpor),
+    ("fh.py", names_freedom_house),
+    ("ddr.py", lambda m: names_ddr(m, "ddr.py")),
+    ("henley.py", names_henley),
+    ("samayo/gerichte.py", names_dishes),
+    ("samayo/fakten.py", names_samayo),
 ]
 
 
