@@ -4,7 +4,7 @@
 Diese Datei lädt Claude Code bei jedem Start. Sie enthält nur die Regeln. Projektinhalt steht in `README.md` und `PROJECT_CONTEXT.md`, offene Arbeit im Notion-Backlog.
 
 ## Projekt in drei Sätzen
-PostgreSQL-Datenbank (`country_intelligence`), die Länderdaten aus über 50 internationalen Quellen mit Metadaten und Prüfungen zusammenführt. Darüber sollen Plattform (API, Karte, Länderprofile) und kurze Analyseprojekte entstehen. Bolivien ist der wiederkehrende Analyseanker, verglichen mit Südamerika (SAM).
+PostgreSQL-Datenbank (`country_intelligence`), die Länderdaten aus über 50 internationalen Quellen mit Metadaten und Prüfungen zusammenführt. Darüber sollen Plattform (API, Karte, Länderprofile) und kurze Analyseprojekte entstehen. Bezugspunkt der Analysen ist Deutschland, verglichen mit der Lateinamerika-Auswahl Kolumbien, Peru, Argentinien, Bolivien und Mexiko.
 
 ## Arbeitsgrundsätze
 1. **Nur belegte Zahlen.** Jede Zahl stammt aus einer ausgeführten Abfrage, einer Datei oder einem Tool-Aufruf. Schätzungen heißen **Schätzung**. Doku-Zahlen veralten schnell, deshalb vor jeder Zahl aus einer Doku den aktuellen Stand abfragen.

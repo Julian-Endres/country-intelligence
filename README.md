@@ -4,7 +4,7 @@ A PostgreSQL database that brings country-level data from **59 registered intern
 
 > "Where is child mortality high?" · "Where does a country export its raw materials?" · "How has press freedom changed over the last decade?"
 
-Started in Cochabamba, Bolivia, during a sabbatical in 2026. Bolivia serves as a recurring analytical anchor, benchmarked against its South American neighbors.
+Started in Cochabamba, Bolivia, during a sabbatical in 2026. Analyses now use Germany as the reference point, compared with a Latin American selection: Colombia, Peru, Argentina, Bolivia and Mexico.
 
 *All figures in this README: exact counts from the live database on 28 Nov 2026 (`sql/checks/2026-11-14_readme_kennzahlen.sql`).*
 

@@ -15,8 +15,9 @@ Kürzel: `CI-123` und `#123` meinen denselben Backlog-Eintrag. Belege: Chat-Doku
 - **15.11. Regel gegen das Nachwachsen:** Neue Befunde kommen nur in v1.0, wenn sie **Datenfehler in bereits geladenen Werten** sind.
 - **23.11. Deadline DB v1.0 ist der 01.12.2026.**
 - **24.11. Taxonomie (Domain → Category → Dimension) ist nicht Teil von v1.0.** Plattform-Thema, Prio B, wird weiterentwickelt, nicht neu gedacht. R3.3 ist seitdem nur Info. **Die DB ist maßgeblich, Notion folgt.**
-- **25.11. Nach v1.0: Daten kennenlernen über Zusammenhänge** zwischen Konzepten, kombiniert mit der Vorbereitung auf DataCamp SQL Associate. Pilot **Demokratie × Wohlstand, Bolivien als Faden** (CI-184, CI-185). Kleine Themen (10–15 h, Schätzung) als Puffer, Quellenvergleich als Gegenprobe.
+- **25.11. Nach v1.0: Daten kennenlernen über Zusammenhänge** zwischen Konzepten, kombiniert mit der Vorbereitung auf DataCamp SQL Associate. Pilot **Demokratie × Wohlstand, Bolivien als Faden** (CI-184, CI-185). *Bolivien als Faden ersetzt durch den Länderfokus vom 29.11.* Kleine Themen (10–15 h, Schätzung) als Puffer, Quellenvergleich als Gegenprobe.
   - *Vorschlag in CI-184:* In dieser Phase schreibt **Julian das SQL, Claude prüft**.
+- **29.11. Neuer Länderfokus:** **Deutschland ist der Bezugspunkt** (macht Projekte für andere nachvollziehbarer), die **Lateinamerika-Auswahl** Kolumbien, Peru, Argentinien, Bolivien und Mexiko ist die Vergleichsgruppe. Ersetzt Bolivien als alleinigen Analyseanker; Julian ist seit Monaten nicht mehr dort.
 
 ## Arbeitsweise und Doku
 - **05.11. Repo-Ordner nur für Code und Repo-Doku**; private Dateien liegen außerhalb (Repo ist öffentlich).
@@ -112,7 +113,7 @@ Kürzel: `CI-123` und `#123` meinen denselben Backlog-Eintrag. Belege: Chat-Doku
 - *27.11. (von Claude umgesetzt, nicht committet, Abnahme in CI-187):* **Kasten-Regel verschärft:** Alte Befunde gelten als veraltet, Zustand bei uns im selben Lauf per Abfrage. Serien rufen `psql -X`. Budget EI/EMBER/EIA 1,0 USD.
 
 ## Notion
-- **29./30.05. Encyclopedia in Notion** (Domain-, Category-, Dimension-Seiten, Bolivien als Anker mit SAM-Vergleich). *Seitenformat für Quellen ersetzt am 23.11.*
+- **29./30.05. Encyclopedia in Notion** (Domain-, Category-, Dimension-Seiten, Bolivien als Anker mit SAM-Vergleich). *Anker ersetzt durch den Länderfokus vom 29.11.* *Seitenformat für Quellen ersetzt am 23.11.*
 - **23.11. Datensatz-Seiten im neuen Format:** Der Leitfaden ist die Hauptseite. Oben ein **Kasten** (Was · Wer · Umfang · Art der Werte · Nutzung · Vorsicht), darunter Abschnitte 1–12, am Ende „Herkunft und Belege“. Entfallen: Coverage von Hand, Stärken/Schwächen, SQL-Rezept, Leitindikator, Statuszeile oben. „Umfang“ = Quelle laut Leitfaden + „Bei uns“ aus `docs/SOURCES_AVAILABLE.md` mit Stand-Datum. „Vorsicht“ nur bei echtem Fallstrick.
 - **24.11. Alte Hauptseiten in den Papierkorb,** sobald die neue Seite steht (jeweils nach Bestätigung). Ältere Leitfäden vorher herausziehen.
 - **24.11. UNESCO bekommt zwei Seiten** (WHC, ICH). **FAO ist zurückgestellt.** **Energie ist offen**; *Vorschlag: Leitfäden je Urheber (EI, EMBER, EIA), OWID Energy als Bezugsweg.*

@@ -12,7 +12,7 @@ The project is not a dashboard that shows numbers. It is a system that answers q
 
 > "Where is child mortality high?" · "Which regions are the poorest?" · "Where does a country export its raw materials?" · "How has press freedom changed over the last decade?"
 
-Bolivia (where the project started, during a sabbatical) serves as a recurring analytical anchor, benchmarked against its South American neighbors.
+The project started in Bolivia, during a sabbatical. Analyses now use Germany as the reference point, compared with a Latin American selection: Colombia, Peru, Argentina, Bolivia and Mexico.
 
 **Portfolio positioning:** end-to-end data pipeline thinking, database architecture, data quality work with evidence, international analytical perspective. Target sector: NGOs, international organizations.
 
@@ -32,7 +32,7 @@ Bolivia (where the project started, during a sabbatical) serves as a recurring a
 
 **Milestone "DB v1.0" (deadline 1 Dec 2026):** every known error is fixed or documented in `known_issues`, measured by the readiness check (`sql/checks/2026-11-15_readiness_check.sql`, six checkpoints: load errors, country mapping, structure, metadata, documented limits, backup). New findings join v1.0 only if they are data errors in values already loaded. The taxonomy (domain → category → dimension) is not part of v1.0. **The database is authoritative; Notion follows.**
 
-**After v1.0:** getting to know the data through relationships between concepts (pilot: democracy × prosperity, with Bolivia as the thread), combined with preparation for an SQL certification. Small topics run alongside as a buffer.
+**After v1.0:** getting to know the data through relationships between concepts (pilot: democracy × prosperity, with Germany and the Latin American selection as the thread), combined with preparation for an SQL certification. Small topics run alongside as a buffer.
 
 This replaces the July plan ("Sprint 2: visualization layer" and the v1.0 definition of done). Domain write-ups for the Notion encyclopedia are no longer a goal of their own; knowledge now grows in source guides (written by the secretary) and short projects.
 
