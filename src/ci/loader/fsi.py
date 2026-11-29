@@ -3,7 +3,7 @@ load_fsi.py — Fragile States Index (Fund for Peace), Blatt "FSI 2006-2022"
 ==========================================================================
 ENTWURF #140 (Claude, Nacht 24./25.11.2026). Ersetzt den FSI-Teil von load_fsi_gitoc_owid.py.
 
-Datei:   data/raw/governance/fragile_states_index.xlsx, Blatt "FSI 2006-2022"
+Datei:   data/raw/fsi/2006-2022/fragile_states_index.xlsx, Blatt "FSI 2006-2022"
          (der alte Loader suchte data/raw/fragile_states_index.xlsx – den Pfad gibt es nicht mehr, #135).
          Das Blatt enthält trotz Namen nur das Jahr 2022 (179 Länder); die Historie fehlt in der Datei (Befund 15.11.).
 Ziel:    indicators, 13 Codes FSI:* (source_id aus sources.short_code = 'FSI'), time_period = Jahr aus Spalte Year
@@ -33,13 +33,13 @@ from dotenv import load_dotenv
 from psycopg2.extras import execute_values
 
 from ci.gemeinsam.laender.zuordnung import LaenderFehler, Zuordnung
-from ci.gemeinsam.pfade import REPO_ROOT as REPO
+from ci.gemeinsam.pfade import rohdatei
 
 load_dotenv()
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 log = logging.getLogger("fsi")
 
-RAW_FILE = REPO / "data" / "raw" / "governance" / "fragile_states_index.xlsx"   # #135
+RAW_FILE = rohdatei("fsi", "fragile_states_index.xlsx")
 SHEET = "FSI 2006-2022"
 SOURCE_CODE = "FSI"
 SPALTEN = {

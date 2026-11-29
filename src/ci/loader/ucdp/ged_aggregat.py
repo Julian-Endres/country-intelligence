@@ -6,7 +6,7 @@ Aggregiert das granulare GED Event-Dataset (506k Einzelereignisse) zu
 Country-Year Zeitreihen-Indikatoren. Die Rohdaten selbst werden NICHT
 geladen (zu granular für Country-Encyclopedia), nur die Aggregate.
 
-Datei: data/raw/governance/UCDP/GEDEvent_v26_1.csv
+Datei: data/raw/ucdp/26.1/GEDEvent_v26_1.csv
 Ablage: src/ci/loader/ucdp/ged_aggregat.py
 """
 
@@ -14,6 +14,7 @@ import pandas as pd
 import psycopg2
 import os
 from dotenv import load_dotenv
+from ci.gemeinsam.pfade import rohordner
 
 load_dotenv()
 
@@ -26,7 +27,7 @@ def main():
     )
     cur = conn.cursor()
 
-    DATA_DIR = "data/raw/governance/UCDP"
+    DATA_DIR = str(rohordner("ucdp"))
     SOURCE_ID = None  # wird gleich nachgeschlagen/angelegt
 
     # --- UCDP als Quelle sicherstellen ---

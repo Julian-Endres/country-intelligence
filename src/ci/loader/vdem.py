@@ -1,10 +1,11 @@
 import pandas as pd
 import psycopg2, os
 from dotenv import load_dotenv
+from ci.gemeinsam.pfade import rohdatei
 
 load_dotenv()
 
-VDEM_FILE = '/home/julian/projects/country-intelligence/data/raw/V-Dem-CY-Full+Others-v16.csv'
+VDEM_FILE = str(rohdatei("vdem", "V-Dem-CY-Full+Others-v16.csv"))
 
 
 def main():

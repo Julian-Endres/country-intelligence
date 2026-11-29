@@ -33,7 +33,7 @@
 --        -f sql/migrations/ENTWURF_2026-11-25_ci163_dubletten.sql > reports/migrations/2026-11-25_ci163.txt 2>&1
 -- =====================================================================
 
-\set backup_da `test -e backups/2026-11-25_ci163_vorher_constitutional_events.csv && echo 1 || echo 0`
+\set backup_da `test -e ../country-intelligence-backups/2026-11-25_ci163_vorher_constitutional_events.csv && echo 1 || echo 0`
 SELECT :backup_da = 1 AS backup_schon_da \gset
 \if :backup_schon_da
     \echo 'ABBRUCH: Backup existiert schon – die Migration lief vermutlich bereits.'
@@ -41,8 +41,8 @@ SELECT :backup_da = 1 AS backup_schon_da \gset
 \endif
 
 -- 0. Backups (vor BEGIN, nur lesend)
-\copy (SELECT * FROM politics.constitutional_events ORDER BY id) TO 'backups/2026-11-25_ci163_vorher_constitutional_events.csv' CSV HEADER
-\copy (SELECT * FROM politics.coups ORDER BY id) TO 'backups/2026-11-25_ci163_vorher_coups.csv' CSV HEADER
+\copy (SELECT * FROM politics.constitutional_events ORDER BY id) TO '../country-intelligence-backups/2026-11-25_ci163_vorher_constitutional_events.csv' CSV HEADER
+\copy (SELECT * FROM politics.coups ORDER BY id) TO '../country-intelligence-backups/2026-11-25_ci163_vorher_coups.csv' CSV HEADER
 
 BEGIN;
 

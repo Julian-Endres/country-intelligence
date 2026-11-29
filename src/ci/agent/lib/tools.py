@@ -4,7 +4,7 @@ Gemeinsame Werkzeuge für alle Agenten (Sekretär, Quellen-Pfleger, Unterstütze
 Grundsatz: Kein Werkzeug kann die Datenbank ändern. Schreiben ist nur in zwei
 Ordnern möglich:
   - den Lauf-Ordner des aktuellen Laufs (runs/<lauf>/)
-  - data/raw/reference/     Referenzmaterial (Codebooks usw.), von Git ignoriert
+  - data/reference/        Referenzmaterial (Codebooks usw.), von Git ignoriert (bis 29.11.2026 data/raw/reference/)
 """
 
 import itertools
@@ -19,11 +19,11 @@ import psycopg2
 import requests
 from dotenv import load_dotenv
 from claude_agent_sdk import create_sdk_mcp_server, tool
-from ci.gemeinsam.pfade import REPO_ROOT
+from ci.gemeinsam.pfade import REFERENZ, REPO_ROOT, umzug_alt_nach_neu
 
 load_dotenv()
 
-REF_DIR = REPO_ROOT / "data" / "raw" / "reference"
+REF_DIR = REFERENZ   # seit 29.11.2026 data/reference/ (vorher data/raw/reference/, CI-135)
 
 # Lauf-Ordner des aktuellen Laufs; wird vom Startskript gesetzt (set_run_dir)
 RUN_DIR: Path | None = None
@@ -42,7 +42,6 @@ SEARCH_ROOTS = [
     Path.home() / "Downloads",
     REPO_ROOT / "runs",                   # Leitfäden früherer Läufe (nur lesen; 15.11.2026, Ort seit 29.11.2026)
     REPO_ROOT / "reports",                # Belege, z. B. Rohdaten-Inventur und WB-Abgleich (früher im selben Ordner wie die Läufe)
-    REPO_ROOT / "scripts" / "pipeline",   # Skripte, die noch nicht umgezogen sind (Stufe C/E, UN-Voting-Doppelungen)
     REPO_ROOT / "src" / "ci" / "loader",                 # Loader (nur lesen; 19.11.2026, Entscheidung Julian; Ort seit 29.11.2026)
     REPO_ROOT / "src" / "ci" / "gemeinsam" / "laender",  # Länderzuordnung und Listen (29.11.2026, Entscheidung Julian)
 ]
@@ -176,7 +175,7 @@ async def find_files(args: dict[str, Any]) -> dict[str, Any]:
 @tool(
     "download_file",
     "Lädt eine Datei (pdf, csv, xlsx, xls, zip, txt, json) per https in den Referenzordner "
-    "data/raw/reference/. Überschreibt nichts. Nur verwenden, wenn find_files nichts gefunden hat.",
+    "data/reference/. Überschreibt nichts. Nur verwenden, wenn find_files nichts gefunden hat.",
     {"url": str, "filename": str},
 )
 async def download_file(args: dict[str, Any]) -> dict[str, Any]:
@@ -400,7 +399,17 @@ def _ref_file(name: str) -> Path | None:
         if p.is_file() and any(_inside(p, root) for root in SEARCH_ROOTS):
             return p
     p = REF_DIR / given.name
-    return p if p.exists() else None
+    if p.exists():
+        return p
+    # Alte Pfade und Namen von vor dem Rohdaten-Umzug (29.11.2026): über die Liste alt → neu
+    umzug = umzug_alt_nach_neu()
+    neu = umzug.get(given.as_posix())
+    if neu is None:
+        treffer = {n for a, n in umzug.items() if Path(a).name == given.name}
+        neu = treffer.pop() if len(treffer) == 1 else None
+    if neu is not None and (REPO_ROOT / neu).is_file():
+        return REPO_ROOT / neu
+    return None
 
 
 def _not_text(p: Path) -> str | None:

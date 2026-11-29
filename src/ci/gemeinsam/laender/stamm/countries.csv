@@ -1,0 +1,250 @@
+iso_numeric,name,iso_code_3,iso_code_2,region,subregion,capital,latitude,longitude,area_km2,is_landlocked,is_island,flag_url,cow_code,gw_code
+004,Afghanistan,AFG,AF,Asia,Southern Asia,Kabul,33,65,652230,t,f,https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Flag_of_the_Taliban.svg/320px-Flag_of_the_Taliban.svg.png,700,700
+008,Albania,ALB,AL,Europe,Southeast Europe,Tirana,41,20,28748,f,f,https://flagcdn.com/w320/al.png,339,339
+010,Antarctica,ATA,AQ,Antarctic,,,-90,0,14000000,f,f,https://flagcdn.com/w320/aq.png,,
+012,Algeria,DZA,DZ,Africa,Northern Africa,Algiers,28,3,2381741,f,f,https://flagcdn.com/w320/dz.png,615,615
+016,American Samoa,ASM,AS,Oceania,Polynesia,Pago Pago,-14.33333333,-170,199,f,f,https://flagcdn.com/w320/as.png,,
+020,Andorra,AND,AD,Europe,Southern Europe,Andorra la Vella,42.5,1.5,468,t,f,https://flagcdn.com/w320/ad.png,232,232
+024,Angola,AGO,AO,Africa,Middle Africa,Luanda,-12.5,18.5,1246700,f,f,https://flagcdn.com/w320/ao.png,540,540
+028,Antigua and Barbuda,ATG,AG,Americas,Caribbean,Saint John's,17.05,-61.8,442,f,f,https://flagcdn.com/w320/ag.png,58,58
+031,Azerbaijan,AZE,AZ,Asia,Western Asia,Baku,40.5,47.5,86600,t,f,https://flagcdn.com/w320/az.png,373,373
+032,Argentina,ARG,AR,Americas,South America,Buenos Aires,-34,-64,2780400,f,f,https://flagcdn.com/w320/ar.png,160,160
+036,Australia,AUS,AU,Oceania,Australia and New Zealand,Canberra,-27,133,7692024,f,f,https://flagcdn.com/w320/au.png,900,900
+040,Austria,AUT,AT,Europe,Central Europe,Vienna,47.33333333,13.33333333,83871,t,f,https://flagcdn.com/w320/at.png,305,305
+044,Bahamas,BHS,BS,Americas,Caribbean,Nassau,25.0343,-77.3963,13943,f,f,https://flagcdn.com/w320/bs.png,31,31
+048,Bahrain,BHR,BH,Asia,Western Asia,Manama,26,50.55,765,f,f,https://flagcdn.com/w320/bh.png,692,692
+050,Bangladesh,BGD,BD,Asia,Southern Asia,Dhaka,24,90,147570,f,f,https://flagcdn.com/w320/bd.png,771,771
+051,Armenia,ARM,AM,Asia,Western Asia,Yerevan,40,45,29743,t,f,https://flagcdn.com/w320/am.png,371,371
+052,Barbados,BRB,BB,Americas,Caribbean,Bridgetown,13.16666666,-59.53333333,430,f,f,https://flagcdn.com/w320/bb.png,53,53
+056,Belgium,BEL,BE,Europe,Western Europe,Brussels,50.83333333,4,30528,f,f,https://flagcdn.com/w320/be.png,211,211
+060,Bermuda,BMU,BM,Americas,North America,Hamilton,32.33333333,-64.75,54,f,f,https://flagcdn.com/w320/bm.png,,
+064,Bhutan,BTN,BT,Asia,Southern Asia,Thimphu,27.5,90.5,38394,t,f,https://flagcdn.com/w320/bt.png,760,760
+068,Bolivia,BOL,BO,Americas,South America,Sucre,-17,-65,1098581,t,f,https://flagcdn.com/w320/bo.png,145,145
+070,Bosnia and Herzegovina,BIH,BA,Europe,Southeast Europe,Sarajevo,44,18,51209,f,f,https://flagcdn.com/w320/ba.png,346,346
+072,Botswana,BWA,BW,Africa,Southern Africa,Gaborone,-22,24,582000,t,f,https://flagcdn.com/w320/bw.png,571,571
+074,Bouvet Island,BVT,BV,Antarctic,,,-54.4208,3.3464,49,f,f,https://flagcdn.com/w320/bv.png,,
+076,Brazil,BRA,BR,Americas,South America,Brasília,-10,-55,8515767,f,f,https://flagcdn.com/w320/br.png,140,140
+084,Belize,BLZ,BZ,Americas,Central America,Belmopan,17.25,-88.75,22966,f,f,https://flagcdn.com/w320/bz.png,80,80
+086,British Indian Ocean Territory,IOT,IO,Africa,Eastern Africa,Diego Garcia,-6,71.5,60,f,f,https://flagcdn.com/w320/io.png,,
+090,Solomon Islands,SLB,SB,Oceania,Melanesia,Honiara,-8,159,28896,f,f,https://flagcdn.com/w320/sb.png,940,940
+092,British Virgin Islands,VGB,VG,Americas,Caribbean,Road Town,18.431383,-64.62305,151,f,f,https://flagcdn.com/w320/vg.png,,
+096,Brunei,BRN,BN,Asia,South-Eastern Asia,Bandar Seri Begawan,4.5,114.66666666,5765,f,f,https://flagcdn.com/w320/bn.png,835,835
+100,Bulgaria,BGR,BG,Europe,Southeast Europe,Sofia,43,25,110879,f,f,https://flagcdn.com/w320/bg.png,355,355
+104,Myanmar,MMR,MM,Asia,South-Eastern Asia,Naypyidaw,22,98,676578,f,f,https://flagcdn.com/w320/mm.png,775,775
+108,Burundi,BDI,BI,Africa,Eastern Africa,Gitega,-3.5,30,27834,t,f,https://flagcdn.com/w320/bi.png,516,516
+112,Belarus,BLR,BY,Europe,Eastern Europe,Minsk,53,28,207600,t,f,https://flagcdn.com/w320/by.png,370,370
+116,Cambodia,KHM,KH,Asia,South-Eastern Asia,Phnom Penh,13,105,181035,f,f,https://flagcdn.com/w320/kh.png,811,811
+120,Cameroon,CMR,CM,Africa,Middle Africa,Yaoundé,6,12,475442,f,f,https://flagcdn.com/w320/cm.png,471,471
+124,Canada,CAN,CA,Americas,North America,Ottawa,60,-95,9984670,f,f,https://flagcdn.com/w320/ca.png,20,20
+132,Cape Verde,CPV,CV,Africa,Western Africa,Praia,16.5388,-23.0418,4033,f,f,https://flagcdn.com/w320/cv.png,402,402
+136,Cayman Islands,CYM,KY,Americas,Caribbean,George Town,19.3133,-81.2546,264,f,f,https://flagcdn.com/w320/ky.png,,
+140,Central African Republic,CAF,CF,Africa,Middle Africa,Bangui,7,21,622984,t,f,https://flagcdn.com/w320/cf.png,482,482
+144,Sri Lanka,LKA,LK,Asia,Southern Asia,Sri Jayawardenepura Kotte,7,81,65610,f,f,https://flagcdn.com/w320/lk.png,780,780
+148,Chad,TCD,TD,Africa,Middle Africa,N'Djamena,15,19,1284000,t,f,https://flagcdn.com/w320/td.png,483,483
+152,Chile,CHL,CL,Americas,South America,Santiago,-30,-71,756102,f,f,https://flagcdn.com/w320/cl.png,155,155
+156,China,CHN,CN,Asia,Eastern Asia,Beijing,35,105,9706961,f,f,https://flagcdn.com/w320/cn.png,710,710
+158,Taiwan,TWN,TW,Asia,Eastern Asia,Taipei,23.5,121,36197,f,f,https://flagcdn.com/w320/tw.png,713,713
+162,Christmas Island,CXR,CX,Oceania,Australia and New Zealand,Flying Fish Cove,-10.5,105.66666666,135,f,f,https://flagcdn.com/w320/cx.png,,
+166,Cocos (Keeling) Islands,CCK,CC,Oceania,Australia and New Zealand,West Island,-12.1642,96.871,14,f,f,https://flagcdn.com/w320/cc.png,,
+170,Colombia,COL,CO,Americas,South America,Bogotá,4,-72,1141748,f,f,https://flagcdn.com/w320/co.png,100,100
+174,Comoros,COM,KM,Africa,Eastern Africa,Moroni,-12.16666666,44.25,1862,f,f,https://flagcdn.com/w320/km.png,581,581
+175,Mayotte,MYT,YT,Africa,Eastern Africa,Mamoudzou,-12.83333333,45.16666666,374,f,f,https://flagcdn.com/w320/yt.png,,
+178,Republic of the Congo,COG,CG,Africa,Middle Africa,Brazzaville,-1,15,342000,f,f,https://flagcdn.com/w320/cg.png,484,484
+180,DR Congo,COD,CD,Africa,Middle Africa,Kinshasa,0,25,2344858,f,f,https://flagcdn.com/w320/cd.png,490,490
+184,Cook Islands,COK,CK,Oceania,Polynesia,Avarua,-21.23333333,-159.76666666,236,f,f,https://flagcdn.com/w320/ck.png,,
+188,Costa Rica,CRI,CR,Americas,Central America,San José,10,-84,51100,f,f,https://flagcdn.com/w320/cr.png,94,94
+191,Croatia,HRV,HR,Europe,Southeast Europe,Zagreb,45.16666666,15.5,56594,f,f,https://flagcdn.com/w320/hr.png,344,344
+192,Cuba,CUB,CU,Americas,Caribbean,Havana,21.5,-80,109884,f,f,https://flagcdn.com/w320/cu.png,40,40
+196,Cyprus,CYP,CY,Europe,Southern Europe,Nicosia,35,33,9251,f,f,https://flagcdn.com/w320/cy.png,352,352
+203,Czechia,CZE,CZ,Europe,Central Europe,Prague,49.75,15.5,78865,t,f,https://flagcdn.com/w320/cz.png,316,315
+204,Benin,BEN,BJ,Africa,Western Africa,Porto-Novo,9.5,2.25,112622,f,f,https://flagcdn.com/w320/bj.png,434,434
+208,Denmark,DNK,DK,Europe,Northern Europe,Copenhagen,56,10,43094,f,f,https://flagcdn.com/w320/dk.png,390,390
+212,Dominica,DMA,DM,Americas,Caribbean,Roseau,15.41666666,-61.33333333,751,f,f,https://flagcdn.com/w320/dm.png,54,54
+214,Dominican Republic,DOM,DO,Americas,Caribbean,Santo Domingo,19,-70.66666666,48671,f,f,https://flagcdn.com/w320/do.png,42,42
+218,Ecuador,ECU,EC,Americas,South America,Quito,-2,-77.5,276841,f,f,https://flagcdn.com/w320/ec.png,130,130
+222,El Salvador,SLV,SV,Americas,Central America,San Salvador,13.83333333,-88.91666666,21041,f,f,https://flagcdn.com/w320/sv.png,92,92
+226,Equatorial Guinea,GNQ,GQ,Africa,Middle Africa,Ciudad de la Paz,2,10,28051,f,f,https://flagcdn.com/w320/gq.png,411,411
+231,Ethiopia,ETH,ET,Africa,Eastern Africa,Addis Ababa,8,38,1104300,t,f,https://flagcdn.com/w320/et.png,530,530
+232,Eritrea,ERI,ER,Africa,Eastern Africa,Asmara,15,39,117600,f,f,https://flagcdn.com/w320/er.png,531,531
+233,Estonia,EST,EE,Europe,Northern Europe,Tallinn,59,26,45227,f,f,https://flagcdn.com/w320/ee.png,366,366
+234,Faroe Islands,FRO,FO,Europe,Northern Europe,Tórshavn,62,-7,1393,f,f,https://flagcdn.com/w320/fo.png,,
+238,Falkland Islands,FLK,FK,Americas,South America,Stanley,-51.75,-59,12173,f,f,https://flagcdn.com/w320/fk.png,,
+239,South Georgia,SGS,GS,Antarctic,,King Edward Point,-54.5,-37,3903,f,f,https://flagcdn.com/w320/gs.png,,
+242,Fiji,FJI,FJ,Oceania,Melanesia,Suva,-17.7134,178.065,18272,f,f,https://flagcdn.com/w320/fj.png,950,950
+246,Finland,FIN,FI,Europe,Northern Europe,Helsinki,64,26,338455,f,f,https://flagcdn.com/w320/fi.png,375,375
+248,Åland Islands,ALA,AX,Europe,Northern Europe,Mariehamn,60.116667,19.9,1580,f,f,https://flagcdn.com/w320/ax.png,,
+250,France,FRA,FR,Europe,Western Europe,Paris,46,2,543908,f,f,https://flagcdn.com/w320/fr.png,220,220
+254,French Guiana,GUF,GF,Americas,South America,Cayenne,4,-53,83534,f,f,https://flagcdn.com/w320/gf.png,,
+258,French Polynesia,PYF,PF,Oceania,Polynesia,Papeetē,-17.6797,-149.4068,4167,f,f,https://flagcdn.com/w320/pf.png,,
+260,French Southern and Antarctic Lands,ATF,TF,Antarctic,,Port-aux-Français,-49.25,69.167,7747,f,f,https://flagcdn.com/w320/tf.png,,
+262,Djibouti,DJI,DJ,Africa,Eastern Africa,Djibouti,11.5,43,23200,f,f,https://flagcdn.com/w320/dj.png,522,522
+266,Gabon,GAB,GA,Africa,Middle Africa,Libreville,-1,11.75,267668,f,f,https://flagcdn.com/w320/ga.png,481,481
+268,Georgia,GEO,GE,Asia,Western Asia,Tbilisi,42,43.5,69700,f,f,https://flagcdn.com/w320/ge.png,372,372
+270,Gambia,GMB,GM,Africa,Western Africa,Banjul,13.46666666,-16.56666666,10689,f,f,https://flagcdn.com/w320/gm.png,420,420
+275,Palestine,PSE,PS,Asia,Western Asia,Ramallah,31.9,35.2,6220,f,f,https://flagcdn.com/w320/ps.png,,
+276,Germany,DEU,DE,Europe,Western Europe,Berlin,51,9,357114,f,f,https://flagcdn.com/w320/de.png,255,260
+288,Ghana,GHA,GH,Africa,Western Africa,Accra,8,-2,238533,f,f,https://flagcdn.com/w320/gh.png,452,452
+292,Gibraltar,GIB,GI,Europe,Southern Europe,Gibraltar,36.13333333,-5.35,6,f,f,https://flagcdn.com/w320/gi.png,,
+296,Kiribati,KIR,KI,Oceania,Micronesia,South Tarawa,1.41666666,173,811,f,f,https://flagcdn.com/w320/ki.png,946,970
+300,Greece,GRC,GR,Europe,Southern Europe,Athens,39,22,131990,f,f,https://flagcdn.com/w320/gr.png,350,350
+304,Greenland,GRL,GL,Americas,North America,Nuuk,72,-40,2166086,f,f,https://flagcdn.com/w320/gl.png,,
+308,Grenada,GRD,GD,Americas,Caribbean,St. George's,12.11666666,-61.66666666,344,f,f,https://flagcdn.com/w320/gd.png,55,55
+312,Guadeloupe,GLP,GP,Americas,Caribbean,Basse-Terre,16.25,-61.583333,1628,f,f,https://flagcdn.com/w320/gp.png,,
+316,Guam,GUM,GU,Oceania,Micronesia,Hagåtña,13.46666666,144.78333333,549,f,f,https://flagcdn.com/w320/gu.png,,
+320,Guatemala,GTM,GT,Americas,Central America,Guatemala City,15.5,-90.25,108889,f,f,https://flagcdn.com/w320/gt.png,90,90
+324,Guinea,GIN,GN,Africa,Western Africa,Conakry,11,-10,245857,f,f,https://flagcdn.com/w320/gn.png,438,438
+328,Guyana,GUY,GY,Americas,South America,Georgetown,5,-59,214969,f,f,https://flagcdn.com/w320/gy.png,110,110
+332,Haiti,HTI,HT,Americas,Caribbean,Port-au-Prince,19,-72.41666666,27750,f,f,https://flagcdn.com/w320/ht.png,41,41
+334,Heard Island and McDonald Islands,HMD,HM,Antarctic,,,-53.0818,73.5042,412,f,f,https://flagcdn.com/w320/hm.png,,
+336,Vatican City,VAT,VA,Europe,Southern Europe,Vatican City,41.9,12.45,0.49,t,f,https://flagcdn.com/w320/va.png,,
+340,Honduras,HND,HN,Americas,Central America,Tegucigalpa,15,-86.5,112492,f,f,https://flagcdn.com/w320/hn.png,91,91
+344,Hong Kong,HKG,HK,Asia,Eastern Asia,City of Victoria,22.267,114.188,1104,f,f,https://flagcdn.com/w320/hk.png,,
+348,Hungary,HUN,HU,Europe,Central Europe,Budapest,47,20,93028,t,f,https://flagcdn.com/w320/hu.png,310,310
+352,Iceland,ISL,IS,Europe,Northern Europe,Reykjavik,65,-18,103000,f,f,https://flagcdn.com/w320/is.png,395,395
+356,India,IND,IN,Asia,Southern Asia,New Delhi,20,77,3287263,f,f,https://flagcdn.com/w320/in.png,750,750
+360,Indonesia,IDN,ID,Asia,South-Eastern Asia,Jakarta,-5,120,1904569,f,f,https://flagcdn.com/w320/id.png,850,850
+364,Iran,IRN,IR,Asia,Southern Asia,Tehran,32,53,1648195,f,f,https://flagcdn.com/w320/ir.png,630,630
+368,Iraq,IRQ,IQ,Asia,Western Asia,Baghdad,33,44,438317,f,f,https://flagcdn.com/w320/iq.png,645,645
+372,Ireland,IRL,IE,Europe,Northern Europe,Dublin,53,-8,70273,f,f,https://flagcdn.com/w320/ie.png,205,205
+376,Israel,ISR,IL,Asia,Western Asia,Jerusalem,31.47,35.13,21937,f,f,https://flagcdn.com/w320/il.png,666,666
+380,Italy,ITA,IT,Europe,Southern Europe,Rome,42.83333333,12.83333333,301336,f,f,https://flagcdn.com/w320/it.png,325,325
+384,Ivory Coast,CIV,CI,Africa,Western Africa,Yamoussoukro,8,-5,322463,f,f,https://flagcdn.com/w320/ci.png,437,437
+388,Jamaica,JAM,JM,Americas,Caribbean,Kingston,18.25,-77.5,10991,f,f,https://flagcdn.com/w320/jm.png,51,51
+392,Japan,JPN,JP,Asia,Eastern Asia,Tokyo,36,138,377930,f,f,https://flagcdn.com/w320/jp.png,740,740
+398,Kazakhstan,KAZ,KZ,Asia,Central Asia,Astana,48.0196,66.9237,2724900,t,f,https://flagcdn.com/w320/kz.png,705,705
+400,Jordan,JOR,JO,Asia,Western Asia,Amman,31,36,89342,f,f,https://flagcdn.com/w320/jo.png,663,663
+404,Kenya,KEN,KE,Africa,Eastern Africa,Nairobi,1,38,580367,f,f,https://flagcdn.com/w320/ke.png,501,501
+408,North Korea,PRK,KP,Asia,Eastern Asia,Pyongyang,40,127,120538,f,f,https://flagcdn.com/w320/kp.png,731,731
+410,South Korea,KOR,KR,Asia,Eastern Asia,Seoul,37,127.5,100210,f,f,https://flagcdn.com/w320/kr.png,732,732
+414,Kuwait,KWT,KW,Asia,Western Asia,Kuwait City,29.5,45.75,17818,f,f,https://flagcdn.com/w320/kw.png,690,690
+417,Kyrgyzstan,KGZ,KG,Asia,Central Asia,Bishkek,41,75,199951,t,f,https://flagcdn.com/w320/kg.png,703,703
+418,Laos,LAO,LA,Asia,South-Eastern Asia,Vientiane,18,105,236800,t,f,https://flagcdn.com/w320/la.png,812,812
+422,Lebanon,LBN,LB,Asia,Western Asia,Beirut,33.83333333,35.83333333,10452,f,f,https://flagcdn.com/w320/lb.png,660,660
+426,Lesotho,LSO,LS,Africa,Southern Africa,Maseru,-29.5,28.5,30355,t,f,https://flagcdn.com/w320/ls.png,570,570
+428,Latvia,LVA,LV,Europe,Northern Europe,Riga,57,25,64559,f,f,https://flagcdn.com/w320/lv.png,367,367
+430,Liberia,LBR,LR,Africa,Western Africa,Monrovia,6.5,-9.5,111369,f,f,https://flagcdn.com/w320/lr.png,450,450
+434,Libya,LBY,LY,Africa,Northern Africa,Tripoli,25,17,1759540,f,f,https://flagcdn.com/w320/ly.png,620,620
+438,Liechtenstein,LIE,LI,Europe,Western Europe,Vaduz,47.26666666,9.53333333,160,t,f,https://flagcdn.com/w320/li.png,223,223
+440,Lithuania,LTU,LT,Europe,Northern Europe,Vilnius,56,24,65300,f,f,https://flagcdn.com/w320/lt.png,368,368
+442,Luxembourg,LUX,LU,Europe,Western Europe,Luxembourg,49.75,6.16666666,2586,t,f,https://flagcdn.com/w320/lu.png,212,212
+446,Macau,MAC,MO,Asia,Eastern Asia,,22.16666666,113.55,30,f,f,https://flagcdn.com/w320/mo.png,,
+450,Madagascar,MDG,MG,Africa,Eastern Africa,Antananarivo,-20,47,587041,f,f,https://flagcdn.com/w320/mg.png,580,580
+454,Malawi,MWI,MW,Africa,Eastern Africa,Lilongwe,-13.5,34,118484,t,f,https://flagcdn.com/w320/mw.png,553,553
+458,Malaysia,MYS,MY,Asia,South-Eastern Asia,Kuala Lumpur,2.5,112.5,330803,f,f,https://flagcdn.com/w320/my.png,820,820
+462,Maldives,MDV,MV,Asia,Southern Asia,Malé,3.25,73,300,f,f,https://flagcdn.com/w320/mv.png,781,781
+466,Mali,MLI,ML,Africa,Western Africa,Bamako,17,-4,1240192,t,f,https://flagcdn.com/w320/ml.png,432,432
+470,Malta,MLT,MT,Europe,Southern Europe,Valletta,35.9375,14.3754,316,f,f,https://flagcdn.com/w320/mt.png,338,338
+474,Martinique,MTQ,MQ,Americas,Caribbean,Fort-de-France,14.666667,-61,1128,f,f,https://flagcdn.com/w320/mq.png,,
+478,Mauritania,MRT,MR,Africa,Western Africa,Nouakchott,20,-12,1030700,f,f,https://flagcdn.com/w320/mr.png,435,435
+480,Mauritius,MUS,MU,Africa,Eastern Africa,Port Louis,-20.28333333,57.55,2040,f,f,https://flagcdn.com/w320/mu.png,590,590
+484,Mexico,MEX,MX,Americas,North America,Mexico City,23,-102,1964375,f,f,https://flagcdn.com/w320/mx.png,70,70
+492,Monaco,MCO,MC,Europe,Western Europe,Monaco,43.73333333,7.4,2.02,f,f,https://flagcdn.com/w320/mc.png,221,221
+496,Mongolia,MNG,MN,Asia,Eastern Asia,Ulan Bator,46,105,1564110,t,f,https://flagcdn.com/w320/mn.png,712,712
+498,Moldova,MDA,MD,Europe,Eastern Europe,Chișinău,47,29,33847,t,f,https://flagcdn.com/w320/md.png,359,359
+499,Montenegro,MNE,ME,Europe,Southeast Europe,Podgorica,42.5,19.3,13812,f,f,https://flagcdn.com/w320/me.png,341,341
+500,Montserrat,MSR,MS,Americas,Caribbean,Plymouth,16.75,-62.2,102,f,f,https://flagcdn.com/w320/ms.png,,
+504,Morocco,MAR,MA,Africa,Northern Africa,Rabat,32,-5,446550,f,f,https://flagcdn.com/w320/ma.png,600,600
+508,Mozambique,MOZ,MZ,Africa,Eastern Africa,Maputo,-18.25,35,801590,f,f,https://flagcdn.com/w320/mz.png,541,541
+512,Oman,OMN,OM,Asia,Western Asia,Muscat,21,57,309500,f,f,https://flagcdn.com/w320/om.png,698,698
+516,Namibia,NAM,NA,Africa,Southern Africa,Windhoek,-22,17,825615,f,f,https://flagcdn.com/w320/na.png,565,565
+520,Nauru,NRU,NR,Oceania,Micronesia,Yaren,-0.53333333,166.91666666,21,f,f,https://flagcdn.com/w320/nr.png,970,971
+524,Nepal,NPL,NP,Asia,Southern Asia,Kathmandu,28,84,147181,t,f,https://flagcdn.com/w320/np.png,790,790
+528,Netherlands,NLD,NL,Europe,Western Europe,Amsterdam,52.5,5.75,41865,f,f,https://flagcdn.com/w320/nl.png,210,210
+531,Curaçao,CUW,CW,Americas,Caribbean,Willemstad,12.116667,-68.933333,444,f,f,https://flagcdn.com/w320/cw.png,,
+533,Aruba,ABW,AW,Americas,Caribbean,Oranjestad,12.5,-69.96666666,180,f,f,https://flagcdn.com/w320/aw.png,,
+534,Sint Maarten,SXM,SX,Americas,Caribbean,Philipsburg,18.033333,-63.05,34,f,f,https://flagcdn.com/w320/sx.png,,
+535,Caribbean Netherlands,BES,BQ,Americas,Caribbean,Kralendijk,12.18,-68.25,328,f,f,https://flagcdn.com/w320/bq.png,,
+540,New Caledonia,NCL,NC,Oceania,Melanesia,Nouméa,-21.5,165.5,18575,f,f,https://flagcdn.com/w320/nc.png,,
+548,Vanuatu,VUT,VU,Oceania,Melanesia,Port Vila,-16,167,12189,f,f,https://flagcdn.com/w320/vu.png,935,935
+554,New Zealand,NZL,NZ,Oceania,Australia and New Zealand,Wellington,-41,174,268838,f,f,https://flagcdn.com/w320/nz.png,920,920
+558,Nicaragua,NIC,NI,Americas,Central America,Managua,13,-85,130373,f,f,https://flagcdn.com/w320/ni.png,93,93
+562,Niger,NER,NE,Africa,Western Africa,Niamey,16,8,1267000,t,f,https://flagcdn.com/w320/ne.png,436,436
+566,Nigeria,NGA,NG,Africa,Western Africa,Abuja,10,8,923768,f,f,https://flagcdn.com/w320/ng.png,475,475
+570,Niue,NIU,NU,Oceania,Polynesia,Alofi,-19.03333333,-169.86666666,260,f,f,https://flagcdn.com/w320/nu.png,,
+574,Norfolk Island,NFK,NF,Oceania,Australia and New Zealand,Kingston,-29.03333333,167.95,36,f,f,https://flagcdn.com/w320/nf.png,,
+578,Norway,NOR,NO,Europe,Northern Europe,Oslo,62,10,386224,f,f,https://flagcdn.com/w320/no.png,385,385
+580,Northern Mariana Islands,MNP,MP,Oceania,Micronesia,Saipan,15.2,145.75,464,f,f,https://flagcdn.com/w320/mp.png,,
+581,United States Minor Outlying Islands,UMI,UM,Americas,North America,Washington DC,19.3,166.633333,34.2,f,f,https://flagcdn.com/w320/um.png,,
+583,Micronesia,FSM,FM,Oceania,Micronesia,Palikir,6.91666666,158.25,702,f,f,https://flagcdn.com/w320/fm.png,987,987
+584,Marshall Islands,MHL,MH,Oceania,Micronesia,Majuro,9,168,181,f,f,https://flagcdn.com/w320/mh.png,983,983
+585,Palau,PLW,PW,Oceania,Micronesia,Ngerulmud,7.5,134.5,459,f,f,https://flagcdn.com/w320/pw.png,986,986
+586,Pakistan,PAK,PK,Asia,Southern Asia,Islamabad,30,70,796095,f,f,https://flagcdn.com/w320/pk.png,770,770
+591,Panama,PAN,PA,Americas,Central America,Panama City,9,-80,75417,f,f,https://flagcdn.com/w320/pa.png,95,95
+598,Papua New Guinea,PNG,PG,Oceania,Melanesia,Port Moresby,-6,147,462840,f,f,https://flagcdn.com/w320/pg.png,910,910
+600,Paraguay,PRY,PY,Americas,South America,Asunción,-23,-58,406752,t,f,https://flagcdn.com/w320/py.png,150,150
+604,Peru,PER,PE,Americas,South America,Lima,-10,-76,1285216,f,f,https://flagcdn.com/w320/pe.png,135,135
+608,Philippines,PHL,PH,Asia,South-Eastern Asia,Manila,13,122,342353,f,f,https://flagcdn.com/w320/ph.png,840,840
+612,Pitcairn Islands,PCN,PN,Oceania,Polynesia,Adamstown,-25.06666666,-130.1,47,f,f,https://flagcdn.com/w320/pn.png,,
+616,Poland,POL,PL,Europe,Central Europe,Warsaw,52,20,312679,f,f,https://flagcdn.com/w320/pl.png,290,290
+620,Portugal,PRT,PT,Europe,Southern Europe,Lisbon,39.5,-8,92090,f,f,https://flagcdn.com/w320/pt.png,235,235
+624,Guinea-Bissau,GNB,GW,Africa,Western Africa,Bissau,12,-15,36125,f,f,https://flagcdn.com/w320/gw.png,404,404
+626,Timor-Leste,TLS,TL,Asia,South-Eastern Asia,Dili,-8.83333333,125.91666666,14874,f,f,https://flagcdn.com/w320/tl.png,860,860
+630,Puerto Rico,PRI,PR,Americas,Caribbean,San Juan,18.25,-66.5,8870,f,f,https://flagcdn.com/w320/pr.png,,
+634,Qatar,QAT,QA,Asia,Western Asia,Doha,25.5,51.25,11586,f,f,https://flagcdn.com/w320/qa.png,694,694
+638,Réunion,REU,RE,Africa,Eastern Africa,Saint-Denis,-21.15,55.5,2511,f,f,https://flagcdn.com/w320/re.png,,
+642,Romania,ROU,RO,Europe,Southeast Europe,Bucharest,46,25,238391,f,f,https://flagcdn.com/w320/ro.png,360,360
+643,Russia,RUS,RU,Europe,Eastern Europe,Moscow,60,100,17098246,f,f,https://flagcdn.com/w320/ru.png,365,365
+646,Rwanda,RWA,RW,Africa,Eastern Africa,Kigali,-2,30,26338,t,f,https://flagcdn.com/w320/rw.png,517,517
+652,Saint Barthélemy,BLM,BL,Americas,Caribbean,Gustavia,18.5,-63.41666666,21,f,f,https://flagcdn.com/w320/bl.png,,
+654,"Saint Helena, Ascension and Tristan da Cunha",SHN,SH,Africa,Western Africa,Jamestown,-15.95,-5.72,394,f,f,https://flagcdn.com/w320/sh.png,,
+659,Saint Kitts and Nevis,KNA,KN,Americas,Caribbean,Basseterre,17.33333333,-62.75,261,f,f,https://flagcdn.com/w320/kn.png,60,60
+660,Anguilla,AIA,AI,Americas,Caribbean,The Valley,18.25,-63.16666666,91,f,f,https://flagcdn.com/w320/ai.png,,
+662,Saint Lucia,LCA,LC,Americas,Caribbean,Castries,13.88333333,-60.96666666,616,f,f,https://flagcdn.com/w320/lc.png,56,56
+663,Saint Martin,MAF,MF,Americas,Caribbean,Marigot,18.0708,-63.0501,53,f,f,https://flagcdn.com/w320/mf.png,,
+666,Saint Pierre and Miquelon,SPM,PM,Americas,North America,Saint-Pierre,46.83333333,-56.33333333,242,f,f,https://flagcdn.com/w320/pm.png,,
+670,Saint Vincent and the Grenadines,VCT,VC,Americas,Caribbean,Kingstown,13.25,-61.2,389,f,f,https://flagcdn.com/w320/vc.png,57,57
+674,San Marino,SMR,SM,Europe,Southern Europe,City of San Marino,43.76666666,12.41666666,61,t,f,https://flagcdn.com/w320/sm.png,331,331
+678,São Tomé and Príncipe,STP,ST,Africa,Middle Africa,São Tomé,1,7,964,f,f,https://flagcdn.com/w320/st.png,403,403
+682,Saudi Arabia,SAU,SA,Asia,Western Asia,Riyadh,25,45,2149690,f,f,https://flagcdn.com/w320/sa.png,670,670
+686,Senegal,SEN,SN,Africa,Western Africa,Dakar,14,-14,196722,f,f,https://flagcdn.com/w320/sn.png,433,433
+688,Serbia,SRB,RS,Europe,Southeast Europe,Belgrade,44,21,77589,t,f,https://flagcdn.com/w320/rs.png,345,345
+690,Seychelles,SYC,SC,Africa,Eastern Africa,Victoria,-4.58333333,55.66666666,452,f,f,https://flagcdn.com/w320/sc.png,591,591
+694,Sierra Leone,SLE,SL,Africa,Western Africa,Freetown,8.5,-11.5,71740,f,f,https://flagcdn.com/w320/sl.png,451,451
+702,Singapore,SGP,SG,Asia,South-Eastern Asia,Singapore,1.36666666,103.8,710,f,f,https://flagcdn.com/w320/sg.png,830,830
+703,Slovakia,SVK,SK,Europe,Central Europe,Bratislava,48.66666666,19.5,49037,t,f,https://flagcdn.com/w320/sk.png,317,317
+704,Vietnam,VNM,VN,Asia,South-Eastern Asia,Hanoi,16.16666666,107.83333333,331212,f,f,https://flagcdn.com/w320/vn.png,816,816
+705,Slovenia,SVN,SI,Europe,Central Europe,Ljubljana,46.11666666,14.81666666,20273,f,f,https://flagcdn.com/w320/si.png,349,349
+706,Somalia,SOM,SO,Africa,Eastern Africa,Mogadishu,10,49,637657,f,f,https://flagcdn.com/w320/so.png,520,520
+710,South Africa,ZAF,ZA,Africa,Southern Africa,Pretoria,-29,24,1221037,f,f,https://flagcdn.com/w320/za.png,560,560
+716,Zimbabwe,ZWE,ZW,Africa,Southern Africa,Harare,-20,30,390757,t,f,https://flagcdn.com/w320/zw.png,552,552
+724,Spain,ESP,ES,Europe,Southern Europe,Madrid,40,-4,505992,f,f,https://flagcdn.com/w320/es.png,230,230
+728,South Sudan,SSD,SS,Africa,Middle Africa,Juba,7,30,619745,t,f,https://flagcdn.com/w320/ss.png,626,626
+729,Sudan,SDN,SD,Africa,Northern Africa,Khartoum,15,30,1886068,f,f,https://flagcdn.com/w320/sd.png,625,625
+732,Western Sahara,ESH,EH,Africa,Northern Africa,El Aaiún,24.5,-13,266000,f,f,https://flagcdn.com/w320/eh.png,,
+740,Suriname,SUR,SR,Americas,South America,Paramaribo,4,-56,163820,f,f,https://flagcdn.com/w320/sr.png,115,115
+744,Svalbard and Jan Mayen,SJM,SJ,Europe,Northern Europe,Longyearbyen,78,20,61399,f,f,https://flagcdn.com/w320/sj.png,,
+748,Eswatini,SWZ,SZ,Africa,Southern Africa,Mbabane,-26.5,31.5,17364,t,f,https://flagcdn.com/w320/sz.png,572,572
+752,Sweden,SWE,SE,Europe,Northern Europe,Stockholm,62,15,450295,f,f,https://flagcdn.com/w320/se.png,380,380
+756,Switzerland,CHE,CH,Europe,Western Europe,Bern,47,8,41284,t,f,https://flagcdn.com/w320/ch.png,225,225
+760,Syria,SYR,SY,Asia,Western Asia,Damascus,35,38,185180,f,f,https://flagcdn.com/w320/sy.png,652,652
+762,Tajikistan,TJK,TJ,Asia,Central Asia,Dushanbe,39,71,143100,t,f,https://flagcdn.com/w320/tj.png,702,702
+764,Thailand,THA,TH,Asia,South-Eastern Asia,Bangkok,15,100,513120,f,f,https://flagcdn.com/w320/th.png,800,800
+768,Togo,TGO,TG,Africa,Western Africa,Lomé,8,1.16666666,56785,f,f,https://flagcdn.com/w320/tg.png,461,461
+772,Tokelau,TKL,TK,Oceania,Polynesia,Fakaofo,-9,-172,12,f,f,https://flagcdn.com/w320/tk.png,,
+776,Tonga,TON,TO,Oceania,Polynesia,Nuku'alofa,-20,-175,747,f,f,https://flagcdn.com/w320/to.png,955,972
+780,Trinidad and Tobago,TTO,TT,Americas,Caribbean,Port of Spain,10.6918,-61.2225,5130,f,f,https://flagcdn.com/w320/tt.png,52,52
+784,United Arab Emirates,ARE,AE,Asia,Western Asia,Abu Dhabi,24,54,83600,f,f,https://flagcdn.com/w320/ae.png,696,696
+788,Tunisia,TUN,TN,Africa,Northern Africa,Tunis,34,9,163610,f,f,https://flagcdn.com/w320/tn.png,616,616
+792,Turkey,TUR,TR,Asia,Western Asia,Ankara,39,35,783562,f,f,https://flagcdn.com/w320/tr.png,640,640
+795,Turkmenistan,TKM,TM,Asia,Central Asia,Ashgabat,40,60,488100,t,f,https://flagcdn.com/w320/tm.png,701,701
+796,Turks and Caicos Islands,TCA,TC,Americas,Caribbean,Cockburn Town,21.75,-71.58333333,948,f,f,https://flagcdn.com/w320/tc.png,,
+798,Tuvalu,TUV,TV,Oceania,Polynesia,Funafuti,-8,178,26,f,f,https://flagcdn.com/w320/tv.png,947,973
+800,Uganda,UGA,UG,Africa,Eastern Africa,Kampala,1,32,241550,t,f,https://flagcdn.com/w320/ug.png,500,500
+804,Ukraine,UKR,UA,Europe,Eastern Europe,Kyiv,49,32,603550,f,f,https://flagcdn.com/w320/ua.png,369,369
+807,North Macedonia,MKD,MK,Europe,Southeast Europe,Skopje,41.83333333,22,25713,t,f,https://flagcdn.com/w320/mk.png,343,343
+818,Egypt,EGY,EG,Africa,Northern Africa,Cairo,27,30,1002450,f,f,https://flagcdn.com/w320/eg.png,651,651
+826,United Kingdom,GBR,GB,Europe,Northern Europe,London,54,-2,244376,f,f,https://flagcdn.com/w320/gb.png,200,200
+831,Guernsey,GGY,GG,Europe,Northern Europe,St. Peter Port,49.46666666,-2.58333333,78,f,f,https://flagcdn.com/w320/gg.png,,
+832,Jersey,JEY,JE,Europe,Northern Europe,Saint Helier,49.25,-2.16666666,116,f,f,https://flagcdn.com/w320/je.png,,
+833,Isle of Man,IMN,IM,Europe,Northern Europe,Douglas,54.25,-4.5,572,f,f,https://flagcdn.com/w320/im.png,,
+834,Tanzania,TZA,TZ,Africa,Eastern Africa,Dodoma,-6,35,947303,f,f,https://flagcdn.com/w320/tz.png,510,510
+840,United States,USA,US,Americas,North America,"Washington, D.C.",38,-97,9525067,f,f,https://flagcdn.com/w320/us.png,2,2
+850,United States Virgin Islands,VIR,VI,Americas,Caribbean,Charlotte Amalie,18.35,-64.933333,347,f,f,https://flagcdn.com/w320/vi.png,,
+854,Burkina Faso,BFA,BF,Africa,Western Africa,Ouagadougou,13,-2,272967,t,f,https://flagcdn.com/w320/bf.png,439,439
+858,Uruguay,URY,UY,Americas,South America,Montevideo,-33,-56,181034,f,f,https://flagcdn.com/w320/uy.png,165,165
+860,Uzbekistan,UZB,UZ,Asia,Central Asia,Tashkent,41,64,447400,t,f,https://flagcdn.com/w320/uz.png,704,704
+862,Venezuela,VEN,VE,Americas,South America,Caracas,8,-66,916445,f,f,https://flagcdn.com/w320/ve.png,101,101
+876,Wallis and Futuna,WLF,WF,Oceania,Polynesia,Mata-Utu,-13.3,-176.2,142,f,f,https://flagcdn.com/w320/wf.png,,
+882,Samoa,WSM,WS,Oceania,Polynesia,Apia,-13.58333333,-172.33333333,2842,f,f,https://flagcdn.com/w320/ws.png,990,990
+887,Yemen,YEM,YE,Asia,Western Asia,Sana'a,15,48,527968,f,f,https://flagcdn.com/w320/ye.png,679,678
+894,Zambia,ZMB,ZM,Africa,Eastern Africa,Lusaka,-15,30,752612,t,f,https://flagcdn.com/w320/zm.png,551,551

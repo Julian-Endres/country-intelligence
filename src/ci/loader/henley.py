@@ -5,7 +5,7 @@ Hinweis zum Namen: Der Code heißt aus historischen Gründen HENLEY. Die Daten s
 Henley Passport Index, sondern aus dem archivierten GitHub-Datensatz ilyankou/passport-index-dataset
 (Quelle laut README: passportindex.org, letzter Stand 12.01.2025). Siehe Leitfaden der Quelle.
 
-Datei:   data/raw/reference/passport-index-tidy.csv (lokaler Abzug des archivierten Repos)
+Datei:   data/raw/henley/unbekannt/passport-index-tidy.csv (lokaler Abzug des archivierten Repos)
 Ziel:    indicators, Codes HENLEY:visa_free_total, :visa_required, :evisa, :visa_on_arrival
          (source_id aus sources.short_code = 'HENLEY'), time_period 'static' (Entscheidung #87)
 
@@ -51,13 +51,13 @@ from dotenv import load_dotenv
 from psycopg2.extras import execute_values
 
 from ci.gemeinsam.laender.zuordnung import LaenderFehler, Zuordnung
-from ci.gemeinsam.pfade import REPO_ROOT as REPO
+from ci.gemeinsam.pfade import rohdatei
 
 load_dotenv()
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 log = logging.getLogger("henley")
 
-RAW_FILE = REPO / "data" / "raw" / "reference" / "passport-index-tidy.csv"   # #135
+RAW_FILE = rohdatei("henley", "passport-index-tidy.csv")
 SOURCE_CODE = "HENLEY"
 TIME_PERIOD = "static"
 CODES = ("HENLEY:visa_free_total", "HENLEY:visa_required", "HENLEY:evisa", "HENLEY:visa_on_arrival")

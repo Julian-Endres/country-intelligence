@@ -1,5 +1,5 @@
 """
-fuzzy_laender_audit.py — CI-172: Welche Ländernamen landen per pycountry.search_fuzzy wo?
+fuzzy_audit.py (bis 29.11.2026 scripts/analysis/fuzzy_laender_audit.py) — CI-172: Welche Ländernamen landen per pycountry.search_fuzzy wo?
 =======================================================================================
 Nur lesend. Schreibt nichts in die DB.
 
@@ -20,8 +20,8 @@ Flags je Fuzzy-Treffer:
                (Signatur des stillen Überschreibens bei ON CONFLICT DO NOTHING)
 
 Aufruf (Shell, Projektordner, venv aktiv):
-  python scripts/analysis/fuzzy_laender_audit.py              # countries aus der DB (.env)
-  python scripts/analysis/fuzzy_laender_audit.py --countries-csv pfad.csv   # ohne DB
+  python -m ci.gemeinsam.laender.werkzeuge.fuzzy_audit             # countries aus der DB (.env)
+  python -m ci.gemeinsam.laender.werkzeuge.fuzzy_audit --countries-csv src/ci/gemeinsam/laender/stamm/countries.csv   # ohne DB
 """
 
 import argparse
@@ -40,7 +40,9 @@ import pandas as pd
 import pycountry
 import requests
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+from ci.gemeinsam.pfade import REPO_ROOT
+
+ROOT = str(REPO_ROOT)   # seit 29.11.2026 zentral (vorher aus der Ordnertiefe, CI-188)
 OUT = os.path.join(ROOT, "reports", "migrations", "ci172", "fuzzy_audit")
 LOADER_DIR = os.path.join(ROOT, "src", "ci", "loader")
 
@@ -144,7 +146,7 @@ def names_caf(maps):
 def names_edelman(maps):
     mod = import_loader("edelman.py")
     cnt = defaultdict(int)
-    files = glob.glob(os.path.join(ROOT, "data", "raw", "**", "Edelman", "*.csv"), recursive=True)
+    files = glob.glob(os.path.join(ROOT, "data", "raw", "**", "edelman", "*", "*.csv"), recursive=True)
     if not files:
         raise FileNotFoundError("Edelman-CSV nicht gefunden")
     for f in files:

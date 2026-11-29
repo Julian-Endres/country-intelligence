@@ -2,7 +2,7 @@
 load_ghi.py — Global Hunger Index (GHI), nur Bericht 2025
 =========================================================
 Quelle:  Welthungerhilfe / Concern Worldwide, GHI-Bericht 2025, Tabelle „GHI Scores 2025"
-Datei:   data/raw/health/2025_global Hunger index.xlsx (Blatt „GHI Scores 2025 ")
+Datei:   data/raw/ghi/2025/2025_global Hunger index.xlsx (Blatt „GHI Scores 2025 ")
 Ziel:    indicators, Code GHI:score (source_id aus sources.short_code = 'GHI')
 
 Aufruf (Shell, Repo-Wurzel, venv aktiv)
@@ -16,12 +16,12 @@ Regeln (Neufassung 15.11.2026, Backlog #1, Pipeline-Standard #110 Fall 2 „Date
 -------------------------------------------------------------------------------
 - NUR der Bericht 2025 (Jahre 2000, 2008, 2016, 2025). GHI-Werte sind nur innerhalb eines
   Berichts vergleichbar, jeder Bericht rechnet die Referenzjahre neu (Entscheidung Julian 15.11.,
-  Begründung des Herausgebers). Ältere Berichte bleiben in data/raw/health, werden nicht geladen.
+  Begründung des Herausgebers). Ältere Berichte liegen in data/raw/_ungenutzt/ghi/, werden nicht geladen.
 - "<5" (niedriger Hunger, kein Wert veröffentlicht) → 2.5 mit obs_status 'E' (Schätzung,
   Mitte von 0–5). "—" = keine Daten → kein Wert. Alles andere Nicht-Numerische → Abbruch.
-- Länder nur über exakten Namen oder die ausdrückliche Liste OVERRIDES_ISO3.
-  KEINE unscharfe Suche (pycountry fuzzy hat bei CAF „Columbia" → Kanada gemacht).
-  Nicht zugeordnete Namen → Abbruch mit Namensliste.
+- Länder über das Länder-Modul (seit 29.11.2026, CI-188 Stufe C): exakter Name oder die Liste
+  src/ci/gemeinsam/laender/listen/GHI.csv (vorher OVERRIDES_ISO3 im Code). KEINE unscharfe Suche
+  (pycountry fuzzy hat bei CAF „Columbia" → Kanada gemacht). Nicht zugeordnete Namen → Abbruch mit Namensliste.
 - Kopfzeile wird geprüft (Jahre 2000/2008/2016/2025 in Spalten 1–4), sonst Abbruch.
 - Genau eine Zeile je Land und Jahr, sonst Abbruch.
 - ON CONFLICT … DO UPDATE nur bei echter Änderung; gezählt werden neu / geändert / unverändert.
@@ -36,7 +36,6 @@ import hashlib
 import logging
 import os
 import sys
-import unicodedata
 from collections import Counter
 from pathlib import Path
 
@@ -44,13 +43,14 @@ import pandas as pd
 import psycopg2
 from dotenv import load_dotenv
 from psycopg2.extras import execute_values
-from ci.gemeinsam.pfade import REPO_ROOT as REPO
+from ci.gemeinsam.laender.zuordnung import LaenderFehler, Zuordnung
+from ci.gemeinsam.pfade import rohdatei
 
 load_dotenv()
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 log = logging.getLogger("ghi")
 
-RAW_FILE = REPO / "data" / "raw" / "health" / "2025_global Hunger index.xlsx"   # Pfad zentral: #135
+RAW_FILE = rohdatei("ghi", "2025_global Hunger index.xlsx")
 SHEET = "GHI Scores 2025 "
 SOURCE_CODE = "GHI"
 CODE = "GHI:score"
@@ -60,37 +60,8 @@ HEADER_ROW = 2          # Zeile mit „Country … 2000 … 2025"
 LOW_VALUE = 2.5         # "<5"
 LOW_STATUS = "E"
 
-# GHI-Schreibweise → ISO3. Nur Namen, die nicht exakt in countries.name (RestCountries) stehen.
-OVERRIDES_ISO3 = {
-    "bolivia (plurinat. state of)": "BOL",
-    "bosnia and herzegovina": "BIH",
-    "cabo verde": "CPV",
-    "congo (republic of)": "COG",
-    "cote d'ivoire": "CIV",
-    "dem. rep. of the congo": "COD",
-    "iran (islamic republic of)": "IRN",
-    "korea (dpr)": "PRK",
-    "lao pdr": "LAO",
-    "moldova (rep. of)": "MDA",
-    "russian federation": "RUS",
-    "syrian arab republic": "SYR",
-    "tanzania (united rep. of)": "TZA",
-    "trinidad and tobago": "TTO",
-    "turkiye": "TUR",
-    "venezuela (boliv. rep. of)": "VEN",
-    "viet nam": "VNM",
-}
-
-
 class LadeFehler(Exception):
     pass
-
-
-def norm(name: str) -> str:
-    """Kleinbuchstaben, ohne Akzente, & → and, typografische Apostrophe vereinheitlicht."""
-    s = unicodedata.normalize("NFKD", str(name)).encode("ascii", "ignore").decode()
-    s = s.replace("’", "'").replace("&", "and").lower()
-    return " ".join(s.split())
 
 
 def get_conn():
@@ -119,10 +90,16 @@ def read_file(pfad: Path) -> tuple[pd.DataFrame, str]:
     return df.iloc[HEADER_ROW + 1:], sha
 
 
-def parse(body: pd.DataFrame, name_map: dict, iso3_map: dict) -> tuple[dict, Counter]:
+def parse(body: pd.DataFrame, z: Zuordnung) -> tuple[dict, Counter]:
     """Gibt {(iso_numeric, jahr): (wert, status)} und einen Zählbericht zurück."""
     out, bericht = {}, Counter()
-    nicht_zugeordnet, mehrfach = [], []
+    mehrfach = []
+    namen = [str(v).strip() for v in body.iloc[:, 0] if not pd.isna(v)]
+    try:
+        z.pruefe_alle([(n, None) for n in namen
+                       if not (n.lower().startswith("note") or n.lower().startswith("their present borders"))])
+    except LaenderFehler as e:
+        raise LadeFehler(str(e))
     for _, row in body.iterrows():
         roh = row.iloc[0]
         if pd.isna(roh):
@@ -131,12 +108,9 @@ def parse(body: pd.DataFrame, name_map: dict, iso3_map: dict) -> tuple[dict, Cou
         if name.lower().startswith("note") or name.lower().startswith("their present borders"):
             bericht["fussnoten_zeilen"] += 1
             continue
-        n = norm(name)
-        iso3 = OVERRIDES_ISO3.get(n)
-        iso = iso3_map.get(iso3) if iso3 else name_map.get(n)
-        if not iso:
-            nicht_zugeordnet.append(name)
-            continue
+        iso = z.iso_numeric(name)
+        if iso is None:
+            continue   # laut Liste verworfen (heute keine Zeile)
         bericht["laender"] += 1
         for col, jahr in YEAR_COLS.items():
             v = row.iloc[col]
@@ -157,8 +131,10 @@ def parse(body: pd.DataFrame, name_map: dict, iso3_map: dict) -> tuple[dict, Cou
                 continue
             out[key] = (wert, status)
             bericht[f"status_{status}"] += 1
-    if nicht_zugeordnet:
-        raise LadeFehler(f"{len(nicht_zugeordnet)} Länder nicht zugeordnet (OVERRIDES_ISO3 ergänzen): {nicht_zugeordnet}")
+    try:
+        z.pruefe_eindeutig()
+    except LaenderFehler as e:
+        raise LadeFehler(str(e))
     if mehrfach:
         raise LadeFehler(f"{len(mehrfach)} Land-Jahre mehrfach: {mehrfach[:10]}")
     if not out:
@@ -230,19 +206,17 @@ def main():
             raise LadeFehler(f"Metadaten für {CODE} fehlen. Der Loader legt sie nicht an.")
         if r[0] != source_id:
             raise LadeFehler(f"Metadaten von {CODE} zeigen auf source_id {r[0]}, sources.{SOURCE_CODE} ist {source_id}")
-        cur.execute("SELECT iso_code_3, iso_numeric FROM countries WHERE iso_code_3 IS NOT NULL")
-        iso3_map = dict(cur.fetchall())
-        cur.execute("SELECT name, iso_numeric FROM countries")
-        name_map = {norm(n): i for n, i in cur.fetchall()}
-        fehlende_iso3 = sorted(set(OVERRIDES_ISO3.values()) - set(iso3_map))
-        if fehlende_iso3:
-            raise LadeFehler(f"OVERRIDES_ISO3 nennt Codes, die nicht in countries stehen: {fehlende_iso3}")
+        try:
+            z = Zuordnung.aus_db(cur, quelle=SOURCE_CODE, art="name")
+        except LaenderFehler as e:
+            raise LadeFehler(str(e))
 
         body, sha = read_file(args.datei)
         log.info(f"=== GHI {'SCHREIBEN' if args.schreiben else 'TROCKEN'} · source_id {source_id} · "
                  f"{args.datei.name} (sha256 {sha}…) ===")
-        neu, bericht = parse(body, name_map, iso3_map)
+        neu, bericht = parse(body, z)
         log.info(f"  Gelesen: { {k: v for k, v in sorted(bericht.items())} }")
+        log.info(f"  {z.bericht_text()}")
         log.info(f"  Vergleich DB (source_id {source_id}): {dict(compare(cur, source_id, neu))}")
         log.info(f"  Info Altbestand ohne source_id: {dict(compare_altbestand(cur, neu))}")
     except LadeFehler as e:

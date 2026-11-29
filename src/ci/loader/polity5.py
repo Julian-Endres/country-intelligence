@@ -2,7 +2,7 @@
 load_polity5.py — Polity5 Annual Time-Series (p5v2018)
 ======================================================
 Quelle:  Center for Systemic Peace, Polity5 Annual Time-Series 1776–2018 (USA bis 2020)
-Datei:   data/raw/history/p5v2018_Polity5_Annual Time-Series, 1946-2018.xls
+Datei:   data/raw/polity5/p5v2018/p5v2018_Polity5_Annual Time-Series, 1946-2018.xls
 Ziel:    indicators, 6 Codes POLITY5:* (source_id aus sources.short_code = 'POLITY5')
 
 Aufruf (Shell, Repo-Wurzel, venv aktiv)
@@ -15,16 +15,17 @@ Aufruf (Shell, Repo-Wurzel, venv aktiv)
 
 Regeln (Neufassung 15.11.2026, Backlog #1 und #89, Pipeline-Standard Fall „Datei")
 --------------------------------------------------------------------------------
-- Länder NUR über die ausdrückliche Liste SCODE_ISO3 (Polity-Kürzel scode → ISO3).
+- Länder NUR über die Liste src/ci/gemeinsam/laender/listen/POLITY5.csv (Polity-Kürzel scode → ISO3,
+  art="eigen"; seit 29.11.2026, CI-188 Stufe C, vorher SCODE_ISO3 und VERWERFEN im Code).
   Kein countrycode-Paket, keine Ersatztabelle. Der alte Loader hat über seine Ersatztabelle
   u. a. Baden → Barbados, Modena → Moldau, Sardinien → Saudi-Arabien, Parma → Panama,
   Zentralamerika → Uganda sowie DDR und BRD beide → Deutschland geschrieben.
 - Die Einheit bestimmt die Quelle: Ein scode, den Polity für einen heutigen Staat führt, wird
   mit seiner ganzen Reihe übernommen (z. B. GMY: Preußen/Reich 1800–1945 und Deutschland ab 1990).
-- Vorgängerstaaten und historische Einheiten (VERWERFEN) werden für DB v1.0 nicht geladen,
+- Vorgängerstaaten und historische Einheiten (aktion verwerfen in der Liste) werden für DB v1.0 nicht geladen,
   sondern mit Grund, Jahren und Wertezahl ausgegeben (Entscheidung Julian 15.11.: verwerfen,
   dokumentieren, später als eigene historische Einheiten nach #105 nachladen).
-- Ein scode, der in keiner der beiden Listen steht → Abbruch.
+- Ein scode, der nicht in der Liste steht → Abbruch (mit vollständiger Liste).
 - Sondercodes -66 (Fremdherrschaft), -77 (Interregnum), -88 (Übergang) sind keine Werte.
   Sie werden in KEINEM Indikator geladen, sondern je Code gezählt (known_issue).
   polity2 enthält sie nicht (Polity ersetzt sie dort selbst bzw. lässt den Wert leer).
@@ -48,12 +49,14 @@ from pathlib import Path
 import pandas as pd
 from dotenv import load_dotenv
 from ci.gemeinsam.pfade import REPO_ROOT as REPO
+from ci.gemeinsam.laender.zuordnung import LaenderFehler, Zuordnung
+from ci.gemeinsam.pfade import rohdatei
 
 load_dotenv()
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 log = logging.getLogger("polity5")
 
-RAW_FILE = REPO / "data" / "raw" / "history" / "p5v2018_Polity5_Annual Time-Series, 1946-2018.xls"  # Pfad zentral: #135
+RAW_FILE = rohdatei("polity5", "p5v2018_Polity5_Annual Time-Series, 1946-2018.xls")
 SOURCE_CODE = "POLITY5"
 SPECIAL = {-66, -77, -88}
 PFLICHTSPALTEN = ["scode", "country", "year", "democ", "autoc", "polity2", "durable", "xconst", "polcomp"]
@@ -66,60 +69,6 @@ INDICATOR_COLS = {
     "POLITY5:xconst": "xconst",
     "POLITY5:polcomp": "polcomp",
 }
-
-# Polity-Einheiten, die einem heutigen Staat entsprechen. Ganze Reihe des scode wird übernommen.
-SCODE_ISO3 = {
-    "AFG": "AFG", "ALB": "ALB", "ALG": "DZA", "ANG": "AGO", "ARG": "ARG", "ARM": "ARM",
-    "AUL": "AUS", "AUS": "AUT", "AZE": "AZE", "BAH": "BHR", "BEL": "BEL", "BEN": "BEN",
-    "BFO": "BFA", "BHU": "BTN", "BLR": "BLR", "BNG": "BGD", "BOL": "BOL", "BOS": "BIH",
-    "BOT": "BWA", "BRA": "BRA", "BUI": "BDI", "BUL": "BGR", "CAM": "KHM", "CAN": "CAN",
-    "CAO": "CMR", "CAP": "CPV", "CEN": "CAF", "CHA": "TCD", "CHL": "CHL", "CHN": "CHN",
-    "COL": "COL", "COM": "COM", "CON": "COG", "COS": "CRI", "CRO": "HRV", "CUB": "CUB",
-    "CYP": "CYP", "CZR": "CZE", "DEN": "DNK", "DJI": "DJI", "DOM": "DOM", "ECU": "ECU",
-    "EGY": "EGY", "EQG": "GNQ", "ERI": "ERI", "EST": "EST", "ETI": "ETH", "ETM": "TLS",
-    "FIN": "FIN", "FJI": "FJI", "FRN": "FRA", "GAB": "GAB", "GAM": "GMB", "GHA": "GHA",
-    "GMY": "DEU", "GNB": "GNB", "GRC": "GRC", "GRG": "GEO", "GUA": "GTM", "GUI": "GIN",
-    "GUY": "GUY", "HAI": "HTI", "HON": "HND", "HUN": "HUN", "IND": "IND", "INS": "IDN",
-    "IRE": "IRL", "IRN": "IRN", "IRQ": "IRQ", "ISR": "ISR", "ITA": "ITA", "IVO": "CIV",
-    "JAM": "JAM", "JOR": "JOR", "JPN": "JPN", "KEN": "KEN", "KUW": "KWT", "KYR": "KGZ",
-    "KZK": "KAZ", "LAO": "LAO", "LAT": "LVA", "LBR": "LBR", "LEB": "LBN", "LES": "LSO",
-    "LIB": "LBY", "LIT": "LTU", "LUX": "LUX", "MAA": "MRT", "MAC": "MKD", "MAG": "MDG",
-    "MAL": "MYS", "MAS": "MUS", "MAW": "MWI", "MEX": "MEX", "MLD": "MDA", "MLI": "MLI",
-    "MNT": "MNE", "MON": "MNG", "MOR": "MAR", "MYA": "MMR", "MZM": "MOZ", "NAM": "NAM",
-    "NEP": "NPL", "NEW": "NZL", "NIC": "NIC", "NIG": "NGA", "NIR": "NER", "NOR": "NOR",
-    "NTH": "NLD", "OMA": "OMN", "PAK": "PAK", "PAN": "PAN", "PAR": "PRY", "PER": "PER",
-    "PHI": "PHL", "PNG": "PNG", "POL": "POL", "POR": "PRT", "PRK": "PRK", "QAT": "QAT",
-    "ROK": "KOR", "RUM": "ROU", "RUS": "RUS", "RWA": "RWA", "SAF": "ZAF", "SAL": "SLV",
-    "SAU": "SAU", "SDN": "SDN", "SEN": "SEN", "SER": "SRB", "SIE": "SLE", "SIN": "SGP",
-    "SLO": "SVK", "SLV": "SVN", "SOL": "SLB", "SOM": "SOM", "SPN": "ESP", "SRI": "LKA",
-    "SSU": "SSD", "SUR": "SUR", "SWA": "SWZ", "SWD": "SWE", "SWZ": "CHE", "SYR": "SYR",
-    "TAJ": "TJK", "TAW": "TWN", "TAZ": "TZA", "THI": "THA", "TKM": "TKM", "TOG": "TGO",
-    "TRI": "TTO", "TUN": "TUN", "TUR": "TUR", "UAE": "ARE", "UGA": "UGA", "UKG": "GBR",
-    "UKR": "UKR", "URU": "URY", "USA": "USA", "UZB": "UZB", "VEN": "VEN", "VIE": "VNM",
-    "YEM": "YEM", "ZAI": "COD", "ZAM": "ZMB", "ZIM": "ZWE",
-}
-
-# Nicht geladen (DB v1.0). Grund steht im Protokoll und später im known_issue.
-VORGAENGER = "Vorgängerstaat (eigene Einheit erst mit #105)"
-HISTORISCH = "historische Einheit ohne heutigen Staat"
-VERWERFEN = {
-    "GDR": VORGAENGER, "GFR": VORGAENGER,          # DDR, BRD 1945–1990
-    "USR": VORGAENGER,                             # UdSSR 1922–1991
-    "YUG": VORGAENGER, "YGS": VORGAENGER,          # Jugoslawien 1921–1991, BR Jugoslawien/Serbien-Montenegro 1991–2006
-    "CZE": VORGAENGER,                             # Tschechoslowakei 1918–1992
-    "YAR": VORGAENGER, "YPR": VORGAENGER,          # Nord-/Südjemen
-    "DRV": VORGAENGER, "RVN": VORGAENGER,          # Nord-/Südvietnam
-    "ETH": VORGAENGER,                             # Äthiopien mit Eritrea 1855–1993 (heute: ETI)
-    "PKS": VORGAENGER,                             # Pakistan mit Bangladesch 1947–1971 (heute: PAK)
-    "SUD": VORGAENGER,                             # Sudan mit Südsudan 1956–2011 (heute: SDN)
-    "KOR": HISTORISCH,                             # Korea 1800–1910
-    "BAD": HISTORISCH, "BAV": HISTORISCH, "SAX": HISTORISCH, "WRT": HISTORISCH,   # dt. Einzelstaaten
-    "MOD": HISTORISCH, "PMA": HISTORISCH, "PAP": HISTORISCH, "SAR": HISTORISCH,
-    "SIC": HISTORISCH, "TUS": HISTORISCH,           # ital. Einzelstaaten
-    "GCL": HISTORISCH, "UPC": HISTORISCH, "OFS": HISTORISCH,   # Großkolumbien, Zentralamerika, Oranje-Freistaat
-    "KOS": "Kosovo fehlt in countries (CL-105, wie ILO)",
-}
-
 
 class LadeFehler(Exception):
     pass
@@ -151,11 +100,15 @@ def read_file(pfad: Path) -> tuple[pd.DataFrame, str]:
     return df, sha
 
 
-def parse(df: pd.DataFrame, iso3_map: dict) -> tuple[dict, Counter, dict, Counter]:
+def parse(df: pd.DataFrame, z: Zuordnung) -> tuple[dict, Counter, dict, Counter]:
     """Gibt {(iso_numeric, code, jahr): wert}, Zählbericht, Verworfen-Liste und Sondercodes zurück."""
     out, bericht, sonder = {}, Counter(), Counter()
-    verworfen = defaultdict(lambda: {"namen": set(), "jahre": [], "werte": 0})
-    unbekannt, mehrfach, nicht_numerisch = set(), [], []
+    verworfen = defaultdict(lambda: {"namen": set(), "jahre": [], "werte": 0, "grund": ""})
+    mehrfach, nicht_numerisch = [], []
+    try:
+        z.pruefe_alle([(str(s).strip(), None) for s in df["scode"].unique()])
+    except LaenderFehler as e:
+        raise LadeFehler(str(e))
     herkunft = {}   # (iso, code, jahr) → scode, für Fehlermeldung bei Überlappung
 
     for _, row in df.iterrows():
@@ -165,19 +118,14 @@ def parse(df: pd.DataFrame, iso3_map: dict) -> tuple[dict, Counter, dict, Counte
         except (TypeError, ValueError):
             raise LadeFehler(f"Jahr nicht ganzzahlig: {row['year']!r} ({scode})")
 
-        if scode in VERWERFEN:
+        iso = z.iso_numeric(scode)
+        if iso is None:
             v = verworfen[scode]
+            v["grund"] = z.eintrag(scode).grund
             v["namen"].add(str(row["country"]).strip())
             v["jahre"].append(int(jahr))
             v["werte"] += sum(1 for col in INDICATOR_COLS.values()
                               if pd.notna(row[col]) and int(row[col]) not in SPECIAL)
-            continue
-        if scode not in SCODE_ISO3:
-            unbekannt.add(f"{scode} ({str(row['country']).strip()})")
-            continue
-        iso = iso3_map.get(SCODE_ISO3[scode])
-        if iso is None:
-            unbekannt.add(f"{scode} → {SCODE_ISO3[scode]} fehlt in countries")
             continue
 
         for code, col in INDICATOR_COLS.items():
@@ -195,13 +143,11 @@ def parse(df: pd.DataFrame, iso3_map: dict) -> tuple[dict, Counter, dict, Counte
                 continue
             key = (iso, code, jahr)
             if key in out:
-                mehrfach.append((SCODE_ISO3[scode], code, jahr, herkunft[key], scode))
+                mehrfach.append((iso, code, jahr, herkunft[key], scode))
                 continue
             out[key] = wert
             herkunft[key] = scode
 
-    if unbekannt:
-        raise LadeFehler(f"{len(unbekannt)} scodes weder in SCODE_ISO3 noch in VERWERFEN: {sorted(unbekannt)}")
     if nicht_numerisch:
         raise LadeFehler(f"{len(nicht_numerisch)} nicht numerische Werte, z. B. {nicht_numerisch[:5]}")
     if mehrfach:
@@ -219,10 +165,10 @@ def parse(df: pd.DataFrame, iso3_map: dict) -> tuple[dict, Counter, dict, Counte
 def zeige_verworfen(verworfen: dict):
     log.info(f"  Verworfene Polity-Einheiten ({len(verworfen)}, Summe Werte "
              f"{sum(v['werte'] for v in verworfen.values())}):")
-    for scode in sorted(verworfen, key=lambda s: (VERWERFEN[s], s)):
+    for scode in sorted(verworfen, key=lambda s: (verworfen[s]['grund'], s)):
         v = verworfen[scode]
         log.info(f"    {scode:4} {min(v['jahre'])}–{max(v['jahre'])} {len(v['jahre']):4} Jahre "
-                 f"{v['werte']:5} Werte · {' / '.join(sorted(v['namen']))} · {VERWERFEN[scode]}")
+                 f"{v['werte']:5} Werte · {' / '.join(sorted(v['namen']))} · {v['grund']}")
 
 
 # ─── Vergleich mit der DB ─────────────────────────────────────────────────────
@@ -316,21 +262,24 @@ def main():
             raise LadeFehler(f"Metadaten fehlen für {fehlt}. Der Loader legt sie nicht an.")
         if falsch:
             raise LadeFehler(f"Metadaten zeigen nicht auf source_id {source_id}: {falsch}")
-        cur.execute("SELECT iso_code_3, iso_numeric FROM countries WHERE iso_code_3 IS NOT NULL")
-        iso3_map = dict(cur.fetchall())
+        try:
+            z = Zuordnung.aus_db(cur, quelle=SOURCE_CODE, art="eigen")
+        except LaenderFehler as e:
+            raise LadeFehler(str(e))
 
         df, sha = read_file(args.datei)
         log.info(f"=== POLITY5 {'SCHREIBEN' if args.schreiben else 'TROCKEN'} · source_id {source_id} · "
                  f"{args.datei.name} (sha256 {sha}…) · {len(df)} Zeilen, {df.scode.nunique()} scodes, "
                  f"{df.year.min()}–{df.year.max()} ===")
-        neu, bericht, verworfen, sonder = parse(df, iso3_map)
+        neu, bericht, verworfen, sonder = parse(df, z)
+        log.info(f"  {z.bericht_text()}")
         log.info(f"  Gelesen: { {k: v for k, v in sorted(bericht.items())} }")
         log.info(f"  Sondercodes nicht geladen (je Code): "
                  f"{ {f'{c} {s}': n for (c, s), n in sorted(sonder.items())} } · Summe {sum(sonder.values())}")
         zeige_verworfen(verworfen)
         log.info(f"  Vergleich DB (source_id {source_id}): {compare(cur, source_id, neu)}")
         csv_pfad = None if args.schreiben else \
-            REPO / "logs" / "migrations" / f"{dt.date.today()}_polity5_altbestand_ohne_entsprechung.csv"
+            REPO / "reports" / "migrations" / f"{dt.date.today()}_polity5_altbestand_ohne_entsprechung.csv"
         log.info(f"  Info Altbestand: {compare_altbestand(cur, neu, csv_pfad)}")
     except LadeFehler as e:
         log.error(f"FEHLER: {e}")

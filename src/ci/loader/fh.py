@@ -2,7 +2,7 @@
 load_freedom_house.py — Freedom in the World (Freedom House), Länder 1972–2024
 ==============================================================================
 Quelle:  Freedom House, „Country and Territory Ratings and Statuses, 1973–2024"
-Datei:   data/raw/governance/Country_and_Territory_Ratings_and_Statuses_FIW_1973-2024.xlsx
+Datei:   data/raw/fh/1973-2024/Country_and_Territory_Ratings_and_Statuses_FIW_1973-2024.xlsx
          Blatt „Country Ratings, Statuses " (Gebiete im Blatt „Territory …" werden nicht geladen)
 Ziel:    indicators, Codes FH:PR, FH:CL, FH:STATUS (source_id aus sources.short_code = 'FH')
 
@@ -46,13 +46,13 @@ from dotenv import load_dotenv
 from psycopg2.extras import execute_values
 
 from ci.gemeinsam.laender.zuordnung import LaenderFehler, Zuordnung
-from ci.gemeinsam.pfade import REPO_ROOT as REPO
+from ci.gemeinsam.pfade import rohdatei
 
 load_dotenv()
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 log = logging.getLogger("fh")
 
-RAW_FILE = REPO / "data" / "raw" / "governance" / "Country_and_Territory_Ratings_and_Statuses_FIW_1973-2024.xlsx"  # #135
+RAW_FILE = rohdatei("fh", "Country_and_Territory_Ratings_and_Statuses_FIW_1973-2024.xlsx")
 SHEET = "Country Ratings, Statuses "
 SOURCE_CODE = "FH"
 CODES = ("FH:PR", "FH:CL", "FH:STATUS")

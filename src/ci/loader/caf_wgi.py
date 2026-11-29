@@ -33,14 +33,15 @@ import pycountry
 import psycopg2
 from psycopg2.extras import execute_values
 from dotenv import load_dotenv
+from ci.gemeinsam.pfade import rohdatei
 
 load_dotenv()
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 log = logging.getLogger(__name__)
 
-ZIP_PATH  = "data/raw/Manuell_27-05/archive_CAF World Giving Index.zip"
-CSV_2023  = "data/raw/Manuell_27-05/world_giving_2023_complete.csv"
-CSV_2024  = "data/raw/Manuell_27-05/world_giving_2024_complete.csv"
+ZIP_PATH  = str(rohdatei("caf_wgi", "archive_CAF World Giving Index.zip"))
+CSV_2023  = str(rohdatei("caf_wgi", "world_giving_2023_complete.csv"))
+CSV_2024  = str(rohdatei("caf_wgi", "world_giving_2024_complete.csv"))
 
 INDICATORS = [
     ("CAF_WGI:total_score",       "World Giving Index total score (%)",          "%", "social", "Overall CAF World Giving Index score: average of helping stranger, donating money and volunteering. Source: CAF."),

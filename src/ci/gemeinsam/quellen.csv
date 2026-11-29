@@ -1,0 +1,36 @@
+kuerzel,short_code,version,themen,loader,name
+acled,ACLED,2026-07-03,07,acled.py,ACLED Länder-Jahr-Exporte (Stand 03.07.2026)
+atop,ATOP,5.1,10,atop.py,Alliance Treaty Obligations and Provisions 5.1
+caf_wgi,CAF_WGI,unbekannt,08,caf_wgi.py,CAF World Giving Index
+ccp,CCP,v6,09,ccp.py,Comparative Constitutions Project
+coldat,COLDAT,unbekannt,09,coldat.py,Colonial Dates Dataset
+comtrade,COMTRADE,referenzlisten,04,comtrade.py,UN Comtrade Referenzlisten (Melder und Partner)
+cow,COW,unbekannt,09,cow.py,Correlates of War Inter-State Wars
+dasid,DASID,unbekannt,10,dasid.py,Diplomatic Representation (DASID)
+ddr,DDR,unbekannt,10,"ddr.py, coups.py",Diplometrics Diplomatic Representation
+edelman,EDELMAN,unbekannt,08,edelman.py,Edelman Trust Barometer
+fao_food,FAO_FOOD,unbekannt,02,"fao_food.py, fao_food_grp.py",FAOSTAT Food Balances
+fh,FH,1973-2024,07,fh.py,Freedom in the World 1973–2024
+fsi,FSI,2006-2022,07,fsi.py,Fragile States Index 2006–2022
+ghi,GHI,2025,02,ghi.py,Global Hunger Index Bericht 2025
+gitoc,GITOC,2021-2025,07,gitoc.py,Global Organized Crime Index 2021/2023/2025
+henley,HENLEY,unbekannt,10,henley.py,Passport Index (tidy)
+hofstede,HOFSTEDE,2015-12-08,08,hofstede.py,Hofstede 6 Dimensions
+igo,IGO,v3,10,igo.py,IGO Membership dyadisch v3
+ilo,ILO,2026-11-14,04,ilo.py,ILOSTAT-Abruf (ein Ordner je Abrufdatum; ilo.py legt neue Datumsordner selbst an)
+imdb,IMDB,unbekannt,08,imdb.py,IMDb basics und akas
+kof,KOF,2026-05-28,10,kof.py,KOF Globalisation Index (Export 28.05.2026)
+maddison,MADDISON,2023,09,maddison.py,Maddison Project Database 2023
+marpor,MARPOR,2025a,07,marpor.py,Manifesto Project MPDS2025a
+owid,OWID_SOCIAL,unbekannt,"02, 07",owid/who_unodc_sipri.py,"OWID-Exporte (WHO, UNODC, SIPRI)"
+pew_rel,PEW_REL,2010-2020,08,pew_rel.py,Pew Religious Composition 2010–2020
+polity5,POLITY5,p5v2018,07,polity5.py,Polity5 Annual Time-Series
+pwt,PWT,11.0,04,pwt.py,Penn World Table 11.0
+ti,TI,2025,07,ti.py,Corruption Perceptions Index 2025
+ucdp,UCDP,26.1,07,ucdp/*.py,UCDP-Datensätze v26.1
+undp,UNDP,unbekannt,02,undp.py,Human Development Report Daten
+unvote,UNVOTE,2026-02-06,10,unvote.py,UN General Assembly Voting
+vdem,VDEM,v16,07,vdem.py,V-Dem Country-Year Full+Others v16
+whr,WHR,2026,08,whr.py,World Happiness Report 2026 Figure 2.1
+wid,WID,unbekannt,04,wid.py,World Inequality Database (alle Daten)
+wvs,WVS,v5_0,08,wvs.py,World Values Survey Time Series 1981–2022 v5.0

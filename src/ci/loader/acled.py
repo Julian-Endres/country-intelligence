@@ -21,6 +21,7 @@ import psycopg2
 import os
 from dotenv import load_dotenv
 import country_converter as coco
+from ci.gemeinsam.pfade import rohordner
 
 load_dotenv()
 
@@ -31,7 +32,7 @@ conn = psycopg2.connect(
 )
 cur = conn.cursor()
 
-DATA_DIR = "data/raw/governance/ACLED"
+DATA_DIR = str(rohordner("acled"))
 SOURCE_ID = 140  # ACLED, siehe sources-Tabelle
 
 # ------------------------------------------------------------------

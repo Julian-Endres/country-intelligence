@@ -11,7 +11,7 @@
 --      Erwartung FH:     ausgaben 52, gleich 15.898, neu_FH:PR 1.322, neu_FH:CL 1.322, neu_FH:STATUS 9.271, nur_in_db 0
 --                        (PR/CL: Nigeria 1972–2024 und Serbien 2009–2024 = je 60, dazu die Ausgaben 1982–1989 = je 1.262)
 --      Erwartung HENLEY: gleich 784, neu 8 (688 Serbien, 748 Eswatini), nur_in_db 0
---   3. Backup (Shell):  pg_dump -Fc -U postgres country_intelligence > backups/db_backup_20261125_vor_ci177.dump
+--   3. Backup (Shell):  pg_dump -Fc -U postgres country_intelligence > ../country-intelligence-backups/db_backup_20261125_vor_ci177.dump
 --   4. Schreiben: beide Loader mit --schreiben
 --      Erwartung: FH 11.915 neu / 0 geändert / 15.898 unverändert; HENLEY 8 neu / 0 / 784
 --   5. Diese Datei (Shell, Repo-Wurzel):

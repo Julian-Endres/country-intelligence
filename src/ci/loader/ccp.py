@@ -22,12 +22,13 @@ import countrycode
 import psycopg2
 from psycopg2.extras import execute_values
 from dotenv import load_dotenv
+from ci.gemeinsam.pfade import rohdatei
 
 load_dotenv()
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 log = logging.getLogger(__name__)
 
-ZIP_PATH = "data/raw/history/ccpcce_v6_Comparative Constitutions Project.zip"
+ZIP_PATH = str(rohdatei("ccp", "ccpcce_v6_Comparative Constitutions Project.zip"))
 
 CCP_FALLBACK = {
     89:  None,   240: "DEU",  245: "DEU",  260: "DEU",

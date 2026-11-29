@@ -27,13 +27,14 @@ import pycountry
 import psycopg2
 from psycopg2.extras import execute_values
 from dotenv import load_dotenv
+from ci.gemeinsam.pfade import rohdatei
 
 load_dotenv()
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 log = logging.getLogger(__name__)
 
-PARTIES_FILE   = "data/raw/Manuell_27-05/parties_MPDataset_MPDS2025a.csv"
-ELECTIONS_FILE = "data/raw/Manuell_27-05/MPDataset_MPDS2025a.csv"
+PARTIES_FILE   = str(rohdatei("marpor", "parties_MPDataset_MPDS2025a.csv"))
+ELECTIONS_FILE = str(rohdatei("marpor", "MPDataset_MPDS2025a.csv"))
 
 # ─── Manual country name overrides ───────────────────────────────────────────
 

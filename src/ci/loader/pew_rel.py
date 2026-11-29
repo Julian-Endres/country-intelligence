@@ -37,12 +37,13 @@ import pandas as pd
 import psycopg2
 from psycopg2.extras import execute_values
 from dotenv import load_dotenv
+from ci.gemeinsam.pfade import rohdatei
 
 load_dotenv()
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 log = logging.getLogger(__name__)
 
-ZIP_PATH = "data/raw/Manuell_27-05/Religious-Composition-2010-2020-dataset_Pew Research.zip"
+ZIP_PATH = str(rohdatei("pew_rel", "Religious-Composition-2010-2020-dataset_Pew Research.zip"))
 
 INDICATORS = [
     ("PEW_REL:christians",     "Christians (% of population)",               "%",     "culture", "Share of Christians in total population. Source: Pew Research Center."),

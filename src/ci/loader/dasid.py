@@ -25,12 +25,13 @@ import pandas as pd
 import psycopg2
 from psycopg2.extras import execute_values
 from dotenv import load_dotenv
+from ci.gemeinsam.pfade import rohdatei
 
 load_dotenv()
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 log = logging.getLogger(__name__)
 
-ZIP_PATH = "data/raw/Manuell_27-05/DASID.zip"
+ZIP_PATH = str(rohdatei("dasid", "DASID.zip"))
 FILES = [
     "New folder/dyad_year_balanced_1985_2000.csv",
     "New folder/dyad_year_balanced_2001_2019.csv",

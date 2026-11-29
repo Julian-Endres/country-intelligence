@@ -20,12 +20,13 @@ import pycountry
 import psycopg2
 from psycopg2.extras import execute_values
 from dotenv import load_dotenv
+from ci.gemeinsam.pfade import rohdatei
 
 load_dotenv()
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 log = logging.getLogger(__name__)
 
-DYADS_FILE = "data/raw/Manuell_27-05/COLDAT_dyads.csv"
+DYADS_FILE = str(rohdatei("coldat", "COLDAT_dyads.csv"))
 
 OVERRIDES = {
     "bolivia (plurinational state of)": "BOL",

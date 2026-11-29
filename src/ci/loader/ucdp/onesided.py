@@ -3,7 +3,7 @@ UCDP One-Sided Violence Loader — für Politics Domain,
 Category "Security & Conflict", Dimension "Armed Conflict"
 
 Lädt gezielte Gewalt gegen Zivilisten durch Staat oder bewaffnete Gruppe.
-Datei: data/raw/governance/UCDP/OneSided_v26_1.xlsx
+Datei: data/raw/ucdp/26.1/OneSided_v26_1.xlsx
 
 Ablage: src/ci/loader/ucdp/onesided.py
 """
@@ -12,6 +12,7 @@ import pandas as pd
 import psycopg2
 import os
 from dotenv import load_dotenv
+from ci.gemeinsam.pfade import rohordner
 
 load_dotenv()
 
@@ -24,7 +25,7 @@ def main():
     )
     cur = conn.cursor()
 
-    DATA_DIR = "data/raw/governance/UCDP"
+    DATA_DIR = str(rohordner("ucdp"))
 
     # --- Tabelle anlegen ---
     cur.execute("""

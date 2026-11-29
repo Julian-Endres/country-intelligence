@@ -21,6 +21,9 @@ Thumbs.db
 *.csv
 # Ausnahme: Länderlisten gehören zum Code (CI-177)
 !src/ci/gemeinsam/laender/listen/*.csv
+!src/ci/gemeinsam/laender/stamm/*.csv
+!src/ci/gemeinsam/quellen.csv
+!src/ci/gemeinsam/rohdaten_umzug.csv
 *.html
 
 # Backups (bis Stufe E noch im Repo-Ordner), Lauf-Ausgaben, Belege, Logs

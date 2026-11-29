@@ -12,7 +12,7 @@ Sicherungen:
     (mit Parametern), nur für erlaubte Spalten
   - Ersetzen nur, was du gesehen hast: Steht in der DB nicht mehr genau der alte Wert aus der
     Prüfung, bricht das Skript ab
-  - vorher: Backup der ganzen Tabelle indicator_metadata nach backups/agent/ (die letzten 5 bleiben)
+  - vorher: Backup der ganzen Tabelle indicator_metadata nach ../country-intelligence-backups/agent/ (die letzten 5 bleiben)
     und rueckgaengig.sql im Lauf-Ordner (alte Werte der betroffenen Zeilen)
   - eine Transaktion: Jedes UPDATE muss genau 1 Zeile ändern, sonst wird alles zurückgerollt
   - Kontrolle vor und nach dem COMMIT: Steht in der DB genau der freigegebene Text?
@@ -29,9 +29,9 @@ from psycopg2 import sql as psql
 from ci.agent.lib import checks, decisions, runs
 from ci.agent.lib.decisions import J, K
 from ci.gemeinsam.db import connect_write
-from ci.gemeinsam.pfade import REPO_ROOT
+from ci.gemeinsam.pfade import BACKUPS, REPO_ROOT
 
-BACKUP_DIR = REPO_ROOT / "backups" / "agent"
+BACKUP_DIR = BACKUPS / "agent"   # seit 29.11.2026 außerhalb des Repos (vorher backups/agent/)
 KEEP_BACKUPS = 5
 UNDO_COLS = checks.ALLOWED_COLUMNS + ("metadata_reviewed_at",)
 

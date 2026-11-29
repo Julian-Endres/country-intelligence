@@ -10,10 +10,11 @@ import os
 import pandas as pd
 from dotenv import load_dotenv
 from collections import defaultdict
+from ci.gemeinsam.pfade import rohdatei
 
 load_dotenv()
 
-IGO_FILE = "data/raw/Manuell_27-05/IGO Membership/dyadic_formatv3.csv"
+IGO_FILE = str(rohdatei("igo", "dyadic_formatv3.csv"))
 
 
 def main():

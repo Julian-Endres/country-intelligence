@@ -21,6 +21,7 @@
       "Read(./.env.*)",
       "Edit(./.env)",
       "Write(./.env)"
-    ]
+    ],
+    "disableBypassPermissionsMode": "disable"
   }
 }

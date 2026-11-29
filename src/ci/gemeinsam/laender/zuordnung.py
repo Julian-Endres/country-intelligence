@@ -8,7 +8,9 @@ Ersetzt die kopierten Fassungen in load_ghi.py, load_polity5.py und load_hofsted
 Regeln (Entwurf aus CI-172, wird nach dem Pilot FH/HENLEY in PIPELINE_STANDARD P9 festgeschrieben)
 ---------------------------------------------------------------------------------------------------
 1. Code vor Name: Bringt die Quelle ISO3, ISO2, M49, COW oder GW mit, gilt der Code
-   (Zuordnung(..., art="iso3") usw.).
+   (Zuordnung(..., art="iso3") usw.). Eigene Kürzel der Quelle, die wie Codes aussehen, aber
+   keine sind (Polity scode, Hofstede ctr), laufen mit art="eigen": nur über die Liste, kein
+   Rückfall auf countries (Hofstede BEN = Belgien flämisch, nicht Benin).
 2. Namen nur exakt nach Normalisierung (Kleinschreibung, Akzente, & → and, Apostrophe,
    Leerraum) gegen countries.name – oder über die Liste der Quelle.
 3. Entschieden wird je Quelle und Rohwert: Die Liste der Quelle hat immer Vorrang, auch vor
@@ -51,7 +53,7 @@ from pathlib import Path
 
 LISTEN_ORDNER = Path(__file__).resolve().parent / "listen"
 SPALTEN = ["schluessel", "name_quelle", "iso3", "aktion", "grund", "von", "bis", "beleg"]
-ARTEN = {"name", "iso3", "iso2", "m49", "cow", "gw"}
+ARTEN = {"name", "iso3", "iso2", "m49", "cow", "gw", "eigen"}
 
 
 class LaenderFehler(Exception):
@@ -77,7 +79,7 @@ def _schluessel(wert, art: str) -> str:
     if art == "name":
         return norm(wert)
     s = str(wert).strip()
-    if art in ("iso3", "iso2"):
+    if art in ("iso3", "iso2", "eigen"):
         return s.upper()
     if s.endswith(".0"):
         s = s[:-2]
@@ -97,6 +99,7 @@ class Eintrag:
     bis: int | None
     beleg: str
     zeile: int
+    name_quelle: str = ""  # Name, wie die Quelle ihn zu diesem Schlüssel schreibt (Prüfung im Loader)
 
     def gilt(self, jahr: int | None) -> bool:
         if jahr is None:
@@ -142,7 +145,7 @@ def lade_liste(quelle: str, art: str, ordner: Path = LISTEN_ORDNER) -> list[Eint
                 fehler.append(f"Z. {nr}: {e}")
                 continue
             out.append(Eintrag(key, z["schluessel"], z["iso3"].upper() or None, aktion,
-                               z["grund"], von, bis, z["beleg"], nr))
+                               z["grund"], von, bis, z["beleg"], nr, z["name_quelle"]))
     # Überlappende Zeiträume für denselben Schlüssel sind ein Widerspruch.
     je_key = defaultdict(list)
     for e in out:
@@ -186,6 +189,8 @@ class Zuordnung:
 
     @staticmethod
     def _baue_index(laender: list[dict], art: str) -> dict:
+        if art == "eigen":
+            return {}   # eigene Kürzel: nur die Liste entscheidet
         spalte = {"name": "name", "iso3": "iso_code_3", "iso2": "iso_code_2",
                   "m49": "iso_numeric", "cow": "cow_code", "gw": "gw_code"}[art]
         index, doppelt = {}, defaultdict(list)
@@ -247,6 +252,11 @@ class Zuordnung:
             return None
         self._treffer[(iso, jahr)].add(str(roh))
         return iso
+
+    def eintrag(self, roh, jahr: int | None = None) -> "Eintrag | None":
+        """Die Listenzeile, die für (roh, jahr) gilt, oder None (Weg über countries oder unbekannt).
+        Für Loader, die zusätzlich name_quelle gegen die Datei prüfen (Hofstede)."""
+        return self._finde(roh, jahr)[2]
 
     def pruefe_alle(self, paare) -> None:
         """Vorab alle (roh, jahr)-Paare prüfen; Abbruch mit VOLLSTÄNDIGER Liste der

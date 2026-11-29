@@ -12,7 +12,7 @@
 --      Erwartung WHR: gleich 8.087, neu 46 (COD 38, COG 4, CYP 4),
 --                     wert_geaendert 4 (Mali life_evaluation 2011/2012/2014/2015, waren SOMALILAND – neuer Befund),
 --                     nur_in_db 0
---   2. Backup (Shell): pg_dump -Fc -U postgres country_intelligence > backups/db_backup_20261125_vor_ci177_ti_whr.dump
+--   2. Backup (Shell): pg_dump -Fc -U postgres country_intelligence > ../country-intelligence-backups/db_backup_20261125_vor_ci177_ti_whr.dump
 --   3. Beide Loader mit --schreiben. Erwartung: TI 194 neu / 13 geändert / 2.270 unverändert;
 --      WHR 46 neu / 4 geändert / 8.087 unverändert.
 --   4. Diese Datei (Shell, Repo-Wurzel):

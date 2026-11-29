@@ -65,12 +65,13 @@ import pandas as pd
 import psycopg2
 from psycopg2.extras import execute_values
 from dotenv import load_dotenv
+from ci.gemeinsam.pfade import rohdatei
 
 load_dotenv()
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 log = logging.getLogger(__name__)
 
-ZIP_PATH = "data/raw/Manuell_27-05/wid_all_data.zip"
+ZIP_PATH = str(rohdatei("wid", "wid_all_data.zip"))
 
 # ─── Target variables & percentiles ──────────────────────────────────────────
 

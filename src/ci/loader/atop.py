@@ -24,10 +24,11 @@ import psycopg2
 import os
 import pandas as pd
 from dotenv import load_dotenv
+from ci.gemeinsam.pfade import rohdatei
 
 load_dotenv()
 
-ATOP_FILE = "data/raw/Manuell_27-05/ATOP 5.1 (.csv)/atop5_1sy.csv"
+ATOP_FILE = str(rohdatei("atop", "atop5_1sy.csv"))
 
 
 def main():

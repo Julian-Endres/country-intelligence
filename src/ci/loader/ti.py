@@ -2,7 +2,7 @@
 load_cpi.py — Corruption Perceptions Index (Transparency International), 2012–2025
 ==================================================================================
 Quelle:  Transparency International, CPI 2025, Blatt „CPI Timeseries 2012 - 2025"
-Datei:   data/raw/economy/CPI2025_Results.xlsx (Strict-Open-XML; openpyxl liest das nicht direkt,
+Datei:   data/raw/ti/2025/CPI2025_Results.xlsx (Strict-Open-XML; openpyxl liest das nicht direkt,
          read_file() setzt die Namensräume im Speicher um. Die Datei selbst bleibt unverändert.)
 Ziel:    indicators, Code TI:CPI (source_id aus sources.short_code = 'TI')
 
@@ -43,13 +43,13 @@ from dotenv import load_dotenv
 from psycopg2.extras import execute_values
 
 from ci.gemeinsam.laender.zuordnung import LaenderFehler, Zuordnung
-from ci.gemeinsam.pfade import REPO_ROOT as REPO
+from ci.gemeinsam.pfade import rohdatei
 
 load_dotenv()
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 log = logging.getLogger("ti")
 
-RAW_FILE = REPO / "data" / "raw" / "economy" / "CPI2025_Results.xlsx"   # #135
+RAW_FILE = rohdatei("ti", "CPI2025_Results.xlsx")
 SHEET = "CPI Timeseries 2012 - 2025"
 HEADER_ROW = 3
 SOURCE_CODE = "TI"

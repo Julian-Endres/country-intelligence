@@ -81,7 +81,7 @@ HINTS = {
                 "die Werte von Bosnien). Die Kuerzel der Datei sind keine ISO-Codes. Nichts herunterladen (WebFetch der 6D-Seite ist erlaubt).",
     "EDELMAN": "Zuerst den Leitfaden lesen: read_text mit dem Pfad runs/2026-11-19_1227_sekretaer_edelman_leitfaden/leitfaden.md "
                "(danach leitfaden_belege.md und befunde.md im selben Ordner). Loader: src/ci/loader/edelman.py (read_text). "
-               "Wortlaut fuer producer_definition: Zeile 1 der Rohdateien data/raw/social/Edelman/data-edelman-trust-institute(N).csv "
+               "Wortlaut fuer producer_definition: Zeile 1 der Rohdateien data/raw/edelman/unbekannt/data-edelman-trust-institute(N).csv "
                "(Frage, 9-Punkte-Skala, 'top 4 box, trust'); Belegdatei und Zeile angeben. Der Wert ist der Anteil der Befragten mit Vertrauen "
                "in Prozent; time_period ist das Ausgabejahr (Feldzeit meist im Herbst davor, nur fuer 2025 belegt). Die Gruppen (Alter, "
                "Geschlecht, Einkommen niedrig/mittel/hoch) sind laut Leitfaden nur teilweise definiert: nichts erfinden, Offenes in key_info als Note. "
@@ -97,7 +97,7 @@ HINTS = {
            "(danach leitfaden_belege.md und befunde.md). Loader: src/ci/loader/kof.py (Datei "
            "kof_data_export_2026-05-28_22_06_58.xlsx, Spalten ch.kof.globidx.v2020.<code>.<iso3>, also die kombinierten Indizes ohne _df/_dj). "
            "Pruef im Loader, ob die Spaltennamen 'v2020' die Ausgabe bezeichnen, und sag es in key_info, wenn es offen bleibt. Definitionen aus "
-           "data/raw/reference/kof_gygli2019_revisited.txt bzw. kofgi_method.txt und kofgi_2025_variables.txt (falls nur als PDF vorhanden: "
+           "data/reference/kof_gygli2019_revisited.txt bzw. kofgi_method.txt und kofgi_2025_variables.txt (falls nur als PDF vorhanden: "
            "pdf_to_text). Skala 1-100, Normierung ueber alle Laender und Jahre.",
     "OWID_CO2": "Zuerst den Leitfaden lesen: read_text mit dem Pfad runs/2026-11-19_1253_sekretaer_owid_co2_leitfaden/leitfaden.md "
                 "(danach leitfaden_belege.md und befunde.md). Loader: src/ci/loader/owid/co2.py (laedt die Live-CSV von GitHub, "

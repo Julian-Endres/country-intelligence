@@ -1,5 +1,5 @@
 #!/bin/bash
-# DB-Backup: pg_dump -> backups/ -> Kopie nach CountryIntelligence/backups (Drive für Desktop). Backlog #30.
+# DB-Backup: pg_dump -> ../country-intelligence-backups/ (neben dem Repo, seit 29.11.2026) -> Kopie nach CountryIntelligence/backups (Drive für Desktop). Backlog #30.
 # Bricht bei jedem Fehler laut ab (kein stilles Weitermachen). Löscht nichts.
 # Rohdaten (data/raw, 6,6 GB) sind NICHT enthalten: eigenes Archiv nach dem Umzug (#138).
 #
@@ -11,10 +11,15 @@ set -euo pipefail
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 DB="country_intelligence"
 LOG="$REPO/logs/backup.log"
-mkdir -p "$REPO/backups" "$REPO/logs"
+BACKUPS="${CI_BACKUPS:-$(dirname "$REPO")/country-intelligence-backups}"
+mkdir -p "$REPO/logs"
 exec > >(tee -a "$LOG") 2>&1
 
 echo "=== Backup $(date '+%Y-%m-%d %H:%M:%S')"
+if [ ! -d "$BACKUPS" ]; then
+  echo "FEHLER: Backup-Ordner fehlt: $BACKUPS (wird nicht still angelegt)" >&2
+  exit 1
+fi
 
 # Drive-Ordner finden: Ordner "CountryIntelligence" in Drive für Desktop (versteckte Ordner wie .Encrypted ausgenommen). Wenn es nicht genau einen gibt:
 # abbrechen, nicht raten. Bei Bedarf fest eintragen: CI_DRIVE="/…/CountryIntelligence"
@@ -46,9 +51,9 @@ mkdir -p "$ZIEL"
 PG_DUMP="$(command -v pg_dump)" || { echo "FEHLER: pg_dump nicht im PATH" >&2; exit 1; }
 echo "pg_dump: $PG_DUMP ($("$PG_DUMP" --version))"
 
-DATEI="$REPO/backups/db_backup_$(date +%Y%m%d).dump"
+DATEI="$BACKUPS/db_backup_$(date +%Y%m%d).dump"
 if [ -e "$DATEI" ]; then
-  DATEI="$REPO/backups/db_backup_$(date +%Y%m%d_%H%M).dump"
+  DATEI="$BACKUPS/db_backup_$(date +%Y%m%d_%H%M).dump"
 fi
 
 "$PG_DUMP" -Fc -d "$DB" -f "$DATEI"

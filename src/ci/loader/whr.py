@@ -2,7 +2,7 @@
 load_whr.py — World Happiness Report 2026, Daten zu Abbildung 2.1 (2011–2025)
 ==============================================================================
 Quelle:  World Happiness Report 2026, „Data for Figure 2.1 (2011–2025)"
-Datei:   data/raw/culture/WHR26_Data_Figure_2.1.xlsx (erstes und einziges Blatt)
+Datei:   data/raw/whr/2026/WHR26_Data_Figure_2.1.xlsx (erstes und einziges Blatt)
 Ziel:    indicators, 7 Codes WHR:* (source_id aus sources.short_code = 'WHR')
 
 Aufruf (Shell, Repo-Wurzel, venv aktiv)
@@ -38,13 +38,13 @@ from dotenv import load_dotenv
 from psycopg2.extras import execute_values
 
 from ci.gemeinsam.laender.zuordnung import LaenderFehler, Zuordnung
-from ci.gemeinsam.pfade import REPO_ROOT as REPO
+from ci.gemeinsam.pfade import rohdatei
 
 load_dotenv()
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 log = logging.getLogger("whr")
 
-RAW_FILE = REPO / "data" / "raw" / "culture" / "WHR26_Data_Figure_2.1.xlsx"   # #135
+RAW_FILE = rohdatei("whr", "WHR26_Data_Figure_2.1.xlsx")
 SOURCE_CODE = "WHR"
 SPALTEN = {
     "Life evaluation (3-year average)":           "WHR:life_evaluation",

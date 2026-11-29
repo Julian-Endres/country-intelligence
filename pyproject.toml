@@ -32,3 +32,7 @@ dev = ["pytest"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.pytest.ini_options]
+# Nur tests/ sammeln: kontext/ enthält archivierte Kopien alter Tests (sonst 70 statt 35)
+testpaths = ["tests"]

@@ -3,7 +3,7 @@ load_gitoc.py — Global Organized Crime Index (GI-TOC), Ausgaben 2021, 2023, 20
 ================================================================================
 ENTWURF #140/#151 (Claude, Nacht 24./25.11.2026). Ersetzt den GITOC-Teil von load_fsi_gitoc_owid.py.
 
-Datei:   data/raw/governance/global_oc_index.xlsx, Blätter 2021_dataset, 2023_dataset, 2025_dataset
+Datei:   data/raw/gitoc/2021-2025/global_oc_index.xlsx, Blätter 2021_dataset, 2023_dataset, 2025_dataset
 Ziel:    indicators, 17 Codes GITOC:* (source_id aus sources.short_code = 'GITOC'), time_period = Ausgabejahr
 
 Aufruf (Shell, Repo-Wurzel, venv aktiv)
@@ -41,13 +41,13 @@ from dotenv import load_dotenv
 from psycopg2.extras import execute_values
 
 from ci.gemeinsam.laender.zuordnung import LaenderFehler, Zuordnung
-from ci.gemeinsam.pfade import REPO_ROOT as REPO
+from ci.gemeinsam.pfade import rohdatei
 
 load_dotenv()
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 log = logging.getLogger("gitoc")
 
-RAW_FILE = REPO / "data" / "raw" / "governance" / "global_oc_index.xlsx"   # #135
+RAW_FILE = rohdatei("gitoc", "global_oc_index.xlsx")
 SOURCE_CODE = "GITOC"
 BLAETTER = {2021: "2021_dataset", 2023: "2023_dataset", 2025: "2025_dataset"}
 META = {"Continent", "Region", "Country"}

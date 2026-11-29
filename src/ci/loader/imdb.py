@@ -4,6 +4,7 @@ import psycopg2
 import pandas as pd
 from collections import defaultdict
 from dotenv import load_dotenv
+from ci.gemeinsam.pfade import rohdatei
 
 load_dotenv()
 
@@ -70,7 +71,7 @@ def main():
         print("Lade title.basics (nur relevante Typen)...")
         title_info = {}  # tconst -> (titleType, year)
 
-        with gzip.open('data/raw/imdb_basics.tsv.gz', 'rt', encoding='utf-8') as f:
+        with gzip.open(rohdatei("imdb", "imdb_basics.tsv.gz"), 'rt', encoding='utf-8') as f:
             for i, line in enumerate(f):
                 if i == 0:
                     continue  # Header
@@ -96,7 +97,7 @@ def main():
 
         processed = set()  # Jeder Titel nur einmal pro Region zählen
 
-        with gzip.open('data/raw/imdb_akas.tsv.gz', 'rt', encoding='utf-8') as f:
+        with gzip.open(rohdatei("imdb", "imdb_akas.tsv.gz"), 'rt', encoding='utf-8') as f:
             for i, line in enumerate(f):
                 if i == 0:
                     continue

@@ -4,7 +4,7 @@ load_hofstede.py — Hofstede 6 Dimensions (Dimension Data Matrix)
 Quelle:  Geert Hofstede, Dimension Data Matrix, Datei „6 dimensions for website.csv“
          (Seite nennt „version 2015 12 08“, Dateiname der Download-URL 2015-08-16)
          https://geerthofstede.com/research-and-vsm/dimension-data-matrix/
-Datei:   data/raw/culture/6-dimensions.csv (identisch mit data/raw/reference/hofstede_6dimensions_2015-08-16.csv)
+Datei:   data/raw/hofstede/2015-12-08/6-dimensions.csv (identisch mit data/reference/hofstede_6dimensions_2015-08-16.csv)
 Ziel:    indicators, 6 Codes HOFSTEDE:* (source_id aus sources.short_code = 'HOFSTEDE'), time_period '2015'
 
 Aufruf (Shell, Repo-Wurzel, venv aktiv)
@@ -20,12 +20,13 @@ Regeln (Neufassung 15.11.2026, Backlog #102, Pipeline-Standard Fall 5.4)
 - Die Datei nutzt EIGENE Dreibuchstaben-Kürzel (Spalte ctr), keine ISO-Codes. Viele sehen aus
   wie ISO3, meinen aber ein anderes Land (BEN = Belgien flämisch, nicht Benin; CAF = Kanada
   französisch, nicht Zentralafrika; MNG = Montenegro, nicht Mongolei; SLV = Slowenien, nicht
-  El Salvador). Länder deshalb NUR über die ausdrückliche Liste CTR_ISO3, mit Kontrolle des
-  Ländernamens. Der alte Loader nahm die ersten 2 Buchstaben des Namens als ISO2
-  (Denmark → DE = Deutschland, Bangladesh → BA = Bosnien …).
+  El Salvador). Länder deshalb NUR über die Liste src/ci/gemeinsam/laender/listen/HOFSTEDE.csv
+  (art="eigen", Spalte name_quelle = Name genau wie in der Datei, wird geprüft; seit 29.11.2026,
+  CI-188 Stufe C, vorher CTR_ISO3 und VERWERFEN im Code). Der alte Loader nahm die ersten
+  2 Buchstaben des Namens als ISO2 (Denmark → DE = Deutschland, Bangladesh → BA = Bosnien …).
 - Regionen (Africa East, Arab countries …) und Teilgruppen eines Landes (Belgium French,
-  South Africa white …) werden nicht geladen, sondern mit Grund ausgegeben (VERWERFEN).
-- Ein ctr, der in keiner der beiden Listen steht, oder ein abweichender Name → Abbruch.
+  South Africa white …) werden nicht geladen, sondern mit Grund ausgegeben (aktion verwerfen).
+- Ein ctr, der nicht in der Liste steht, oder ein abweichender Name → Abbruch.
 - #NULL! = kein Wert (die Quelle hat für das Land diese Dimension nicht).
 - Werte werden wie geliefert geladen (Fassung ohne 0–100-Begrenzung, Höchstwert 112).
   Werte außerhalb 0–120 oder nicht ganzzahlig → Abbruch.
@@ -50,12 +51,14 @@ from pathlib import Path
 import pandas as pd
 from dotenv import load_dotenv
 from ci.gemeinsam.pfade import REPO_ROOT as REPO
+from ci.gemeinsam.laender.zuordnung import LaenderFehler, Zuordnung
+from ci.gemeinsam.pfade import rohdatei
 
 load_dotenv()
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 log = logging.getLogger("hofstede")
 
-RAW_FILE = REPO / "data" / "raw" / "culture" / "6-dimensions.csv"  # Pfad zentral: #135
+RAW_FILE = rohdatei("hofstede", "6-dimensions.csv")
 SOURCE_CODE = "HOFSTEDE"
 TIME_PERIOD = "2015"
 KOPF = ["ctr", "country", "pdi", "idv", "mas", "uai", "ltowvs", "ivr"]
@@ -69,57 +72,6 @@ INDICATOR_COLS = {
     "HOFSTEDE:lto": "ltowvs",
     "HOFSTEDE:ivr": "ivr",
 }
-
-# Hofstede-Kürzel → (ISO3, Name genau wie in der Datei). Der Name wird beim Lesen geprüft.
-CTR_ISO3 = {
-    "ALB": ("ALB", "Albania"),          "ALG": ("DZA", "Algeria"),         "AND": ("AND", "Andorra"),
-    "ARG": ("ARG", "Argentina"),        "ARM": ("ARM", "Armenia"),         "AUL": ("AUS", "Australia"),
-    "AUT": ("AUT", "Austria"),          "AZE": ("AZE", "Azerbaijan"),      "BAN": ("BGD", "Bangladesh"),
-    "BLR": ("BLR", "Belarus"),          "BEL": ("BEL", "Belgium"),         "BOS": ("BIH", "Bosnia"),
-    "BRA": ("BRA", "Brazil"),           "BUL": ("BGR", "Bulgaria"),        "BUF": ("BFA", "Burkina Faso"),
-    "CAN": ("CAN", "Canada"),           "CHL": ("CHL", "Chile"),           "CHI": ("CHN", "China"),
-    "COL": ("COL", "Colombia"),         "COS": ("CRI", "Costa Rica"),      "CRO": ("HRV", "Croatia"),
-    "CYP": ("CYP", "Cyprus"),           "CZE": ("CZE", "Czech Rep"),       "DEN": ("DNK", "Denmark"),
-    "DOM": ("DOM", "Dominican Rep"),    "ECA": ("ECU", "Ecuador"),         "EGY": ("EGY", "Egypt"),
-    "ETH": ("ETH", "Ethiopia"),         "SAL": ("SLV", "El Salvador"),     "EST": ("EST", "Estonia"),
-    "FIN": ("FIN", "Finland"),          "FRA": ("FRA", "France"),          "GEO": ("GEO", "Georgia"),
-    "GER": ("DEU", "Germany"),          "GHA": ("GHA", "Ghana"),           "GBR": ("GBR", "Great Britain"),
-    "GRE": ("GRC", "Greece"),           "GUA": ("GTM", "Guatemala"),       "HOK": ("HKG", "Hong Kong"),
-    "HUN": ("HUN", "Hungary"),          "ICE": ("ISL", "Iceland"),         "IND": ("IND", "India"),
-    "IDO": ("IDN", "Indonesia"),        "IRA": ("IRN", "Iran"),            "IRQ": ("IRQ", "Iraq"),
-    "IRE": ("IRL", "Ireland"),          "ISR": ("ISR", "Israel"),          "ITA": ("ITA", "Italy"),
-    "JAM": ("JAM", "Jamaica"),          "JPN": ("JPN", "Japan"),           "JOR": ("JOR", "Jordan"),
-    "KOR": ("KOR", "Korea South"),      "KYR": ("KGZ", "Kyrgyz Rep"),      "LAT": ("LVA", "Latvia"),
-    "LIT": ("LTU", "Lithuania"),        "LUX": ("LUX", "Luxembourg"),      "MAC": ("MKD", "Macedonia Rep"),
-    "MAL": ("MYS", "Malaysia"),         "MLI": ("MLI", "Mali"),            "MLT": ("MLT", "Malta"),
-    "MEX": ("MEX", "Mexico"),           "MOL": ("MDA", "Moldova"),         "MNG": ("MNE", "Montenegro"),
-    "MOR": ("MAR", "Morocco"),          "NET": ("NLD", "Netherlands"),     "NZL": ("NZL", "New Zealand"),
-    "NIG": ("NGA", "Nigeria"),          "NOR": ("NOR", "Norway"),          "PAK": ("PAK", "Pakistan"),
-    "PAN": ("PAN", "Panama"),           "PER": ("PER", "Peru"),            "PHI": ("PHL", "Philippines"),
-    "POL": ("POL", "Poland"),           "POR": ("PRT", "Portugal"),        "PUE": ("PRI", "Puerto Rico"),
-    "ROM": ("ROU", "Romania"),          "RUS": ("RUS", "Russia"),          "RWA": ("RWA", "Rwanda"),
-    "SAU": ("SAU", "Saudi Arabia"),     "SER": ("SRB", "Serbia"),          "SIN": ("SGP", "Singapore"),
-    "SLK": ("SVK", "Slovak Rep"),       "SLV": ("SVN", "Slovenia"),        "SAF": ("ZAF", "South Africa"),
-    "SPA": ("ESP", "Spain"),            "SUR": ("SUR", "Suriname"),        "SWE": ("SWE", "Sweden"),
-    "SWI": ("CHE", "Switzerland"),      "TAI": ("TWN", "Taiwan"),          "TAN": ("TZA", "Tanzania"),
-    "THA": ("THA", "Thailand"),         "TRI": ("TTO", "Trinidad and Tobago"), "TUR": ("TUR", "Turkey"),
-    "USA": ("USA", "U.S.A."),           "UGA": ("UGA", "Uganda"),          "UKR": ("UKR", "Ukraine"),
-    "URU": ("URY", "Uruguay"),          "VEN": ("VEN", "Venezuela"),       "VIE": ("VNM", "Vietnam"),
-    "ZAM": ("ZMB", "Zambia"),           "ZIM": ("ZWE", "Zimbabwe"),
-}
-
-# Nicht geladen. Grund steht im Protokoll und im known_issue.
-REGION = "Region aus mehreren Ländern"
-TEILGRUPPE = "Teilgruppe eines Landes (Landeswert steht in eigener Zeile)"
-VERWERFEN = {
-    "AFE": ("Africa East", REGION),        "AFW": ("Africa West", REGION),
-    "ARA": ("Arab countries", REGION),
-    "BEF": ("Belgium French", TEILGRUPPE), "BEN": ("Belgium Netherl", TEILGRUPPE),
-    "CAF": ("Canada French", TEILGRUPPE),  "GEE": ("Germany East", TEILGRUPPE),
-    "SAW": ("South Africa white", TEILGRUPPE),
-    "SWF": ("Switzerland French", TEILGRUPPE), "SWG": ("Switzerland German", TEILGRUPPE),
-}
-
 
 class LadeFehler(Exception):
     pass
@@ -152,12 +104,16 @@ def read_file(pfad: Path) -> tuple[pd.DataFrame, str]:
     return df, sha
 
 
-def parse(df: pd.DataFrame, iso3_map: dict) -> tuple[dict, Counter, dict]:
+def parse(df: pd.DataFrame, z: Zuordnung) -> tuple[dict, Counter, dict]:
     """Gibt {(iso_numeric, code): wert}, Zählbericht und Verworfen-Liste zurück."""
     out, bericht = {}, Counter()
     verworfen = {}
-    unbekannt, name_falsch, mehrfach, ungueltig = [], [], [], []
+    name_falsch, mehrfach, ungueltig = [], [], []
     gesehen = set()
+    try:
+        z.pruefe_alle([(c.strip(), None) for c in df["ctr"]])
+    except LaenderFehler as e:
+        raise LadeFehler(str(e))
 
     for _, row in df.iterrows():
         ctr, name = row["ctr"].strip(), row["country"].strip()
@@ -166,23 +122,14 @@ def parse(df: pd.DataFrame, iso3_map: dict) -> tuple[dict, Counter, dict]:
             continue
         gesehen.add(ctr)
 
-        if ctr in VERWERFEN:
-            soll, grund = VERWERFEN[ctr]
-            if name != soll:
-                name_falsch.append(f"{ctr}: Datei '{name}', Liste '{soll}'")
-            werte = sum(1 for col in INDICATOR_COLS.values() if row[col].strip() not in ("", "#NULL!"))
-            verworfen[ctr] = (name, grund, werte)
+        e = z.eintrag(ctr)
+        if name != e.name_quelle:
+            name_falsch.append(f"{ctr}: Datei '{name}', Liste '{e.name_quelle}'")
             continue
-        if ctr not in CTR_ISO3:
-            unbekannt.append(f"{ctr} ({name})")
-            continue
-        iso3, soll = CTR_ISO3[ctr]
-        if name != soll:
-            name_falsch.append(f"{ctr}: Datei '{name}', Liste '{soll}'")
-            continue
-        iso = iso3_map.get(iso3)
+        iso = z.iso_numeric(ctr)
         if iso is None:
-            unbekannt.append(f"{ctr} → {iso3} fehlt in countries")
+            werte = sum(1 for col in INDICATOR_COLS.values() if row[col].strip() not in ("", "#NULL!"))
+            verworfen[ctr] = (name, e.grund, werte)
             continue
 
         for code, col in INDICATOR_COLS.items():
@@ -204,8 +151,6 @@ def parse(df: pd.DataFrame, iso3_map: dict) -> tuple[dict, Counter, dict]:
 
     if mehrfach:
         raise LadeFehler(f"ctr mehrfach in der Datei: {mehrfach}")
-    if unbekannt:
-        raise LadeFehler(f"{len(unbekannt)} Kürzel weder in CTR_ISO3 noch in VERWERFEN: {unbekannt}")
     if name_falsch:
         raise LadeFehler(f"Ländername passt nicht zum Kürzel (Datei geändert?): {name_falsch}")
     if ungueltig:
@@ -313,18 +258,21 @@ def main():
             raise LadeFehler(f"Metadaten fehlen für {fehlt}. Der Loader legt sie nicht an.")
         if falsch:
             raise LadeFehler(f"Metadaten zeigen nicht auf source_id {source_id}: {falsch}")
-        cur.execute("SELECT iso_code_3, iso_numeric FROM countries WHERE iso_code_3 IS NOT NULL")
-        iso3_map = dict(cur.fetchall())
+        try:
+            z = Zuordnung.aus_db(cur, quelle=SOURCE_CODE, art="eigen")
+        except LaenderFehler as e:
+            raise LadeFehler(str(e))
 
         df, sha = read_file(args.datei)
         log.info(f"=== HOFSTEDE {'SCHREIBEN' if args.schreiben else 'TROCKEN'} · source_id {source_id} · "
                  f"{args.datei.name} (sha256 {sha}…) · {len(df)} Zeilen · time_period {TIME_PERIOD} ===")
-        neu, bericht, verworfen = parse(df, iso3_map)
+        neu, bericht, verworfen = parse(df, z)
+        log.info(f"  {z.bericht_text()}")
         log.info(f"  Gelesen: { {k: v for k, v in sorted(bericht.items())} }")
         zeige_verworfen(verworfen)
         log.info(f"  Vergleich DB (source_id {source_id}, time_period {TIME_PERIOD}): {compare(cur, source_id, neu)}")
         csv_pfad = None if args.schreiben else \
-            REPO / "logs" / "migrations" / f"{dt.date.today()}_hofstede_altbestand.csv"
+            REPO / "reports" / "migrations" / f"{dt.date.today()}_hofstede_altbestand.csv"
         log.info(f"  Info Altbestand: {compare_altbestand(cur, source_id, neu, csv_pfad)}")
     except LadeFehler as e:
         log.error(f"FEHLER: {e}")

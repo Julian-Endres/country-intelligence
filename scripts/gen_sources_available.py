@@ -52,7 +52,7 @@ A = {
  "FAO_LAND": ("06", "", "✅", "fao_land.py"),
  "OWID_CO2": ("06", "", "✅", "owid/co2.py"),
  "EI": ("06", "04", "✅", "owid/energy.py"),
- "Ember": ("06", "", "✅", "owid/energy.py"),
+ "EMBER": ("06", "", "✅", "owid/energy.py"),
  "GBIF": ("06", "", "⚠️ 2024 value is the all-time total (#90)", "– (entfernt 29.11.2026, GBIF wird neu aufgesetzt)"),
  "OPENMETEO": ("06", "", "✅ only 48 countries", "openmeteo.py"),
  "VDEM": ("07", "", "⚠️ open findings (#6)", "vdem.py"),
@@ -87,7 +87,7 @@ A = {
  "ATOP": ("10", "", "✅ ends 2018", "atop.py"),
  "IGO": ("10", "", "✅ ends 2014", "igo.py"),
  "HENLEY": ("10", "", "✅ static (#87)", "henley.py"),
- "REST": ("00", "", "base: country master data in `countries`", "scripts/pipeline/base/load_countries.py"),
+ "REST": ("00", "", "base: country master data in `countries`", "../gemeinsam/laender/countries.py"),
  "OWID_SOCIAL": ("00", "", "⚠️ aggregator, values stored under other sources' codes (#2)", "owid/who_unodc_sipri.py"),
 }
 
@@ -203,7 +203,7 @@ L.append("API changes affecting loaded sources, check before the next reload (#6
 L.append("")
 L.append("## Provenance and rules")
 L.append("")
-L.append("- **Loader** paths are relative to `src/ci/loader/`; paths starting with `scripts/` have not moved yet.")
+L.append("- **Loader** paths are relative to `src/ci/loader/`.")
 L.append("- **Values** counts all rows in `indicators` whose code is assigned to this source in `indicator_metadata`, including values without a source_id (#1). **Countries** = distinct `iso_numeric`. **Period** = first and last year; \"static\" = values without a year (#87).")
 L.append("- **Main domain** = the domain holding most of the source's codes; \"Also in\" lists the others. For mixed sources (`SAMAYO`, `EI`) the content decides.")
 L.append("- Every source appears **exactly once** in one of the two files. When a candidate source is loaded, its row moves here.")

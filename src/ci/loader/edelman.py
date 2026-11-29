@@ -17,12 +17,13 @@ import pycountry
 import psycopg2
 from psycopg2.extras import execute_values
 from dotenv import load_dotenv
+from ci.gemeinsam.pfade import rohordner
 
 load_dotenv()
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 log = logging.getLogger(__name__)
 
-EDELMAN_DIR = "data/raw/social/Edelman"
+EDELMAN_DIR = str(rohordner("edelman"))
 
 # Nur diese Segmente laden — leere raus
 SEGMENT_MAP = {

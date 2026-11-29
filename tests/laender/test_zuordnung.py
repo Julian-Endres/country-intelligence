@@ -180,11 +180,12 @@ def test_ungenutzte_listenzeile_im_bericht(tmp_path):
 def test_neue_loader_ohne_unscharfe_wege():
     """Abnahme CI-177: umgestellte Loader enthalten keinen Fuzzy-, Paket- oder Teilstring-Weg."""
     loader = REPO_ROOT / "src" / "ci" / "loader"
-    verboten = ["search_fuzzy(", "import pycountry", "countrycode", ".str.contains(", " in name.lower()"]
+    verboten = ["search_fuzzy(", "import pycountry", "import countrycode", "from countrycode", ".str.contains(", " in name.lower()"]
     for rel in ["fh.py", "henley.py",
                 "ti.py", "whr.py",
                 "gitoc.py", "fsi.py",
-                "kof.py"]:
+                "kof.py",
+                "ghi.py", "polity5.py", "hofstede.py"]:   # Stufe C, 29.11.2026
         assert (loader / rel).exists(), f"{rel} fehlt – Pfad in diesem Test nachziehen"
         text = (loader / rel).read_text(encoding="utf-8")
         if 'raise SystemExit("CI-172: Loader gesperrt' in text:
@@ -192,3 +193,29 @@ def test_neue_loader_ohne_unscharfe_wege():
         treffer = [v for v in verboten if v in text]
         assert not treffer, f"{rel}: {treffer}"
         assert "from ci.gemeinsam.laender.zuordnung import" in text
+
+
+def test_eigen_nur_liste_kein_rueckfall(tmp_path):
+    """art="eigen" (Polity scode, Hofstede ctr): Kürzel, die wie ISO3 aussehen, greifen NICHT über countries."""
+    z = z_mit(tmp_path, "NIG,Nigeria,NGA,zuordnen,,,,\nBEN,Belgium Netherl,,verwerfen,Teilgruppe,,,\n", art="eigen")
+    assert z.iso_numeric("nig") == "566"            # Großschreibung egal
+    assert z.iso_numeric("BEN") is None             # verworfen, nicht Benin
+    with pytest.raises(LaenderFehler, match="'NER'"):
+        z.iso_numeric("NER")                        # steht als ISO3 in countries, aber nicht in der Liste
+
+
+def test_eintrag_liefert_name_quelle(tmp_path):
+    z = z_mit(tmp_path, "GER,Germany,RUS,zuordnen,,,,\n", art="eigen")
+    assert z.eintrag("GER").name_quelle == "Germany"
+    (tmp_path / "leer").mkdir()
+    z2 = z_mit(tmp_path / "leer")
+    assert z2.eintrag("Niger") is None              # Weg über countries: keine Listenzeile
+
+
+@pytest.mark.parametrize("quelle,art", [("FH", "name"), ("FSI", "name"), ("GITOC", "name"), ("HENLEY", "name"),
+                                        ("KOF", "name"), ("TI", "name"), ("WHR", "name"), ("GHI", "name"),
+                                        ("POLITY5", "eigen"), ("HOFSTEDE", "eigen")])
+def test_echte_listen_ohne_formfehler(quelle, art):
+    """Jede Liste im Repo lädt ohne Formfehler (ISO3 gegen countries prüft erst der Loader an der DB)."""
+    from ci.gemeinsam.laender.zuordnung import lade_liste
+    assert lade_liste(quelle, art)

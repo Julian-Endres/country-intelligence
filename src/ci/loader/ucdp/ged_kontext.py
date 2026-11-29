@@ -10,7 +10,7 @@ eigentlich passiert ist.
 Beispiel: Bolivien 2000 -> "New clashes in longstanding Bolivian Indian
 feud kill 29" statt nur "50 Tote".
 
-Datei: data/raw/governance/UCDP/GEDEvent_v26_1.csv
+Datei: data/raw/ucdp/26.1/GEDEvent_v26_1.csv
 Ablage: src/ci/loader/ucdp/ged_kontext.py
 """
 
@@ -18,6 +18,7 @@ import pandas as pd
 import psycopg2
 import os
 from dotenv import load_dotenv
+from ci.gemeinsam.pfade import rohordner
 
 load_dotenv()
 
@@ -30,7 +31,7 @@ def main():
     )
     cur = conn.cursor()
 
-    DATA_DIR = "data/raw/governance/UCDP"
+    DATA_DIR = str(rohordner("ucdp"))
 
     # --- Zusatztabelle anlegen ---
     cur.execute("""

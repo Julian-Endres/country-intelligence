@@ -44,10 +44,11 @@ import numpy as np
 from dotenv import load_dotenv
 
 from ci.gemeinsam.pfade import REPO_ROOT
+from ci.gemeinsam.pfade import rohdatei
 
 load_dotenv()
 
-VOTING_FILE = "data/raw/Manuell_27-05/2026_02_06_ga_voting.csv"
+VOTING_FILE = str(rohdatei("unvote", "2026_02_06_ga_voting.csv"))
 KONTROLLLAENDER = ['BOL', 'DEU', 'USA', 'JPN', 'NGA']
 TOLERANZ = 0.005  # Werte sind auf 2 Stellen gerundet
 

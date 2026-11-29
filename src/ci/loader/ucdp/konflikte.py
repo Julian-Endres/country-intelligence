@@ -7,6 +7,7 @@ import psycopg2
 import os
 from dotenv import load_dotenv
 import country_converter as coco
+from ci.gemeinsam.pfade import rohordner
 
 load_dotenv()
 conn = psycopg2.connect(
@@ -18,7 +19,7 @@ conn = psycopg2.connect(
 )
 cur = conn.cursor()
 
-DATA_DIR = "data/raw/governance/UCDP"
+DATA_DIR = str(rohordner("ucdp"))
 
 # --- Gleditsch-Ward -> ISO3 Mapping aus DB laden ---
 cur.execute("SELECT gw_code, iso_code_3 FROM countries WHERE gw_code IS NOT NULL")

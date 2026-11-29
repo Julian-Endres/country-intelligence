@@ -3,9 +3,9 @@ load_kof.py — KOF Globalisation Index (Version 2020-Methodik), 1970–2023
 ========================================================================
 ENTWURF CI-179 / CI-172 (Claude, Nacht 24./25.11.2026). Ersetzt load_kof.py.
 
-Datei:   data/raw/Manuell_27-05/KOF/kof_data_export_2026-05-28_22_06_58.xlsx (Werte, breit: eine Spalte je
+Datei:   data/raw/kof/2026-05-28/kof_data_export_2026-05-28_22_06_58.xlsx (Werte, breit: eine Spalte je
          ch.kof.globidx.v2020.{teilindex}.{code}, Zeilen = Jahre „1970-01“ …)
-         data/raw/Manuell_27-05/KOF/kof_data_export_2026-05-28_22_07_53.xlsx (Schlüssel → Ländername, Beleg)
+         data/raw/kof/2026-05-28/kof_data_export_2026-05-28_22_07_53.xlsx (Schlüssel → Ländername, Beleg)
 Ziel:    indicators, 9 Codes KOF:* (gesamt und Teilindizes, nur die Spalten ohne df/dj-Zusatz),
          source_id aus sources.short_code = 'KOF'
 
@@ -36,13 +36,13 @@ from dotenv import load_dotenv
 from psycopg2.extras import execute_values
 
 from ci.gemeinsam.laender.zuordnung import LaenderFehler, Zuordnung
-from ci.gemeinsam.pfade import REPO_ROOT as REPO
+from ci.gemeinsam.pfade import rohdatei
 
 load_dotenv()
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 log = logging.getLogger("kof")
 
-RAW_FILE = REPO / "data" / "raw" / "Manuell_27-05" / "KOF" / "kof_data_export_2026-05-28_22_06_58.xlsx"   # #135
+RAW_FILE = rohdatei("kof", "kof_data_export_2026-05-28_22_06_58.xlsx")
 SOURCE_CODE = "KOF"
 TEILINDIZES = {"gi": "KOF:gi", "ecgi": "KOF:ecgi", "trgi": "KOF:trgi", "figi": "KOF:figi", "sogi": "KOF:sogi",
                "pogi": "KOF:pogi", "cugi": "KOF:cugi", "ingi": "KOF:ingi", "ipgi": "KOF:ipgi"}

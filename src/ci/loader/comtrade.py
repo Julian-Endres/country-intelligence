@@ -30,7 +30,7 @@ Aufruf:
     caffeinate -i python3 -m ci.loader.comtrade --jahre 2000-2025
 
 Optionen: --pipeline p1|p2|beide (Standard beide), --state <datei>
-Vorher Backup:  pg_dump -n trade -Fc -f backups/trade_<datum>.dump
+Vorher Backup:  pg_dump -n trade -Fc -f ../country-intelligence-backups/trade_<datum>.dump
 """
 
 import argparse
@@ -47,6 +47,7 @@ import requests
 from dotenv import load_dotenv
 
 from ci.gemeinsam.pfade import REPO_ROOT
+from ci.gemeinsam.pfade import rohordner
 
 load_dotenv()
 
@@ -64,7 +65,7 @@ STATE_DIR      = REPO_ROOT / "data" / "state"
 STATE_FILE     = str(STATE_DIR / "comtrade_v2.json")
 STATE_TEST     = str(STATE_DIR / "comtrade_v2_test.json")
 LOG_DIR        = "logs"
-REF_DIR        = "data/raw/comtrade/reference"
+REF_DIR        = str(rohordner("comtrade"))
 REF_MAX_AGE_DAYS = 30
 
 MAX_RECORDS        = 100000   # Obergrenze je Call (Free Tier)

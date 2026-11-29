@@ -37,12 +37,13 @@ import pandas as pd
 import psycopg2
 from psycopg2.extras import execute_values
 from dotenv import load_dotenv
+from ci.gemeinsam.pfade import rohdatei
 
 load_dotenv()
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 log = logging.getLogger(__name__)
 
-FILE = "data/raw/Manuell_27-05/pwt110_Penn World Table.xlsx"
+FILE = str(rohdatei("pwt", "pwt110_Penn World Table.xlsx"))
 
 INDICATORS = [
     ("PWT:rgdpe",  "Real GDP expenditure-side, chained PPPs (mil. 2021US$)", "mil. 2021US$", "economy",     "Expenditure-side real GDP at chained PPPs in millions of 2021 USD. Source: PWT 11.0."),
