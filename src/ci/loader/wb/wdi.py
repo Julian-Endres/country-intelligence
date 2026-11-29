@@ -3,19 +3,20 @@ wdi.py — Weltbank (WB), alle aktiven WB:-Indikatoren über die API (CI-106, CI
 ==================================================================================
 Quelle:  World Bank Indicators API v2, api.worldbank.org/v2
 Ziel:    indicators (source_id aus sources.short_code = 'WB')
-Ersetzt: die 12 alten WB-Skripte in src/ci/loader/wb/ und wb/legacy/ (Entfernen erst nach Abnahme)
+Ersetzt: 11 alte WB-Skripte (historical, infrastructure, media, resource_rents, wb/legacy/*), am 29.11.2026 nach
+         der Abnahme entfernt. governance.py bleibt als Herkunftsnachweis der 6 WGI-Codes (siehe dort).
 
 Aufruf (Shell, Repo-Wurzel, venv aktiv)
 ---------------------------------------
-  caffeinate -i python3 -u -m ci.loader.wb.wdi --trocken | tee -a logs/2026-11-30_wb_trocken.log
+  caffeinate -i python3 -u -m ci.loader.wb.wdi --trocken | tee -a logs/<datum>_wb_trocken.log
       lädt alle Codes herunter, speichert Rohdaten, prüft, vergleicht mit der DB, schreibt NICHTS.
       Liest die DB nur als ci_agent_readonly. Ein Abbruch am selben Tag macht beim nächsten
       Aufruf dort weiter (vorhandene Rohdateien werden wiederverwendet, das steht im Log).
   python3 -m ci.loader.wb.wdi --trocken --limit 3
       Testlauf mit den ersten 3 Codes.
-  python3 -m ci.loader.wb.wdi --trocken --rohdaten 2026-11-30
+  python3 -m ci.loader.wb.wdi --trocken --rohdaten <datum>
       Vergleich erneut aus gespeicherten Rohdaten, ohne Netz.
-  python3 -m ci.loader.wb.wdi --rohdaten 2026-11-30
+  python3 -m ci.loader.wb.wdi --rohdaten <datum>
       schreibt (nur Julian): nur aus gespeicherten Rohdaten, deren Trockenlauf-Bericht existiert;
       alles oder nichts, eine Transaktion.
 

@@ -1,3 +1,13 @@
+"""
+governance.py — WGI-Schätzer der Weltbank (source=75), ALTER Ladeweg, bewusst behalten (29.11.2026)
+=================================================================================================
+Nicht ausführen. Dieses Skript ist das `loader_script` der 6 Codes WB:CC/GE/PV/RL/RQ/VA.EST in
+`indicator_metadata` und gehört zum known_issue „WGI estimate not updatable via the World Bank API“
+(CI-118, Entscheidung Julian 29.11.2026): Die WB-API führt die WGI nur noch im WDI-Archiv, `wdi.py`
+lädt sie nicht. Das Skript bleibt als Herkunftsnachweis, bis der eigene WGI-Ladeweg nach v1.0 steht;
+dann `loader_script` per Migration umhängen und diese Datei entfernen.
+Fehler dieses Weges (bekannt, nicht behoben): `ON CONFLICT DO NOTHING`, Zeitraum 1996:2024.
+"""
 import requests
 import psycopg2
 import os
