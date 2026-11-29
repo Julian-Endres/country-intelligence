@@ -1,6 +1,6 @@
 # Befehle – Country Intelligence
 
-**Stand:** 28.11.2026 · **ENTWURF.** Jeder Befehl ist gegen den Code geprüft (Skriptkopf, `argparse` bzw. `sys.argv`, Kopf der SQL-Datei). Wo etwas nur aus einer Chat-Doku stammt, steht es dabei.
+**Stand:** 29.11.2026 · freigegeben von Julian am 29.11.2026. Jeder Befehl ist gegen den Code geprüft (Skriptkopf, `argparse` bzw. `sys.argv`, Kopf der SQL-Datei). Wo etwas nur aus einer Chat-Doku stammt, steht es dabei.
 
 **Platzhalter:** `<lauf>`, `<datei>` usw. vor dem Ausführen durch den echten Namen ersetzen. Bleiben sie stehen, liest die Shell `<` als Umleitung und bricht ab; es passiert nichts. Wo ein Befehl schreibt, stehen stattdessen Variablen mit Prüfung.
 

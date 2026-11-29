@@ -1,6 +1,6 @@
 # Entscheidungen – Country Intelligence
 
-**Stand:** 28.11.2026 · **ENTWURF**, alle Blöcke 15.05.–28.11. Aus Mai–Okt. stehen nur Entscheidungen, die heute noch gelten oder auf die spätere verweisen.
+**Stand:** 29.11.2026 · freigegeben von Julian am 29.11.2026, alle Blöcke 15.05.–29.11. Aus Mai–Okt. stehen nur Entscheidungen, die heute noch gelten oder auf die spätere verweisen.
 
 Hier steht, **was Julian entschieden hat**, mit Datum und Backlog-Bezug. Nicht hier: offene Arbeit (Notion-Backlog), Arbeitsregeln (`CLAUDE.md`, `docs/ARBEITSREGELN.md`), Loader-Pflichten (`docs/PIPELINE_STANDARD.md`), Zahlen zum Stand (DB). Je Thema in zeitlicher Reihenfolge. Eine abgelöste Entscheidung bleibt stehen und bekommt **„ersetzt durch …“**, damit alte Chat-Dokus lesbar bleiben. *Kursiv* = Vorschlag oder von Claude umgesetzt, nicht ausdrücklich entschieden.
 
@@ -110,7 +110,7 @@ Kürzel: `CI-123` und `#123` meinen denselben Backlog-Eintrag. Belege: Chat-Doku
 - **19.11. Leitfaden und Metadaten in einer Serie,** Review am nächsten Tag. Metadaten laufen nur nach einem Leitfaden mit `success` und `leitfaden.md`.
 - **24.11. Der Agent schreibt den Kasten selbst** (`kasten.md`, jede Zeile mit Beleg, Zahlen „bei uns“ per Abfrage). Pilot vor Commit; 25.11. an COW, IGO, EPR gelaufen, *Claudes Empfehlung: abnehmen*.
 - **25.11. Excel-Reader `table_to_text`** (#154) als Entwurf, **Fix in `checks.py` für PDF-/xlsx-Belege** freigegeben.
-- *27.11. (von Claude umgesetzt, nicht committet, Abnahme in CI-187):* **Kasten-Regel verschärft:** Alte Befunde gelten als veraltet, Zustand bei uns im selben Lauf per Abfrage. Serien rufen `psql -X`. Budget EI/EMBER/EIA 1,0 USD.
+- *27.11. (von Claude umgesetzt, committet 28.11. in `0b60d6c`, Abnahme in CI-187 offen):* **Kasten-Regel verschärft:** Alte Befunde gelten als veraltet, Zustand bei uns im selben Lauf per Abfrage. Serien rufen `psql -X`. Budget EI/EMBER/EIA 1,0 USD.
 
 ## Notion
 - **29./30.05. Encyclopedia in Notion** (Domain-, Category-, Dimension-Seiten, Bolivien als Anker mit SAM-Vergleich). *Anker ersetzt durch den Länderfokus vom 29.11.* *Seitenformat für Quellen ersetzt am 23.11.*
@@ -148,6 +148,7 @@ Kürzel: `CI-123` und `#123` meinen denselben Backlog-Eintrag. Belege: Chat-Doku
 - **29.11. Rohdaten flach nach Quelle (CI-135, Stufe D).** `data/raw/<kürzel>/<version>/`. Ist keine Version belegt, heißt der Ordner `unbekannt`. Ungenutztes liegt in `data/raw/_ungenutzt/`, Dubletten in `_loeschen/` (gelöscht nur nach Liste). **Belege des Sekretärs liegen flach in `data/reference/`**, nicht je Kürzel (ändert die Entscheidung vom 14.11.), weil der Agent Belege über den Dateinamen in einem Ordner findet. Kürzel, Version, Themen und Loader stehen in `src/ci/gemeinsam/quellen.csv`. Loader fragen den Pfad nur über `pfade.rohdatei()` ab. Alt → neu: `src/ci/gemeinsam/rohdaten_umzug.csv`.
 - **29.11. Backups außerhalb des Repos (Stufe E):** `~/Projekte/country-intelligence-backups/` (`pfade.BACKUPS`, änderbar über `CI_BACKUPS`). Das Schema steht als `sql/schema.sql` (`pg_dump --schema-only --no-owner`) und ersetzt `sql/01_setup/`.
 - **29.11. Sessionstart und Sessionende als Skills** `/sessionstart` und `/sessionende` (`.claude/skills/`). Sitzungsdateien liegen in `kontext/sitzungen/`.
+- **29.11. Auto Memory von Claude Code aus** (`"autoMemoryEnabled": false` in `.claude/settings.json`). Ein Ort je Wahrheit: Was Claude lernen soll, kommt über `/sessionende` gezielt in `CLAUDE.md` oder `docs/ARBEITSREGELN.md`. `CLAUDE.md`, `ARBEITSREGELN.md`, `ENTSCHEIDUNGEN.md` und `BEFEHLE.md` sind freigegeben (Julian, 29.11.).
 
 ---
 Herkunft: Notion-Backlog CI-40 (Nachträge 11.11. und 14.11., in keiner Chat-Doku); Chat-Dokus 05.–25.11. in `kontext/chats/` (vollständig gelesen); Chat-Dokus 15.05.–25.10. und `kontext/dokumente/PROJEKT_STATUS_Phase1_Abschluss_2026-07-10.md` (Abschnitte zu Entscheidungen, Design, Lehren und Technik gelesen); claude.ai-Chats ohne Doku: „Agent-Lauf Fehler Leitfaden“ (26./27.11.), „Agenten-Auftrag Datenkontrolle“ (27.11.), „Umzug auf Claude Code“ (27.11.), „Proxmox-Server mit Ubuntu“ (27.11.); Abgleich mit `scripts/agent/secretary.py` (Kasten, Urheber).

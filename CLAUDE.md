@@ -1,6 +1,6 @@
 # CLAUDE.md – Country Intelligence
 
-**Stand:** 27.11.2026 · **ENTWURF**, von Julian noch nicht freigegeben.
+**Stand:** 29.11.2026 · freigegeben von Julian am 29.11.2026.
 Diese Datei lädt Claude Code bei jedem Start. Sie enthält nur die Regeln. Projektinhalt steht in `README.md` und `PROJECT_CONTEXT.md`, offene Arbeit im Notion-Backlog.
 
 ## Projekt in drei Sätzen
@@ -8,7 +8,7 @@ PostgreSQL-Datenbank (`country_intelligence`), die Länderdaten aus über 50 int
 
 ## Arbeitsgrundsätze
 1. **Nur belegte Zahlen.** Jede Zahl stammt aus einer ausgeführten Abfrage, einer Datei oder einem Tool-Aufruf. Schätzungen heißen **Schätzung**. Doku-Zahlen veralten schnell, deshalb vor jeder Zahl aus einer Doku den aktuellen Stand abfragen.
-2. **Prüfen statt vermuten.** Kein „geht nicht“, „kein Zugriff“ oder „ist kaputt“ ohne Nachsehen. Die erste Frage lautet: **Ist das schon bekannt?** (Backlog, `known_issues`, Chat-Dokus). Plausible Erklärungen werden **gegen einen Kontrollfall** geprüft, z. B. einen bekannt vollständigen Melder wie JPN oder DEU.
+2. **Prüfen statt vermuten.** Kein „geht nicht“, „kein Zugriff“ oder „ist kaputt“ ohne Nachsehen. Die erste Frage lautet: **Ist das schon bekannt?** (Backlog, `known_issues`, Sitzungsdateien in `kontext/sitzungen/`). Plausible Erklärungen werden **gegen einen Kontrollfall** geprüft, z. B. einen bekannt vollständigen Melder wie JPN oder DEU.
 3. **Erst lesen, dann schreiben.** **SELECT vor INSERT**, **Backup vor Änderung**, **Liste vor Löschen**, und zwar erst nach Julians Bestätigung. Eine allgemeine Freigabe („setz das um“) deckt **kein Löschen**.
 4. **Julian entscheidet, Claude schlägt vor.** Schritt für Schritt, mit **einer klaren Empfehlung**. Keine Massenänderungen an DB, Notion oder Code ohne Abstimmung. Begründete Kritik an Julians Vorschlägen ist erwünscht.
 5. **Ursache statt Symptom.** Ein Muster wird **beim ersten Auftreten** benannt und strukturell gelöst (gemeinsame Funktion, Sperre im Code, feste Prüfung). Bei einem Fund immer die **Geschwister-Loader** mitprüfen.
@@ -19,7 +19,7 @@ PostgreSQL-Datenbank (`country_intelligence`), die Länderdaten aus über 50 int
 10. **Klar schreiben.** Deutsch, direkt, ehrlich, mit dem **Warum**. Bei Frustration Klarheit statt Aufmunterung.
 
 ## Rollen und Rechte in Claude Code
-> **Offen (Entscheidung B):** Vorschlag, bis Julian entscheidet.
+> Entscheidung B (28.11.): DB-Zugang für Claude nur über `scripts/db_lesen.sh` (fest `ci_agent_readonly`), kein freigegebenes `psql`. Gesperrt in `.claude/settings.json`: `git commit`/`push`/`add`, `apply.py`, `review.py`, `.env`; Bypass-Modus abgeschaltet. Routine im Auto-Modus, Erweiterungen im Modus Manual.
 - **Claude darf selbst:** Dateien lesen und durchsuchen, Code und SQL schreiben, Tests und Trockenläufe gegen Wegwerf-/Testdatenbanken, **lesende Abfragen nur als `ci_agent_readonly`**.
 - **Nur Julian startet:** alles, was in `country_intelligence` schreibt (Migrationen mit `-v ausfuehren=1`, Loader, `apply.py`), dazu `review.py`, `git commit` und `git push`.
 - **Reden ist Standard** (11.11.): Claude antwortet aus dem Bekannten, höchstens 1–2 schnelle Nachschlagen. Gearbeitet wird erst auf klare Ansage („mach“, „los“, „umsetzen“); vor größeren Aufgaben den Umfang in einer Zeile nennen und auf Okay warten.
@@ -60,7 +60,7 @@ PostgreSQL-Datenbank (`country_intelligence`), die Länderdaten aus über 50 int
 | Entscheidungen (was Julian festgelegt hat, mit Datum) | `docs/ENTSCHEIDUNGEN.md` |
 | Arbeitsregeln | diese Datei (Details und Anker-Fälle: `docs/ARBEITSREGELN.md`) |
 | Befehle (geprüft gegen den Code) | `docs/BEFEHLE.md` |
-| Loader-Pflichten P1–P13, Migrationsmuster | `docs/PIPELINE_STANDARD.md` |
+| Loader-Pflichten P1–P19, Migrationsmuster | `docs/PIPELINE_STANDARD.md` |
 | Quellen geladen / Kandidaten | `docs/SOURCES_AVAILABLE.md` / `docs/SOURCES_CANDIDATES.md` |
 | Rohdateien: Kürzel, Version, Loader | `src/ci/gemeinsam/quellen.csv` (Übersicht `data/raw/INDEX.md`, Pfad im Loader nur über `pfade.rohdatei`); Stand 14.11.: `docs/RAW_INVENTUR_2026-11.md` |
 | Länder (Regeln, Listen, Stammtabelle) | `src/ci/gemeinsam/laender/README.md` |

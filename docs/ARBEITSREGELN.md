@@ -1,6 +1,6 @@
 # Arbeitsregeln – Country Intelligence
 
-**Stand:** 28.11.2026 · **ENTWURF**, von Julian noch nicht freigegeben.
+**Stand:** 29.11.2026 · freigegeben von Julian am 29.11.2026.
 
 Die Kurzfassung der Regeln steht in `CLAUDE.md` und wird bei jedem Start geladen. Hier steht das **Warum**: jede Regel mit ihrem **Anker-Fall** (Datum, Backlog-Nummer). Nachschlagen, wenn eine Regel unklar ist oder ein ähnlicher Fall auftritt. Alte Nummern aus dem Kommunikationsprotokoll (R1–R12, Fall 1–11) stehen in Klammern, damit Verweise in alten Chat-Dokus auffindbar bleiben. Quelle: `kontext/dokumente/KOMMUNIKATIONSPROTOKOLL_Claude_Julian.md` und die Chat-Dokus in `kontext/chats/`.
 
@@ -24,7 +24,7 @@ Die Kurzfassung der Regeln steht in `CLAUDE.md` und wird bei jedem Start geladen
 
 ## 3. Prüfen statt vermuten
 - **Erst prüfen, dann „kein Zugriff“ sagen** (R2, Fall 2 und 3). Alle verfügbaren Wege durchgehen (Dateien, Tools, Integrationen). *Anker 10.07.: „kein GitHub-Zugriff“ behauptet, die Integration war verbunden.*
-- **Erste Frage bei Auffälligkeiten: Ist das schon bekannt?** (R4, Fall 5 und 11) Backlog, `known_issues`, Chat-Dokus. *Anker: Gini mit 4 Ländern als „kaputt“ eingestuft, war geprüft und echt dünn (Juli); NaN bei UNDP als neu gemeldet, war #85 (15.11.); Gini erneut als „neu“ gemeldet (14.11.).*
+- **Erste Frage bei Auffälligkeiten: Ist das schon bekannt?** (R4, Fall 5 und 11) Backlog, `known_issues`, Sitzungsdateien (bis 28.11. Chat-Dokus). *Anker: Gini mit 4 Ländern als „kaputt“ eingestuft, war geprüft und echt dünn (Juli); NaN bei UNDP als neu gemeldet, war #85 (15.11.); Gini erneut als „neu“ gemeldet (14.11.).*
 - **Prioritäten aus Primärquellen ableiten, nicht aus Intuition.** *Anker 21.10.: Lernziele erst nach Auszählung von 21 echten Ausschreibungen festgelegt; mehrere Annahmen kippten.*
 - **Plausible Erklärungen gegen einen Kontrollfall prüfen.** *Anker 10.11.: „Bolivien meldet verzögert an Comtrade“ klang schlüssig; erst Japan als bekannt vollständiger Melder zeigte den Ladefehler (#88).*
 - **Kritisch nachfragen statt übernehmen** (1.4): fehlende Daten → Quellenlücke oder eigener Filter? Extreme Werte → Kontext recherchieren. Attraktive Narrative → gegen den SAM-Vergleich prüfen. *Anker Juni/Juli: UNODC-Gefängnisdaten „fehlten“ wegen eines Jahresfilters; Brasiliens ACLED-Tote waren überwiegend Polizeigewalt; „Bolivien als Kokain-Sonderfall“ hielt dem Vergleich nicht stand.*

@@ -23,5 +23,6 @@
       "Write(./.env)"
     ],
     "disableBypassPermissionsMode": "disable"
-  }
+  },
+  "autoMemoryEnabled": false
 }
