@@ -46,6 +46,8 @@ import psycopg2.extras
 import requests
 from dotenv import load_dotenv
 
+from ci.gemeinsam.pfade import REPO_ROOT
+
 load_dotenv()
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s",
@@ -58,7 +60,9 @@ API_KEY        = os.getenv("COMTRADE_KEY")
 BASE_URL       = "https://comtradeapi.un.org/data/v1/get/C/A/HS"
 REPORTERS_URL  = "https://comtradeapi.un.org/files/v1/app/reference/Reporters.json"
 PARTNERS_URL   = "https://comtradeapi.un.org/files/v1/app/reference/partnerAreas.json"
-STATE_FILE     = ".comtrade_state_v2.json"
+STATE_DIR      = REPO_ROOT / "data" / "state"
+STATE_FILE     = str(STATE_DIR / "comtrade_v2.json")
+STATE_TEST     = str(STATE_DIR / "comtrade_v2_test.json")
 LOG_DIR        = "logs"
 REF_DIR        = "data/raw/comtrade/reference"
 REF_MAX_AGE_DAYS = 30
@@ -114,6 +118,7 @@ def load_state(path):
 
 
 def save_state(state, path):
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
     tmp = path + ".tmp"
     with open(tmp, "w") as f:
         json.dump(state, f, indent=2)
@@ -417,7 +422,7 @@ def main():
     # Test- und Trockenläufe bekommen eine eigene State-Datei, damit sie den vollen Lauf nicht beeinflussen
     state_path = args.state
     if (args.trocken or args.laender) and args.state == STATE_FILE:
-        state_path = ".comtrade_state_v2_test.json"
+        state_path = STATE_TEST
     state = load_state(state_path)
 
     conn = psycopg2.connect(host=os.getenv("DB_HOST"), database=os.getenv("DB_NAME"),

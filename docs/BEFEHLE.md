@@ -57,7 +57,7 @@ Muster seit 24.11.: Die Datei setzt `ON_ERROR_STOP`, öffnet `BEGIN` selbst und 
 
 **Mit eigenem Ablauf:**
 - `python3 -m ci.loader.ilo --trocken` – lädt Rohdaten nach `data/raw/ilo/<datum>/` und vergleicht mit der DB. `… --trocken --rohdaten <datum>` vergleicht erneut mit schon geladenen Rohdaten, `… --rohdaten <datum>` schreibt aus genau diesen Rohdaten.
-- `python3 -m ci.loader.comtrade --laender USA,DEU,BOL --jahre 2008-2012 --trocken` – Testlauf (Beispiel vom 11.11.); weitere Optionen `--pipeline`, `--state`. Tageslimit der API, Fortsetzung über `.comtrade_state_v2.json`.
+- `python3 -m ci.loader.comtrade --laender USA,DEU,BOL --jahre 2008-2012 --trocken` – Testlauf (Beispiel vom 11.11.); weitere Optionen `--pipeline`, `--state`. Tageslimit der API, Fortsetzung über `data/state/comtrade_v2.json` (Test- und Trockenläufe: `comtrade_v2_test.json`).
 - `ci.loader.cow` (`--interstate`, `--intrastate`), `ci.loader.ndgain` (`--gain`, `--vulnerability`, `--readiness`): Optionen wählen Dateien, **kein Trockenlauf**.
 
 **Tests** (Länder-Modul und WHO) – Shell: `python3 -m pytest tests/laender tests/loader/test_who.py -q`
