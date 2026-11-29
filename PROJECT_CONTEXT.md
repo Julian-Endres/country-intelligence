@@ -264,11 +264,11 @@ Further tools: `status.py` (overview and next command per run), `beschreibung.py
 
 ## Pipeline
 
-- Loaders live in `src/ci/loader/`; the base loader and the four UN voting stage scripts are still in `scripts/pipeline/`.
+- Loaders live in `src/ci/loader/`, flat by source. The table `countries` is built from the fixed master file `src/ci/gemeinsam/laender/stamm/countries.csv` (`python3 -m ci.gemeinsam.laender.countries`).
 - New and reworked loaders follow `docs/PIPELINE_STANDARD.md`: duties P1–P19, a migration pattern, and the ILO loader as the first worked case.
-- The shared module `src/ci/gemeinsam/` holds the **central country mapping** (`laender/zuordnung.py`, one list per source, tests in `tests/laender/`). Loaders that matched country names fuzzily, by substring or through a package were **locked** on 24 Nov 2026 (CI-172) and stop with a message until they are moved to the module. Seven reworked loaders (Freedom House, Henley, TI, WHR, GITOC, FSI, KOF) are in the repo; their live run is pending.
+- The shared module `src/ci/gemeinsam/` holds the **central country mapping** (`laender/zuordnung.py`, one list per source, rules in `laender/README.md`, tests in `tests/laender/`). GHI, Polity5 and Hofstede use it since 29 Nov 2026. Loaders that matched country names fuzzily, by substring or through a package were **locked** on 24 Nov 2026 (CI-172) and stop with a message until they are moved to the module. Seven reworked loaders (Freedom House, Henley, TI, WHR, GITOC, FSI, KOF) are in the repo; their live run is pending.
 - **Two kinds of loaders:** reworked loaders do a dry run by default and write only with `--schreiben`; older loaders without options write immediately. Details in `docs/BEFEHLE.md`.
-- Raw data live in `data/raw/` (inventory: `docs/RAW_INVENTUR_2026-11.md`). Several loaders still point to old paths; a flat layout by source is decided but not yet carried out.
+- Raw data live flat by source in `data/raw/<source>/<version>/` (since 29 Nov 2026; index `data/raw/INDEX.md`, generated from `src/ci/gemeinsam/quellen.csv`). Loaders ask for the path by source key (`pfade.rohdatei`). Unused files: `data/raw/_ungenutzt/`; evidence for the secretary: `data/reference/`. Old → new paths: `src/ci/gemeinsam/rohdaten_umzug.csv`. Backups: `../country-intelligence-backups/`.
 
 **Reproducibility:** a from-scratch rebuild is not yet possible from the repo alone. The relational schemas have no DDL here, and some early World Bank indicators still need `src/ci/loader/wb/legacy/`. The working database is restored from the weekly backup.
 

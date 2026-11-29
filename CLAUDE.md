@@ -29,8 +29,9 @@ PostgreSQL-Datenbank (`country_intelligence`), die Länderdaten aus über 50 int
 - **SQL verstehen ist Julians Ziel,** nicht nur das Ergebnis. **Kleine Abfragen (Rezepte) stehen direkt im Chat**, mit einer kurzen Erklärung je Baustein: was `JOIN`, `GROUP BY`, `FILTER`, Fensterfunktion oder CTE hier tun und warum. Kleine Rezepte nicht in Dateien ablegen. Dateien nur für Prüfungen, Migrationen und Abfragen, die wiederholt laufen oder als Beleg dienen. In der Lernphase nach v1.0 schreibt Julian das SQL, Claude prüft und erklärt (CI-184).
 
 ## Sessionstart und Sessionende
-- **Start:** die neueste Chat-Doku lesen, dann den **Notion-Backlog** (`collection://9251de23-c052-44ad-8bbb-679ab72d465e`), dann `git status`, dann nach dem Wochenstand fragen.
-- **Ende:** den Backlog aktualisieren, den **Verbrauchs-Check** machen (siehe unten) und eine kurze Chat-Doku schreiben (Entscheidungen, Korrekturen, Muster, Verbrauch, Herkunft). **Keine eigene Offen-Liste**, offen ist nur, was im Backlog steht.
+- **Ablauf als Skills:** `/sessionstart` und `/sessionende` (`.claude/skills/`). Die Sitzungsdateien in `kontext/sitzungen/` ersetzen die Chat-Dokus aus dem `claude.ai`-Projekt.
+- **Start:** die neueste Sitzungsdatei lesen, dann den **Notion-Backlog** (`collection://9251de23-c052-44ad-8bbb-679ab72d465e`), dann `git status`, dann nach dem Wochenstand fragen.
+- **Ende:** den Backlog aktualisieren, den **Verbrauchs-Check** machen (siehe unten) und eine kurze Sitzungsdatei schreiben (Entscheidungen, Korrekturen, Muster, Verbrauch, Herkunft). **Keine eigene Offen-Liste**, offen ist nur, was im Backlog steht.
 - Funde beim Erkunden kommen **ins Backlog, nicht sofort reparieren**. Sonst wird aus Kennenlernen oder Prüfen wieder Säubern.
 
 ## Verbrauch und Modellwahl
@@ -61,7 +62,8 @@ PostgreSQL-Datenbank (`country_intelligence`), die Länderdaten aus über 50 int
 | Befehle (geprüft gegen den Code) | `docs/BEFEHLE.md` |
 | Loader-Pflichten P1–P13, Migrationsmuster | `docs/PIPELINE_STANDARD.md` |
 | Quellen geladen / Kandidaten | `docs/SOURCES_AVAILABLE.md` / `docs/SOURCES_CANDIDATES.md` |
-| Rohdateien und ihre Loader | `docs/RAW_INVENTUR_2026-11.md` |
+| Rohdateien: Kürzel, Version, Loader | `src/ci/gemeinsam/quellen.csv` (Übersicht `data/raw/INDEX.md`, Pfad im Loader nur über `pfade.rohdatei`); Stand 14.11.: `docs/RAW_INVENTUR_2026-11.md` |
+| Länder (Regeln, Listen, Stammtabelle) | `src/ci/gemeinsam/laender/README.md` |
 | Sekretär-Agent | `src/ci/agent/README.md` |
 | Läufe des Sekretärs | `runs/` (ein Ordner je Lauf) |
 | Belege: Kennzahlen, Kontrollen, Migrationsläufe, Readiness | `reports/`, Einzeldateien `JJJJ-MM-TT_thema.ext`; `logs/` nur `.log`. Entwürfe von Claude liegen sofort am Zielort (`ENTWURF_…`), einen Übergabeordner gibt es nicht mehr. Alte Pfade: `reports/UMZUG_2026-11.md` |
@@ -73,7 +75,7 @@ PostgreSQL-Datenbank (`country_intelligence`), die Länderdaten aus über 50 int
 - **Zu jeder Migration mit Logdatei** eine Abfrage mitliefern, die das Ergebnis unabhängig vom Log zeigt.
 - **Upsert-Zähler sind kein Zuwachs.** `DO UPDATE` zählt jede vorhandene Zeile. Den echten Zuwachs zeigt erst die Zählung vorher und nachher (P13).
 - **`DO NOTHING` + NULL in UNIQUE oder fehlender Dimensionsfilter = stille Verdopplung oder Vermischung.** Die erste gelesene Zeile gewinnt.
-- **Länderzuordnung** nur exakt oder über eine ausdrückliche Liste, sonst Abbruch (P9). Kein Fuzzy, kein Teilstring („mali“ ⊂ „somaliland“). Nicht-Länder wie Kosovo und Somaliland sind ein Sonderfall. Unbekannter Code → Abbruch.
+- **Länderzuordnung** nur über das Länder-Modul (`src/ci/gemeinsam/laender/README.md`): exakt oder über die Liste der Quelle, sonst Abbruch (P9). Kein Fuzzy, kein Teilstring („mali“ ⊂ „somaliland“). Nicht-Länder wie Kosovo und Somaliland sind ein Sonderfall. Unbekannter Code → Abbruch.
 - **Ein grüner Readiness-Check heißt nicht fertig.** Er sieht viele echte Datenfehler nicht (die stehen nur im Backlog). Umgekehrt gilt: **Ohne Check-Lauf keine Fortschrittsaussage.**
 - **Ein Loader, der nicht startet, ist ein Prüfbefund,** nicht „nicht betroffen“ (Fall TI: Audit scheiterte am KeyError, genau dort lag der Kosovo-Fehler).
 - **Der Trockenlauf mit Vergleich neu gegen alt ist die Abnahme.** „Alle Altwerte gleich“ belegt den Ladeweg, jede Abweichung ist ein Befund.
@@ -107,7 +109,7 @@ PostgreSQL-Datenbank (`country_intelligence`), die Länderdaten aus über 50 int
 - **Pager aus:** `git --no-pager …`, psql mit `-P pager=off`. Interaktive Skripte (`review.py`, `apply.py`) **nie durch `tee`** leiten.
 - psql-Ausgaben in Dateien immer mit `2>&1`, sonst fehlen die Fehler.
 - **Zeilenenden erhalten:** Manche Dateien sind CRLF (`file` prüfen). Nach jedem Skript-Edit die Diff-Bilanz ansehen.
-- **Öffentliches Repo:** nie `git add .`, Dateien einzeln adden, vorher `git status`. `.env`, `backups/`, `logs/`, `runs/`, `reports/`, `data/` und `kontext/` gehören nicht ins Repo.
+- **Öffentliches Repo:** nie `git add .`, Dateien einzeln adden, vorher `git status`. `.env`, `logs/`, `runs/`, `reports/`, `data/` und `kontext/` gehören nicht ins Repo. Backups liegen außerhalb, in `../country-intelligence-backups/`.
 - **Keine ausführbaren Platzhalter** in Beispielbefehlen. Entweder echte Werte nennen oder das Skript Eingaben prüfen lassen.
 - HTTP: Statuscode, Größe und Kopf prüfen (leere Antwort mit 200 ist ein Fehlerbild). Wiederholen nur bei vorübergehenden Fehlern (5xx, Timeout), nie bei 4xx.
 - Hintergrundprozesse (launchd) mit `launchctl start` testen. `pgrep` findet auch den eigenen Befehl.

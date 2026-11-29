@@ -190,27 +190,31 @@ country-intelligence/
 │   ├── loader/            # Data loaders (wb/legacy/: superseded WB loaders)
 │   ├── agent/             # Secretary agent: secretary.py, review.py, apply.py, status.py
 │   ├── api/               # FastAPI app and routes
-│   └── gemeinsam/         # Shared code: DB connection, paths, country mapping
-├── tests/                 # Tests for the country mapping and loaders
+│   └── gemeinsam/         # Shared code: DB connection (db.py), paths and raw-data lookup (pfade.py, quellen.csv)
+│       └── laender/       # Country module: mapping, per-source lists, countries master file (README.md there)
+├── tests/                 # Tests for the country module, paths and loaders
 ├── scripts/
-│   ├── pipeline/          # Not yet moved: base loader, four UN voting stage scripts, two UCDP/GW helpers
-│   ├── catalog/           # populate_cow_codes.py only (moves into the country module in step C)
-│   ├── analysis/          # Country-assignment checks (move into the country module in step C)
 │   ├── launchd/           # Schedule for the weekly backup
-│   ├── backup_drive.sh    # Backup: pg_dump + raw data to Google Drive
-│   └── check_sources.py   # Checks the source lists against the database
+│   ├── backup_drive.sh    # Backup: pg_dump to ../country-intelligence-backups/ and Google Drive
+│   ├── db_lesen.sh        # Read-only DB access for Claude Code (ci_agent_readonly)
+│   ├── check_sources.py   # Checks the source lists against the database
+│   ├── gen_sources_available.py  # Generates docs/SOURCES_AVAILABLE.md
+│   ├── rohdaten_index.py  # Generates data/raw/INDEX.md and data/nach_thema/
+│   └── rohdaten_umzug.py  # One-off: raw-data move of 29 Nov 2026 by list
 ├── sql/
-│   ├── 01_setup/          # Core table creation
-│   ├── 02_seed/           # 03_update_regions.sql only (fills countries.region; moves into the country module in step C)
+│   ├── schema.sql         # Current schema (pg_dump --schema-only)
 │   ├── checks/            # Recurring checks (readiness, source inventory, key figures)
 │   ├── queries/           # Dated one-off checks (evidence)
 │   └── migrations/        # Dated schema changes, each with before/after checks
 ├── docs/                  # SIF structure, source lists, pipeline standard, raw data inventory
-├── data/raw/              # Raw files (not in git)
+├── data/                  # Not in git
+│   ├── raw/<source>/<version>/   # Raw files, flat by source (index: data/raw/INDEX.md); _ungenutzt/ for unused
+│   ├── reference/         # Evidence files for the secretary agent
+│   ├── nach_thema/        # Topic view: links to data/raw/<source> (generated)
+│   └── state/             # Loader state (Comtrade)
 ├── runs/                  # One folder per secretary-agent run (not in git)
 ├── reports/               # Evidence: key figures, checks, migrations/, readiness/ (not in git)
 ├── logs/                  # Run logs only (.log, not in git)
-├── backups/               # Local only (not in git; moves out of the repo in step E)
 ├── PROJECT_CONTEXT.md
 └── README.md
 ```
@@ -227,23 +231,18 @@ python3 -m venv venv && source venv/bin/activate
 pip install -r requirements.txt
 pip install -e ".[dev]"   # installs the "ci" package (python3 -m ci.…)
 
-# 2. Database (core tables)
+# 2. Database (schema as of the last dump)
 createdb country_intelligence
-psql -d country_intelligence -f sql/01_setup/01_drop_tables.sql
-psql -d country_intelligence -f sql/01_setup/02_create_sources.sql
-psql -d country_intelligence -f sql/01_setup/03_create_countries.sql
-psql -d country_intelligence -f sql/01_setup/04_create_indicator_metadata.sql
-psql -d country_intelligence -f sql/01_setup/05_create_indicators.sql
-# then the files in sql/migrations/ in date order
+psql -d country_intelligence -X -v ON_ERROR_STOP=1 -f sql/schema.sql
 
 # 3. Configure
 cp .env.example .env  # DB credentials + API keys
 
-# 4. Load base data
-python3 scripts/pipeline/base/load_countries.py
+# 4. Load base data (countries from the fixed master file; dry run first)
+python3 -m ci.gemeinsam.laender.countries --schreiben
 ```
 
-A full rebuild from the repo alone is not yet possible: the relational schemas have no DDL here, and a few early World Bank indicators still need `src/ci/loader/wb/legacy/`. The working database is restored from backup.
+Backups live next to the repo in `../country-intelligence-backups/` (not in git). A full rebuild of the data from the repo alone is not yet possible: raw files are not in git, and a few early World Bank indicators still need `src/ci/loader/wb/legacy/`. The working database is restored from backup.
 
 ---
 

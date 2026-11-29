@@ -68,13 +68,13 @@ Status: `neu → geprüft → freigegeben → übertragen`, dazu `erledigt` (ohn
 
 ## Sicherungen
 
-- Agent: nur Lesezugriff auf die DB, Schreiben nur im eigenen Lauf-Ordner und in `data/raw/reference/`.
+- Agent: nur Lesezugriff auf die DB, Schreiben nur im eigenen Lauf-Ordner und in `data/reference/` (bis 29.11.2026 `data/raw/reference/`).
 - `apply.py` führt die SQL-Datei des Agenten **nie** aus. Es baut jedes UPDATE selbst, nur für erlaubte
   Spalten, und nur für Vorschläge, die in `review.json` freigegeben sind.
 - Fingerabdruck: Wird die Datei nach der Prüfung geändert, bricht `apply.py` ab.
 - Sperre: Steht in der DB nicht mehr genau der alte Wert aus der Prüfung, bricht `apply.py` ab.
 - Eine Transaktion, jedes UPDATE genau 1 Zeile, Kontrolle vor und nach dem COMMIT.
-- Backup der ganzen Tabelle `indicator_metadata` nach `backups/agent/` (die letzten 5 bleiben)
+- Backup der ganzen Tabelle `indicator_metadata` nach `../country-intelligence-backups/agent/` (bis 29.11.2026 `backups/agent/`) (die letzten 5 bleiben)
   und `rueckgaengig.sql` im Lauf-Ordner (alte Werte; `-- COMMIT;` erst bewusst einkommentieren).
 - `apply.py` setzt `metadata_reviewed_at`. Schon freigegebene Indikatoren zeigt `review.py` immer an.
 

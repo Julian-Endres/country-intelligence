@@ -45,6 +45,7 @@ ILO-Loader bewährt.
 - P7 Pflichtspalten **je Datensatz**, nicht pauschal; Spalten, nach denen gefiltert wird, müssen da sein. (ILO)
 - P8 **Genau eine Zeile je Land, Indikator, Jahr** nach dem Filter, sonst Abbruch. (ILO; NULL-Dubletten #1)
 - P9 Nicht zugeordnete Länder **namentlich** ausgeben, Aggregate zählen, nichts still verwerfen. (ILO, V-Dem, CL-105)
+  **Seit 29.11.2026 gilt das Länder-Modul:** Regeln, Listenformat und Benutzung stehen nur noch in `src/ci/gemeinsam/laender/README.md`; die zwei Absätze hier bleiben als Herleitung mit ihren Anker-Fällen.
   **Keine unscharfe Suche** (`pycountry.search_fuzzy` o. Ä.): nur exakter, normalisierter Name (Akzente, `&`, Apostroph) oder eine ausdrückliche Liste Name → ISO3. Fehlt ein Land, Abbruch mit Namensliste. (CAF „Columbia“ → Kanada, GHI)
   **Codes der Quelle nur über eine vollständige, ausdrückliche Liste** (Quell-Code → ISO3 oder → verwerfen mit Grund), keine Kette aus Paket + Ersatztabelle. Ein Code, der in keiner Liste steht → Abbruch. **Die Quelle bestimmt die Einheit:** Führt sie einen Staat nach Teilung/Vereinigung unter neuem Code, ist das eine eigene Einheit und wird nicht auf das heutige Land gelegt (bis CL-105 historische Einheiten kennt: verwerfen, dokumentieren). (POLITY5, 5.3)
 - P10 Nicht numerische Werte und nicht jährliche Zeitangaben → Fehler mit Beispiel, kein `except: pass`. (ILO; Freedom House, Comtrade)

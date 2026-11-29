@@ -27,7 +27,7 @@
 ## 2. Backup (vor jeder Migration und jedem schreibenden Loader)
 - Voll-Backup – Shell. Die erste Zeile setzt das Thema, `test ! -e` verhindert, dass ein vorhandenes Backup überschrieben wird:
 
-      THEMA=ci177; F="backups/db_backup_$(date +%Y%m%d)_vor_${THEMA}.dump"; test ! -e "$F" && pg_dump -Fc -U postgres country_intelligence > "$F" && ls -l "$F"
+      THEMA=ci177; F="../country-intelligence-backups/db_backup_$(date +%Y%m%d)_vor_${THEMA}.dump"; test ! -e "$F" && pg_dump -Fc -U postgres country_intelligence > "$F" && ls -l "$F"
 
 - `bash scripts/backup_drive.sh` – Shell: Wochen-Backup von Hand anstoßen (Dump in den Drive-Ordner; löscht nichts).
 - Zeitplan: launchd, **sonntags 20:00** (`scripts/launchd/de.julian.ci-backup.plist`). `launchctl start de.julian.ci-backup` testet ihn sofort (so laufen Hintergrundprozesse mit ihren echten Rechten); `launchctl load` / `unload ~/Library/LaunchAgents/de.julian.ci-backup.plist` schaltet ihn ein oder aus. Log: `logs/backup.log`.
@@ -54,6 +54,13 @@ Muster seit 24.11.: Die Datei setzt `ON_ERROR_STOP`, öffnet `BEGIN` selbst und 
 | `fsi`, `gitoc`, `polity5` | `--schreiben` | `--datei` |
 | `ti`, `whr`, `hofstede`, `ghi` | `--schreiben` | `--datei` |
 | `who.who` (CI-174, noch nicht gegen die API getestet) | `--schreiben` | `--codes`, `--rohdaten` |
+
+**Länder-Modul** (`src/ci/gemeinsam/laender/`, Regeln im README dort):
+- `python3 -m ci.gemeinsam.laender.countries` – Shell: vergleicht `stamm/countries.csv` Spalte für Spalte mit der Tabelle `countries`, schreibt nichts; `--schreiben` übernimmt neue und geänderte Länder (löscht nie).
+- `python3 -m ci.gemeinsam.laender.zuordnung FH` – Shell: prüft die Liste einer Quelle gegen `countries` (nur lesend); bei eigenen Kürzeln `--art eigen` (POLITY5, HOFSTEDE).
+
+**Rohdaten** (`data/raw/<kürzel>/<version>/`, Kürzel und Version in `src/ci/gemeinsam/quellen.csv`):
+- `python3 scripts/rohdaten_index.py` – Shell: erzeugt `data/raw/INDEX.md` und die Themen-Ansicht `data/nach_thema/` neu, nach jeder Änderung an `quellen.csv`.
 
 **Mit eigenem Ablauf:**
 - `python3 -m ci.loader.ilo --trocken` – lädt Rohdaten nach `data/raw/ilo/<datum>/` und vergleicht mit der DB. `… --trocken --rohdaten <datum>` vergleicht erneut mit schon geladenen Rohdaten, `… --rohdaten <datum>` schreibt aus genau diesen Rohdaten.

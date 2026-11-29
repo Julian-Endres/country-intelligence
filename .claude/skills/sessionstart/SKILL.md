@@ -1,0 +1,16 @@
+---
+name: sessionstart
+description: Sessionstart im Projekt Country Intelligence. Liest die letzte Sitzungsdatei, den Notion-Backlog und git status und fragt nach dem Verbrauchsstand. Nutzen bei /sessionstart oder wenn Julian eine neue Arbeitssession beginnt.
+---
+
+# Sessionstart
+
+Ziel: In wenigen Minuten wissen, wo die Arbeit steht, ohne mehr Kontext zu laden als nötig. Am Ende steht **eine** Empfehlung für den nächsten Schritt.
+
+1. **Letzte Sitzungsdatei lesen.** `ls -t kontext/sitzungen/ | head -3`, dann die neueste lesen, bei langen Dateien zuerst die Kurzfassung und die letzten Abschnitte. Die alten Chat-Dokus aus dem `claude.ai`-Projekt liegen in `kontext/` und werden nur bei Bedarf per `grep` gesucht.
+2. **Backlog lesen** (Notion, `collection://9251de23-c052-44ad-8bbb-679ab72d465e`). Nur die Einträge mit Status `In Arbeit`, `Wartet auf Julian` und `Prüfen` abfragen, nicht alle (eine SQL-Abfrage, Spalten `userDefined:ID`, `Titel`, `Status`, `Priorität`). Ganze Seiten nur für die Einträge abrufen, an denen heute gearbeitet wird (eine Seite kostet 8–15 Tsd. Token).
+3. **Repo-Stand:** `git --no-pager status -sb` und `git --no-pager log --oneline -5`. Uncommittete Änderungen und nicht gepushte Commits ausdrücklich nennen.
+4. **Verbrauch:** Modell dieser Session nennen und Julian nach dem Wochenstand fragen (`/usage` in Claude Code oder in der App unter Einstellungen → Nutzung). Richtwert aus `CLAUDE.md`: Liegt der Wochenstand über dem Anteil der verstrichenen Woche, nur Sonnet und kurze Sessions.
+5. **Antwort an Julian** (kurz, Deutsch): Stand in drei bis fünf Zeilen, offene Entscheidungen von Julian, **eine** Empfehlung für den nächsten Schritt mit Umfang als Schätzung. Dann auf Julians Ansage warten („Reden ist Standard“).
+
+Nicht tun: nichts reparieren, was beim Lesen auffällt (Funde gehören ins Backlog), keine Notion-Seite ändern, keine langen Logs oder Dumps lesen.
