@@ -184,7 +184,7 @@ def test_neue_loader_ohne_unscharfe_wege():
     for rel in ["fh.py", "henley.py",
                 "ti.py", "whr.py",
                 "gitoc.py", "fsi.py",
-                "kof.py",
+                "kof.py", "wvs.py",
                 "ghi.py", "polity5.py", "hofstede.py"]:   # Stufe C, 29.11.2026
         assert (loader / rel).exists(), f"{rel} fehlt – Pfad in diesem Test nachziehen"
         text = (loader / rel).read_text(encoding="utf-8")
