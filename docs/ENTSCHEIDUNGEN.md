@@ -87,6 +87,8 @@ Kürzel: `CI-123` und `#123` meinen denselben Backlog-Eintrag. Belege: Chat-Doku
 - **15.11. CAF:** 4 Zeilen von Kanada auf Kolumbien 2011 umhängen, nicht löschen.
 - **15.11. COMTRADE zurückgestellt:** Die relationale Tabelle braucht ein Konzept.
 - **24.11. `FH:STATUS` laden** (mit CI-172/177). **`WB:SE.ADT.LITR.ZS` (#119)** nicht einzeln nachladen, sondern mit dem neuen WB-Loader (#106).
+- **29.11. WB-Neuaufbau (#106):** Zeitraum **ab 1960**, so weit der WDI reicht (bisher 2000–2024). Der neue Loader lädt mit **`DO UPDATE`**, übernimmt also Revisionen der Weltbank; jede Abweichung neu gegen alt wird im Trockenlauf gelistet, bevor ein Wert überschrieben wird.
+- **29.11. WGI (CC/GE/PV/RL/RQ/VA) für v1.0 nur als known_issue** („Stand Mai 2026 aus dem WDI-Archiv, über die WB-API nicht mehr aktualisierbar“, CI-118). Ein eigener Ladeweg aus dem WGI-Datensatz kommt nach v1.0, dabei auch die Präfix-Frage. Begründung: Die Werte sind nicht falsch, nur nicht aktuell, und neue Ladewege fallen nicht unter v1.0 (Regel 15.11.).
 
 ## Rohdaten und Backup
 - **26.05. `data/raw/` gehört nicht ins Repo** (`.gitignore`). Loader und Rohdaten damals nach Domain-Ordnern sortiert; *für die Rohdaten ersetzt durch die Zielstruktur vom 14.11.*

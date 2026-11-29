@@ -1,0 +1,3 @@
+schluessel,name_quelle,iso3,aktion,grund,von,bis,beleg
+XKX,Kosovo,,verwerfen,Kosovo nicht in countries (kein ISO-Zahlcode); verwerfen bis Weg A (Entscheidung Julian 24.11. 4A),,,WB-API countryiso3code XKX (CI-106)
+CHI,Channel Islands,,verwerfen,Channel Islands = Jersey und Guernsey zusammen; wir teilen nicht auf (Regel 5 Länder-Modul),,,WB-API countryiso3code CHI (CI-106)
