@@ -270,7 +270,7 @@ Further tools: `status.py` (overview and next command per run), `beschreibung.py
 - **Two kinds of loaders:** reworked loaders do a dry run by default and write only with `--schreiben`; older loaders without options write immediately. Details in `docs/BEFEHLE.md`.
 - Raw data live flat by source in `data/raw/<source>/<version>/` (since 29 Nov 2026; index `data/raw/INDEX.md`, generated from `src/ci/gemeinsam/quellen.csv`). Loaders ask for the path by source key (`pfade.rohdatei`). Unused files: `data/raw/_ungenutzt/`; evidence for the secretary: `data/reference/`. Old → new paths: `src/ci/gemeinsam/rohdaten_umzug.csv`. Backups: `../country-intelligence-backups/`.
 
-**Reproducibility:** a from-scratch rebuild is not yet possible from the repo alone. The relational schemas have no DDL here, and some early World Bank indicators still need `src/ci/loader/wb/legacy/`. The working database is restored from the weekly backup.
+**Reproducibility:** a from-scratch rebuild is not yet possible from the repo alone. The relational schemas have no DDL here, but the World Bank data now loads from the repo via `src/ci/loader/wb/wdi.py`. The working database is restored from the weekly backup.
 
 ---
 

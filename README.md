@@ -187,7 +187,7 @@ Open issues are tracked in a private backlog. The most important ones affecting 
 ```
 country-intelligence/
 ├── src/ci/                # Python package "ci"
-│   ├── loader/            # Data loaders (wb/legacy/: superseded WB loaders)
+│   ├── loader/            # Data loaders (wb/wdi.py: all active World Bank codes)
 │   ├── agent/             # Secretary agent: secretary.py, review.py, apply.py, status.py
 │   ├── api/               # FastAPI app and routes
 │   └── gemeinsam/         # Shared code: DB connection (db.py), paths and raw-data lookup (pfade.py, quellen.csv)
@@ -242,7 +242,7 @@ cp .env.example .env  # DB credentials + API keys
 python3 -m ci.gemeinsam.laender.countries --schreiben
 ```
 
-Backups live next to the repo in `../country-intelligence-backups/` (not in git). A full rebuild of the data from the repo alone is not yet possible: raw files are not in git, and a few early World Bank indicators still need `src/ci/loader/wb/legacy/`. The working database is restored from backup.
+Backups live next to the repo in `../country-intelligence-backups/` (not in git). A full rebuild of the data from the repo alone is not yet possible: raw files are not in git, but the World Bank data now loads from the repo via `src/ci/loader/wb/wdi.py`. The working database is restored from backup.
 
 ---
 
