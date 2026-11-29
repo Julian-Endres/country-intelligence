@@ -89,6 +89,8 @@ Kürzel: `CI-123` und `#123` meinen denselben Backlog-Eintrag. Belege: Chat-Doku
 - **24.11. `FH:STATUS` laden** (mit CI-172/177). **`WB:SE.ADT.LITR.ZS` (#119)** nicht einzeln nachladen, sondern mit dem neuen WB-Loader (#106).
 - **29.11. WB-Neuaufbau (#106):** Zeitraum **ab 1960**, so weit der WDI reicht (bisher 2000–2024). Der neue Loader lädt mit **`DO UPDATE`**, übernimmt also Revisionen der Weltbank; jede Abweichung neu gegen alt wird im Trockenlauf gelistet, bevor ein Wert überschrieben wird.
 - **29.11. WGI (CC/GE/PV/RL/RQ/VA) für v1.0 nur als known_issue** („Stand Mai 2026 aus dem WDI-Archiv, über die WB-API nicht mehr aktualisierbar“, CI-118). Ein eigener Ladeweg aus dem WGI-Datensatz kommt nach v1.0, dabei auch die Präfix-Frage. Begründung: Die Werte sind nicht falsch, nur nicht aktuell, und neue Ladewege fallen nicht unter v1.0 (Regel 15.11.).
+- **29.11. WB: 2.600 Werte, die nur in der DB stehen, bleiben** (Quelle liefert sie nicht mehr, P14), je Fall als `known_issue` auf Englisch geführt (`TX/TM.QTY.MRCH.XD.WD` 2000–2004, `BM.TRF.PWKR.CD.DT` 513 Länder-Jahre). Nichts gelöscht (CI-106).
+- **29.11. `wb/governance.py` bleibt als Herkunft der sechs WGI-Codes** (nicht lauffähig gedacht, `loader_script` dieser Codes, Hinweis in den Known-Issues 58–63). Wird entfernt, sobald der eigene WGI-Ladeweg steht (CI-118, nach v1.0). `wb/abgleich.py` bleibt (CI-144).
 
 ## Rohdaten und Backup
 - **26.05. `data/raw/` gehört nicht ins Repo** (`.gitignore`). Loader und Rohdaten damals nach Domain-Ordnern sortiert; *für die Rohdaten ersetzt durch die Zielstruktur vom 14.11.*
