@@ -2,20 +2,20 @@
 Überblick über alle Läufe und was als Nächstes zu tun ist.
 
 Aufruf aus der Repo-Wurzel (venv aktiv):
-  python3 scripts/agent/status.py          offene Läufe (noch nicht übertragen/erledigt/verworfen)
-  python3 scripts/agent/status.py --alle   alle Läufe
-  python3 scripts/agent/status.py <lauf>   Verlauf eines Laufs
-  python3 scripts/agent/status.py <lauf> --erledigt "Notiz"
+  python3 -m ci.agent.status          offene Läufe (noch nicht übertragen/erledigt/verworfen)
+  python3 -m ci.agent.status --alle   alle Läufe
+  python3 -m ci.agent.status <lauf>   Verlauf eines Laufs
+  python3 -m ci.agent.status <lauf> --erledigt "Notiz"
                                            Lauf ohne SQL (z. B. Leitfaden) abschließen,
                                            wenn das Ergebnis in Notion übernommen ist
-  python3 scripts/agent/status.py <lauf> --verwerfen "Grund"
+  python3 -m ci.agent.status <lauf> --verwerfen "Grund"
                                            Lauf ablegen, ohne etwas zu übertragen
 """
 
 import json
 import sys
 
-from lib import decisions, runs
+from ci.agent.lib import decisions, runs
 
 DONE = {"übertragen", "erledigt", "verworfen"}
 NEXT = {
@@ -32,7 +32,7 @@ def next_step(run_dir, s: str) -> str:
             return "Leitfaden prüfen, nach Notion, dann --erledigt"
         return "nichts zu prüfen, mit --erledigt abschließen"
     nxt = NEXT.get(s)
-    return f"python3 scripts/agent/{nxt} {run_dir.name}" if nxt else ""
+    return f"python3 -m ci.agent.{nxt.removesuffix('.py')} {run_dir.name}" if nxt else ""
 
 
 def counts(run_dir) -> str:

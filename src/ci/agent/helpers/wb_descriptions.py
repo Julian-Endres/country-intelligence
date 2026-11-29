@@ -16,7 +16,7 @@ Voraussetzung in .env (Repo-Wurzel):
   DB_AGENT_PASSWORD=...
 
 Aufruf aus der Repo-Wurzel:
-  python3 scripts/agent/helpers/wb_descriptions.py
+  python3 -m ci.agent.helpers.wb_descriptions
 
 Ergebnis: Lauf-Ordner runs/<datum>_wb_beschreibungen/metadata.sql
 """
@@ -24,16 +24,14 @@ Ergebnis: Lauf-Ordner runs/<datum>_wb_beschreibungen/metadata.sql
 import os
 import sys
 
-sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parents[1]))  # damit lib/ gefunden wird
 import time
 from datetime import datetime
-from pathlib import Path
 
 import psycopg2
 import requests
 from dotenv import load_dotenv
 
-from lib import checks, runs
+from ci.agent.lib import checks, runs
 
 load_dotenv()
 
@@ -122,7 +120,7 @@ def main():
 
     lines = [
         f"-- WB-Beschreibungen aus der Weltbank-API (sourceNote)",
-        f"-- Erzeugt: {datetime.now():%Y-%m-%d %H:%M} von scripts/agent/wb_descriptions.py",
+        f"-- Erzeugt: {datetime.now():%Y-%m-%d %H:%M} von ci.agent.helpers.wb_descriptions",
         f"-- Gefunden: {len(found)} | Ohne Beschreibung: {len(missing)} | Gesamt: {len(rows)}",
         f"-- Jedes UPDATE greift nur, wenn description noch leer ist (überschreibt nichts).",
         f"-- Ablauf: Datei ausführen -> Ausgaben prüfen (je 'UPDATE 1') -> dann selbst COMMIT; oder ROLLBACK;",

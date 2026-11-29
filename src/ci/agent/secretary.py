@@ -4,12 +4,12 @@ bis er fertig ist oder das Budget aufgebraucht hat. Ändert nie die Datenbank,
 sondern legt Vorschläge und Explainer in runs/ ab.
 
 Aufruf aus der Repo-Wurzel (venv aktiv):
-  python3 scripts/agent/secretary.py "Auftrag" --thema vdem [--budget 1.0] [--max-turns 80]
+  python3 -m ci.agent.secretary "Auftrag" --thema vdem [--budget 1.0] [--max-turns 80]
   Kasten-Modus (26.11.2026): nur kasten.md zu einem vorhandenen Leitfaden schreiben
-  python3 scripts/agent/secretary.py "WB" --thema wb_kasten --kasten-aus 2026-11-10_1457_sekretaer_wb_leitfaden --budget 0.4
+  python3 -m ci.agent.secretary "WB" --thema wb_kasten --kasten-aus 2026-11-10_1457_sekretaer_wb_leitfaden --budget 0.4
 
 Beispiel:
-  python3 scripts/agent/secretary.py "VDEM: 10 Indikatoren nach Metadaten v3 beschreiben." --thema vdem --budget 1.5
+  python3 -m ci.agent.secretary "VDEM: 10 Indikatoren nach Metadaten v3 beschreiben." --thema vdem --budget 1.5
 
 Ergebnis: Lauf-Ordner runs/<datum>_sekretaer_<thema>/ mit
 metadata.sql, befunde.md, ggf. leitfaden.md + kasten.md, protokoll.md und pruefung.md (Auto-Prüfung).
@@ -30,9 +30,9 @@ from claude_agent_sdk import (
     query,
 )
 
-from lib import checks, runs
-from lib.selfcheck import self_check
-from lib import tools as T
+from ci.agent.lib import checks, runs
+from ci.agent.lib.selfcheck import self_check
+from ci.agent.lib import tools as T
 
 SYSTEM_PROMPT = """Du bist der Sekretär für Julians Projekt "Country Intelligence", eine PostgreSQL-Datenbank
 mit Länderdaten aus vielen internationalen Quellen. Du bereitest vor, Julian entscheidet und führt aus.

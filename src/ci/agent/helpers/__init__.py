@@ -1,0 +1,1 @@
+"""Hilfsskripte des Sekretärs."""

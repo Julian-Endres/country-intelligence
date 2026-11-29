@@ -2,7 +2,7 @@
 Julians Prüfung eines Laufs (Schritt 3 von 4: Lauf → Auto-Prüfung → Prüfung → Übertragung).
 
 Aufruf aus der Repo-Wurzel (venv aktiv):
-  python3 scripts/agent/review.py <lauf>
+  python3 -m ci.agent.review <lauf>
 
 Ablauf:
   1. Die Auto-Prüfung läuft noch einmal frisch (die DB könnte sich geändert haben).
@@ -22,8 +22,8 @@ import random
 import sys
 import textwrap
 
-from lib import checks, decisions, runs
-from lib.decisions import J, K, N
+from ci.agent.lib import checks, decisions, runs
+from ci.agent.lib.decisions import J, K, N
 
 SAMPLE_SIZE = 3
 WIDTH = 92
@@ -180,7 +180,7 @@ def main(arg: str) -> None:
     if count[J] or count[K]:
         runs.set_status(run_dir, "freigegeben",
                         f"Prüfung: {count[J]} übernehmen, {count[N]} verwerfen, {count[K]} bekannt")
-        print(f"Gespeichert, Status „freigegeben“. Nächster Schritt:\n  python3 scripts/agent/apply.py {run_dir.name}")
+        print(f"Gespeichert, Status „freigegeben“. Nächster Schritt:\n  python3 -m ci.agent.apply {run_dir.name}")
     else:
         runs.set_status(run_dir, "verworfen", "Prüfung: alles verworfen")
         print("Gespeichert. Nichts übernommen, Status „verworfen“.")
@@ -188,5 +188,5 @@ def main(arg: str) -> None:
 
 if __name__ == "__main__":
     if len(sys.argv) != 2:
-        sys.exit("Aufruf: python3 scripts/agent/review.py <lauf>")
+        sys.exit("Aufruf: python3 -m ci.agent.review <lauf>")
     main(sys.argv[1])

@@ -21,24 +21,24 @@ Alle Befehle aus der Repo-Wurzel, venv aktiv (`source venv/bin/activate`).
 
 ```bash
 # Überblick: offene Läufe und der jeweils nächste Befehl
-python3 scripts/agent/status.py            # --alle für alle, <lauf> für den Verlauf
+python3 -m ci.agent.status            # --alle für alle, <lauf> für den Verlauf
 
 # 1. Lauf (Beispiel)
-python3 scripts/agent/secretary.py "VDEM: Beschreibe 5 Indikatoren nach Metadaten v3 (metadata.sql und befunde.md mit Länder-Stichprobe). Nimm v2x_libdem, v2x_polyarchy, v2x_regime, v2x_corr und v2x_rule." --thema vdem_v3 --budget 2.0
+python3 -m ci.agent.secretary "VDEM: Beschreibe 5 Indikatoren nach Metadaten v3 (metadata.sql und befunde.md mit Länder-Stichprobe). Nimm v2x_libdem, v2x_polyarchy, v2x_regime, v2x_corr und v2x_rule." --thema vdem_v3 --budget 2.0
 
 # 3. Prüfen: ⚠️ und 3 zufällige ✅ ansehen, j / n / k, am Ende speichern
-python3 scripts/agent/review.py <lauf>
+python3 -m ci.agent.review <lauf>
 
 # 4. Übertragen: "ja" tippen
-python3 scripts/agent/apply.py <lauf>
+python3 -m ci.agent.apply <lauf>
 
 # Mehrere Pakete nacheinander, nebenbei (Mac bleibt wach dank caffeinate)
-python3 scripts/agent/batch.py WB --vorschau                       # was wäre dran?
-caffeinate -i python3 scripts/agent/batch.py WB --paket 40 --anzahl 3
+python3 -m ci.agent.batch WB --vorschau                       # was wäre dran?
+caffeinate -i python3 -m ci.agent.batch WB --paket 40 --anzahl 3
 
 # Läufe ohne SQL (Leitfaden) abschließen bzw. Läufe ablegen
-python3 scripts/agent/status.py <lauf> --erledigt "in Notion übernommen"
-python3 scripts/agent/status.py <lauf> --verwerfen "Grund"
+python3 -m ci.agent.status <lauf> --erledigt "in Notion übernommen"
+python3 -m ci.agent.status <lauf> --verwerfen "Grund"
 ```
 
 Tasten in `review.py`: **j** übernehmen · **n** verwerfen (Grund Pflicht) · **k** übernehmen und das
@@ -48,8 +48,8 @@ Lehnst du eine Stichprobe ab, zeigt das Skript alle übrigen ✅-Vorschläge.
 **Nur die Beschreibungen neu formulieren** (z. B. nach einer Regeländerung, vor dem Review):
 
 ```bash
-python3 scripts/agent/beschreibung.py <lauf>                 # Vorschlag: beschreibungen.md (alt/neu), ändert nichts
-python3 scripts/agent/beschreibung.py <lauf> --uebernehmen   # Backup, nur description ersetzt, Auto-Prüfung neu
+python3 -m ci.agent.beschreibung <lauf>                 # Vorschlag: beschreibungen.md (alt/neu), ändert nichts
+python3 -m ci.agent.beschreibung <lauf> --uebernehmen   # Backup, nur description ersetzt, Auto-Prüfung neu
 ```
 Geht nur, solange es keine `review.json` gibt (sonst passt der Fingerabdruck für `apply.py` nicht mehr).
 
@@ -99,7 +99,7 @@ Schema eingefroren bis 5 Quellen vollständig beschrieben sind. Neue Ideen in de
 ## Leitfaden nach Notion
 
 ```bash
-python3 scripts/agent/helpers/leitfaden_notion.py <lauf>   # erzeugt leitfaden_notion.md mit ausklappbaren Abschnitten
+python3 -m ci.agent.helpers.leitfaden_notion <lauf>   # erzeugt leitfaden_notion.md mit ausklappbaren Abschnitten
 ```
 Die Übertragung auf die Notion-Seite der Quelle erledigt Claude im Chat. Danach den Lauf mit `--erledigt` abschließen.
 
@@ -121,10 +121,10 @@ Die Übertragung auf die Notion-Seite der Quelle erledigt Claude im Chat. Danach
 
 ## Serien (Vorlage)
 
-Mehrere Läufe nacheinander, nie zwei Serien parallel. Bis 29.11.2026 gab es dafür je Serie ein eigenes Skript `serie_<datum>.sh` (sechs Stück, entfernt, in der Git-Historie unter `scripts/agent/`). Alle teilten sich dieselben Bausteine; hier steht die Vorlage aus der letzten Serie (26.11.2026, Leitfäden und Kästen). Eine neue Serie legt Julian als `scripts/agent/serie_<datum>.sh` an (Start: `caffeinate -i bash scripts/agent/serie_<datum>.sh`), mit diesen Bausteinen, einem Kopfkommentar (was läuft, wann Stopp) und den Aufrufen am Ende. Die Variable `G` ist der gemeinsame Auftragstext für Leitfäden und gehört vor die Aufrufe.
+Mehrere Läufe nacheinander, nie zwei Serien parallel. Bis 29.11.2026 gab es dafür je Serie ein eigenes Skript `serie_<datum>.sh` (sechs Stück, entfernt, in der Git-Historie unter `scripts/agent/`). Alle teilten sich dieselben Bausteine; hier steht die Vorlage aus der letzten Serie (26.11.2026, Leitfäden und Kästen). Eine neue Serie legt Julian als `scripts/serie_<datum>.sh` an (Start: `caffeinate -i bash scripts/serie_<datum>.sh`), mit diesen Bausteinen, einem Kopfkommentar (was läuft, wann Stopp) und den Aufrufen am Ende. Die Variable `G` ist der gemeinsame Auftragstext für Leitfäden und gehört vor die Aufrufe.
 
 ```bash
-cd "$(dirname "$0")/../.." || exit 1
+cd "$(dirname "$0")/.." || exit 1
 LOG="logs/sekretaer_serie_<datum>.log"
 OUT="runs"
 WARTE_MIN=40
@@ -148,7 +148,7 @@ limit_abbruch() {  # $1 Lauf-Ordner: true, wenn am Nutzungslimit abgebrochen
 }
 
 verwerfen_und_warten() {  # $1 Lauf-Ordner
-  python3 scripts/agent/status.py "$(basename "$1")" --verwerfen "Abbruch am Nutzungslimit, Serie startet neu" 2>&1 | tee -a "$LOG"
+  python3 -m ci.agent.status "$(basename "$1")" --verwerfen "Abbruch am Nutzungslimit, Serie startet neu" 2>&1 | tee -a "$LOG"
   echo "=== $(date +%H:%M) Limit: warte $WARTE_MIN min" | tee -a "$LOG"
   sleep $((WARTE_MIN * 60))
 }
@@ -159,7 +159,7 @@ leitfaden() {  # $1 Thema (ohne _leitfaden), $2 Präfix, $3 Budget, $4 Auftrag
   if [ -n "$d" ]; then ERG+=("$t: schon fertig ($(basename "$d")), nicht neu geschrieben"); return; fi
   for v in 1 2 3; do
     echo "=== $(date +%H:%M) Leitfaden $t (Versuch $v)" | tee -a "$LOG"
-    python3 scripts/agent/secretary.py "$auftrag $G" --thema "$t" --budget "$budget" --max-turns 120 2>&1 | tee -a "$LOG"
+    python3 -m ci.agent.secretary "$auftrag $G" --thema "$t" --budget "$budget" --max-turns 120 2>&1 | tee -a "$LOG"
     d=$(ok_leitfaden "$t"); [ -n "$d" ] && break
     last=$(ls -d "$OUT"/*_sekretaer_"$t" 2>/dev/null | sort | tail -1)
     if limit_abbruch "$last" && [ "$v" -lt 3 ]; then verwerfen_und_warten "$last"; else break; fi
@@ -180,7 +180,7 @@ kasten() {  # $1 Präfix, $2 Thema des alten Leitfadens (z. B. wb_leitfaden), $3
   if [ -z "$quelle" ]; then ERG+=("$t: KEIN fertiger Leitfaden-Lauf für $2 gefunden"); return 1; fi
   for v in 1 2 3; do
     echo "=== $(date +%H:%M) Kasten $t aus $(basename "$quelle") (Versuch $v)" | tee -a "$LOG"
-    python3 scripts/agent/secretary.py "$p. ${3:-}" --thema "$t" --kasten-aus "$(basename "$quelle")" --praefix "$p" \
+    python3 -m ci.agent.secretary "$p. ${3:-}" --thema "$t" --kasten-aus "$(basename "$quelle")" --praefix "$p" \
       --budget 0.5 --max-turns 40 2>&1 | tee -a "$LOG"
     last=$(ls -d "$OUT"/*_sekretaer_"$t" 2>/dev/null | sort | tail -1)
     if limit_abbruch "$last" && [ "$v" -lt 3 ]; then verwerfen_und_warten "$last"; else break; fi

@@ -3,15 +3,15 @@ Auto-Prüfung eines Laufs (ohne KI). Läuft nach jedem Sekretär-Lauf automatisc
 lässt sich aber auch von Hand starten.
 
 Aufruf aus der Repo-Wurzel (venv aktiv):
-  python3 scripts/agent/check.py <lauf>
+  python3 -m ci.agent.check <lauf>
 
 <lauf> = Ordnername in runs/ oder dessen eindeutiger Anfang,
-z. B.  python3 scripts/agent/check.py 2026-11-09_1817
+z. B.  python3 -m ci.agent.check 2026-11-09_1817
 """
 
 import sys
 
-from lib import checks, runs
+from ci.agent.lib import checks, runs
 
 
 def main(arg: str) -> None:
@@ -34,5 +34,5 @@ def main(arg: str) -> None:
 
 if __name__ == "__main__":
     if len(sys.argv) != 2:
-        sys.exit("Aufruf: python3 scripts/agent/check.py <lauf>")
+        sys.exit("Aufruf: python3 -m ci.agent.check <lauf>")
     main(sys.argv[1])

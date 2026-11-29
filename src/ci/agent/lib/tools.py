@@ -43,6 +43,8 @@ SEARCH_ROOTS = [
     REPO_ROOT / "runs",                   # Leitfäden früherer Läufe (nur lesen; 15.11.2026, Ort seit 29.11.2026)
     REPO_ROOT / "reports",                # Belege, z. B. Rohdaten-Inventur und WB-Abgleich (früher im selben Ordner wie die Läufe)
     REPO_ROOT / "scripts" / "pipeline",   # Loader lesen (nur lesen; 19.11.2026, Entscheidung Julian)
+    REPO_ROOT / "src" / "ci" / "loader",                 # Loader ab Stufe B3c (29.11.2026)
+    REPO_ROOT / "src" / "ci" / "gemeinsam" / "laender",  # Länderzuordnung und Listen (29.11.2026, Entscheidung Julian)
 ]
 
 MAX_ROWS = 50

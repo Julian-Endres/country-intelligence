@@ -7,11 +7,11 @@ vom 12.11.2026 entstanden sind (#129, #123).
 Zwei Schritte, aus der Repo-Wurzel (venv aktiv):
 
   1. Vorschlag (ändert nichts an metadata.sql):
-       python3 scripts/agent/beschreibung.py <lauf> [--model sonnet] [--budget 0.5]
+       python3 -m ci.agent.beschreibung <lauf> [--model sonnet] [--budget 0.5]
      -> beschreibungen.json + beschreibungen.md (alt/neu nebeneinander) im Lauf-Ordner
 
   2. Übernehmen (nach dem Lesen von beschreibungen.md):
-       python3 scripts/agent/beschreibung.py <lauf> --uebernehmen
+       python3 -m ci.agent.beschreibung <lauf> --uebernehmen
      -> Backup metadata.sql.vor_beschreibung, nur die description-Werte ersetzt,
         Nachkontrolle, danach Auto-Prüfung neu.
 
@@ -28,7 +28,7 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-from lib import runs, sqlfile
+from ci.agent.lib import runs, sqlfile
 
 CODE_LINE = re.compile(r"^([A-Za-z0-9_]+:\S+)\s*$")
 DESC_MAX = 200
@@ -247,7 +247,7 @@ def apply_new(run_dir: Path) -> None:
         raise SystemExit("Nachkontrolle fehlgeschlagen, Datei zurückgesetzt:\n  " + "\n  ".join(problems))
     print(f"Ersetzt: {len(rows)} descriptions, alle anderen Felder unverändert. Backup: {backup.name}")
 
-    from lib import checks          # braucht die DB-Verbindung
+    from ci.agent.lib import checks          # braucht die DB-Verbindung
     for r in checks.run_check(run_dir):
         c = r["anzahl"]
         print(f"Auto-Prüfung {r['datei']}: ✅ {c['OK']} · ⚠️ {c['ANSEHEN']} · ❌ {c['FEHLER']}")

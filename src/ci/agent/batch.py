@@ -7,12 +7,12 @@ Sekretär-Lauf mit Auto-Prüfung. Die Datenbank ändert sich dabei nicht: Prüfe
 machst du danach wie immer je Lauf mit review.py und apply.py (status.py zeigt die offenen Läufe).
 
 Aufruf aus der Repo-Wurzel (venv aktiv):
-  python3 scripts/agent/batch.py WB --paket 40 --anzahl 3
-  python3 scripts/agent/batch.py WB --domain "Health & Survival" --paket 40 --anzahl 2
-  python3 scripts/agent/batch.py WB --vorschau          # nur anzeigen, was dran wäre
+  python3 -m ci.agent.batch WB --paket 40 --anzahl 3
+  python3 -m ci.agent.batch WB --domain "Health & Survival" --paket 40 --anzahl 2
+  python3 -m ci.agent.batch WB --vorschau          # nur anzeigen, was dran wäre
 
 Mac wach halten, während es läuft:
-  caffeinate -i python3 scripts/agent/batch.py WB --paket 40 --anzahl 3
+  caffeinate -i python3 -m ci.agent.batch WB --paket 40 --anzahl 3
 
 Stoppt nach dem ersten Lauf, der nicht sauber endet (Budget, Turns, Fehler, Nutzungslimit).
 """
@@ -23,8 +23,8 @@ import json
 import sys
 from datetime import datetime
 
-from lib import decisions, runs, tools
-import secretary
+from ci.agent.lib import decisions, runs, tools
+from ci.agent import secretary
 
 OPEN = {"neu", "geprüft", "freigegeben"}
 # Bewusst ausgenommen (Entscheidung offen, siehe Backlog)
@@ -271,7 +271,7 @@ def main() -> None:
         cost = f"{r['kosten']:.2f} USD" if r.get("kosten") is not None else "?"
         print(f"  {r['run_dir'].name}: {r.get('subtype')}, {cost}, "
               f"✅ {c.get('OK', 0)}  ⚠️  {c.get('ANSEHEN', 0)}  ❌ {c.get('FEHLER', 0)}")
-    print("Weiter mit:  python3 scripts/agent/status.py   (dann review.py und apply.py je Lauf)")
+    print("Weiter mit:  python3 -m ci.agent.status   (dann review.py und apply.py je Lauf)")
     if any(r.get("subtype") != "success" for r in done):
         sys.exit("Mindestens ein Lauf endete nicht regulär (siehe oben, status.py zeigt ABGEBROCHEN). Exit-Code 1.")
 

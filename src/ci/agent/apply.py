@@ -3,7 +3,7 @@
 Das einzige Skript, das schreibt. Startet nur Julian, nie ein Agent.
 
 Aufruf aus der Repo-Wurzel (venv aktiv):
-  python3 scripts/agent/apply.py <lauf>
+  python3 -m ci.agent.apply <lauf>
 
 Sicherungen:
   - nur Status „freigegeben“ und nur Vorschläge, die in review.json auf „übernehmen“ stehen
@@ -26,9 +26,9 @@ from pathlib import Path
 
 from psycopg2 import sql as psql
 
-from lib import checks, decisions, runs
-from lib.decisions import J, K
-from lib.writer import connect_write
+from ci.agent.lib import checks, decisions, runs
+from ci.agent.lib.decisions import J, K
+from ci.agent.lib.writer import connect_write
 from ci.gemeinsam.pfade import REPO_ROOT
 
 BACKUP_DIR = REPO_ROOT / "backups" / "agent"
@@ -53,7 +53,7 @@ def load_plan(run_dir: Path) -> tuple[list[dict], list[dict]]:
     """Prüft review.json gegen die aktuellen Dateien. Gibt (updates, known_issues) zurück."""
     review = decisions.load(run_dir)
     if not review:
-        raise Abbruch("Keine review.json. Erst prüfen: python3 scripts/agent/review.py <lauf>")
+        raise Abbruch("Keine review.json. Erst prüfen: python3 -m ci.agent.review <lauf>")
     files: dict[str, dict] = {}
     updates, issues = [], []
     for d in review["entscheidungen"]:
@@ -242,5 +242,5 @@ def main(arg: str) -> None:
 
 if __name__ == "__main__":
     if len(sys.argv) != 2:
-        sys.exit("Aufruf: python3 scripts/agent/apply.py <lauf>")
+        sys.exit("Aufruf: python3 -m ci.agent.apply <lauf>")
     main(sys.argv[1])

@@ -62,19 +62,19 @@ Muster seit 24.11.: Die Datei setzt `ON_ERROR_STOP`, öffnet `BEGIN` selbst und 
 
 **Tests** (Länder-Modul und WHO) – Shell: `python3 -m pytest tests/laender scripts/pipeline/health/test_load_who.py -q`
 
-## 5. Sekretär-Agent (`scripts/agent/`, liest die DB nur als `ci_agent_readonly`)
+## 5. Sekretär-Agent (`src/ci/agent/`, liest die DB nur als `ci_agent_readonly`)
 Ablauf: **Lauf → Auto-Prüfung → `review.py` (Julian) → `apply.py` (Julian)**. Der Lauf-Name ist der Ordnername unter `runs/`; ein eindeutiger Anfang reicht (z. B. `2026-11-25_2116`).
-- `python3 scripts/agent/status.py` – offene Läufe mit dem nächsten Befehl je Lauf. `--alle` alle Läufe; `status.py <lauf>` Verlauf eines Laufs.
-- `python3 scripts/agent/status.py <lauf> --erledigt "Notiz"` – Lauf ohne Übertragung abschließen (z. B. Leitfaden nach Notion übertragen).
-- `python3 scripts/agent/status.py <lauf> --verwerfen "Grund"` – Lauf verwerfen.
-- `python3 scripts/agent/secretary.py "Auftrag" --thema <thema> --budget 1.0` – freier Auftrag (Standard: `--model sonnet`, `--max-turns 80`). Leitfaden: `--thema <quelle>_leitfaden`. Kasten-Modus: `--kasten-aus <leitfaden-lauf> [--praefix <PRÄFIX>]`.
-- `python3 scripts/agent/batch.py WB --vorschau` – zeigt, welche Indikatoren dran wären; `batch.py WB --paket 40 --anzahl 3` startet Pakete (`--domain`, `--budget` 4.0, `--model sonnet`). Stoppt beim ersten nicht sauberen Lauf.
-- `python3 scripts/agent/check.py <lauf>` – Auto-Prüfung von Hand wiederholen.
-- `python3 scripts/agent/review.py <lauf>` – **Julian**: Prüfung, Tasten **j** (übernehmen) · **k** (übernehmen + Datenproblem nach `known_issues`) · **n** (verwerfen) · **a** (abbrechen). Nicht durch `tee`.
-- `python3 scripts/agent/apply.py <lauf>` – **Julian**: einziges schreibendes Skript (Backup, Transaktion, Kontrolle vor und nach COMMIT). Nicht durch `tee`.
-- `python3 scripts/agent/beschreibung.py <lauf>` – nur `description` eines Laufs neu formulieren; `… --uebernehmen` übernimmt sie.
-- `python3 scripts/agent/helpers/leitfaden_notion.py <lauf>` – Leitfaden in Notion-Format umwandeln.
-- **Serien** (mehrere Läufe nacheinander, nie zwei parallel): `caffeinate -i bash scripts/agent/serie_<datum>.sh`. Jede Serie beschreibt im Kopf, was sie tut; Log in `logs/sekretaer_serie_<datum>.log`. Vorlage mit den Bausteinen: `scripts/agent/README.md`, Abschnitt „Serien (Vorlage)“ (die alten sechs Serien-Skripte sind seit 29.11.2026 entfernt).
+- `python3 -m ci.agent.status` – offene Läufe mit dem nächsten Befehl je Lauf. `--alle` alle Läufe; `status.py <lauf>` Verlauf eines Laufs.
+- `python3 -m ci.agent.status <lauf> --erledigt "Notiz"` – Lauf ohne Übertragung abschließen (z. B. Leitfaden nach Notion übertragen).
+- `python3 -m ci.agent.status <lauf> --verwerfen "Grund"` – Lauf verwerfen.
+- `python3 -m ci.agent.secretary "Auftrag" --thema <thema> --budget 1.0` – freier Auftrag (Standard: `--model sonnet`, `--max-turns 80`). Leitfaden: `--thema <quelle>_leitfaden`. Kasten-Modus: `--kasten-aus <leitfaden-lauf> [--praefix <PRÄFIX>]`.
+- `python3 -m ci.agent.batch WB --vorschau` – zeigt, welche Indikatoren dran wären; `batch.py WB --paket 40 --anzahl 3` startet Pakete (`--domain`, `--budget` 4.0, `--model sonnet`). Stoppt beim ersten nicht sauberen Lauf.
+- `python3 -m ci.agent.check <lauf>` – Auto-Prüfung von Hand wiederholen.
+- `python3 -m ci.agent.review <lauf>` – **Julian**: Prüfung, Tasten **j** (übernehmen) · **k** (übernehmen + Datenproblem nach `known_issues`) · **n** (verwerfen) · **a** (abbrechen). Nicht durch `tee`.
+- `python3 -m ci.agent.apply <lauf>` – **Julian**: einziges schreibendes Skript (Backup, Transaktion, Kontrolle vor und nach COMMIT). Nicht durch `tee`.
+- `python3 -m ci.agent.beschreibung <lauf>` – nur `description` eines Laufs neu formulieren; `… --uebernehmen` übernimmt sie.
+- `python3 -m ci.agent.helpers.leitfaden_notion <lauf>` – Leitfaden in Notion-Format umwandeln.
+- **Serien** (mehrere Läufe nacheinander, nie zwei parallel): `caffeinate -i bash scripts/serie_<datum>.sh`. Jede Serie beschreibt im Kopf, was sie tut; Log in `logs/sekretaer_serie_<datum>.log`. Vorlage mit den Bausteinen: `src/ci/agent/README.md`, Abschnitt „Serien (Vorlage)“ (die alten sechs Serien-Skripte sind seit 29.11.2026 entfernt).
 - Helfer, nur lesend: `python3 scripts/agent/helpers/wb_abgleich.py` (WB-Werte gegen API; `--von 2015 --bis 2024 --limit --neu`), `python3 scripts/agent/helpers/who_dims_check.py [CODE …]` (WHO-Dimensionen je Code).
 
 ## 6. Quellenverzeichnis

@@ -4,7 +4,7 @@ ausklappbaren Abschnitten um: jede "## …"-Überschrift wird eine Toggle-Übers
 ihr Inhalt. Der Titel ("# …") wird zum Seitentitel und erscheint nicht im Text. Ohne KI.
 
 Aufruf aus der Repo-Wurzel:
-  python3 scripts/agent/helpers/leitfaden_notion.py <lauf>
+  python3 -m ci.agent.helpers.leitfaden_notion <lauf>
 Ergebnis: leitfaden_notion.md im Lauf-Ordner (Inhalt für die Notion-Seite, Übertragung im Chat).
 
 Datensatz-Seite (Format vom 23.11.): Liegt im Lauf-Ordner eine kasten.md (Zeilen "Was: …", "Wer: …",
@@ -18,8 +18,7 @@ import re
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from lib import kasten as K, runs  # noqa: E402
+from ci.agent.lib import kasten as K, runs
 
 TAG_LIKE = re.compile(r"<(?=[A-Za-z/])")
 # Indikatorcodes mit Punkten (NY.GDP.PCAP.CD) und Dateinamen hält Notion sonst für Internetadressen
@@ -131,5 +130,5 @@ def main(arg: str) -> None:
 
 if __name__ == "__main__":
     if len(sys.argv) != 2:
-        sys.exit("Aufruf: python3 scripts/agent/helpers/leitfaden_notion.py <lauf>")
+        sys.exit("Aufruf: python3 -m ci.agent.helpers.leitfaden_notion <lauf>")
     main(sys.argv[1])
