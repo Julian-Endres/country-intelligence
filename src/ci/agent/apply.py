@@ -161,7 +161,7 @@ def main(arg: str) -> None:
     try:
         with conn.cursor() as cur:
             backup = backup_table(cur, stamp)
-            print(f"  Backup: {backup.relative_to(REPO_ROOT)}")
+            print(f"  Backup: {backup}")
             codes = [u["code"] for u in updates]
             cur.execute(f"SELECT indicator_code, {', '.join(UNDO_COLS)} "
                         "FROM indicator_metadata WHERE indicator_code = ANY(%s) FOR UPDATE", (codes,))
@@ -227,7 +227,7 @@ def main(arg: str) -> None:
     lines = ["# Übertragung", "", f"Lauf: `{run_dir.name}`  ", f"Übertragen: {datetime.now():%Y-%m-%d %H:%M}", "",
              f"- {len(updates)} Indikatoren eingetragen, metadata_reviewed_at gesetzt",
              f"- {n_issue} Einträge in known_issues",
-             f"- Backup: `{backup.relative_to(REPO_ROOT)}`",
+             f"- Backup: `{backup}`",
              f"- Rückgängig: `{undo.name}`",
              f"- Kontrolle nach COMMIT: {'OK' if not errors else 'FEHLER: ' + '; '.join(errors)}", "",
              "## Eingetragen", ""] + [f"- {u['code']}: {u['set'].get('name', '')}" for u in updates]
