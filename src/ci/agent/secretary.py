@@ -17,6 +17,7 @@ metadata.sql, befunde.md, ggf. leitfaden.md + kasten.md, protokoll.md und pruefu
 
 import argparse
 import asyncio
+import json
 import re
 import shutil
 from datetime import datetime
@@ -259,6 +260,7 @@ async def main(task: str, thema: str, budget: float, max_turns: int, model: str 
         task = KASTEN_AUFTRAG.format(quelle=quelle, rel=rel, praefix=praefix or task.split()[0]) + task
     print(f"\nAuftrag: {task}\nLauf-Ordner: {run_dir}\nBudget: {budget} USD, max. {max_turns} Turns\n")
     summary, stats, result = "", "", {"subtype": "abgebrochen", "kosten": None}
+    kosten_roh: dict | None = None
     models: set[str] = set()     # welches Modell tatsächlich geantwortet hat (für Vergleiche)
     fehler = ""
     try:
@@ -282,6 +284,12 @@ async def main(task: str, thema: str, budget: float, max_turns: int, model: str 
                 result = {"subtype": message.subtype, "kosten": message.total_cost_usd, "turns": message.num_turns,
                           "modell": modell}
                 stats = f"Status: {message.subtype}, Modell: {modell}, Turns: {message.num_turns}, Dauer: {message.duration_ms / 60000:.1f} min, Kosten (rechnerisch): {cost}"
+                # Rohdaten zur Kostenrechnung (Pilot 29.11.2026): Tokens je Modell, damit die rechnerischen USD
+                # unabhängig gegen die Preisliste nachgerechnet werden können. Die USD rechnet die CLI selbst.
+                kosten_roh = {"total_cost_usd": message.total_cost_usd, "session_id": message.session_id,
+                              "duration_ms": message.duration_ms, "duration_api_ms": message.duration_api_ms,
+                              "num_turns": message.num_turns, "usage": message.usage,
+                              "model_usage": message.model_usage}
 
     except Exception as e:      # z. B. Nutzungslimit (claude_agent_sdk), Netz – laut melden, Lauf markieren (#141)
         fehler = f"{type(e).__name__}: {e}"
@@ -301,6 +309,11 @@ async def main(task: str, thema: str, budget: float, max_turns: int, model: str 
         info = f"FEHLER: {q['error']}" if q.get("error") else f"{q.get('rows', 0)} Zeilen" + (" (abgeschnitten)" if q.get("truncated") else "")
         lines.append(f"## {i}. {info}\n\n```sql\n{q['sql']}\n```\n")
     log.write_text("\n".join(lines), encoding="utf-8")
+    if kosten_roh is not None:
+        (run_dir / "kosten.json").write_text(json.dumps(kosten_roh, indent=2, ensure_ascii=False, default=str),
+                                             encoding="utf-8")
+    else:
+        print("WARNUNG: keine Kostendaten von der CLI erhalten, kosten.json fehlt.")
     print(f"Protokoll: {log}")
 
     # Auto-Prüfung direkt im Anschluss

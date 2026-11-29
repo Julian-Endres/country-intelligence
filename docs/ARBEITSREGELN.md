@@ -141,6 +141,7 @@ Die Kurzfassung der Regeln steht in `CLAUDE.md` und wird bei jedem Start geladen
 
 ## 13. Verbrauch
 - **Rechnerische USD ≠ Abo-Verbrauch;** Planungswerte als Schätzung. *Anker 10./11.11.*
+- **Im Zusatzbudget sind die rechnerischen USD echtes Geld zum Listenpreis.** Die CLI rechnet Tokens × Listenpreis; nachrechnen aus `kosten.json` im Lauf-Ordner. Innerhalb des Kontingents bleiben sie nur ein Maß. *Anker 29.11.: IMDB-Lauf 0,1739 USD aus den Tokens = 0,1739 USD der CLI, abgerechnet 0,15 €; knapp die Hälfte der Kosten ist Cache-Schreiben.*
 - **Langer Chat = teure Folgeantworten,** neues Thema = neue Session. *Anker 10./11.11.: Dauer-Chat mit 252 Anfragen kostete rund 20 € Zusatzbudget; 60 % Grundanweisungen, 14 % Mac-Dateien und Befehle, 9 % Projektwissen, 7 % Notion (96 Aufrufe), 7 % Gespräch (CI-40).*
 - **Reden ist Standard, Arbeit auf Ansage;** Änderungen bündeln, Dokumente gezielt ändern, ungenutzte Verbindungen trennen (11.11.).
 - Details und Messweise: `CLAUDE.md`, Abschnitt Verbrauch und Modellwahl.
