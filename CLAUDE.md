@@ -63,6 +63,8 @@ PostgreSQL-Datenbank (`country_intelligence`), die Länderdaten aus über 50 int
 | Quellen geladen / Kandidaten | `docs/SOURCES_AVAILABLE.md` / `docs/SOURCES_CANDIDATES.md` |
 | Rohdateien und ihre Loader | `docs/RAW_INVENTUR_2026-11.md` |
 | Sekretär-Agent | `scripts/agent/README.md` |
+| Läufe des Sekretärs | `runs/` (ein Ordner je Lauf) |
+| Belege: Kennzahlen, Kontrollen, Migrationsläufe, Readiness | `reports/`, Einzeldateien `JJJJ-MM-TT_thema.ext`; `logs/` nur `.log`. Entwürfe von Claude liegen sofort am Zielort (`ENTWURF_…`), einen Übergabeordner gibt es nicht mehr. Alte Pfade: `reports/UMZUG_2026-11.md` |
 | Alte Chat-Dokus und Projektwissen (nur nachschlagen, per `grep`) | `kontext/` (lokal, nicht im Repo) |
 
 ## Datenarbeit
@@ -105,7 +107,7 @@ PostgreSQL-Datenbank (`country_intelligence`), die Länderdaten aus über 50 int
 - **Pager aus:** `git --no-pager …`, psql mit `-P pager=off`. Interaktive Skripte (`review.py`, `apply.py`) **nie durch `tee`** leiten.
 - psql-Ausgaben in Dateien immer mit `2>&1`, sonst fehlen die Fehler.
 - **Zeilenenden erhalten:** Manche Dateien sind CRLF (`file` prüfen). Nach jedem Skript-Edit die Diff-Bilanz ansehen.
-- **Öffentliches Repo:** nie `git add .`, Dateien einzeln adden, vorher `git status`. `.env`, `backups/`, `logs/`, `data/raw/` und `Claude outputs/` gehören nicht ins Repo.
+- **Öffentliches Repo:** nie `git add .`, Dateien einzeln adden, vorher `git status`. `.env`, `backups/`, `logs/`, `runs/`, `reports/`, `data/` und `kontext/` gehören nicht ins Repo.
 - **Keine ausführbaren Platzhalter** in Beispielbefehlen. Entweder echte Werte nennen oder das Skript Eingaben prüfen lassen.
 - HTTP: Statuscode, Größe und Kopf prüfen (leere Antwort mit 200 ist ein Fehlerbild). Wiederholen nur bei vorübergehenden Fehlern (5xx, Timeout), nie bei 4xx.
 - Hintergrundprozesse (launchd) mit `launchctl start` testen. `pgrep` findet auch den eigenen Befehl.

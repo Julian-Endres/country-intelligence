@@ -1,6 +1,6 @@
 # Project Context — Country Intelligence Layer
 
-**Last updated:** 2026-11-28 · Structure and status. **All exact figures sit in one block, "Key figures", and come from `sql/03_queries/2026-11-14_readme_kennzahlen.sql`.** To refresh them, run that query; the rest of this file is kept free of counts so it does not go stale.
+**Last updated:** 2026-11-28 · Structure and status. **All exact figures sit in one block, "Key figures", and come from `sql/checks/2026-11-14_readme_kennzahlen.sql`.** To refresh them, run that query; the rest of this file is kept free of counts so it does not go stale.
 
 ---
 
@@ -30,7 +30,7 @@ Bolivia (where the project started, during a sabbatical) serves as a recurring a
 
 **Dependencies:** short projects need clean data (priority-1 errors first). The platform builds on the same data and takes finished short-project results as building blocks.
 
-**Milestone "DB v1.0" (deadline 1 Dec 2026):** every known error is fixed or documented in `known_issues`, measured by the readiness check (`sql/03_queries/2026-11-15_readiness_check.sql`, six checkpoints: load errors, country mapping, structure, metadata, documented limits, backup). New findings join v1.0 only if they are data errors in values already loaded. The taxonomy (domain → category → dimension) is not part of v1.0. **The database is authoritative; Notion follows.**
+**Milestone "DB v1.0" (deadline 1 Dec 2026):** every known error is fixed or documented in `known_issues`, measured by the readiness check (`sql/checks/2026-11-15_readiness_check.sql`, six checkpoints: load errors, country mapping, structure, metadata, documented limits, backup). New findings join v1.0 only if they are data errors in values already loaded. The taxonomy (domain → category → dimension) is not part of v1.0. **The database is authoritative; Notion follows.**
 
 **After v1.0:** getting to know the data through relationships between concepts (pilot: democracy × prosperity, with Bolivia as the thread), combined with preparation for an SQL certification. Small topics run alongside as a buffer.
 
@@ -52,14 +52,14 @@ This replaces the July plan ("Sprint 2: visualization layer" and the v1.0 defini
 | Sources loaded / not loaded | `docs/SOURCES_AVAILABLE.md` / `docs/SOURCES_CANDIDATES.md` |
 | Raw files and which loader reads them | `docs/RAW_INVENTUR_2026-11.md` |
 | Secretary agent | `scripts/agent/README.md` |
-| Readiness check results | `logs/readiness/` (not in git) |
+| Readiness check results | `reports/readiness/` (not in git) |
 | Archive of earlier chat notes | `kontext/` (local only, not in git) |
 
 ---
 
 ## Key figures
 
-**As of 28 Nov 2026**, exact counts from the live database (`sql/03_queries/2026-11-14_readme_kennzahlen.sql`, output `logs/2026-11-28_kennzahlen.txt`). PostgreSQL 18.6.
+**As of 28 Nov 2026**, exact counts from the live database (`sql/checks/2026-11-14_readme_kennzahlen.sql`, output `reports/2026-11-28_kennzahlen.txt`). PostgreSQL 18.6.
 
 | Figure | Value |
 |---|---:|
@@ -185,7 +185,7 @@ Rule: a schema is named after the topic of its data. Open question: COLDAT sits 
 
 ### Metadata format v3 (`indicator_metadata`)
 
-Introduced 9–10 Nov 2026 via `sql/05_migrations/`. The column comments in the database hold the rules; the secretary agent reads them.
+Introduced 9–10 Nov 2026 via `sql/migrations/`. The column comments in the database hold the rules; the secretary agent reads them.
 
 | Group | Columns |
 |---|---|
@@ -215,7 +215,7 @@ These are the rules. Older loaders do not all follow them yet; they are brought 
 - `obs_status`: A=actual, E=estimated, P=provisional, F=forecast
 - Loaders are re-runnable and use `ON CONFLICT DO UPDATE`; `DO NOTHING` silently keeps stale values
 - Errors are reported loudly, never swallowed; an empty result is a finding, not a success
-- Every schema change is a dated file in `sql/05_migrations/` with counts before and after
+- Every schema change is a dated file in `sql/migrations/` with counts before and after
 - Metadata is created together with the data, never afterwards
 - New formats and columns are piloted on a few real cases before they become standard
 - **Country mapping only by exact match or an explicit list per source** (with valid-from/to years); no fuzzy or substring matching; an unknown name or code stops the run (P9)
@@ -249,7 +249,7 @@ Only two paths write to the database: **the loaders** and **`apply.py`**, which 
 
 ### Secretary agent (`scripts/agent/`)
 
-Runs on the Claude Agent SDK with Sonnet as the default model. Reads the database as `ci_agent_readonly`, downloads and reads codebooks, and writes proposals with evidence into a run folder (`scripts/agent/output/`, not in git).
+Runs on the Claude Agent SDK with Sonnet as the default model. Reads the database as `ci_agent_readonly`, downloads and reads codebooks, and writes proposals with evidence into a run folder (`runs/`, not in git).
 
 | Step | Who | Command | Result |
 |---|---|---|---|
@@ -258,7 +258,7 @@ Runs on the Claude Agent SDK with Sonnet as the default model. Reads the databas
 | 3 Review | Julian | `review.py <run>` | yes / no / known issue, saved in `review.json` |
 | 4 Transfer | Julian | `apply.py <run>` | Backup, one transaction, exactly one row per UPDATE, before/after control, undo SQL |
 
-Further tools: `status.py` (overview and next command per run), `ask.py` (questions to the database), `beschreibung.py` (rewrite only the descriptions of a run). Besides metadata, the secretary writes **source guides** (12 sections) and the **box** for each dataset page in Notion. Several runs can be chained in a series script (`scripts/agent/serie_<date>.sh`), never two in parallel. Commands: `docs/BEFEHLE.md`.
+Further tools: `status.py` (overview and next command per run), `beschreibung.py` (rewrite only the descriptions of a run). Besides metadata, the secretary writes **source guides** (12 sections) and the **box** for each dataset page in Notion. Several runs can be chained in a series script (`scripts/agent/serie_<date>.sh`), never two in parallel. Commands: `docs/BEFEHLE.md`.
 
 ---
 

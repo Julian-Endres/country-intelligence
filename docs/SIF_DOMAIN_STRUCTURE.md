@@ -334,7 +334,7 @@
 - VDEM:v2psparban — Party ban threshold
 - Relational: `politics.marpor_elections`, `politics.political_parties` (MARPOR — thin, only 65/67 country coverage, Bolivia only 2 election years)
 - Deliberately not loaded: V-Party (data ends 2019, would miss the entire post-Morales era)
-- Under evaluation: WhoGov (leader/party data to 2023), Wikidata P6/P102 (most current but crowdsourced, no built-in left-right score) — see `scripts/experimental/vdem_partysystem_wip.py`
+- Under evaluation: WhoGov (leader/party data to 2023), Wikidata P6/P102 (most current but crowdsourced, no built-in left-right score) — the former exploration script `vdem_partysystem_wip.py` was removed on 29.11.2026 (Git history)
 
 ### Category: Rule of Law & Rights ✅
 

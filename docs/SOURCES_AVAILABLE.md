@@ -1,6 +1,6 @@
 # Sources – available
 
-**As of:** 2026-11-23 · Figures from `sql/03_queries/2026-11-10_quelleninventar.sql` · Counterpart: `SOURCES_CANDIDATES.md`
+**As of:** 2026-11-23 · Figures from `sql/checks/2026-11-10_quelleninventar.sql` · Counterpart: `SOURCES_CANDIDATES.md`
 
 ## Summary
 
@@ -58,7 +58,7 @@ Relational tables:
 | `OWID_CO2` | Our World in Data – CO2 & GHG Emissions | 10 | 218,554 | 215 | 1750–2024 | – | ✅ | `economy/load_owid_co2.py` |
 | `FAO_LAND` | FAOSTAT Land Use | 13 | 134,130 | 236 | 1961–2025 | – | ✅ | `environment/load_fao_landuse.py` |
 | `EI` | Energy Institute – Statistical Review of World Energy | 6 | 53,326 | 215 | 1900–2024 | 04 | ✅ | `environment/load_owid_energy.py` |
-| `GBIF` | Global Biodiversity Information Facility | 12 | 42,302 | 249 | 2000–2024 | – | ⚠️ 2024 value is the all-time total (#90) | `environment/load_gbif*.py` |
+| `GBIF` | Global Biodiversity Information Facility | 12 | 42,302 | 249 | 2000–2024 | – | ⚠️ 2024 value is the all-time total (#90) | – (entfernt 29.11.2026, GBIF wird neu aufgesetzt) |
 | `Ember` | Ember – Yearly Electricity Data | 5 | 30,175 | 213 | 1965–2025 | – | ✅ | `environment/load_owid_energy.py` |
 | `OPENMETEO` | Open-Meteo ERA5 | 3 | 2,652 | 48 | 2000–2023 | – | ✅ only 48 countries | `environment/load_openmeteo.py` |
 
@@ -66,7 +66,7 @@ Relational tables:
 
 | Code | Source | Tables | Rows | Period | Status | Loader |
 |---|---|---|---|---|---|---|
-| `GBIF` | GBIF – species occurrences | `biodiversity.species_occurrences` | 2,490 | – | ⚠️ experimental (#15), no table metadata (#81) | `experimental/species_gbif_wip.py` |
+| `GBIF` | GBIF – species occurrences | `biodiversity.species_occurrences` | 2,490 | – | ⚠️ experimental (#15), no table metadata (#81) | – (entfernt 29.11.2026, GBIF wird neu aufgesetzt) |
 
 Lost:
 

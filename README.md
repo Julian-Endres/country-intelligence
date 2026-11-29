@@ -6,7 +6,7 @@ A PostgreSQL database that brings country-level data from **59 registered intern
 
 Started in Cochabamba, Bolivia, during a sabbatical in 2026. Bolivia serves as a recurring analytical anchor, benchmarked against its South American neighbors.
 
-*All figures in this README: exact counts from the live database on 28 Nov 2026 (`sql/03_queries/2026-11-14_readme_kennzahlen.sql`).*
+*All figures in this README: exact counts from the live database on 28 Nov 2026 (`sql/checks/2026-11-14_readme_kennzahlen.sql`).*
 
 ---
 
@@ -190,23 +190,25 @@ country-intelligence/
 │   ├── pipeline/          # Loaders by domain (base, economy, health, demographics,
 │   │                      # environment, governance, culture, history, international, social)
 │   ├── agent/             # Secretary agent: secretary.py, review.py, apply.py, status.py
-│   ├── catalog/           # Old indicator catalog + search tools (WB/WHO)
-│   ├── analysis/          # Exploration scripts
-│   ├── experimental/      # Work in progress, not production
+│   ├── catalog/           # populate_cow_codes.py only (moves into the country module in step C)
+│   ├── analysis/          # Country-assignment checks (move into the country module in step C)
 │   ├── archive/           # wb_legacy/: superseded WB loaders
 │   ├── launchd/           # Schedule for the weekly backup
 │   ├── backup_drive.sh    # Backup: pg_dump + raw data to Google Drive
 │   └── check_sources.py   # Checks the source lists against the database
 ├── sql/
 │   ├── 01_setup/          # Core table creation
-│   ├── 02_seed/           # Initial data + SIF mapping
-│   ├── 03_queries/        # Audits, controls, data quality
-│   ├── 04_categories/     # Category assignment per domain
-│   └── 05_migrations/     # Dated schema changes, each with before/after checks
+│   ├── 02_seed/           # 03_update_regions.sql only (fills countries.region; moves into the country module in step C)
+│   ├── checks/            # Recurring checks (readiness, source inventory, key figures)
+│   ├── queries/           # Dated one-off checks (evidence)
+│   └── migrations/        # Dated schema changes, each with before/after checks
 ├── api/                   # FastAPI app and routes
 ├── docs/                  # SIF structure, source lists, pipeline standard, raw data inventory
 ├── data/raw/              # Raw files (not in git)
-├── backups/, logs/        # Local only (not in git)
+├── runs/                  # One folder per secretary-agent run (not in git)
+├── reports/               # Evidence: key figures, checks, migrations/, readiness/ (not in git)
+├── logs/                  # Run logs only (.log, not in git)
+├── backups/               # Local only (not in git; moves out of the repo in step E)
 ├── PROJECT_CONTEXT.md
 └── README.md
 ```
@@ -229,7 +231,7 @@ psql -d country_intelligence -f sql/01_setup/02_create_sources.sql
 psql -d country_intelligence -f sql/01_setup/03_create_countries.sql
 psql -d country_intelligence -f sql/01_setup/04_create_indicator_metadata.sql
 psql -d country_intelligence -f sql/01_setup/05_create_indicators.sql
-# then the files in sql/05_migrations/ in date order
+# then the files in sql/migrations/ in date order
 
 # 3. Configure
 cp .env.example .env  # DB credentials + API keys

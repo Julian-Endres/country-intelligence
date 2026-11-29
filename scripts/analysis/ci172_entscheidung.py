@@ -1,22 +1,22 @@
 """
 ci172_entscheidung.py — CI-172 Quarantäne, Schritt 2 (nur lesend, schreibt nur CSV)
 =====================================================================================
-Prüft jede Kandidatenzeile aus sql/03_queries/ci172_quarantaene_liste.sql gegen die Rohdatei
+Prüft jede Kandidatenzeile aus sql/queries/ci172_quarantaene_liste.sql gegen die Rohdatei
 und entscheidet: umhaengen (Wert gehört nachweislich einem anderen Land der Quelle),
 loeschen (Einheit ohne Land oder Mischung) oder behalten. Nachgebaut wird jeweils die
 Reihenfolge, in der der alte Loader mit DO NOTHING die erste Zeile gewinnen ließ.
 
-Eingabe:  logs/migrations/ci172/kandidaten_indicators.csv, kandidaten_epr_gruppen.csv
+Eingabe:  reports/migrations/ci172/kandidaten_indicators.csv, kandidaten_epr_gruppen.csv
           Rohdateien: TI CPI 2025 (reference), FIW 1973–2024 (governance), passport-index-tidy (reference),
           WHR26_Data_Figure_2.1.xlsx (culture)
-Ausgabe:  logs/migrations/ci172/entscheidung_indicators.csv, entscheidung_epr_gruppen.csv
+Ausgabe:  reports/migrations/ci172/entscheidung_indicators.csv, entscheidung_epr_gruppen.csv
 Aufruf (Shell, Repo-Wurzel, venv aktiv):  python scripts/analysis/ci172_entscheidung.py
 Stand 24.11.2026: 503 Zeilen (153 umhaengen, 280 loeschen, 70 behalten), 0 unklar.
 """
 import csv, json, math, collections
 import pandas as pd
 
-K = "logs/migrations/ci172/"
+K = "reports/migrations/ci172/"
 ind = pd.read_csv(K + "kandidaten_indicators.csv", dtype={"iso_numeric": str, "time_period": str})
 grp = pd.read_csv(K + "kandidaten_epr_gruppen.csv", dtype={"iso_numeric": str})
 ISO = {"NGA": "566", "NER": "562", "SRB": "688", "COD": "180", "COG": "178", "CYP": "196", "GBR": "826"}

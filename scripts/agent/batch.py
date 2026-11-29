@@ -46,14 +46,14 @@ HINTS = {
            "daraus keine key_info und keine allgemeinen Aussagen ableiten, Einheit allgemein formulieren (Landeswährung). "
            "Länder-Stichprobe gegen wid_data_<LAND>.csv (DE, US, BO, NG, JP; Spalten country;variable;percentile;year;value;age;pop), "
            "search_text nach ';<variable>;<perzentil>;<jahr>;'. Nichts herunterladen.",
-    "ILO": "Der Leitfaden steht im Lauf scripts/agent/output/2026-11-15_1403_sekretaer_ilo_leitfaden (leitfaden.md, leitfaden_belege.md, befunde.md): "
+    "ILO": "Der Leitfaden steht im Lauf runs/2026-11-15_1403_sekretaer_ilo_leitfaden (leitfaden.md, leitfaden_belege.md, befunde.md): "
            "zuerst lesen, dort stehen Definitionen und Befunde. Die Rohdateien der Lieferung 14.11.2026 liegen in data/raw/ilo/2026-11-14/ (eine CSV je Indikator), "
            "der API-Katalog und das obs_status-Woerterbuch im Referenzordner. ilostat.ilo.org liefert HTTP 403: nicht erneut versuchen, "
            "Methodik nur aus dem Leitfaden und dem Katalog belegen, sonst als nicht geprueft kennzeichnen. In der DB steht nur die Gesamtscheibe je Land und Jahr. "
            "Beachte: ILO:HOW_TEMP_SEX_ECO_NB ist Durchschnitt Wochenstunden je Beschaeftigtem (nicht millions of hours), Einheit hours. "
            "obs_status A in der DB heisst vermutlich kein Flag, das nicht als Adjusted in key_info schreiben. 2026 und 2027 bei HOW_2TOT sind unbelegt (Projektion?). "
            "EAR_EHRA ist in Landeswaehrung. Laenderstichprobe gegen die CSVs (BOL, DEU, USA, JPN, NGA). scale_max nur setzen, wenn die DB-Werte es hergeben (sql_query max).",
-    "POLITY5": "Der Leitfaden steht im Lauf scripts/agent/output/2026-11-15_1713_sekretaer_polity5 (leitfaden.md, leitfaden_belege.md): "
+    "POLITY5": "Der Leitfaden steht im Lauf runs/2026-11-15_1713_sekretaer_polity5 (leitfaden.md, leitfaden_belege.md): "
                "zuerst lesen. Definitionen und Skalen im Handbuch polity5_manual_v2018.txt (Referenzordner): je Variable mit search_text "
                "nach dem Abschnittsnamen (z. B. '2.4 POLITY2', 'DURABLE', 'XCONST', 'POLCOMP') suchen, read_text, mit Datei und Zeile belegen. "
                "Die DB wurde am 15.11.2026 neu geladen (load_polity5.py, 166 Einheiten, 92.439 Werte). Bewusst NICHT geladen und in known_issues "
@@ -66,7 +66,7 @@ HINTS = {
                "search_text nach 'BOL;145;Bolivia;2018;', 'GMY;255;Germany;2018;', 'USA;2;United States;2018;', 'JPN;740;Japan;2018;', "
                "'NIG;475;Nigeria;2018;' und mit dem DB-Wert vergleichen (DB-Laendercodes DEU, NGA; Polity-Kuerzel GMY, NIG). "
                "Bekannt: USA durable 2016-2020 in der Quelle leer. Die Original-xls nicht lesen (Binaerformat). Nichts herunterladen.",
-    "HOFSTEDE": "Zuerst den Leitfaden lesen: read_text mit dem Pfad scripts/agent/output/2026-11-15_1954_sekretaer_hofstede_leitfaden/leitfaden.md "
+    "HOFSTEDE": "Zuerst den Leitfaden lesen: read_text mit dem Pfad runs/2026-11-15_1954_sekretaer_hofstede_leitfaden/leitfaden.md "
                 "(danach leitfaden_belege.md im selben Ordner). Die Definitionen fuer producer_definition woertlich von der Website holen: WebFetch "
                 "https://geerthofstede.com/culture-geert-hofstede-gert-jan-hofstede/6d-model-of-national-culture/ (je Dimension der erste "
                 "Definitionssatz, URL als Beleg; was nicht woertlich lesbar ist: producer_definition NULL). Die DB wurde am 15.11.2026 neu geladen (load_hofstede.py): 461 Werte, 101 Laender, time_period '2015' "
@@ -79,27 +79,27 @@ HINTS = {
                 "#NULL! = kein Wert): search_text nach 'GER;Germany;', 'USA;U.S.A.;', 'JPN;Japan;', 'BRA;Brazil;', 'NIG;Nigeria;' und mit dem "
                 "DB-Wert vergleichen (DB: DEU 276, USA 840, JPN 392, BRA 076, NGA 566). Bolivien hat keinen Hofstede-Wert (frueher faelschlich "
                 "die Werte von Bosnien). Die Kuerzel der Datei sind keine ISO-Codes. Nichts herunterladen (WebFetch der 6D-Seite ist erlaubt).",
-    "EDELMAN": "Zuerst den Leitfaden lesen: read_text mit dem Pfad scripts/agent/output/2026-11-19_1227_sekretaer_edelman_leitfaden/leitfaden.md "
+    "EDELMAN": "Zuerst den Leitfaden lesen: read_text mit dem Pfad runs/2026-11-19_1227_sekretaer_edelman_leitfaden/leitfaden.md "
                "(danach leitfaden_belege.md und befunde.md im selben Ordner). Loader: scripts/pipeline/social/load_edelman.py (read_text). "
                "Wortlaut fuer producer_definition: Zeile 1 der Rohdateien data/raw/social/Edelman/data-edelman-trust-institute(N).csv "
                "(Frage, 9-Punkte-Skala, 'top 4 box, trust'); Belegdatei und Zeile angeben. Der Wert ist der Anteil der Befragten mit Vertrauen "
                "in Prozent; time_period ist das Ausgabejahr (Feldzeit meist im Herbst davor, nur fuer 2025 belegt). Die Gruppen (Alter, "
                "Geschlecht, Einkommen niedrig/mittel/hoch) sind laut Leitfaden nur teilweise definiert: nichts erfinden, Offenes in key_info als Note. "
                "edelman.com antwortet per WebFetch oft mit 403, deshalb nicht dort suchen.",
-    "FAO_FOOD": "Zuerst den Leitfaden lesen: read_text mit dem Pfad scripts/agent/output/2026-11-19_1242_sekretaer_fao_food_leitfaden/leitfaden.md "
+    "FAO_FOOD": "Zuerst den Leitfaden lesen: read_text mit dem Pfad runs/2026-11-19_1242_sekretaer_fao_food_leitfaden/leitfaden.md "
                 "(danach leitfaden_belege.md und befunde.md). Loader lesen: scripts/pipeline/health/load_fao_food.py (kcal_per_capita, "
                 "protein_per_capita, fat_per_capita: Item 'Grand Total', Elemente siehe ELEMENTS) und scripts/pipeline/health/load_fao_food_groups.py "
                 "(26 Gruppen-Codes: FAO-Item je Code im Dict ITEMS, Element 'Food supply quantity (kg/capita/yr)'). Der FAO-Itemname aus ITEMS "
                 "gehoert in key_info und ist der Beleg fuer die Zuordnung. Food Balance Sheets messen das Angebot (food supply), nicht den Verzehr. "
                 "In der DB nur 2010-2023 (neue FBS-Methodik). Die ZIP-Datei nicht oeffnen. Bekannt aus befunde.md, nicht erneut untersuchen: "
                 "Japan fehlt, obs_status ueberall 'A'.",
-    "KOF": "Zuerst den Leitfaden lesen: read_text mit dem Pfad scripts/agent/output/2026-11-19_1247_sekretaer_kof_leitfaden/leitfaden.md "
+    "KOF": "Zuerst den Leitfaden lesen: read_text mit dem Pfad runs/2026-11-19_1247_sekretaer_kof_leitfaden/leitfaden.md "
            "(danach leitfaden_belege.md und befunde.md). Loader: scripts/pipeline/international/load_kof.py (Datei "
            "kof_data_export_2026-05-28_22_06_58.xlsx, Spalten ch.kof.globidx.v2020.<code>.<iso3>, also die kombinierten Indizes ohne _df/_dj). "
            "Pruef im Loader, ob die Spaltennamen 'v2020' die Ausgabe bezeichnen, und sag es in key_info, wenn es offen bleibt. Definitionen aus "
            "data/raw/reference/kof_gygli2019_revisited.txt bzw. kofgi_method.txt und kofgi_2025_variables.txt (falls nur als PDF vorhanden: "
            "pdf_to_text). Skala 1-100, Normierung ueber alle Laender und Jahre.",
-    "OWID_CO2": "Zuerst den Leitfaden lesen: read_text mit dem Pfad scripts/agent/output/2026-11-19_1253_sekretaer_owid_co2_leitfaden/leitfaden.md "
+    "OWID_CO2": "Zuerst den Leitfaden lesen: read_text mit dem Pfad runs/2026-11-19_1253_sekretaer_owid_co2_leitfaden/leitfaden.md "
                 "(danach leitfaden_belege.md und befunde.md). Loader: scripts/pipeline/economy/load_owid_co2.py (laedt die Live-CSV von GitHub, "
                 "Spaltenzuordnung in VARIABLES). producer_definition woertlich aus dem OWID-Codebuch "
                 "https://raw.githubusercontent.com/owid/co2-data/master/owid-co2-codebook.csv (download_file, Spalte description; "
@@ -146,9 +146,9 @@ def prepare_wb_defs(codes: list[str], thema: str) -> tuple[str | None, list[str]
 
 def codes_in_open_runs() -> set[str]:
     taken = set()
-    if not runs.OUTPUT_ROOT.exists():
+    if not runs.RUNS_ROOT.exists():
         return taken
-    for d in runs.OUTPUT_ROOT.iterdir():
+    for d in runs.RUNS_ROOT.iterdir():
         st = runs.read_status(d) if d.is_dir() else None
         if not st or st.get("status") not in OPEN:
             continue
@@ -185,7 +185,7 @@ LEITFADEN_ALIAS = {"EI": "owid_energy", "EMBER": "owid_energy", "EIA": "owid_ene
 
 def leitfaden_hint(source: str) -> str:
     """Ohne eigenen HINTS-Eintrag: auf den neuesten Leitfaden-Lauf der Quelle verweisen (19.11.2026)."""
-    root = runs.OUTPUT_ROOT
+    root = runs.RUNS_ROOT
     name = LEITFADEN_ALIAS.get(source, source.lower())
     # nur regulär beendete Läufe (abgebrochene können einen halben leitfaden.md haben), keine verworfenen (23.11.2026)
     cands = sorted(d for d in root.glob(f"*_sekretaer_{name}_leitfaden")
@@ -195,7 +195,7 @@ def leitfaden_hint(source: str) -> str:
     if not cands:
         print(f"Hinweis: kein HINTS-Eintrag und kein Leitfaden-Lauf fuer {source} gefunden, Auftrag ohne Quellenhinweis.")
         return ""
-    rel = cands[-1].relative_to(root.parent.parent.parent)
+    rel = cands[-1].relative_to(runs.REPO_ROOT)
     print(f"Leitfaden fuer {source}: {rel}")
     return (f"Zuerst den Leitfaden lesen: read_text mit dem Pfad {rel}/leitfaden.md, danach leitfaden_belege.md und "
             f"befunde.md im selben Ordner. Dort stehen Loader, Rohdateien, Belege und bekannte Befunde; den Loader unter "

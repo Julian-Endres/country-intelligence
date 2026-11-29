@@ -12,7 +12,7 @@ Was das Skript tut:
   3. Vergleicht Wert für Wert (Land × Jahr) und die Metadaten.
   4. Schreibt Ergebnisdateien. In die DB schreibt es NICHTS.
 
-Ergebnis in scripts/agent/output/<datum>_wb_abgleich/:
+Ergebnis in reports/<datum>_wb_abgleich/:
   abgleich.csv          eine Zeile je Indikator (Kennzahlen + Flags)
   abweichungen.csv      die größten Wertabweichungen je Indikator (max. 20)
   fehler.csv            Indikatoren, bei denen die API nicht geantwortet hat
@@ -43,7 +43,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 REPO = Path(__file__).resolve().parents[3]
-OUTPUT_ROOT = REPO / "scripts" / "agent" / "output"
+OUTPUT_ROOT = REPO / "reports"
 META_URL = "https://api.worldbank.org/v2/indicator/{code}?format=json"
 DATA_URL = ("https://api.worldbank.org/v2/country/all/indicator/{code}"
             "?format=json&date={von}:{bis}&per_page=20000&page={page}&source={source}")

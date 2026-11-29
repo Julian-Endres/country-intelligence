@@ -18,7 +18,7 @@ Voraussetzung in .env (Repo-Wurzel):
 Aufruf aus der Repo-Wurzel:
   python3 scripts/agent/helpers/wb_descriptions.py
 
-Ergebnis: Lauf-Ordner scripts/agent/output/<datum>_wb_beschreibungen/metadata.sql
+Ergebnis: Lauf-Ordner runs/<datum>_wb_beschreibungen/metadata.sql
 """
 
 import os

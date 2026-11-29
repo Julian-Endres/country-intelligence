@@ -15,7 +15,7 @@
 | Zahl | Beleg |
 |---|---|
 | Dateien, Größen, Zuordnung | Skript über `data/raw`, 14.11., 469 Dateien, 0 ohne Zuordnung |
-| Prüfsummen, Dubletten | `scripts/agent/output/2026-11-14_raw_inventur/raw_sha256.txt` (469 Zeilen, 0 Fehler) |
+| Prüfsummen, Dubletten | `reports/2026-11-14_raw_inventur/raw_sha256.txt` (469 Zeilen, 0 Fehler) |
 | Zip-Inhalte | `…/raw_zip_inhalt.txt` (9 Archive) |
 | Codes, Werte, Tabellenzeilen | `…/db_quelleninventar.txt`, `…/db_zuordnung.txt` (Abfragen vom 10.11., am 14.11. neu ausgeführt) |
 | Loader-Pfade | `grep` über `scripts/pipeline` und `scripts/experimental`, je Pfad mit `test -e` geprüft |

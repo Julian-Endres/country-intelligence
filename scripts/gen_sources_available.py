@@ -1,7 +1,7 @@
 """Generates docs/SOURCES_AVAILABLE.md from the inventory output (psql) plus a fixed mapping (domain, status, loader).
 
-Usage: python3 scripts/gen_sources_available.py scripts/agent/output/<date>_quelleninventar.txt docs/SOURCES_AVAILABLE.md
-First:  psql -d country_intelligence -f sql/03_queries/2026-11-10_quelleninventar.sql > scripts/agent/output/<date>_quelleninventar.txt
+Usage: python3 scripts/gen_sources_available.py reports/<date>_quelleninventar.txt docs/SOURCES_AVAILABLE.md
+First:  psql -d country_intelligence -f sql/checks/2026-11-10_quelleninventar.sql > reports/<date>_quelleninventar.txt
 New source in the DB -> add an entry to A (or R), otherwise the script stops."""
 import re, sys
 
@@ -53,7 +53,7 @@ A = {
  "OWID_CO2": ("06", "", "✅", "economy/load_owid_co2.py"),
  "EI": ("06", "04", "✅", "environment/load_owid_energy.py"),
  "Ember": ("06", "", "✅", "environment/load_owid_energy.py"),
- "GBIF": ("06", "", "⚠️ 2024 value is the all-time total (#90)", "environment/load_gbif*.py"),
+ "GBIF": ("06", "", "⚠️ 2024 value is the all-time total (#90)", "– (entfernt 29.11.2026, GBIF wird neu aufgesetzt)"),
  "OPENMETEO": ("06", "", "✅ only 48 countries", "environment/load_openmeteo.py"),
  "VDEM": ("07", "", "⚠️ open findings (#6)", "governance/load_vdem.py"),
  "POLITY5": ("07", "", "⚠️ values without source_id (#1), special codes stored as values (#89)", "governance/load_polity5.py"),
@@ -107,7 +107,7 @@ R = [
  ("08", "SAMAYO", "samayo/country-json – extra tables", ["culture.country_facts", "culture.national_dishes"], "static",
   "⚠️ no table metadata (#81)", "culture/load_samayo.py, load_national_dishes.py"),
  ("06", "GBIF", "GBIF – species occurrences", ["biodiversity.species_occurrences"], "–",
-  "⚠️ experimental (#15), no table metadata (#81)", "experimental/species_gbif_wip.py"),
+  "⚠️ experimental (#15), no table metadata (#81)", "– (entfernt 29.11.2026, GBIF wird neu aufgesetzt)"),
  ("09", "EPR", "EPR – ethnic groups", ["history.ethnic_groups"], "1946–2023",
   "⚠️ no table metadata (#81)", "history/load_epr.py"),
  ("09", "COLDAT", "COLDAT Colonial Dates (Uni Bremen)", ["international.colonial_history"], "–",
@@ -151,7 +151,7 @@ L.append("")
 _m = re.search(r"(\d{4}-\d{2}-\d{2})", INV.split("/")[-1])  # Stand = Datum im Namen der Inventar-Datei (23.11.2026)
 if not _m:
     sys.exit("Inventar-Datei braucht das Datum im Namen (JJJJ-MM-TT_quelleninventar.txt), sonst ist der Stand unbekannt.")
-L.append(f"**As of:** {_m.group(1)} · Figures from `sql/03_queries/2026-11-10_quelleninventar.sql` · Counterpart: `SOURCES_CANDIDATES.md`")
+L.append(f"**As of:** {_m.group(1)} · Figures from `sql/checks/2026-11-10_quelleninventar.sql` · Counterpart: `SOURCES_CANDIDATES.md`")
 L.append("")
 L.append("## Summary")
 L.append("")

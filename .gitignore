@@ -16,22 +16,22 @@ Thumbs.db
 *:Zone.Identifier
 
 # Daten (zu groß für git)
-data/raw/
+/data/
 *.csv
 # Ausnahme: Länderlisten gehören zum Code (CI-177)
 !scripts/pipeline/lib/laender/*.csv
 *.html
 
-# Backups, Lauf-Ausgaben, Logs
+# Backups (bis Stufe E noch im Repo-Ordner), Lauf-Ausgaben, Belege, Logs
 *.bak
 backups/
-scripts/agent/output/
+/runs/
+/reports/
 logs/
 
 # Lade-Zustand der Loader
 .comtrade_state*.json
 
 # Claude: Arbeitsdateien und private Ergänzung
-Claude outputs/
 CLAUDE.local.md
 kontext/

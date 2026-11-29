@@ -53,10 +53,10 @@ def counts(run_dir) -> str:
 
 
 def overview(show_all: bool) -> None:
-    if not runs.OUTPUT_ROOT.exists():
+    if not runs.RUNS_ROOT.exists():
         sys.exit("Noch keine Läufe.")
     rows = []
-    for d in sorted(runs.OUTPUT_ROOT.iterdir()):
+    for d in sorted(runs.RUNS_ROOT.iterdir()):
         if not d.is_dir():
             continue
         st = runs.read_status(d)

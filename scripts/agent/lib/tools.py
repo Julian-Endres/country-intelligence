@@ -3,7 +3,7 @@ Gemeinsame Werkzeuge für alle Agenten (Sekretär, Quellen-Pfleger, Unterstütze
 
 Grundsatz: Kein Werkzeug kann die Datenbank ändern. Schreiben ist nur in zwei
 Ordnern möglich:
-  - den Lauf-Ordner des aktuellen Laufs (scripts/agent/output/<lauf>/)
+  - den Lauf-Ordner des aktuellen Laufs (runs/<lauf>/)
   - data/raw/reference/     Referenzmaterial (Codebooks usw.), von Git ignoriert
 """
 
@@ -40,7 +40,8 @@ SEARCH_ROOTS = [
     Path.home() / "Dokumente" / "Country-Intelligence",
     Path.home() / "Documents" / "Country-Intelligence",
     Path.home() / "Downloads",
-    REPO_ROOT / "scripts" / "agent" / "output",   # Leitfäden früherer Läufe (nur lesen; 15.11.2026)
+    REPO_ROOT / "runs",                   # Leitfäden früherer Läufe (nur lesen; 15.11.2026, Ort seit 29.11.2026)
+    REPO_ROOT / "reports",                # Belege, z. B. Rohdaten-Inventur und WB-Abgleich (früher im selben Ordner wie die Läufe)
     REPO_ROOT / "scripts" / "pipeline",   # Loader lesen (nur lesen; 19.11.2026, Entscheidung Julian)
 ]
 
@@ -392,7 +393,7 @@ def _ref_file(name: str) -> Path | None:
         if given.is_file() and any(_inside(given, root) for root in SEARCH_ROOTS):
             return given
         return None
-    if len(given.parts) > 1:                      # Pfad relativ zur Repo-Wurzel, z. B. scripts/agent/output/<lauf>/leitfaden.md
+    if len(given.parts) > 1:                      # Pfad relativ zur Repo-Wurzel, z. B. runs/<lauf>/leitfaden.md
         p = (REPO_ROOT / given).resolve()
         if p.is_file() and any(_inside(p, root) for root in SEARCH_ROOTS):
             return p

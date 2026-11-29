@@ -3,7 +3,7 @@
 
 Nur lesen: fragt die WHO-GHO-API ab, schreibt nichts in die DB.
 Aufruf (Shell, im Repo):  python3 scripts/agent/helpers/who_dims_check.py [CODE ...]
-Ergebnis: Tabelle am Bildschirm + logs/2026-11-24_who_dims.csv
+Ergebnis: Tabelle am Bildschirm + reports/2026-11-24_who_dims.csv
 Fehler werden laut gemeldet (Exit 1), kein Code wird still übersprungen.
 """
 import ast
@@ -17,7 +17,7 @@ import requests
 
 REPO = Path(__file__).resolve().parents[3]
 LOADERS = [REPO / "scripts/pipeline/health/load_who.py", REPO / "scripts/pipeline/health/load_who_quickwins.py"]
-OUT = REPO / "logs/2026-11-24_who_dims.csv"   # bei Aufruf mit Codes: _nachlauf.csv
+OUT = REPO / "reports/2026-11-24_who_dims.csv"   # bei Aufruf mit Codes: _nachlauf.csv
 BASE = "https://ghoapi.azureedge.net/api"
 
 

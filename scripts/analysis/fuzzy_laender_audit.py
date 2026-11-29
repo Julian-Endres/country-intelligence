@@ -9,7 +9,7 @@ Bei den sechs Loadern mit main()-Schutz wird die Funktion des Loaders selbst ben
 bei den sechs Skript-Loadern ist die Kette nachgebaut (Override-Listen per ast aus der
 Datei gelesen, damit sie nicht abweichen können).
 
-Ausgabe (Ordner `Claude outputs/fuzzy_audit/`):
+Ausgabe (Ordner `reports/migrations/ci172/fuzzy_audit/`):
   audit_namen.csv   eine Zeile je Loader × Rohname: Weg, Kandidaten, Ergebnis, Flags
   audit_bericht.md  nur die Verdachtsfälle + Liste der verworfenen Namen
 
@@ -41,7 +41,7 @@ import pycountry
 import requests
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-OUT = os.path.join(ROOT, "Claude outputs", "fuzzy_audit")
+OUT = os.path.join(ROOT, "reports", "migrations", "ci172", "fuzzy_audit")
 PIPE = os.path.join(ROOT, "scripts", "pipeline")
 
 # ─── Fuzzy-Aufzeichnung ──────────────────────────────────────────────────────

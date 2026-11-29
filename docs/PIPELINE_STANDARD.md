@@ -59,7 +59,7 @@ ILO-Loader bewährt.
 
 ## 3. Muster für Daten-Migrationen (Löschen, Bereinigen)
 
-Bewährt in `sql/05_migrations/2026-11-14_ilo_bereinigung.sql`:
+Bewährt in `sql/migrations/2026-11-14_ilo_bereinigung.sql`:
 
 1. Vorher **Backup** der betroffenen Zeilen als CSV nach `backups/` (eigene, nur lesende Datei).
 2. Aufruf mit `psql -v ON_ERROR_STOP=1`, alles in `BEGIN … COMMIT`.
@@ -101,7 +101,7 @@ Bewährt in `sql/05_migrations/2026-11-14_ilo_bereinigung.sql`:
 
 **Ergebnis:** `load_ilostat.py` neu, DB = ILO-Stand 14.11. (22.248 Werte, 0 ohne `source_id`),
 Backup `backups/2026-11-14_ilo_indicators_vorher.csv`, Belege in
-`scripts/agent/output/2026-11-14_ilo/`. Noch nicht umgesetzt: P13 (Zählung beim Schreiben).
+`reports/2026-11-14_ilo/`. Noch nicht umgesetzt: P13 (Zählung beim Schreiben).
 
 ### 5.2 GHI, 15.11.2026 (Typ Datei) · Backlog #1
 
@@ -120,7 +120,7 @@ Backup `backups/2026-11-14_ilo_indicators_vorher.csv`, Belege in
 
 **Ergebnis:** `load_ghi.py` neu (Trockenlauf als Standard, `--schreiben`, Kopfzeilen-Prüfung, 17 ausdrückliche
 Zuordnungen, Abbruch bei fehlendem Land, P13-Zählung, `loaded_version` mit sha256 der Datei, Coverage-Refresh).
-DB: 493 Werte (Bericht 2025: 2000/2008/2016/2025), Migration `sql/05_migrations/2026-11-15_ci1_migration2_ghi.sql`,
+DB: 493 Werte (Bericht 2025: 2000/2008/2016/2025), Migration `sql/migrations/2026-11-15_ci1_migration2_ghi.sql`,
 Backup `backups/2026-11-15_ci1_null_vorher.csv`. Offen für das Modul: Dateipfad noch als Konstante (P4, #135).
 
 ### 5.3 POLITY5, 15.11.2026 (Typ Datei) · Backlog #1, #89
@@ -144,7 +144,7 @@ Backup `backups/2026-11-15_ci1_null_vorher.csv`. Offen für das Modul: Dateipfad
 **Ergebnis:** `load_polity5.py` neu (feste Liste: 166 scodes → ISO3, 28 verworfen mit Grund; Abbruch bei
 unbekanntem scode und bei Überlappung; Trockenlauf mit Verworfen-Liste und CSV des Altbestands ohne
 Entsprechung; P13-Zählung; `loaded_version` mit sha256). Migration
-`sql/05_migrations/2026-11-15_ci1_migration3_polity5.sql` (101.643 gelöscht, 3 known_issues), danach
+`sql/migrations/2026-11-15_ci1_migration3_polity5.sql` (101.643 gelöscht, 3 known_issues), danach
 `indicators.source_id` NOT NULL (`2026-11-15_indicators_source_id_not_null.sql`). Getestet an einer Test-DB
 mit den echten Altzeilen: zweiter Schreiblauf „92.439 unverändert“, Migrationen brechen vor dem Loader und
 beim zweiten Lauf ab.
@@ -172,7 +172,7 @@ Format-Pilot gemeldet, dass die Werte an falschen Ländern hängen.
 
 **Ergebnis:** `load_hofstede.py` neu (feste Liste 101 Kürzel → ISO3 mit Namensprüfung, 10 verworfen mit Grund,
 Kopfzeile exakt, Werte ganzzahlig 0–120, P13-Zählung, `loaded_version` mit sha256, Trockenlauf mit Urteil je
-Altwert als CSV). Migration `sql/05_migrations/2026-11-15_hofstede_neu.sql` (293 Altzeilen nach Liste und Wert
+Altwert als CSV). Migration `sql/migrations/2026-11-15_hofstede_neu.sql` (293 Altzeilen nach Liste und Wert
 gelöscht, 3 known_issues, Nachher-Stichproben DEU/DNK/USA). Getestet an einer Test-DB aus dem Backup 14.11.:
 Migration bricht vor dem Loader und beim zweiten Lauf ab, zweiter Trockenlauf „461 gleich“, Abbruch bei
 falschem Namen, unbekanntem Kürzel und Wert außerhalb des Bereichs.

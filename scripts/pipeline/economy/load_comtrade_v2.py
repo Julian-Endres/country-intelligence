@@ -1,7 +1,7 @@
 """
 Comtrade Loader v2
 ==================
-Ersetzt load_comtrade.py (bleibt als Referenz liegen). Behebt die Fehler aus
+Ersetzt load_comtrade.py (am 29.11.2026 entfernt, steht in der Git-Historie). Behebt die Fehler aus
 dem DB-Audit 10.11.2026 (Backlog #88):
 
   1. Ländercodes: Comtrade nutzt eigene Melder-Codes (USA 842, FRA 251,

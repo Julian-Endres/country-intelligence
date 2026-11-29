@@ -1,7 +1,7 @@
 """
 Der Sekretär: arbeitet einen frei formulierten Auftrag selbstständig ab,
 bis er fertig ist oder das Budget aufgebraucht hat. Ändert nie die Datenbank,
-sondern legt Vorschläge und Explainer in scripts/agent/output/ ab.
+sondern legt Vorschläge und Explainer in runs/ ab.
 
 Aufruf aus der Repo-Wurzel (venv aktiv):
   python3 scripts/agent/secretary.py "Auftrag" --thema vdem [--budget 1.0] [--max-turns 80]
@@ -11,7 +11,7 @@ Aufruf aus der Repo-Wurzel (venv aktiv):
 Beispiel:
   python3 scripts/agent/secretary.py "VDEM: 10 Indikatoren nach Metadaten v3 beschreiben." --thema vdem --budget 1.5
 
-Ergebnis: Lauf-Ordner scripts/agent/output/<datum>_sekretaer_<thema>/ mit
+Ergebnis: Lauf-Ordner runs/<datum>_sekretaer_<thema>/ mit
 metadata.sql, befunde.md, ggf. leitfaden.md + kasten.md, protokoll.md und pruefung.md (Auto-Prüfung).
 """
 
@@ -215,7 +215,7 @@ Zusatz zum Auftrag: """
 def kasten_vorbereiten(run_dir, kasten_aus: str) -> str:
     """Kasten-Modus: Leitfaden-Dateien aus dem alten Lauf übernehmen (alter Kasten-Abschnitt entfällt).
     Gibt den Namen des Quell-Laufs zurück; fehlt etwas, Abbruch mit Meldung (nichts still schlucken)."""
-    src = runs.OUTPUT_ROOT / kasten_aus.rstrip("/").split("/")[-1]
+    src = runs.RUNS_ROOT / kasten_aus.rstrip("/").split("/")[-1]
     for n in ("leitfaden.md", "leitfaden_belege.md"):
         if not (src / n).exists():
             raise SystemExit(f"Kasten-Modus: {src / n} fehlt – Abbruch.")
@@ -255,7 +255,7 @@ async def main(task: str, thema: str, budget: float, max_turns: int, model: str 
     T.PROTECTED_NAMES.clear()
     if kasten_aus:
         quelle = kasten_vorbereiten(run_dir, kasten_aus)
-        rel = run_dir.relative_to(runs.OUTPUT_ROOT.parent.parent.parent)
+        rel = run_dir.relative_to(runs.REPO_ROOT)
         task = KASTEN_AUFTRAG.format(quelle=quelle, rel=rel, praefix=praefix or task.split()[0]) + task
     print(f"\nAuftrag: {task}\nLauf-Ordner: {run_dir}\nBudget: {budget} USD, max. {max_turns} Turns\n")
     summary, stats, result = "", "", {"subtype": "abgebrochen", "kosten": None}

@@ -1,7 +1,7 @@
 """
 Lauf-Ordner und Status.
 
-Jeder Lauf bekommt einen eigenen Ordner in scripts/agent/output/:
+Jeder Lauf bekommt einen eigenen Ordner in runs/:
   JJJJ-MM-TT_HHMM_<agent>_<thema>/
     status.json     Status und Verlauf
     protokoll.md    Auftrag, Zusammenfassung, Aktionen, Abfragen
@@ -18,7 +18,8 @@ from datetime import datetime
 from pathlib import Path
 
 AGENT_DIR = Path(__file__).resolve().parents[1]
-OUTPUT_ROOT = AGENT_DIR / "output"
+REPO_ROOT = AGENT_DIR.parents[1]
+RUNS_ROOT = REPO_ROOT / "runs"   # seit 29.11.2026 (vorher scripts/agent/output/)
 
 STATUSES = ["neu", "geprüft", "freigegeben", "übertragen", "erledigt", "verworfen"]
 
@@ -34,9 +35,9 @@ def slug(text: str) -> str:
 def new_run(agent: str, thema: str, auftrag: str = "", when: datetime | None = None, status: str = "neu") -> Path:
     when = when or datetime.now()
     base = f"{when:%Y-%m-%d_%H%M}_{slug(agent)}_{slug(thema)}"
-    run_dir, i = OUTPUT_ROOT / base, 2
+    run_dir, i = RUNS_ROOT / base, 2
     while run_dir.exists():
-        run_dir, i = OUTPUT_ROOT / f"{base}_{i}", i + 1
+        run_dir, i = RUNS_ROOT / f"{base}_{i}", i + 1
     run_dir.mkdir(parents=True)
     write_status(run_dir, {
         "agent": agent,
@@ -73,9 +74,9 @@ def resolve_run(arg: str) -> Path:
     p = Path(arg).expanduser()
     if p.is_dir():
         return p.resolve()
-    if (OUTPUT_ROOT / arg).is_dir():
-        return OUTPUT_ROOT / arg
-    matches = sorted(d for d in OUTPUT_ROOT.iterdir() if d.is_dir() and d.name.startswith(arg)) if OUTPUT_ROOT.exists() else []
+    if (RUNS_ROOT / arg).is_dir():
+        return RUNS_ROOT / arg
+    matches = sorted(d for d in RUNS_ROOT.iterdir() if d.is_dir() and d.name.startswith(arg)) if RUNS_ROOT.exists() else []
     if len(matches) == 1:
         return matches[0]
     if not matches:

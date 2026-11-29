@@ -5,7 +5,7 @@ lässt sich aber auch von Hand starten.
 Aufruf aus der Repo-Wurzel (venv aktiv):
   python3 scripts/agent/check.py <lauf>
 
-<lauf> = Ordnername in scripts/agent/output/ oder dessen eindeutiger Anfang,
+<lauf> = Ordnername in runs/ oder dessen eindeutiger Anfang,
 z. B.  python3 scripts/agent/check.py 2026-11-09_1817
 """
 

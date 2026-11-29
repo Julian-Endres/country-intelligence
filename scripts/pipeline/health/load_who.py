@@ -3,7 +3,7 @@ load_who.py — WHO Global Health Observatory (GHO OData API), 23 Codes
 =====================================================================
 ENTWURF CI-174 (Claude, Nacht 24./25.11.2026). Ersetzt load_who.py UND load_who_quickwins.py.
 Nicht gegen die API getestet (die API ist aus dem Cloud-Arbeitsbereich gesperrt); die Auswahl je Code
-stützt sich auf das Prüfskript vom 24.11. (logs/2026-11-24_who_dims.csv und _nachlauf.csv), die
+stützt sich auf das Prüfskript vom 24.11. (reports/2026-11-24_who_dims.csv und _nachlauf.csv), die
 Logik ist mit Testdaten geprüft (scripts/pipeline/health/test_load_who.py).
 
 Aufruf (Shell, Repo-Wurzel, venv aktiv)
@@ -74,7 +74,7 @@ BTSX = "SEX_BTSX"
 TOTL = "RESIDENCEAREATYPE_TOTL"
 
 # Code → (Dim1, Dim2, Dim3). None = die Dimension muss in der API leer sein.
-# Grundlage: logs/2026-11-24_who_dims.csv / _nachlauf.csv (Julian, 24.11.). ENTSCHEIDUNG JULIAN offen.
+# Grundlage: reports/2026-11-24_who_dims.csv / _nachlauf.csv (Julian, 24.11.). ENTSCHEIDUNG JULIAN offen.
 AUSWAHL = {
     "WHO:SDGPM25":                       (TOTL, None, None),
     "WHO:WSH_WATER_BASIC":               (TOTL, None, None),
