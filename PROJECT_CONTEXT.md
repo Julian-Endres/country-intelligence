@@ -51,7 +51,7 @@ This replaces the July plan ("Sprint 2: visualization layer" and the v1.0 defini
 | Loader rules | `docs/PIPELINE_STANDARD.md` |
 | Sources loaded / not loaded | `docs/SOURCES_AVAILABLE.md` / `docs/SOURCES_CANDIDATES.md` |
 | Raw files and which loader reads them | `docs/RAW_INVENTUR_2026-11.md` |
-| Secretary agent | `scripts/agent/README.md` |
+| Secretary agent | `src/ci/agent/README.md` |
 | Readiness check results | `reports/readiness/` (not in git) |
 | Archive of earlier chat notes | `kontext/` (local only, not in git) |
 
@@ -228,7 +228,7 @@ These are the rules. Older loaders do not all follow them yet; they are brought 
 
 ```mermaid
 flowchart LR
-    loader["Loaders<br/>scripts/pipeline"]
+    loader["Loaders<br/>src/ci/loader"]
     db[("country_intelligence")]
     sec["Secretary agent<br/>role ci_agent_readonly"]
     check["Automatic check<br/>check.py"]
@@ -247,7 +247,7 @@ flowchart LR
 
 Only two paths write to the database: **the loaders** and **`apply.py`**, which Julian starts after `review.py`. The secretary and the API only read.
 
-### Secretary agent (`scripts/agent/`)
+### Secretary agent (`src/ci/agent/`)
 
 Runs on the Claude Agent SDK with Sonnet as the default model. Reads the database as `ci_agent_readonly`, downloads and reads codebooks, and writes proposals with evidence into a run folder (`runs/`, not in git).
 
@@ -258,19 +258,19 @@ Runs on the Claude Agent SDK with Sonnet as the default model. Reads the databas
 | 3 Review | Julian | `review.py <run>` | yes / no / known issue, saved in `review.json` |
 | 4 Transfer | Julian | `apply.py <run>` | Backup, one transaction, exactly one row per UPDATE, before/after control, undo SQL |
 
-Further tools: `status.py` (overview and next command per run), `beschreibung.py` (rewrite only the descriptions of a run). Besides metadata, the secretary writes **source guides** (12 sections) and the **box** for each dataset page in Notion. Several runs can be chained in a series script (`scripts/agent/serie_<date>.sh`), never two in parallel. Commands: `docs/BEFEHLE.md`.
+Further tools: `status.py` (overview and next command per run), `beschreibung.py` (rewrite only the descriptions of a run). Besides metadata, the secretary writes **source guides** (12 sections) and the **box** for each dataset page in Notion. Several runs can be chained in a series script (`scripts/serie_<date>.sh`, template in `src/ci/agent/README.md`), never two in parallel. Commands: `docs/BEFEHLE.md`.
 
 ---
 
 ## Pipeline
 
-- Loaders live in `scripts/pipeline/<domain>/`.
+- Loaders live in `src/ci/loader/`; the base loader and the UN voting loaders are still in `scripts/pipeline/`.
 - New and reworked loaders follow `docs/PIPELINE_STANDARD.md`: duties P1–P19, a migration pattern, and the ILO loader as the first worked case.
-- The shared module `scripts/pipeline/lib/` started with the **central country mapping** (`laender.py`, one list per source, with tests). Loaders that matched country names fuzzily, by substring or through a package were **locked** on 24 Nov 2026 (CI-172) and stop with a message until they are moved to the module. Seven reworked loaders (Freedom House, Henley, TI, WHR, GITOC, FSI, KOF) are in the repo; their live run is pending.
+- The shared module `src/ci/gemeinsam/` holds the **central country mapping** (`laender/zuordnung.py`, one list per source, tests in `tests/laender/`). Loaders that matched country names fuzzily, by substring or through a package were **locked** on 24 Nov 2026 (CI-172) and stop with a message until they are moved to the module. Seven reworked loaders (Freedom House, Henley, TI, WHR, GITOC, FSI, KOF) are in the repo; their live run is pending.
 - **Two kinds of loaders:** reworked loaders do a dry run by default and write only with `--schreiben`; older loaders without options write immediately. Details in `docs/BEFEHLE.md`.
 - Raw data live in `data/raw/` (inventory: `docs/RAW_INVENTUR_2026-11.md`). Several loaders still point to old paths; a flat layout by source is decided but not yet carried out.
 
-**Reproducibility:** a from-scratch rebuild is not yet possible from the repo alone. The relational schemas have no DDL here, and some early World Bank indicators still need `scripts/archive/wb_legacy/`. The working database is restored from the weekly backup.
+**Reproducibility:** a from-scratch rebuild is not yet possible from the repo alone. The relational schemas have no DDL here, and some early World Bank indicators still need `src/ci/loader/wb/legacy/`. The working database is restored from the weekly backup.
 
 ---
 

@@ -2,6 +2,8 @@
 
 **Stand:** 14.11.2026 · Backlog #134 · nur lesend erhoben, nichts verschoben oder gelöscht.
 
+Alle Pfade und Loadernamen stammen vom 14.11. Die heutigen Namen stehen am Ende (Abschnitt „Loadernamen seit dem Repo-Umbau“).
+
 ## Kurzfassung
 
 - `data/raw` enthält **469 Dateien, 6,6 GB** (Summe der Dateigrößen; `du` zeigt 6,7 GB). 394 stammen aus `backups/data_raw_20260711.tar.gz`, 75 lagen schon vorher dort (`comtrade/` 2, `reference/` 73).
@@ -161,3 +163,45 @@ Spalte „Pfad“: ok = der im Loader genannte Pfad existiert; „–“ = kein 
 | `reference/` (WB-Belege) | 50 | 1,8 MB | World Bank API-Abzüge | keiner (Sekretär-Beleg) | – | – |  | Beleg |
 | `social/Edelman/` (Edelman, 63 CSV) | 63 | 96 KB | EDELMAN | social/load_edelman.py | ok | EDELMAN: 36 Codes, 12.340 Werte |  | genutzt |
 | `social/Reuters/` (Reuters, 14 PDF) | 14 | 171,9 MB | Reuters Digital News Report 2012–2025 | fehlt im Repo (load_reuters_dnr.py) | – | nein | #69 | ungenutzt |
+
+## Loadernamen seit dem Repo-Umbau
+
+Stand 29.11.2026 (CI-188). Die Loader liegen heute in `src/ci/loader/`, nur `load_un_voting*` noch in `scripts/pipeline/international/`. Befunde und Pfade oben wurden nicht neu geprüft.
+
+| Name unten | heute in `src/ci/loader/` |
+|---|---|
+| `load_acled` | `acled.py` |
+| `load_atop` | `atop.py` |
+| `load_caf_wgi` | `caf_wgi.py` |
+| `load_ccp` | `ccp.py` |
+| `load_coldat` | `coldat.py` |
+| `load_comtrade_v2` | `comtrade.py` |
+| `load_coups` | `coups.py` |
+| `load_cow` | `cow.py` |
+| `load_cpi` | `ti.py` |
+| `load_dasid` | `dasid.py` |
+| `load_ddr` | `ddr.py` |
+| `load_edelman` | `edelman.py` |
+| `load_fao_food` | `fao_food.py` |
+| `load_fao_food_groups` | `fao_food_grp.py` |
+| `load_freedom_house` | `fh.py` |
+| `load_fsi_gitoc_owid` | `owid/who_unodc_sipri.py` |
+| `load_gender_gap` | `wef_gggi.py` |
+| `load_ghi` | `ghi.py` |
+| `load_hofstede` | `hofstede.py` |
+| `load_igo` | `igo.py` |
+| `load_imdb` | `imdb.py` |
+| `load_kof` | `kof.py` |
+| `load_maddison` | `maddison.py` |
+| `load_marpor` | `marpor.py` |
+| `load_ndgain` | `ndgain.py` |
+| `load_olympics` | `olympics.py` |
+| `load_pew_religion` | `pew_rel.py` |
+| `load_polity5` | `polity5.py` |
+| `load_pwt` | `pwt.py` |
+| `load_ucdp` | `ucdp/` |
+| `load_undp` | `undp.py` |
+| `load_vdem` | `vdem.py` |
+| `load_whr` | `whr.py` |
+| `load_wid` | `wid.py` |
+| `load_wvs` | `wvs.py` |

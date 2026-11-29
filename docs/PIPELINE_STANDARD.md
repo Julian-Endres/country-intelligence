@@ -3,16 +3,19 @@
 **Stand:** 15.11.2026 (spätabends) · **Status:** Entwurf, wächst an echten Fällen · Offene Arbeit: Notion-Backlog #110
 
 Dieses Dokument ist der eine Ort für den Loader-Standard. Hier steht, was jeder Loader in
-`scripts/pipeline/` können muss und warum. Jede Pflicht hat einen Beleg: einen Fall, in dem
+`src/ci/loader/` können muss und warum. Jede Pflicht hat einen Beleg: einen Fall, in dem
 ihr Fehlen Schaden angerichtet hat, oder eine Entscheidung von Julian. Der Backlog-Eintrag
 #110 führt nur die offene Arbeit.
+
+Seit dem Repo-Umbau (29.11.2026, CI-188) liegen die Loader in `src/ci/loader/`. Datierte Fälle weiter
+unten nennen die damaligen Pfade und Dateinamen (`load_*.py`).
 
 ## 1. Vorgehen
 
 1. **Fälle sammeln:** Loader, die ohnehin angefasst werden, nach dem aktuellen Entwurf neu
    schreiben. Jeder Fall bekommt einen Abschnitt in Teil 5 (was er gelehrt hat).
 2. **Abbruchkriterium:** Nach **3 Fällen verschiedenen Typs** wird das gemeinsame Modul
-   `scripts/pipeline/lib` gebaut, nicht erst nach allen Backlog-Punkten.
+   (heute `src/ci/gemeinsam`) gebaut, nicht erst nach allen Backlog-Punkten.
 
    | Typ | Fall | Stand |
    |---|---|---|

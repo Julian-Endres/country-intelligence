@@ -62,7 +62,7 @@ PostgreSQL-Datenbank (`country_intelligence`), die Länderdaten aus über 50 int
 | Loader-Pflichten P1–P13, Migrationsmuster | `docs/PIPELINE_STANDARD.md` |
 | Quellen geladen / Kandidaten | `docs/SOURCES_AVAILABLE.md` / `docs/SOURCES_CANDIDATES.md` |
 | Rohdateien und ihre Loader | `docs/RAW_INVENTUR_2026-11.md` |
-| Sekretär-Agent | `scripts/agent/README.md` |
+| Sekretär-Agent | `src/ci/agent/README.md` |
 | Läufe des Sekretärs | `runs/` (ein Ordner je Lauf) |
 | Belege: Kennzahlen, Kontrollen, Migrationsläufe, Readiness | `reports/`, Einzeldateien `JJJJ-MM-TT_thema.ext`; `logs/` nur `.log`. Entwürfe von Claude liegen sofort am Zielort (`ENTWURF_…`), einen Übergabeordner gibt es nicht mehr. Alte Pfade: `reports/UMZUG_2026-11.md` |
 | Alte Chat-Dokus und Projektwissen (nur nachschlagen, per `grep`) | `kontext/` (lokal, nicht im Repo) |
@@ -85,7 +85,7 @@ PostgreSQL-Datenbank (`country_intelligence`), die Länderdaten aus über 50 int
 - **Zusammenhänge:** erst die Skalenrichtung klären (FH 1 = am besten). Wohlstand ist der verdeckte Dritte, Zusammenhang ist keine Ursache.
 - **Spaltennamen nie raten:** vorher gegen DDL und Migrationen prüfen. Lesende Transaktionen erlauben kein `CREATE TEMP VIEW`, dann je Abfrage ein CTE.
 
-## Sekretär-Agent (`scripts/agent/`)
+## Sekretär-Agent (`src/ci/agent/`)
 - Ablauf: `secretary.py` → Auto-Prüfung `check.py` → `review.py` (Julian) → `apply.py` (Julian). Der Agent liest nur als `ci_agent_readonly`.
 - **Aussagen und Begründungen des Agenten sind Vermutungen,** auch im Prüfbericht. Belege kommen nur aus dem automatischen Protokoll.
 - **Grüne Auto-Prüfung ist kein Inhaltstest.** Sie prüft, ob Belege und Felder da sind, nicht ob die Aussage stimmt. Aussagen vor DB oder Notion gegen Loader und Rohdatei prüfen, vor allem die „Vorsicht“-Zeile im Kasten.
@@ -103,7 +103,7 @@ PostgreSQL-Datenbank (`country_intelligence`), die Länderdaten aus über 50 int
 - Den richtigen Eintrag adressieren, nicht die Datenbank. Kein `allow_deleting_content` und keine Seitenersetzung ohne Liste und Bestätigung.
 
 ## Technik und Fallen
-- Python immer im venv: `source venv/bin/activate`, Skripte mit `python3 scripts/…`, lange Läufe mit `caffeinate -i python3 -u … | tee -a logs/….log`.
+- Python immer im venv: `source venv/bin/activate`, Loader und Agent mit `python3 -m ci.…`, Betriebsskripte mit `python3 scripts/…`, lange Läufe mit `caffeinate -i python3 -u … | tee -a logs/….log`.
 - **Pager aus:** `git --no-pager …`, psql mit `-P pager=off`. Interaktive Skripte (`review.py`, `apply.py`) **nie durch `tee`** leiten.
 - psql-Ausgaben in Dateien immer mit `2>&1`, sonst fehlen die Fehler.
 - **Zeilenenden erhalten:** Manche Dateien sind CRLF (`file` prüfen). Nach jedem Skript-Edit die Diff-Bilanz ansehen.

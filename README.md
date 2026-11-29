@@ -137,7 +137,7 @@ Each indicator is meant to carry a reviewed description, not just a name. An AI 
 
 ```mermaid
 flowchart LR
-    loader["Loaders<br/>scripts/pipeline"]
+    loader["Loaders<br/>src/ci/loader"]
     db[("country_intelligence<br/>values, metadata,<br/>relational tables")]
     sec["Secretary agent<br/>read-only role<br/>ci_agent_readonly"]
     check["Automatic check<br/>rules, evidence"]
@@ -156,7 +156,7 @@ flowchart LR
 
 *Only two paths write to the database: the loaders and `apply.py`, started by a human after review.*
 
-**Status (28 Nov 2026):** 604 of 725 indicators are fully described and reviewed, across 33 sources (all of them complete except World Bank 251/253). Details: `scripts/agent/README.md`.
+**Status (28 Nov 2026):** 604 of 725 indicators are fully described and reviewed, across 33 sources (all of them complete except World Bank 251/253). Details: `src/ci/agent/README.md`.
 
 ---
 
@@ -186,13 +186,16 @@ Open issues are tracked in a private backlog. The most important ones affecting 
 
 ```
 country-intelligence/
-├── scripts/
-│   ├── pipeline/          # Loaders by domain (base, economy, health, demographics,
-│   │                      # environment, governance, culture, history, international, social)
+├── src/ci/                # Python package "ci"
+│   ├── loader/            # Data loaders (wb/legacy/: superseded WB loaders)
 │   ├── agent/             # Secretary agent: secretary.py, review.py, apply.py, status.py
+│   ├── api/               # FastAPI app and routes
+│   └── gemeinsam/         # Shared code: DB connection, paths, country mapping
+├── tests/                 # Tests for the country mapping and loaders
+├── scripts/
+│   ├── pipeline/          # Not yet moved: base loader, UN voting, two UCDP/GW helpers
 │   ├── catalog/           # populate_cow_codes.py only (moves into the country module in step C)
 │   ├── analysis/          # Country-assignment checks (move into the country module in step C)
-│   ├── archive/           # wb_legacy/: superseded WB loaders
 │   ├── launchd/           # Schedule for the weekly backup
 │   ├── backup_drive.sh    # Backup: pg_dump + raw data to Google Drive
 │   └── check_sources.py   # Checks the source lists against the database
@@ -202,7 +205,6 @@ country-intelligence/
 │   ├── checks/            # Recurring checks (readiness, source inventory, key figures)
 │   ├── queries/           # Dated one-off checks (evidence)
 │   └── migrations/        # Dated schema changes, each with before/after checks
-├── api/                   # FastAPI app and routes
 ├── docs/                  # SIF structure, source lists, pipeline standard, raw data inventory
 ├── data/raw/              # Raw files (not in git)
 ├── runs/                  # One folder per secretary-agent run (not in git)
@@ -223,6 +225,7 @@ git clone https://github.com/Julian-Endres/country-intelligence
 cd country-intelligence
 python3 -m venv venv && source venv/bin/activate
 pip install -r requirements.txt
+pip install -e ".[dev]"   # installs the "ci" package (python3 -m ci.…)
 
 # 2. Database (core tables)
 createdb country_intelligence
@@ -240,7 +243,7 @@ cp .env.example .env  # DB credentials + API keys
 python3 scripts/pipeline/base/load_countries.py
 ```
 
-A full rebuild from the repo alone is not yet possible: the relational schemas have no DDL here, and a few early World Bank indicators still need `scripts/archive/wb_legacy/`. The working database is restored from backup.
+A full rebuild from the repo alone is not yet possible: the relational schemas have no DDL here, and a few early World Bank indicators still need `src/ci/loader/wb/legacy/`. The working database is restored from backup.
 
 ---
 
