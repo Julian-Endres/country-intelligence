@@ -193,7 +193,7 @@ country-intelligence/
 │   └── gemeinsam/         # Shared code: DB connection, paths, country mapping
 ├── tests/                 # Tests for the country mapping and loaders
 ├── scripts/
-│   ├── pipeline/          # Not yet moved: base loader, UN voting, two UCDP/GW helpers
+│   ├── pipeline/          # Not yet moved: base loader, four UN voting stage scripts, two UCDP/GW helpers
 │   ├── catalog/           # populate_cow_codes.py only (moves into the country module in step C)
 │   ├── analysis/          # Country-assignment checks (move into the country module in step C)
 │   ├── launchd/           # Schedule for the weekly backup

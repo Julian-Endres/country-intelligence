@@ -166,7 +166,7 @@ Spalte „Pfad“: ok = der im Loader genannte Pfad existiert; „–“ = kein 
 
 ## Loadernamen seit dem Repo-Umbau
 
-Stand 29.11.2026 (CI-188). Die Loader liegen heute in `src/ci/loader/`, nur `load_un_voting*` noch in `scripts/pipeline/international/`. Befunde und Pfade oben wurden nicht neu geprüft.
+Stand 29.11.2026 (CI-188). Die Loader liegen heute in `src/ci/loader/`, nur die vier Etappen `load_un_voting_1_core.py` bis `_4_themes.py` noch in `scripts/pipeline/international/`. Befunde und Pfade oben wurden nicht neu geprüft.
 
 | Name unten | heute in `src/ci/loader/` |
 |---|---|
@@ -200,6 +200,7 @@ Stand 29.11.2026 (CI-188). Die Loader liegen heute in `src/ci/loader/`, nur `loa
 | `load_polity5` | `polity5.py` |
 | `load_pwt` | `pwt.py` |
 | `load_ucdp` | `ucdp/` |
+| `load_un_voting` | `unvote.py` |
 | `load_undp` | `undp.py` |
 | `load_vdem` | `vdem.py` |
 | `load_whr` | `whr.py` |

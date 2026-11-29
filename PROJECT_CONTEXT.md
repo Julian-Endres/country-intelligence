@@ -264,7 +264,7 @@ Further tools: `status.py` (overview and next command per run), `beschreibung.py
 
 ## Pipeline
 
-- Loaders live in `src/ci/loader/`; the base loader and the UN voting loaders are still in `scripts/pipeline/`.
+- Loaders live in `src/ci/loader/`; the base loader and the four UN voting stage scripts are still in `scripts/pipeline/`.
 - New and reworked loaders follow `docs/PIPELINE_STANDARD.md`: duties P1–P19, a migration pattern, and the ILO loader as the first worked case.
 - The shared module `src/ci/gemeinsam/` holds the **central country mapping** (`laender/zuordnung.py`, one list per source, tests in `tests/laender/`). Loaders that matched country names fuzzily, by substring or through a package were **locked** on 24 Nov 2026 (CI-172) and stop with a message until they are moved to the module. Seven reworked loaders (Freedom House, Henley, TI, WHR, GITOC, FSI, KOF) are in the repo; their live run is pending.
 - **Two kinds of loaders:** reworked loaders do a dry run by default and write only with `--schreiben`; older loaders without options write immediately. Details in `docs/BEFEHLE.md`.
