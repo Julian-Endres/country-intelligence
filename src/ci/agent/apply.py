@@ -28,7 +28,7 @@ from psycopg2 import sql as psql
 
 from ci.agent.lib import checks, decisions, runs
 from ci.agent.lib.decisions import J, K
-from ci.agent.lib.writer import connect_write
+from ci.gemeinsam.db import connect_write
 from ci.gemeinsam.pfade import REPO_ROOT
 
 BACKUP_DIR = REPO_ROOT / "backups" / "agent"

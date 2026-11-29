@@ -116,7 +116,7 @@ Die Übertragung auf die Notion-Seite der Quelle erledigt Claude im Chat. Danach
 | `lib/checks.py` | Auto-Prüfung (Regeln v3, Belege, Datenauffälligkeiten) |
 | `lib/sqlfile.py` | Liest Vorschlagsdateien (Texte, Zahlen, Listen, NULL) |
 | `lib/decisions.py`, `lib/runs.py` | Entscheidungen (`review.json`) und Lauf-Ordner/Status |
-| `lib/writer.py` | Schreibverbindung, nur für `apply.py` |
+| `../gemeinsam/db.py` | Verbindungen; `connect_write` nur für `apply.py` |
 | `helpers/` | Einmal- und Hilfsskripte (Weltbank-API, Leitfaden → Notion) |
 
 ## Serien (Vorlage)

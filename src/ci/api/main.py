@@ -1,5 +1,5 @@
 from fastapi import FastAPI
-from api.routes import countries
+from ci.api.routes import countries
 
 app = FastAPI(
     title="Country Intelligence API",

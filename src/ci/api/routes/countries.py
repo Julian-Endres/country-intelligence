@@ -1,5 +1,5 @@
 from fastapi import APIRouter, HTTPException
-from api.db import get_connection
+from ci.gemeinsam.db import get_connection
 
 router = APIRouter()
 
