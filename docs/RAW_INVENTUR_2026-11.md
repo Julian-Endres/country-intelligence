@@ -71,7 +71,7 @@ Spalte „Pfad“: ok = der im Loader genannte Pfad existiert; „–“ = kein 
 
 | Datei | Größe | Quelle | Loader | Pfad | In der DB | Backlog | Status |
 |---|---|---|---|---|---|---|---|
-| `Manuell_27-05/2026_02_06_ga_voting.csv` | 347,4 MB | UNVOTE | international/load_un_voting*.py (5 Skripte) | ok | UNVOTE: 16 Codes, 151.205 Werte | #71 | genutzt |
+| `Manuell_27-05/2026_02_06_ga_voting.csv` | 347,4 MB | UNVOTE | `src/ci/loader/unvote.py` | ok | UNVOTE: 16 Codes, 151.205 Werte | #71 | genutzt |
 | `Manuell_27-05/ATOP 5.1 (.csv)/atop5_1sy.csv` | 1,2 MB | ATOP | international/load_atop.py | ok | ATOP: 6 Codes, 66.474 Werte |  | genutzt |
 | `Manuell_27-05/ATOP/atop_5_1_codebook.pdf` | 462 KB | ATOP Codebook | keiner | – | – |  | Beleg |
 | `Manuell_27-05/ATOP/kof_data_export_2026-05-28_22_07_53.xlsx` | 1,9 MB | KOF (im falschen Ordner) | keiner | – | – |  | Dublette von KOF/…22_07_53.xlsx |
@@ -166,7 +166,7 @@ Spalte „Pfad“: ok = der im Loader genannte Pfad existiert; „–“ = kein 
 
 ## Loadernamen seit dem Repo-Umbau
 
-Stand 29.11.2026 (CI-188). Die Loader liegen heute in `src/ci/loader/`, nur die vier Etappen `load_un_voting_1_core.py` bis `_4_themes.py` noch in `scripts/pipeline/international/`. Befunde und Pfade oben wurden nicht neu geprüft.
+Stand 29.11.2026 (CI-188). Die Loader liegen heute in `src/ci/loader/`. Die vier UN-Voting-Etappen wurden am 29.11. entfernt (CI-71). Befunde und Pfade oben wurden nicht neu geprüft.
 
 | Name unten | heute in `src/ci/loader/` |
 |---|---|

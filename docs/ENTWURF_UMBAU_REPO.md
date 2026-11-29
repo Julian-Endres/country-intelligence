@@ -150,10 +150,10 @@ Die 7 Länderlisten `scripts/pipeline/lib/laender/*.csv` ziehen mit nach `src/ci
 | ☐ | `scripts/pipeline/culture/load_unesco_whc.py` | `src/ci/loader/unesco_whc.py` | verschieben | B |  |
 | ☐ | `scripts/pipeline/demographics/load_unhcr.py` | `src/ci/loader/unhcr.py` | verschieben | B |  |
 | ☐ | `scripts/pipeline/international/load_un_voting.py` | `src/ci/loader/unvote.py` | verschieben | B | bleibt (E3); Trockenlauf neu gegen alt |
-| ☐ | `scripts/pipeline/international/load_un_voting_1_core.py` | – | **entfernen** | B | Doppelung (E3); erst nach bestandenem Trockenlauf |
-| ☐ | `scripts/pipeline/international/load_un_voting_2_alignment.py` | – | **entfernen** | B | Doppelung (E3); erst nach bestandenem Trockenlauf |
-| ☐ | `scripts/pipeline/international/load_un_voting_3_minority.py` | – | **entfernen** | B | Doppelung (E3); erst nach bestandenem Trockenlauf |
-| ☐ | `scripts/pipeline/international/load_un_voting_4_themes.py` | – | **entfernen** | B | Doppelung (E3); erst nach bestandenem Trockenlauf |
+| ☑ | `scripts/pipeline/international/load_un_voting_1_core.py` | – | **entfernen** | B | Doppelung (E3); entfernt 29.11., Trockenlauf bestanden |
+| ☑ | `scripts/pipeline/international/load_un_voting_2_alignment.py` | – | **entfernen** | B | Doppelung (E3); entfernt 29.11., Trockenlauf bestanden |
+| ☑ | `scripts/pipeline/international/load_un_voting_3_minority.py` | – | **entfernen** | B | Doppelung (E3); entfernt 29.11., Trockenlauf bestanden |
+| ☑ | `scripts/pipeline/international/load_un_voting_4_themes.py` | – | **entfernen** | B | Doppelung (E3); entfernt 29.11., Trockenlauf bestanden |
 | ☐ | `scripts/pipeline/governance/load_vdem.py` | `src/ci/loader/vdem.py` | verschieben | B | fester Linux-Pfad (CI-100) |
 | ☐ | `scripts/pipeline/culture/load_whr.py` | `src/ci/loader/whr.py` | verschieben | B |  |
 | ☐ | `scripts/pipeline/health/load_who.py` | `src/ci/loader/who/who.py` | verschieben | B |  |
