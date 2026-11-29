@@ -16,9 +16,8 @@ import json
 import re
 from datetime import datetime
 from pathlib import Path
+from ci.gemeinsam.pfade import REPO_ROOT
 
-AGENT_DIR = Path(__file__).resolve().parents[1]
-REPO_ROOT = AGENT_DIR.parents[1]
 RUNS_ROOT = REPO_ROOT / "runs"   # seit 29.11.2026 (vorher scripts/agent/output/)
 
 STATUSES = ["neu", "geprüft", "freigegeben", "übertragen", "erledigt", "verworfen"]

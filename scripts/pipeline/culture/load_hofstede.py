@@ -49,12 +49,12 @@ from pathlib import Path
 
 import pandas as pd
 from dotenv import load_dotenv
+from ci.gemeinsam.pfade import REPO_ROOT as REPO
 
 load_dotenv()
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 log = logging.getLogger("hofstede")
 
-REPO = Path(__file__).resolve().parents[3]
 RAW_FILE = REPO / "data" / "raw" / "culture" / "6-dimensions.csv"  # Pfad zentral: #135
 SOURCE_CODE = "HOFSTEDE"
 TIME_PERIOD = "2015"

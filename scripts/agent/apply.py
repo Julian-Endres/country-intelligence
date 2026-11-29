@@ -29,8 +29,8 @@ from psycopg2 import sql as psql
 from lib import checks, decisions, runs
 from lib.decisions import J, K
 from lib.writer import connect_write
+from ci.gemeinsam.pfade import REPO_ROOT
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
 BACKUP_DIR = REPO_ROOT / "backups" / "agent"
 KEEP_BACKUPS = 5
 UNDO_COLS = checks.ALLOWED_COLUMNS + ("metadata_reviewed_at",)

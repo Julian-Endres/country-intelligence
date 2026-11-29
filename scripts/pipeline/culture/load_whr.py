@@ -14,8 +14,8 @@ Regeln (Neufassung CI-177, Entwurf 25.11.2026)
 ----------------------------------------------
 - Bisher: Namen über NAME_OVERRIDES, sonst Teilstring in beide Richtungen („congo" ⊂ „dr congo"):
   DR Kongo trug 52 von 56 Werten der Republik Kongo, Zypern 2014–2017 die von Nordzypern (CI-172).
-- Neu: Länder nur über scripts/pipeline/lib/laender.py (exakter Name oder Liste
-  scripts/pipeline/lib/laender/WHR.csv). Unbekannter Name → Abbruch mit Namensliste.
+- Neu: Länder nur über src/ci/gemeinsam/laender/zuordnung.py (exakter Name oder Liste
+  src/ci/gemeinsam/laender/listen/WHR.csv). Unbekannter Name → Abbruch mit Namensliste.
 - time_period = Spalte „Year" (wie bisher). Werte numerisch, sonst Abbruch. Leer → kein Wert.
 - Genau eine Zeile je Land und Jahr, ein Land je Jahr nur aus einem Rohnamen.
 - ON CONFLICT … DO UPDATE nur bei echter Änderung; gezählt: neu / geändert / unverändert.
@@ -37,9 +37,8 @@ import psycopg2
 from dotenv import load_dotenv
 from psycopg2.extras import execute_values
 
-REPO = Path(__file__).resolve().parents[3]
-sys.path.insert(0, str(REPO / "scripts" / "pipeline"))
-from lib.laender import LaenderFehler, Zuordnung  # noqa: E402
+from ci.gemeinsam.laender.zuordnung import LaenderFehler, Zuordnung
+from ci.gemeinsam.pfade import REPO_ROOT as REPO
 
 load_dotenv()
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")

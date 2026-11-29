@@ -335,7 +335,7 @@ def main():
         total_owid = load_owid_csvs(cur, conn, country_map_iso3)
 
         # FSI und GITOC laden seit 25.11.2026 eigene Loader (CI-177, #140, #151):
-        #   scripts/pipeline/governance/load_fsi.py und load_gitoc.py (Länder über lib/laender.py).
+        #   scripts/pipeline/governance/load_fsi.py und load_gitoc.py (Länder über ci/gemeinsam/laender/zuordnung.py).
         # Die Funktionen load_fsi/load_gitoc unten bleiben nur als Altbestand stehen und werden nicht mehr aufgerufen.
         grand_total = total_owid
         print(f"\n{'='*50}")

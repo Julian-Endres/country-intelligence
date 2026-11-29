@@ -16,8 +16,8 @@ Aufruf (Shell, Repo-Wurzel, venv aktiv)
 
 Regeln (Neufassung CI-177, Entwurf 25.11.2026; Pipeline-Standard Fall „Datei")
 ------------------------------------------------------------------------------
-- Länder NUR über scripts/pipeline/lib/laender.py: exakter Name oder Liste
-  scripts/pipeline/lib/laender/FH.csv. Unbekannter Name → Abbruch mit Namensliste.
+- Länder NUR über src/ci/gemeinsam/laender/zuordnung.py: exakter Name oder Liste
+  src/ci/gemeinsam/laender/listen/FH.csv. Unbekannter Name → Abbruch mit Namensliste.
   Der alte Loader nutzte pycountry.search_fuzzy: Niger → Nigeria, Kosovo → Serbien (CI-172).
 - time_period = Jahr des Berichtszeitraums („Year(s) Under Review"), nicht die Ausgabe.
   Für die Ausgaben 1982 bis 1989-90 steht dort ein Zeitraum (z. B. „Aug.1982-Nov.1983").
@@ -45,9 +45,8 @@ import psycopg2
 from dotenv import load_dotenv
 from psycopg2.extras import execute_values
 
-REPO = Path(__file__).resolve().parents[3]
-sys.path.insert(0, str(REPO / "scripts" / "pipeline"))
-from lib.laender import LaenderFehler, Zuordnung  # noqa: E402
+from ci.gemeinsam.laender.zuordnung import LaenderFehler, Zuordnung
+from ci.gemeinsam.pfade import REPO_ROOT as REPO
 
 load_dotenv()
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")

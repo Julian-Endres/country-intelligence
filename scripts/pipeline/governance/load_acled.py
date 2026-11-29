@@ -12,8 +12,8 @@ Lädt 5 ACLED Country-Year Indikatoren, 2017-2026:
 Ablage: scripts/pipeline/governance/load_acled.py
 """
 # CI-172 (24.11.2026): gesperrt, weil die Länderzuordnung unscharf ist (Fuzzy, Paket oder Teilstring).
-# Freigabe erst nach Umstellung auf die zentrale Länderzuordnung (scripts/pipeline/lib/laender.py), nur mit Julian.
-raise SystemExit("CI-172: Loader gesperrt (unscharfe Länderzuordnung). Freigabe erst nach Umstellung auf scripts/pipeline/lib/laender.py.")
+# Freigabe erst nach Umstellung auf die zentrale Länderzuordnung (src/ci/gemeinsam/laender/zuordnung.py), nur mit Julian.
+raise SystemExit("CI-172: Loader gesperrt (unscharfe Länderzuordnung). Freigabe erst nach Umstellung auf src/ci/gemeinsam/laender/zuordnung.py.")
 
 
 import pandas as pd

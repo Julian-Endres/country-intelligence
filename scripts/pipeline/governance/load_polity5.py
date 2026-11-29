@@ -47,12 +47,12 @@ from pathlib import Path
 
 import pandas as pd
 from dotenv import load_dotenv
+from ci.gemeinsam.pfade import REPO_ROOT as REPO
 
 load_dotenv()
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 log = logging.getLogger("polity5")
 
-REPO = Path(__file__).resolve().parents[3]
 RAW_FILE = REPO / "data" / "raw" / "history" / "p5v2018_Polity5_Annual Time-Series, 1946-2018.xls"  # Pfad zentral: #135
 SOURCE_CODE = "POLITY5"
 SPECIAL = {-66, -77, -88}

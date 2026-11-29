@@ -1,5 +1,5 @@
 """
-laender.py — zentrale Länderzuordnung für alle Loader (CI-177, Entwurf 24./25.11.2026)
+zuordnung.py — zentrale Länderzuordnung für alle Loader (CI-177, Entwurf 24./25.11.2026)
 =======================================================================================
 
 Ersetzt die kopierten Fassungen in load_ghi.py, load_polity5.py und load_hofstede.py
@@ -13,7 +13,7 @@ Regeln (Entwurf aus CI-172, wird nach dem Pilot FH/HENLEY in PIPELINE_STANDARD P
    Leerraum) gegen countries.name – oder über die Liste der Quelle.
 3. Entschieden wird je Quelle und Rohwert: Die Liste der Quelle hat immer Vorrang, auch vor
    einem exakten Treffer.
-4. Liste je Quelle: scripts/pipeline/lib/laender/QUELLE.csv
+4. Liste je Quelle: src/ci/gemeinsam/laender/listen/QUELLE.csv
    Spalten: schluessel, name_quelle, iso3, aktion, grund, von, bis, beleg
    - aktion = zuordnen (iso3 Pflicht) oder verwerfen (grund Pflicht, iso3 leer)
    - von/bis = Jahre (einschließlich), leer = offen. Gilt für zuordnen und verwerfen.
@@ -28,8 +28,7 @@ Regeln (Entwurf aus CI-172, wird nach dem Pilot FH/HENLEY in PIPELINE_STANDARD P
 
 Benutzung im Loader
 -------------------
-    import sys; sys.path.insert(0, str(REPO / "scripts" / "pipeline"))
-    from lib.laender import Zuordnung, LaenderFehler
+    from ci.gemeinsam.laender.zuordnung import Zuordnung, LaenderFehler
 
     z = Zuordnung.aus_db(cur, quelle="FH", art="name")
     z.pruefe_alle([(name, jahr) for ...])     # Abbruch mit Liste, falls etwas fehlt
@@ -38,7 +37,7 @@ Benutzung im Loader
     log.info(z.bericht_text())                 # Wege und Verworfenes, namentlich
 
 Prüfen einer Liste ohne Loader (Shell, Repo-Wurzel, venv aktiv; liest nur):
-    python scripts/pipeline/lib/laender.py FH
+    python -m ci.gemeinsam.laender.zuordnung FH
 """
 
 from __future__ import annotations
@@ -50,7 +49,7 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass
 from pathlib import Path
 
-LISTEN_ORDNER = Path(__file__).resolve().parent / "laender"
+LISTEN_ORDNER = Path(__file__).resolve().parent / "listen"
 SPALTEN = ["schluessel", "name_quelle", "iso3", "aktion", "grund", "von", "bis", "beleg"]
 ARTEN = {"name", "iso3", "iso2", "m49", "cow", "gw"}
 
@@ -107,7 +106,7 @@ class Eintrag:
 
 
 def lade_liste(quelle: str, art: str, ordner: Path = LISTEN_ORDNER) -> list[Eintrag]:
-    """Liest scripts/pipeline/lib/laender/QUELLE.csv. Fehlt die Datei, gilt eine leere Liste
+    """Liest src/ci/gemeinsam/laender/listen/QUELLE.csv. Fehlt die Datei, gilt eine leere Liste
     (dann nur Code bzw. exakter Name). Formfehler → Abbruch mit Zeilennummer."""
     pfad = ordner / f"{quelle}.csv"
     if not pfad.exists():
@@ -295,7 +294,7 @@ class Zuordnung:
             vor = self._vorschlag(roh)
             zeilen.append(f"{roh!r}{spanne}{in_liste}" + (f"   Vorschlag (nur Hilfe): {vor}" if vor else ""))
         return (f"{self.quelle}: {len(je_roh)} Rohwerte nicht zugeordnet. "
-                f"Liste scripts/pipeline/lib/laender/{self.quelle}.csv ergänzen:\n  " + "\n  ".join(zeilen))
+                f"Liste src/ci/gemeinsam/laender/listen/{self.quelle}.csv ergänzen:\n  " + "\n  ".join(zeilen))
 
     def ungenutzte_listenzeilen(self) -> list[Eintrag]:
         """Listenzeilen, die in diesem Lauf nie gegriffen haben (Tippfehler im Schlüssel?)."""

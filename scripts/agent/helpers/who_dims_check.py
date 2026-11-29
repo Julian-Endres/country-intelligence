@@ -11,11 +11,10 @@ import csv
 import sys
 import time
 from collections import Counter, defaultdict
-from pathlib import Path
 
 import requests
+from ci.gemeinsam.pfade import REPO_ROOT as REPO
 
-REPO = Path(__file__).resolve().parents[3]
 LOADERS = [REPO / "scripts/pipeline/health/load_who.py", REPO / "scripts/pipeline/health/load_who_quickwins.py"]
 OUT = REPO / "reports/2026-11-24_who_dims.csv"   # bei Aufruf mit Codes: _nachlauf.csv
 BASE = "https://ghoapi.azureedge.net/api"

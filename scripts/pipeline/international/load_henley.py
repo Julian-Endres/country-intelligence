@@ -16,8 +16,8 @@ Aufruf (Shell, Repo-Wurzel, venv aktiv)
 
 Regeln (Neufassung CI-177, Entwurf 25.11.2026)
 ----------------------------------------------
-- Länder NUR über scripts/pipeline/lib/laender.py: exakter Name oder Liste
-  scripts/pipeline/lib/laender/HENLEY.csv. Unbekannter Name → Abbruch mit Namensliste.
+- Länder NUR über src/ci/gemeinsam/laender/zuordnung.py: exakter Name oder Liste
+  src/ci/gemeinsam/laender/listen/HENLEY.csv. Unbekannter Name → Abbruch mit Namensliste.
   Der alte Loader nutzte pycountry.search_fuzzy: Kosovo → Serbien, Swaziland still verworfen (CI-172).
 - Zählung je Pass wie bisher (Semantik bewusst NICHT geändert, damit der Pilot nur die
   Länderzuordnung prüft):
@@ -50,9 +50,8 @@ import psycopg2
 from dotenv import load_dotenv
 from psycopg2.extras import execute_values
 
-REPO = Path(__file__).resolve().parents[3]
-sys.path.insert(0, str(REPO / "scripts" / "pipeline"))
-from lib.laender import LaenderFehler, Zuordnung  # noqa: E402
+from ci.gemeinsam.laender.zuordnung import LaenderFehler, Zuordnung
+from ci.gemeinsam.pfade import REPO_ROOT as REPO
 
 load_dotenv()
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")

@@ -34,15 +34,14 @@ import sys
 import time
 from collections import Counter
 from datetime import datetime
-from pathlib import Path
 
 import psycopg2
 import requests
 from dotenv import load_dotenv
+from ci.gemeinsam.pfade import REPO_ROOT as REPO
 
 load_dotenv()
 
-REPO = Path(__file__).resolve().parents[3]
 OUTPUT_ROOT = REPO / "reports"
 META_URL = "https://api.worldbank.org/v2/indicator/{code}?format=json"
 DATA_URL = ("https://api.worldbank.org/v2/country/all/indicator/{code}"

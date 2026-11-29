@@ -39,12 +39,12 @@ import psycopg2
 import requests
 from dotenv import load_dotenv
 from psycopg2.extras import execute_values
+from ci.gemeinsam.pfade import REPO_ROOT as REPO
 
 load_dotenv()
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 log = logging.getLogger("ilo")
 
-REPO = Path(__file__).resolve().parents[3]
 RAW_DIR = REPO / "data" / "raw" / "ilo"
 BASE_URL = "https://rplumber.ilo.org/data/indicator/"
 USER_AGENT = "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/605.1.15 Safari/605.1.15"

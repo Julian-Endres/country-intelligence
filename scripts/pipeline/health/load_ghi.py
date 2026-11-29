@@ -44,12 +44,12 @@ import pandas as pd
 import psycopg2
 from dotenv import load_dotenv
 from psycopg2.extras import execute_values
+from ci.gemeinsam.pfade import REPO_ROOT as REPO
 
 load_dotenv()
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 log = logging.getLogger("ghi")
 
-REPO = Path(__file__).resolve().parents[3]
 RAW_FILE = REPO / "data" / "raw" / "health" / "2025_global Hunger index.xlsx"   # Pfad zentral: #135
 SHEET = "GHI Scores 2025 "
 SOURCE_CODE = "GHI"

@@ -32,8 +32,8 @@ Regeln
   Diabetes-Behandlung 30+ (die API hat nur 30+); Kinder-BMI 5–19.
 - Kommt in der API eine Dimensionskombination vor, die in AUSWAHL nicht vorgesehen ist, wird sie gezählt
   und gemeldet (nicht still verworfen).
-- Nur SpatialDimType = COUNTRY. Länder über die ISO3-Spalte der Quelle (scripts/pipeline/lib/laender.py,
-  art="iso3", Liste scripts/pipeline/lib/laender/WHO.csv für Abweichungen). Unbekannter Code → Abbruch.
+- Nur SpatialDimType = COUNTRY. Länder über die ISO3-Spalte der Quelle (src/ci/gemeinsam/laender/zuordnung.py,
+  art="iso3", Liste src/ci/gemeinsam/laender/listen/WHO.csv für Abweichungen). Unbekannter Code → Abbruch.
 - Nur TimeDimType = YEAR, sonst Abbruch. NumericValue leer → kein Wert (gezählt).
 - Abruf: 3 Versuche je Seite mit Pause; danach Abbruch mit Code und Seite. 0 Zeilen von der API → Abbruch
   (ein leeres Ergebnis ist ein Befund), außer der Code steht in AUSGESETZT.
@@ -57,9 +57,7 @@ import requests
 from dotenv import load_dotenv
 from psycopg2.extras import execute_values
 
-REPO = Path(__file__).resolve().parents[3]
-sys.path.insert(0, str(REPO / "scripts" / "pipeline"))
-from lib.laender import LaenderFehler, Zuordnung  # noqa: E402
+from ci.gemeinsam.laender.zuordnung import LaenderFehler, Zuordnung
 
 load_dotenv()
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")

@@ -60,7 +60,7 @@ Muster seit 24.11.: Die Datei setzt `ON_ERROR_STOP`, öffnet `BEGIN` selbst und 
 - `python3 scripts/pipeline/economy/load_comtrade_v2.py --laender USA,DEU,BOL --jahre 2008-2012 --trocken` – Testlauf (Beispiel vom 11.11.); weitere Optionen `--pipeline`, `--state`. Tageslimit der API, Fortsetzung über `.comtrade_state_v2.json`.
 - `history/load_cow.py` (`--interstate`, `--intrastate`), `environment/load_ndgain.py` (`--gain`, `--vulnerability`, `--readiness`): Optionen wählen Dateien, **kein Trockenlauf**.
 
-**Tests** (Länder-Modul und WHO) – Shell: `python3 -m pytest scripts/pipeline/lib/test_laender.py scripts/pipeline/health/test_load_who.py -q`
+**Tests** (Länder-Modul und WHO) – Shell: `python3 -m pytest tests/laender scripts/pipeline/health/test_load_who.py -q`
 
 ## 5. Sekretär-Agent (`scripts/agent/`, liest die DB nur als `ci_agent_readonly`)
 Ablauf: **Lauf → Auto-Prüfung → `review.py` (Julian) → `apply.py` (Julian)**. Der Lauf-Name ist der Ordnername unter `runs/`; ein eindeutiger Anfang reicht (z. B. `2026-11-25_2116`).

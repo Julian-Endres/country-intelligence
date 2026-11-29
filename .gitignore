@@ -20,7 +20,7 @@ Thumbs.db
 /data/
 *.csv
 # Ausnahme: Länderlisten gehören zum Code (CI-177)
-!scripts/pipeline/lib/laender/*.csv
+!src/ci/gemeinsam/laender/listen/*.csv
 *.html
 
 # Backups (bis Stufe E noch im Repo-Ordner), Lauf-Ausgaben, Belege, Logs

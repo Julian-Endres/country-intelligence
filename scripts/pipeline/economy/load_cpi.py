@@ -16,7 +16,7 @@ Regeln (Neufassung CI-177, Entwurf 25.11.2026)
 - Bisher: OWID-Katalogsuche „corruption" + pycountry.search_fuzzy. Die Suche liefert inzwischen einen
   anderen Datensatz (KeyError 'cpi_score'); die Fuzzy-Suche legte Niger auf Nigeria (CI-172).
 - Neu: die TI-Datei selbst. Länder über die ISO3-Spalte der Quelle (Code vor Name, laender.py art="iso3",
-  Liste scripts/pipeline/lib/laender/TI.csv nur für Abweichungen). Unbekannter Code → Abbruch.
+  Liste src/ci/gemeinsam/laender/listen/TI.csv nur für Abweichungen). Unbekannter Code → Abbruch.
 - Nur 2012–2025: TI erklärt die Werte erst ab 2012 für vergleichbar (neue Methode); ältere Ausgaben
   (Blatt „CPI Historical") werden nicht geladen.
 - Werte 0–100, ganzzahlig. Leer = nicht bewertet → kein Wert. Alles andere → Abbruch.
@@ -42,9 +42,8 @@ import psycopg2
 from dotenv import load_dotenv
 from psycopg2.extras import execute_values
 
-REPO = Path(__file__).resolve().parents[3]
-sys.path.insert(0, str(REPO / "scripts" / "pipeline"))
-from lib.laender import LaenderFehler, Zuordnung  # noqa: E402
+from ci.gemeinsam.laender.zuordnung import LaenderFehler, Zuordnung
+from ci.gemeinsam.pfade import REPO_ROOT as REPO
 
 load_dotenv()
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")

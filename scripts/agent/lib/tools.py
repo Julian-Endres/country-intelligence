@@ -19,10 +19,10 @@ import psycopg2
 import requests
 from dotenv import load_dotenv
 from claude_agent_sdk import create_sdk_mcp_server, tool
+from ci.gemeinsam.pfade import REPO_ROOT
 
 load_dotenv()
 
-REPO_ROOT = Path(__file__).resolve().parents[3]
 REF_DIR = REPO_ROOT / "data" / "raw" / "reference"
 
 # Lauf-Ordner des aktuellen Laufs; wird vom Startskript gesetzt (set_run_dir)

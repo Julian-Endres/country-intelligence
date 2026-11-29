@@ -10,9 +10,8 @@ import pytest
 
 HIER = Path(__file__).resolve().parent
 sys.path.insert(0, str(HIER))
-sys.path.insert(0, str(HIER.parent))
 import load_who as W  # noqa: E402
-from lib.laender import LaenderFehler, Zuordnung  # noqa: E402
+from ci.gemeinsam.laender.zuordnung import LaenderFehler, Zuordnung  # noqa: E402
 
 LAENDER = [
     {"iso_numeric": "068", "iso_code_3": "BOL", "iso_code_2": "BO", "name": "Bolivia", "cow_code": 145, "gw_code": 145},

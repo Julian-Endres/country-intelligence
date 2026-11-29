@@ -1,18 +1,16 @@
 """
-Tests für scripts/pipeline/lib/laender.py (CI-177). Ohne DB, ohne Netz.
+Tests für src/ci/gemeinsam/laender/zuordnung.py (CI-177). Ohne DB, ohne Netz.
 
 Aufruf (Shell, Repo-Wurzel, venv aktiv; braucht pytest):
-    python -m pytest scripts/pipeline/lib/test_laender.py -q
+    python -m pytest tests/laender -q
 """
 
 import re
-import sys
-from pathlib import Path
 
 import pytest
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from lib.laender import LaenderFehler, Zuordnung, norm  # noqa: E402
+from ci.gemeinsam.laender.zuordnung import LaenderFehler, Zuordnung, norm
+from ci.gemeinsam.pfade import REPO_ROOT
 
 KOPF = "schluessel,name_quelle,iso3,aktion,grund,von,bis,beleg\n"
 
@@ -181,17 +179,16 @@ def test_ungenutzte_listenzeile_im_bericht(tmp_path):
 
 def test_neue_loader_ohne_unscharfe_wege():
     """Abnahme CI-177: umgestellte Loader enthalten keinen Fuzzy-, Paket- oder Teilstring-Weg."""
-    pipeline = Path(__file__).resolve().parents[1]
+    pipeline = REPO_ROOT / "scripts" / "pipeline"
     verboten = ["search_fuzzy(", "import pycountry", "countrycode", ".str.contains(", " in name.lower()"]
     for rel in ["governance/load_freedom_house.py", "international/load_henley.py",
                 "economy/load_cpi.py", "culture/load_whr.py",
                 "governance/load_gitoc.py", "governance/load_fsi.py",
                 "international/load_kof.py"]:
-        if not (pipeline / rel).exists():
-            continue        # neuer Loader noch nicht übernommen
+        assert (pipeline / rel).exists(), f"{rel} fehlt – Pfad in diesem Test nachziehen"
         text = (pipeline / rel).read_text(encoding="utf-8")
         if 'raise SystemExit("CI-172: Loader gesperrt' in text:
             continue        # noch nicht übernommen und weiter gesperrt – läuft nicht, also kein Risiko
         treffer = [v for v in verboten if v in text]
         assert not treffer, f"{rel}: {treffer}"
-        assert "from lib.laender import" in text
+        assert "from ci.gemeinsam.laender.zuordnung import" in text
