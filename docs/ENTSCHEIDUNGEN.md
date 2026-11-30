@@ -124,6 +124,7 @@ Kürzel: `CI-123` und `#123` meinen denselben Backlog-Eintrag. Belege: Chat-Doku
 - **29.11. Serie GHI und FH** (Metadaten GHI:score und FH:PR, CL, STATUS, dazu Leitfaden und Kasten FH), FH erst nach dem Neuladen (CI-177; Trockenlauf davor: 15.898 gleich, 0 nur in der DB). FAO_FOOD_GRP blieb draußen: die 26 Codes waren schon am 19.11. unter dem alten Präfix FAO_FOOD beschrieben (24.11. umbenannt). Vor einer Serie den Stand per `batch.py <Präfix> --vorschau` abfragen, nicht aus der Doku (R1).
 - **29.11. Vor einer Serie: Quelle erst nach dem Neuladen beschreiben,** der Trockenlauf des Loaders zeigt 0 Abweichungen oder nur erwartete Neuzugänge (Fall FH: neu CL 1.322, PR 1.322, STATUS 9.271 vor dem Laden). Präzisiert die Regel vom 15.11. „Metadatenlauf erst nach der Bereinigung“.
 - **30.11. DASID für v1.0 gesperrt und dokumentiert (CI-206).** Die ISO3-Spalten der Quelle sind fehlerhaft (u. a. tragen die Zeilen von Palau die Werte Palästinas, Marokko fehlt fast ganz). Der Loader ist gesperrt, der Befund wird `known_issue` (`accepted` mit Warnung), **gelöscht wird nichts**. Neuaufbau nach v1.0 über die eigenen Kürzel der Quelle (`srcname`/`tgtname`).
+- *30.11. (Vorschlag Claude, nach dem Fall WHO, COLDAT, MARPOR):* Ein Leitfaden-Lauf wird nur mit der Notion-Adresse der Datensatz-Seite „erledigt“; bis dahin Status „notion offen“.
 
 ## Notion
 - **29./30.05. Encyclopedia in Notion** (Domain-, Category-, Dimension-Seiten, Bolivien als Anker mit SAM-Vergleich). *Anker ersetzt durch den Länderfokus vom 29.11.* *Seitenformat für Quellen ersetzt am 23.11.*

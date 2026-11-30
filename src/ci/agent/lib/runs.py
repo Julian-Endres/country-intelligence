@@ -20,7 +20,7 @@ from ci.gemeinsam.pfade import REPO_ROOT
 
 RUNS_ROOT = REPO_ROOT / "runs"   # seit 29.11.2026 (vorher scripts/agent/output/)
 
-STATUSES = ["neu", "geprüft", "freigegeben", "übertragen", "erledigt", "verworfen"]
+STATUSES = ["neu", "geprüft", "freigegeben", "notion offen", "übertragen", "erledigt", "verworfen"]
 
 
 def slug(text: str) -> str:

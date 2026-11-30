@@ -37,7 +37,8 @@ python3 -m ci.agent.batch WB --vorschau                       # was wäre dran?
 caffeinate -i python3 -m ci.agent.batch WB --paket 40 --anzahl 3
 
 # Läufe ohne SQL (Leitfaden) abschließen bzw. Läufe ablegen
-python3 -m ci.agent.status <lauf> --erledigt "in Notion übernommen"
+python3 -m ci.agent.status <lauf> --notion-offen "geprüft"      # Leitfaden geprüft, Seite steht noch aus
+python3 -m ci.agent.status <lauf> --erledigt "in Notion übernommen" --notion <url>
 python3 -m ci.agent.status <lauf> --verwerfen "Grund"
 ```
 
@@ -101,7 +102,7 @@ Schema eingefroren bis 5 Quellen vollständig beschrieben sind. Neue Ideen in de
 ```bash
 python3 -m ci.agent.helpers.leitfaden_notion <lauf>   # erzeugt leitfaden_notion.md mit ausklappbaren Abschnitten
 ```
-Die Übertragung auf die Notion-Seite der Quelle erledigt Claude im Chat. Danach den Lauf mit `--erledigt` abschließen.
+Die Übertragung auf die Notion-Seite der Quelle erledigt Claude im Chat, ruft die Seite danach neu ab und prüft, dass der Laufname unter „Herkunft und Belege“ steht. Erst dann den Lauf mit `--erledigt "Notiz" --notion <url>` abschließen. Ohne URL und `leitfaden_notion.md` bricht der Befehl ab. Bis dahin bleibt der Lauf mit `--notion-offen` in der offenen Liste.
 
 ## Dateien
 

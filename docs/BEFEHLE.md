@@ -72,7 +72,8 @@ Muster seit 24.11.: Die Datei setzt `ON_ERROR_STOP`, öffnet `BEGIN` selbst und 
 ## 5. Sekretär-Agent (`src/ci/agent/`, liest die DB nur als `ci_agent_readonly`)
 Ablauf: **Lauf → Auto-Prüfung → `review.py` (Julian) → `apply.py` (Julian)**. Der Lauf-Name ist der Ordnername unter `runs/`; ein eindeutiger Anfang reicht (z. B. `2026-11-25_2116`).
 - `python3 -m ci.agent.status` – offene Läufe mit dem nächsten Befehl je Lauf. `--alle` alle Läufe; `status.py <lauf>` Verlauf eines Laufs.
-- `python3 -m ci.agent.status <lauf> --erledigt "Notiz"` – Lauf ohne Übertragung abschließen (z. B. Leitfaden nach Notion übertragen).
+- `python3 -m ci.agent.status <lauf> --erledigt "Notiz"` – Lauf ohne SQL abschließen. Bei Leitfaden-Läufen Pflicht: `--notion <url>` der Datensatz-Seite und `leitfaden_notion.md` im Lauf-Ordner.
+- `python3 -m ci.agent.status <lauf> --notion-offen "Notiz"` – Leitfaden geprüft, Notion-Seite steht aus; bleibt in der offenen Liste und holt einen ohne URL erledigten Lauf zurück.
 - `python3 -m ci.agent.status <lauf> --verwerfen "Grund"` – Lauf verwerfen.
 - `python3 -m ci.agent.secretary "Auftrag" --thema <thema> --budget 1.0` – freier Auftrag (Standard: `--model sonnet`, `--max-turns 80`). Leitfaden: `--thema <quelle>_leitfaden`. Kasten-Modus: `--kasten-aus <leitfaden-lauf> [--praefix <PRÄFIX>]`.
 - `python3 -m ci.agent.batch WB --vorschau` – zeigt, welche Indikatoren dran wären; `batch.py WB --paket 40 --anzahl 3` startet Pakete (`--domain`, `--budget` 4.0, `--model sonnet`). Stoppt beim ersten nicht sauberen Lauf.

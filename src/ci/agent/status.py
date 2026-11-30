@@ -5,14 +5,20 @@ Aufruf aus der Repo-Wurzel (venv aktiv):
   python3 -m ci.agent.status          offene Läufe (noch nicht übertragen/erledigt/verworfen)
   python3 -m ci.agent.status --alle   alle Läufe
   python3 -m ci.agent.status <lauf>   Verlauf eines Laufs
-  python3 -m ci.agent.status <lauf> --erledigt "Notiz"
-                                           Lauf ohne SQL (z. B. Leitfaden) abschließen,
-                                           wenn das Ergebnis in Notion übernommen ist
+  python3 -m ci.agent.status <lauf> --notion-offen "Notiz"
+                                           Leitfaden geprüft, Notion-Seite steht noch aus
+                                           (bleibt in der offenen Liste; holt auch einen
+                                           irrtümlich erledigten Leitfaden-Lauf zurück)
+  python3 -m ci.agent.status <lauf> --erledigt "Notiz" [--notion <url>]
+                                           Lauf ohne SQL abschließen. Bei Leitfaden-Läufen
+                                           Pflicht: --notion <url> der Datensatz-Seite und
+                                           leitfaden_notion.md im Lauf-Ordner (30.11.2026)
   python3 -m ci.agent.status <lauf> --verwerfen "Grund"
                                            Lauf ablegen, ohne etwas zu übertragen
 """
 
 import json
+import re
 import sys
 
 from ci.agent.lib import decisions, runs
@@ -29,7 +35,9 @@ def next_step(run_dir, s: str) -> str:
     has_sql = any(run_dir.glob("*.sql"))
     if not has_sql and s in ("neu", "geprüft"):
         if (run_dir / "leitfaden.md").exists():
-            return "Leitfaden prüfen, nach Notion, dann --erledigt"
+            return "Leitfaden prüfen, dann --notion-offen oder nach Notion und --erledigt --notion <url>"
+    if s == "notion offen":
+        return "leitfaden_notion, Seite übertragen und neu abrufen, dann --erledigt \"…\" --notion <url>"
         return "nichts zu prüfen, mit --erledigt abschließen"
     nxt = NEXT.get(s)
     return f"python3 -m ci.agent.{nxt.removesuffix('.py')} {run_dir.name}" if nxt else ""
@@ -75,7 +83,10 @@ def overview(show_all: bool) -> None:
         print(f"{name:<{w}}  {s:<12} {c:<26} {nxt}")
 
 
-def mark_done(arg: str, notiz: str) -> None:
+NOTION_URL = re.compile(r"^https://(app\.notion\.com|www\.notion\.so)/\S+$")
+
+
+def mark_done(arg: str, notiz: str, notion_url: str | None = None) -> None:
     run_dir = runs.resolve_run(arg)
     st = runs.read_status(run_dir)
     if st is None:
@@ -84,8 +95,42 @@ def mark_done(arg: str, notiz: str) -> None:
         sys.exit("Lauf enthält SQL-Vorschläge. Die laufen über review.py und apply.py, nicht über --erledigt.")
     if st.get("status") in DONE:
         sys.exit(f"Lauf ist schon „{st['status']}“.")
-    runs.set_status(run_dir, "erledigt", notiz)
-    print(f"{run_dir.name}: erledigt ({notiz})")
+    if (run_dir / "leitfaden.md").exists():
+        # Fall WHO/COLDAT/MARPOR 30.11.: „erledigt“ gesetzt, Seite nie übertragen
+        if not notion_url:
+            sys.exit("Leitfaden-Lauf: --notion <url> der Datensatz-Seite fehlt. Erst übertragen und "
+                     "neu abrufen; nur geprüft, aber noch nicht in Notion: --notion-offen.")
+        if not NOTION_URL.match(notion_url):
+            sys.exit(f"Keine Notion-Adresse: {notion_url}")
+        if not (run_dir / "leitfaden_notion.md").exists():
+            sys.exit("leitfaden_notion.md fehlt: erst python3 -m ci.agent.helpers.leitfaden_notion "
+                     f"{run_dir.name}, dann übertragen.")
+    elif notion_url:
+        sys.exit("--notion gilt nur für Leitfaden-Läufe.")
+    runs.set_status(run_dir, "erledigt", f"{notiz} · Notion: {notion_url}" if notion_url else notiz)
+    if notion_url:
+        data = runs.read_status(run_dir)
+        data["notion_url"] = notion_url
+        runs.write_status(run_dir, data)
+    print(f"{run_dir.name}: erledigt ({notiz})" + (f", Notion: {notion_url}" if notion_url else ""))
+
+
+def mark_notion_open(arg: str, notiz: str) -> None:
+    run_dir = runs.resolve_run(arg)
+    st = runs.read_status(run_dir)
+    if st is None:
+        sys.exit("Kein Lauf-Ordner (keine status.json).")
+    if not (run_dir / "leitfaden.md").exists():
+        sys.exit("Kein Leitfaden-Lauf (keine leitfaden.md).")
+    if any(run_dir.glob("*.sql")):
+        sys.exit("Lauf enthält SQL-Vorschläge, dafür gilt review.py und apply.py.")
+    s = st.get("status")
+    if s not in ("neu", "geprüft", "erledigt"):
+        sys.exit(f"Lauf ist „{s}“, --notion-offen geht nur aus neu, geprüft oder erledigt.")
+    if s == "erledigt" and st.get("notion_url"):
+        sys.exit(f"Lauf ist mit Notion-Seite erledigt ({st['notion_url']}), nicht zurückholen.")
+    runs.set_status(run_dir, "notion offen", notiz)
+    print(f"{run_dir.name}: notion offen ({notiz})")
 
 
 def discard(arg: str, notiz: str) -> None:
@@ -122,6 +167,10 @@ if __name__ == "__main__":
         detail(args[0])
     elif len(args) == 3 and args[1] == "--erledigt" and args[2].strip():
         mark_done(args[0], args[2].strip())
+    elif len(args) == 5 and args[1] == "--erledigt" and args[2].strip() and args[3] == "--notion":
+        mark_done(args[0], args[2].strip(), args[4].strip())
+    elif len(args) == 3 and args[1] == "--notion-offen" and args[2].strip():
+        mark_notion_open(args[0], args[2].strip())
     elif len(args) == 3 and args[1] == "--verwerfen" and args[2].strip():
         discard(args[0], args[2].strip())
     else:
