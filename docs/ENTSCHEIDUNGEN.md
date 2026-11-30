@@ -66,6 +66,8 @@ Kürzel: `CI-123` und `#123` meinen denselben Backlog-Eintrag. Belege: Chat-Doku
 - **24.11. deprecated:** `WB:poverty_3_day` (Doppelung zu `SI.POV.DDAY`); COW intrastate/total bis nach v1.0.
 - **24.11. ILO-Flags** als known_issue dokumentieren, die 366 Prognosewerte auf `F`; saubere Abbildung nach v1.0 (#32).
 - **25.11. `FH:STATUS` ist `ordinal`.**
+- **30.11. FSI-Namen bleiben lang** („Economic Decline“, „Uneven Economic Development“, „Human Rights and Rule of Law“), wie auf der Website des Herausgebers (abgerufen 30.11.) und in der Methodik 2017. Die kurzen Spaltenköpfe der Datei stehen als Hinweis in `key_info`. FSI- und WHO-Läufe vom 30.11. sind übernommen (13 und 28 Codes).
+- **30.11. `WHO:alcohol_per_capita` bekommt wieder eine Einheit,** „liters of pure alcohol per capita (15+)“, belegt über die OWID-Reihe (`sql/migrations/ENTWURF_2026-11-30_who_alcohol_unit.sql`).
 
 ## Länderzuordnung (CI-105, CI-172, CI-177)
 - **10.11. Ländercodes-Meilenstein (#105) zurückgestellt:** erst der Sekretär durch alle Quellen, dann ein Standard auf Basis der Befunde. 14.11. bestätigt („der Reihe nach“). *Überholt durch 15.11. und 24.11.: Die Länderzuordnung kommt zuerst ins Modul.*
