@@ -53,7 +53,7 @@ Muster seit 24.11.: Die Datei setzt `ON_ERROR_STOP`, öffnet `BEGIN` selbst und 
 | `henley`, `kof` | `--schreiben` | `--datei` |
 | `fsi`, `gitoc`, `polity5` | `--schreiben` | `--datei` |
 | `ti`, `whr`, `hofstede`, `ghi` | `--schreiben` | `--datei` |
-| `who.who` (CI-174, noch nicht gegen die API getestet) | `--schreiben` | `--codes`, `--rohdaten` |
+| `who.who` (CI-174, liest direkt aus der WHO-API) | `--schreiben` | `--codes`, `--rohdaten ORDNER` (beim Schreiblauf angeben, P1) |
 
 **Länder-Modul** (`src/ci/gemeinsam/laender/`, Regeln im README dort):
 - `python3 -m ci.gemeinsam.laender.countries` – Shell: vergleicht `stamm/countries.csv` Spalte für Spalte mit der Tabelle `countries`, schreibt nichts; `--schreiben` übernimmt neue und geänderte Länder (löscht nie).

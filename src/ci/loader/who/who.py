@@ -1,10 +1,9 @@
 """
 load_who.py — WHO Global Health Observatory (GHO OData API), 23 Codes
 =====================================================================
-ENTWURF CI-174 (Claude, Nacht 24./25.11.2026). Ersetzt load_who.py UND load_who_quickwins.py.
-Nicht gegen die API getestet (die API ist aus dem Cloud-Arbeitsbereich gesperrt); die Auswahl je Code
-stützt sich auf das Prüfskript vom 24.11. (reports/2026-11-24_who_dims.csv und _nachlauf.csv), die
-Logik ist mit Testdaten geprüft (tests/loader/test_who.py).
+CI-174. Ersetzt load_who.py UND load_who_quickwins.py. Erster Schreiblauf gegen die API am 30.11.2026.
+Die Auswahl je Code stützt sich auf das Prüfskript vom 24.11. (reports/2026-11-24_who_dims.csv und
+_nachlauf.csv), die Logik ist mit Testdaten geprüft (tests/loader/test_who.py).
 
 Aufruf (Shell, Repo-Wurzel, venv aktiv)
 ---------------------------------------
@@ -27,7 +26,7 @@ Regeln
 ------
 - AUSWAHL legt je Code fest, welche Dim1/Dim2/Dim3-Werte gelten (None = Dimension muss leer sein).
   Danach muss es GENAU EINE Zeile je Land und Jahr geben, sonst Abbruch (P8).
-  Vorschlag Claude laut CI-174, ENTSCHEIDUNG JULIAN: Gesamtbevölkerung (SEX_BTSX, RESIDENCEAREATYPE_TOTL,
+  Entscheidung Julian 30.11. (docs/ENTSCHEIDUNGEN.md): Gesamtbevölkerung (SEX_BTSX, RESIDENCEAREATYPE_TOTL,
   WEALTHQUINTILE_TOTL); Teenager-Geburten 15–19; Diabetes-Häufigkeit und Bewegungsmangel 18+;
   Diabetes-Behandlung 30+ (die API hat nur 30+); Kinder-BMI 5–19.
 - Kommt in der API eine Dimensionskombination vor, die in AUSWAHL nicht vorgesehen ist, wird sie gezählt
@@ -72,7 +71,7 @@ BTSX = "SEX_BTSX"
 TOTL = "RESIDENCEAREATYPE_TOTL"
 
 # Code → (Dim1, Dim2, Dim3). None = die Dimension muss in der API leer sein.
-# Grundlage: reports/2026-11-24_who_dims.csv / _nachlauf.csv (Julian, 24.11.). ENTSCHEIDUNG JULIAN offen.
+# Grundlage: reports/2026-11-24_who_dims.csv / _nachlauf.csv (Julian, 24.11.). Entscheidung Julian 30.11.
 AUSWAHL = {
     "WHO:SDGPM25":                       (TOTL, None, None),
     "WHO:WSH_WATER_BASIC":               (TOTL, None, None),

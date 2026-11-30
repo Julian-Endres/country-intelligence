@@ -39,7 +39,7 @@ def get_db_connection():
 OWID_FILES = [
     {"path": str(rohdatei("owid", "owid_alcohol_consumption_per_capita.csv")), "value_col": "Alcohol consumption",
      "indicator_code": "WHO:alcohol_per_capita", "source": "WHO",
-     "name": "Alcohol Consumption per Capita", "unit": "liters pure alcohol", "category": "Health, Body & Behavior"},
+     "name": "Alcohol Consumption per Capita", "unit": "liters of pure alcohol per capita (15+)", "category": "Health, Body & Behavior"},
     {"path": str(rohdatei("owid", "owid_alcohol_binge_drinking.csv")),
      "value_col": "Alcohol, heavy episodic drinking (15+), drinkers only, past 30 days (%) - Sex: both sexes",
      "indicator_code": "WHO:binge_drinking", "source": "WHO",
