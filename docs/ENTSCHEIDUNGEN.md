@@ -81,6 +81,7 @@ Kürzel: `CI-123` und `#123` meinen denselben Backlog-Eintrag. Belege: Chat-Doku
 - **24.11. EPR wird nach v1.0 neu aufgebaut** (3B), alle drei EPR-Codes bis dahin in Quarantäne. **Kosovo wird bis Weg A verworfen** (4A).
 - **25.11. „umsetzen“:** Modul `scripts/pipeline/lib/laender.py`, Listen und neue Loader für FH, HENLEY, TI, WHR, GITOC, FSI, KOF liegen im Repo. **Julian führt aus**, Reihenfolge laut `Claude outputs/AUSFUEHREN_2026-11-25.md`. FH 1982–1989 mit dem Endjahr, 1981 bleibt leer.
 - **25.11. Die Löschmigration CI-163 bleibt `ENTWURF_`,** bis Julian die Listen geprüft hat. „umsetzen“ ist keine Freigabe zum Löschen.
+- *30.11. Vorschlag Claude, offen: CI-163 in zwei getrennt freigegebenen Teilen (Schalter `-v coups=1` für 38 Zeilen in `politics.coups`, `-v verfassung=1` für 211 Zeilen in `politics.constitutional_events`). Gelöscht wird nur die Zeile mit falschem Ländercode, die Zwillingszeile bleibt. Listen am 30.11. gegen DB und Rohdateien nachgeprüft (`reports/migrations/ci163/2026-11-30_pruefliste.md`). Historische Einheiten (185 / 37) bleiben bis Weg A. Nach Julians Freigabe hier als Entscheidung mit Datum eintragen.*
 
 ## Loader, Pipeline-Standard und Nachladen
 - **14.11. ILO:** DB auf den ILO-Stand bringen, zurückgezogene Werte löschen (sie bleiben im Backup).
@@ -125,6 +126,7 @@ Kürzel: `CI-123` und `#123` meinen denselben Backlog-Eintrag. Belege: Chat-Doku
 - **29.11. Vor einer Serie: Quelle erst nach dem Neuladen beschreiben,** der Trockenlauf des Loaders zeigt 0 Abweichungen oder nur erwartete Neuzugänge (Fall FH: neu CL 1.322, PR 1.322, STATUS 9.271 vor dem Laden). Präzisiert die Regel vom 15.11. „Metadatenlauf erst nach der Bereinigung“.
 - **30.11. DASID für v1.0 gesperrt und dokumentiert (CI-206).** Die ISO3-Spalten der Quelle sind fehlerhaft (u. a. tragen die Zeilen von Palau die Werte Palästinas, Marokko fehlt fast ganz). Der Loader ist gesperrt, der Befund wird `known_issue` (`accepted` mit Warnung), **gelöscht wird nichts**. Neuaufbau nach v1.0 über die eigenen Kürzel der Quelle (`srcname`/`tgtname`).
 - *30.11. (Vorschlag Claude, nach dem Fall WHO, COLDAT, MARPOR):* Ein Leitfaden-Lauf wird nur mit der Notion-Adresse der Datensatz-Seite „erledigt“; bis dahin Status „notion offen“.
+- **30.11. Leitfäden WHO, MARPOR und COLDAT freigegeben.** Die alten Inhalte der Datensatz-Seiten von WHO und MARPOR (Stand 03.06.) sind durch Kasten und Leitfaden ersetzt, die COLDAT-Seite ist neu.
 
 ## Notion
 - **29./30.05. Encyclopedia in Notion** (Domain-, Category-, Dimension-Seiten, Bolivien als Anker mit SAM-Vergleich). *Anker ersetzt durch den Länderfokus vom 29.11.* *Seitenformat für Quellen ersetzt am 23.11.*
