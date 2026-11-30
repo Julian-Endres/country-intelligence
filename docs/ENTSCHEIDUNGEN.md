@@ -68,6 +68,7 @@ Kürzel: `CI-123` und `#123` meinen denselben Backlog-Eintrag. Belege: Chat-Doku
 - **25.11. `FH:STATUS` ist `ordinal`.**
 - **30.11. FSI-Namen bleiben lang** („Economic Decline“, „Uneven Economic Development“, „Human Rights and Rule of Law“), wie auf der Website des Herausgebers (abgerufen 30.11.) und in der Methodik 2017. Die kurzen Spaltenköpfe der Datei stehen als Hinweis in `key_info`. FSI- und WHO-Läufe vom 30.11. sind übernommen (13 und 28 Codes).
 - **30.11. `WHO:alcohol_per_capita` bekommt wieder eine Einheit,** „liters of pure alcohol per capita (15+)“, belegt über die OWID-Reihe (`sql/migrations/ENTWURF_2026-11-30_who_alcohol_unit.sql`).
+- **30.11. `relational_table_metadata` (CI-81, CI-65):** Alle 18 relationalen Tabellen haben Eintrag, `source_id`, `grain` und `join_keys` (Migration `2026-11-30_ci81_rtm_felder.sql`, von Julian ausgeführt). `grain` und `join_keys` stehen auf Englisch wie die Beschreibungen; `grain` folgt dem UNIQUE-Schlüssel der Tabelle. `data_type`, `domain`, `category` und `dimension` bleiben bei den 9 neuen Einträgen leer, bis die Taxonomie nach v1.0 steht (Entscheidung 24.11.). `metadata_reviewed_at` setzt Julian bei der Abnahme. `coups` hat kein `loader_script`, solange CI-180 offen ist.
 
 ## Länderzuordnung (CI-105, CI-172, CI-177)
 - **10.11. Ländercodes-Meilenstein (#105) zurückgestellt:** erst der Sekretär durch alle Quellen, dann ein Standard auf Basis der Befunde. 14.11. bestätigt („der Reihe nach“). *Überholt durch 15.11. und 24.11.: Die Länderzuordnung kommt zuerst ins Modul.*
