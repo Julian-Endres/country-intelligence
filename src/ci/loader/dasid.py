@@ -56,6 +56,10 @@ def i(v):
     return int(v) if pd.notna(v) else None
 
 def main():
+    # CI-206 (30.11.2026): gesperrt, weil die Spalten iso3_src/iso3_tgt der Quelle fehlerhaft sind (PLW, WSM, RUS, SRB, YEM
+    # für mehrere Einheiten; Marokko mit Monatsnamen) und DO NOTHING die Doppelungen still verwirft.
+    # Freigabe erst nach Neuaufbau über srcname/tgtname mit Länderliste (src/ci/gemeinsam/laender/), nur mit Julian.
+    raise SystemExit("CI-206: Loader gesperrt (fehlerhafte ISO3-Spalten der Quelle). Neuaufbau nach v1.0 über srcname/tgtname.")
     log.info("=== DASID Loader ===")
     conn = get_conn()
     iso3_map = build_iso3_map(conn)
