@@ -89,7 +89,7 @@ Kürzel: `CI-123` und `#123` meinen denselben Backlog-Eintrag. Belege: Chat-Doku
 - **15.11. Der Pipeline-Standard ist Werkzeug, kein Ziel:** Nur Loader, die wegen eines Datenfehlers neu laden müssen, werden nach dem Standard neu geschrieben.
 - **15.11. GHI nur Bericht 2025**, weil Werte laut Herausgeber nur innerhalb eines Berichts vergleichbar sind. „<5“ wird als 2,5 mit `obs_status` E gespeichert, dazu ein known_issue. **Ausgaben einer Quelle nicht mischen.**
 - **15.11. CAF:** 4 Zeilen von Kanada auf Kolumbien 2011 umhängen, nicht löschen.
-- **15.11. COMTRADE zurückgestellt:** Die relationale Tabelle braucht ein Konzept.
+- **15.11. COMTRADE zurückgestellt:** Die relationale Tabelle braucht ein Konzept. *Ersetzt durch 01.12. „Leitfäden UNODC und COMTRADE freigegeben“ (Sekretär-Agent).*
 - **24.11. `FH:STATUS` laden** (mit CI-172/177). **`WB:SE.ADT.LITR.ZS` (#119)** nicht einzeln nachladen, sondern mit dem neuen WB-Loader (#106).
 - **29.11. WB-Neuaufbau (#106):** Zeitraum **ab 1960**, so weit der WDI reicht (bisher 2000–2024). Der neue Loader lädt mit **`DO UPDATE`**, übernimmt also Revisionen der Weltbank; jede Abweichung neu gegen alt wird im Trockenlauf gelistet, bevor ein Wert überschrieben wird.
 - **29.11. WGI (CC/GE/PV/RL/RQ/VA) für v1.0 nur als known_issue** („Stand Mai 2026 aus dem WDI-Archiv, über die WB-API nicht mehr aktualisierbar“, CI-118). Ein eigener Ladeweg aus dem WGI-Datensatz kommt nach v1.0, dabei auch die Präfix-Frage. Begründung: Die Werte sind nicht falsch, nur nicht aktuell, und neue Ladewege fallen nicht unter v1.0 (Regel 15.11.).
@@ -128,13 +128,15 @@ Kürzel: `CI-123` und `#123` meinen denselben Backlog-Eintrag. Belege: Chat-Doku
 - **01.12. DDR: Tschechoslowakei und Jugoslawien bleiben für v1.0 auf Tschechien (203) und Serbien (688)** und sind als `known_issue` (`accepted`) dokumentiert, 8.653 Zeilen, nichts gelöscht (Migration `ENTWURF_2026-12-01_ddr_nachfolger_known_issue.sql`, von Julian ausgeführt). Die Zuordnung stammt aus den OVERRIDES im Loader, nicht aus der Quelle, und weicht von der Regel 15.11. ab. Behebung beim Neuaufbau nach v1.0, wie bei DASID (CI-206).
 - *30.11. (Vorschlag Claude, nach dem Fall WHO, COLDAT, MARPOR):* Ein Leitfaden-Lauf wird nur mit der Notion-Adresse der Datensatz-Seite „erledigt“; bis dahin Status „notion offen“.
 - **30.11. Leitfäden WHO, MARPOR und COLDAT freigegeben.** Die alten Inhalte der Datensatz-Seiten von WHO und MARPOR (Stand 03.06.) sind durch Kasten und Leitfaden ersetzt, die COLDAT-Seite ist neu.
+- **01.12. Leitfäden UNODC und COMTRADE freigegeben.** Die Juni-Inhalte beider Datensatz-Seiten sind durch Kasten und Leitfaden ersetzt. **COMTRADE ist nicht mehr zurückgestellt:** Bei der relationalen Quelle beschreibt Abschnitt 7 die Tabellen statt einzelner Indikatoren, die Tabellen-Metadaten stehen in `relational_table_metadata` (CI-81, CI-153). Ersetzt 15.11. „COMTRADE zurückgestellt“.
 
 ## Notion
 - **29./30.05. Encyclopedia in Notion** (Domain-, Category-, Dimension-Seiten, Bolivien als Anker mit SAM-Vergleich). *Anker ersetzt durch den Länderfokus vom 29.11.* *Seitenformat für Quellen ersetzt am 23.11.*
 - **23.11. Datensatz-Seiten im neuen Format:** Der Leitfaden ist die Hauptseite. Oben ein **Kasten** (Was · Wer · Umfang · Art der Werte · Nutzung · Vorsicht), darunter Abschnitte 1–12, am Ende „Herkunft und Belege“. Entfallen: Coverage von Hand, Stärken/Schwächen, SQL-Rezept, Leitindikator, Statuszeile oben. „Umfang“ = Quelle laut Leitfaden + „Bei uns“ aus `docs/SOURCES_AVAILABLE.md` mit Stand-Datum. „Vorsicht“ nur bei echtem Fallstrick.
 - **24.11. Alte Hauptseiten in den Papierkorb,** sobald die neue Seite steht (jeweils nach Bestätigung). Ältere Leitfäden vorher herausziehen.
-- **24.11. UNESCO bekommt zwei Seiten** (WHC, ICH). **FAO ist zurückgestellt.** **Energie ist offen**; *Vorschlag: Leitfäden je Urheber (EI, EMBER, EIA), OWID Energy als Bezugsweg.*
+- **24.11. UNESCO bekommt zwei Seiten** (WHC, ICH). **FAO ist zurückgestellt.** **Energie ist offen**; *Vorschlag: Leitfäden je Urheber (EI, EMBER, EIA), OWID Energy als Bezugsweg.* *Entschieden 01.12., siehe unten.*
 - **28.11. Der Encyclopedia-Blueprint (Juni) ist durch dieses Format abgelöst** und liegt nur noch im Archiv.
+- **01.12. Energie: je Urheber eine Datensatz-Seite (EI, EMBER, EIA), OWID Energy ist der Bezugsweg** (Julian: „1 erstmal“ auf den Vorschlag vom 24.11.). Vor dem Kasten DB gegen `data/reference/owid-energy-data.csv` abgeglichen: alle 93.768 Werte gleich. EI übertragen 01.12.; EMBER und EIA bekommen zuerst neue Kästen (`scripts/serie_2026-12-01_energie.sh`).
 
 ## Quellenverzeichnis
 - **10.11. `docs/SOURCES_AVAILABLE.md`** (aus dem DB-Inventar erzeugt, `scripts/gen_sources_available.py`) und **`docs/SOURCES_CANDIDATES.md`** (nicht geladene Quellen) ersetzen `SOURCES_ENCYCLOPEDIA.md` und `SOURCES_ROADMAP.md`. Prüfskript `scripts/check_sources.py`.
