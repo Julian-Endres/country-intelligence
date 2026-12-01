@@ -194,7 +194,7 @@ def main(arg: str) -> None:
                     print(f"  known_issues: {d['code']} schon vorhanden, übersprungen")
                     continue
                 desc = (f"{d['notiz']}\n\nFestgehalten bei der Prüfung von Lauf {run_dir.name}. "
-                        f"Verworfener Vorschlag: " + "; ".join(f"{k} = {v}" for k, v in d["set"].items() if k in ("name", "description")))
+                        f"Übernommener Vorschlag: " + "; ".join(f"{k} = {v}" for k, v in d["set"].items() if k in ("name", "description")))
                 cur.execute("INSERT INTO known_issues (scope, indicator_code, title, description, decision) "
                             "VALUES ('indicator', %s, %s, %s, 'accepted')", (d["code"], title, desc))
                 n_issue += 1
