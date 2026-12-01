@@ -92,7 +92,8 @@ def main():
         indicator_map = {
             'hdi': 'UNDP:hdi',
             'gii': 'UNDP:gii',
-            'mpi': 'UNDP:mpi',
+            # CI-152 (30.11.2026): 'mpi' entfernt. Es zeigte wie 'mpi_value' auf UNDP:mpi; bei DO NOTHING
+            # hätte der zuerst gelesene gewonnen. Die geladene Datei hdr-data_2.csv kennt nur mpi_value.
             'le': 'UNDP:le',
             'eys': 'UNDP:eys',
             'mys': 'UNDP:mys',
