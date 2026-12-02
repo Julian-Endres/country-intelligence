@@ -1,9 +1,14 @@
 -- =============================================================================
--- Readiness-Check DB v1.0 (v5, 25.11.2026)
+-- Readiness-Check DB v1.0 (v6, 02.12.2026)
 -- Misst die sechs Prüfpunkte des Meilensteins "DB v1.0". Liest nur, ändert nichts
 -- (die Sitzung wird auf read only gesetzt).
 --
 --
+-- Änderungen v6 (02.12.): R1.6 ohne den toten Filter scale_type = 'latent' (Wert gibt es seit Metadaten v3
+--         vom 10.11. nicht mehr). Neu: Codes mit negativen Werten fallen heraus (Skalen um 0, Verhältnis
+--         sinnlos), und ein Jahrespaar zählt nur, wenn beide Mediane mindestens 1 % des 90. Perzentils des
+--         Codes erreichen ("Median praktisch null"). Pilot 02.12.: 37 -> 15 Codes, alle erklärt
+--         (reports/readiness/2026-12-02_r16_stichprobe.md).
 -- Änderungen v5 (25.11.): R2.8 Verwechslungspaare und R2.9 Länder-Lücken als Info (CI-181), Spuren
 --         von Fehlzuordnungen über alle Quellen ohne Rohdaten (aus ci172_verwechslungspaare.sql A+B und
 --         ci172_nachpruefung.sql Teil 5). Am Rohmaterial erklärte Fälle stehen im CTE "erklaert".
@@ -82,17 +87,25 @@ jahr_median AS (               -- Median je Code und Jahr, nur Jahre mit mind. 2
     SELECT i.indicator_code, i.time_period::int AS jahr,
            count(DISTINCT i.iso_numeric) AS laender,
            percentile_cont(0.5) WITHIN GROUP (ORDER BY i.value) AS median
-    FROM indicators i JOIN indicator_metadata x USING (indicator_code)
+    FROM indicators i
     WHERE i.time_period ~ '^-?\d{1,4}$' AND i.value IS NOT NULL AND i.value <> 'NaN'::float
-      AND x.scale_type IS DISTINCT FROM 'latent' AND coalesce(x.scale_min, 0) >= 0
     GROUP BY i.indicator_code, i.time_period
     HAVING count(DISTINCT i.iso_numeric) >= 20
+),
+code_spanne AS (               -- R1.6 (v6): kleinster Wert und 90. Perzentil je Code
+    SELECT indicator_code, min(value) AS min_wert,
+           percentile_cont(0.9) WITHIN GROUP (ORDER BY value) AS p90
+    FROM indicators
+    WHERE time_period ~ '^-?\d{1,4}$' AND value IS NOT NULL AND value <> 'NaN'::float
+    GROUP BY indicator_code
 ),
 spruenge AS (
     SELECT a.indicator_code
     FROM jahr_median a
     JOIN jahr_median b ON b.indicator_code = a.indicator_code AND b.jahr = a.jahr + 1
+    JOIN code_spanne c ON c.indicator_code = a.indicator_code
     WHERE a.median > 0 AND b.median > 0
+      AND c.min_wert >= 0 AND least(a.median, b.median) >= 0.01 * c.p90
       AND b.laender BETWEEN a.laender / 2.0 AND a.laender * 2.0
       AND (b.median / a.median > 5 OR b.median / a.median < 0.2)
 ),
@@ -375,21 +388,28 @@ WHERE k.scope = 'indicator' AND k.decision IN ('accepted', 'wont_fix')
 ORDER BY 1;
 
 \echo ''
-\echo '--- R1.6 Sprünge des Länder-Medians > Faktor 5 (Kandidaten, kein Beweis; ohne latente Skalen und Länderzahl-Brüche)'
+\echo '--- R1.6 Sprünge des Länder-Medians > Faktor 5 (Kandidaten, kein Beweis; ohne Codes mit negativen Werten, Mediane nahe 0 und Länderzahl-Brüche)'
 WITH jm AS (
     SELECT i.indicator_code, i.time_period::int AS jahr, count(DISTINCT i.iso_numeric) AS laender,
            percentile_cont(0.5) WITHIN GROUP (ORDER BY i.value) AS median
-    FROM indicators i JOIN indicator_metadata x USING (indicator_code)
+    FROM indicators i
     WHERE i.time_period ~ '^-?\d{1,4}$' AND i.value IS NOT NULL AND i.value <> 'NaN'::float
-      AND x.scale_type IS DISTINCT FROM 'latent' AND coalesce(x.scale_min, 0) >= 0
     GROUP BY i.indicator_code, i.time_period
     HAVING count(DISTINCT i.iso_numeric) >= 20
+), cs AS (
+    SELECT indicator_code, min(value) AS min_wert,
+           percentile_cont(0.9) WITHIN GROUP (ORDER BY value) AS p90
+    FROM indicators
+    WHERE time_period ~ '^-?\d{1,4}$' AND value IS NOT NULL AND value <> 'NaN'::float
+    GROUP BY indicator_code
 )
 SELECT a.indicator_code, a.jahr AS von, b.jahr AS nach,
        round(a.median::numeric, 3) AS median_von, round(b.median::numeric, 3) AS median_nach,
        round((b.median / a.median)::numeric, 2) AS faktor, a.laender, b.laender AS laender_nach
 FROM jm a JOIN jm b ON b.indicator_code = a.indicator_code AND b.jahr = a.jahr + 1
+JOIN cs c ON c.indicator_code = a.indicator_code
 WHERE a.median > 0 AND b.median > 0
+  AND c.min_wert >= 0 AND least(a.median, b.median) >= 0.01 * c.p90
   AND b.laender BETWEEN a.laender / 2.0 AND a.laender * 2.0
   AND (b.median / a.median > 5 OR b.median / a.median < 0.2)
 ORDER BY greatest(b.median / a.median, a.median / b.median) DESC LIMIT 40;
