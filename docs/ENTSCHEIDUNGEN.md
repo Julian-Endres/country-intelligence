@@ -18,6 +18,7 @@ Kürzel: `CI-123` und `#123` meinen denselben Backlog-Eintrag. Belege: Chat-Doku
 - **25.11. Nach v1.0: Daten kennenlernen über Zusammenhänge** zwischen Konzepten, kombiniert mit der Vorbereitung auf DataCamp SQL Associate. Pilot **Demokratie × Wohlstand, Bolivien als Faden** (CI-184, CI-185). *Bolivien als Faden ersetzt durch den Länderfokus vom 29.11.* Kleine Themen (10–15 h, Schätzung) als Puffer, Quellenvergleich als Gegenprobe.
   - *Vorschlag in CI-184:* In dieser Phase schreibt **Julian das SQL, Claude prüft**.
 - **29.11. Neuer Länderfokus:** **Deutschland ist der Bezugspunkt** (macht Projekte für andere nachvollziehbarer), die **Lateinamerika-Auswahl** Kolumbien, Peru, Argentinien, Bolivien und Mexiko ist die Vergleichsgruppe. Ersetzt Bolivien als alleinigen Analyseanker; Julian ist seit Monaten nicht mehr dort.
+- **02.12. DB v1.0 erreicht** (Julian: „technischer Stand für V1 durch“). Readiness-Check v6 mit allen 17 Pflichtprüfungen auf Soll (`reports/readiness/stand_20261202_2056.txt`: 5.274.806 Werte, known_issues 76 `accepted` / 9 `fixed` / 0 `to_fix`), Backlog ohne offenen Eintrag mit Meilenstein „DB v1.0“. Bewusst nach v1.0: NOBEL und RSF neu laden, FSI-Rest, Comtrade/BACI, Server. README, `PROJECT_CONTEXT.md` und `docs/SOURCES_AVAILABLE.md` auf diesem Stand (Commit `075e690`).
 
 ## Arbeitsweise und Doku
 - **05.11. Repo-Ordner nur für Code und Repo-Doku**; private Dateien liegen außerhalb (Repo ist öffentlich).
@@ -54,7 +55,7 @@ Kürzel: `CI-123` und `#123` meinen denselben Backlog-Eintrag. Belege: Chat-Doku
 - **14.11. `data_origin` Regel B** (#124, niedrige Priorität): Prüffrage „Beruht der Wert auf einer eigenen Beobachtung genau dieses Land-Jahres?“ Ja → Art der Beobachtung, nein → `model_estimate`. Nur wenn eindeutig, sonst leer. Begründung: Kein Skript liest die Spalte heute.
 - **14.11. Sicherheitsstufe** eines Vorschlags = schwächstes Feld, `data_origin` zählt nicht mit (#125).
 - **14.11. `static` nur für Eigenschaften ohne Zeitbezug.** Ein Stand einer Ausgabe bekommt das Jahr der Ausgabe (P19).
-- **14.11. `indicator_catalog` ist nur noch ein Suchverzeichnis** für nicht geladene Indikatoren (CI-143). Ob er gelöscht wird, ist offen.
+- **14.11. `indicator_catalog` ist nur noch ein Suchverzeichnis** für nicht geladene Indikatoren (CI-143). *Bis 02.12. von Julian gelöscht; `sql/schema.sql` wird neu erzeugt.*
 - **15.11. `indicators.source_id` ist `NOT NULL`.**
 - **15.11. Readiness R4.2 folgt Metadaten v3:** Codes ohne `unit` zählen nur, wenn `scale_type` nicht `index`, `ordinal`, `binary` oder `categorical` ist.
 - **15.11. Hofstede:** Code `HOFSTEDE:lto` bleibt.

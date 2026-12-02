@@ -111,7 +111,6 @@ flowchart TD
 | `known_issues` | 85 | Data facts that were checked and documented (76 accepted, 9 fixed, none open) |
 | `relational_table_metadata` | 18 | Source, grain, join keys and loader of every relational table |
 | `indicator_coverage` | view | Countries, periods and values per indicator. Refresh after every load: `REFRESH MATERIALIZED VIEW indicator_coverage;` |
-| `indicator_catalog` | 4,544 | Search list of WB/WHO indicators not yet loaded (snapshot May 2026). For loaded indicators use `indicator_metadata` |
 
 ### Relational schemas
 

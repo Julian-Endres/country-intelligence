@@ -166,7 +166,6 @@ flowchart TD
 | `relational_table_metadata` | Source, grain, join keys, loader, review date of the relational tables (all 18 since 30 Nov 2026) |
 | `indicator_coverage` | Materialized view: countries, periods, values per code. **Refresh after every load** |
 | `v_all_metadata`, `v_country_coverage` | Helper views |
-| `indicator_catalog` | Search list of WB/WHO indicators **not yet loaded** (snapshot May 2026). Not for names, units or descriptions of loaded indicators |
 
 The relational tables hang on `countries`; their source is recorded in `relational_table_metadata`, not as a foreign key in the tables themselves.
 
