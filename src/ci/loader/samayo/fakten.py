@@ -18,6 +18,8 @@ Run: python3 -m ci.loader.samayo.fakten
 """
 # CI-172 (24.11.2026): gesperrt, weil die Länderzuordnung unscharf ist (Fuzzy, Paket oder Teilstring).
 # Freigabe erst nach Umstellung auf die zentrale Länderzuordnung (src/ci/gemeinsam/laender/zuordnung.py), nur mit Julian.
+# 02.12.2026: SAMAYO:coastline_km ist deprecated (Quelle speichert Tausenderpunkte als Kommazahl, z. B. Germany 2.389).
+# Bei der Freigabe den Code aus der Ladeliste nehmen, nicht wieder laden. Siehe known_issue „SAMAYO: coastline_km deprecated“.
 raise SystemExit("CI-172: Loader gesperrt (unscharfe Länderzuordnung). Freigabe erst nach Umstellung auf src/ci/gemeinsam/laender/zuordnung.py.")
 
 
