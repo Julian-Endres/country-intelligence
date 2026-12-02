@@ -1,24 +1,28 @@
 # Country Intelligence Layer
 
-A PostgreSQL database that brings country-level data from **59 registered international sources** into one system: **4.1 million indicator values** and **11.1 million rows of relational data** (trade flows, diplomatic relations, conflicts, elections), about **15.2 million data points** in total. Built to answer questions about countries, not just show numbers.
+A PostgreSQL database that brings country-level data from **59 registered international sources** into one system: **5.3 million indicator values** and **11.1 million rows of relational data** (trade flows, diplomatic relations, conflicts, elections), about **16.4 million data points** in total. Built to answer questions about countries, not just show numbers.
 
 > "Where is child mortality high?" · "Where does a country export its raw materials?" · "How has press freedom changed over the last decade?"
 
 Started in Cochabamba, Bolivia, during a sabbatical in 2026. Analyses now use Germany as the reference point, compared with a Latin American selection: Colombia, Peru, Argentina, Bolivia and Mexico.
 
-*All figures in this README: exact counts from the live database on 28 Nov 2026 (`sql/checks/2026-11-14_readme_kennzahlen.sql`).*
+**Milestone DB v1.0 reached on 2 Dec 2026:** every known data error in the loaded values is either fixed or documented in the table `known_issues`, and all 17 mandatory checks of the readiness check pass (`sql/checks/2026-11-15_readiness_check.sql`).
+
+*All figures in this README: exact counts from the live database on 2 Dec 2026 (`sql/checks/2026-11-14_readme_kennzahlen.sql`).*
 
 ---
 
-## Direction (since November 2026)
+## Direction (since November 2026, updated at v1.0)
 
 The project runs on three tracks:
 
 | Track | What | Role |
 |---|---|---|
-| **1 Database** | PostgreSQL with all sources, metadata and checks | The foundation, built to last. **Current focus: clean-up** (errors found and fixed, standards set, every indicator described and reviewed) |
+| **1 Database** | PostgreSQL with all sources, metadata and checks | The foundation, built to last. **v1.0 reached on 2 Dec 2026** after the clean-up (errors found and fixed or documented, standards set, indicators described and reviewed) |
 | **2 Platform** | Dashboard, world map, country profiles, later a search layer ("ask the data") | The main goal, built continuously without a deadline |
 | **3 Short projects** | One question, 5–10 hours, one presentable result | Results and learning on real data |
+
+**After v1.0:** getting to know the data through relationships between concepts (pilot: democracy × prosperity, with Germany and the Latin American selection as the thread). Deliberately left for after v1.0: rebuilding the locked loaders (Nobel Prize, DASID, EPR), loading RSF directly from the publisher, the rest of the Fragile States Index series and an extension of the trade data.
 
 ---
 
@@ -77,10 +81,10 @@ flowchart TD
     countries["countries<br/>249 countries · key iso_numeric"]
     sources["sources<br/>59 sources · origin, licence"]
     meta["indicator_metadata<br/>725 codes · definition, unit, SIF level"]
-    ind["indicators<br/>4,091,229 values<br/>country × code × source × period"]
-    ki["known_issues<br/>accepted data facts"]
-    rel["18 relational tables<br/>6 schemas · 11,079,948 rows"]
-    rtm["relational_table_metadata<br/>describes 9 of 18"]
+    ind["indicators<br/>5,274,806 values<br/>country × code × source × period"]
+    ki["known_issues<br/>85 documented data facts"]
+    rel["18 relational tables<br/>6 schemas · 11,079,699 rows"]
+    rtm["relational_table_metadata<br/>describes all 18, with source"]
     cov["indicator_coverage<br/>materialized view"]
 
     countries --> ind
@@ -103,9 +107,9 @@ flowchart TD
 | `countries` | 249 | ISO codes, coordinates, region. PK `iso_numeric` (ISO 3166-1) |
 | `sources` | 59 | Publisher, licence, citation, loaded version, update frequency |
 | `indicator_metadata` | 725 | One row per indicator: name, unit, SIF level, definition, direction, scale, data origin, key facts (format v3) |
-| `indicators` | 4,091,229 | Values in long format (country × indicator × source × period), SDMX-inspired |
-| `known_issues` | 38 | Data facts that were checked and deliberately accepted |
-| `relational_table_metadata` | 9 | Grain, join keys and loader of the relational tables |
+| `indicators` | 5,274,806 | Values in long format (country × indicator × source × period), SDMX-inspired |
+| `known_issues` | 85 | Data facts that were checked and documented (76 accepted, 9 fixed, none open) |
+| `relational_table_metadata` | 18 | Source, grain, join keys and loader of every relational table |
 | `indicator_coverage` | view | Countries, periods and values per indicator. Refresh after every load: `REFRESH MATERIALIZED VIEW indicator_coverage;` |
 | `indicator_catalog` | 4,544 | Search list of WB/WHO indicators not yet loaded (snapshot May 2026). For loaded indicators use `indicator_metadata` |
 
@@ -115,7 +119,7 @@ flowchart TD
 |--------|--------|-----:|---------|
 | `trade` | `trade_products`, `trade_partners` | 9,443,845 | UN Comtrade, HS-4 product flows and bilateral partners, 2000–2025 (fully reloaded Nov 2026) |
 | `international` | `diplomatic_relations`, `diplomatic_representation`, `colonial_history` | 1,598,700 | DASID, DDR, COLDAT |
-| `politics` | 9 tables (UCDP conflicts, `conflict_context`, MARPOR elections and parties, constitutional events, coups) | 23,677 | UCDP, MARPOR, CCP, Cline Center |
+| `politics` | 9 tables (UCDP conflicts, `conflict_context`, MARPOR elections and parties, constitutional events, coups) | 23,428 | UCDP, MARPOR, CCP, Cline Center |
 | `history` | `ethnic_groups` | 10,763 | EPR ethnic power relations 1946–2023 |
 | `biodiversity` | `species_occurrences` | 2,490 | GBIF (experimental) |
 | `culture` | `country_facts`, `national_dishes` | 473 | Curated reference data |
@@ -156,16 +160,17 @@ flowchart LR
 
 *Only two paths write to the database: the loaders and `apply.py`, started by a human after review.*
 
-**Status (28 Nov 2026):** 604 of 725 indicators are fully described and reviewed, across 33 sources (all of them complete except World Bank 251/253). Details: `src/ci/agent/README.md`.
+**Status (2 Dec 2026):** 702 of 704 active indicators are fully described and reviewed (725 codes in total, 21 of them no longer active). 42 sources are complete; the two open codes belong to the World Bank and SIPRI. Details: `src/ci/agent/README.md`.
 
 ---
 
 ## Known Limitations
 
-Open issues are tracked in a private backlog. The most important ones affecting the data:
+Open work is tracked in a private backlog; checked data facts are documented in the table `known_issues`. v1.0 means every known error is fixed **or documented**, not that every source is complete. The most important limitations:
 
-- Every value in `indicators` has a `source_id` (enforced with `NOT NULL` since 15 Nov 2026). Values from loaders with fuzzy country matching were quarantined or withdrawn on 24 Nov 2026 and are being reloaded through a central country mapping.
-- The relational tables are not yet linked to their source in `sources`, and the DDL of the relational schemas is not yet in the repo.
+- Every value in `indicators` has a `source_id` (enforced with `NOT NULL` since 15 Nov 2026). Values from loaders with fuzzy country matching were quarantined or withdrawn on 24 Nov 2026; the reworked loaders use the central country mapping, the others stay locked until they are rebuilt after v1.0.
+- Some series are documented rather than fixed, for example the World Bank governance indicators (state of May 2026), RSF press freedom (2013–2021 in the old scale), the Nobel Prize counts and the country codes in DASID. Each case is a row in `known_issues`.
+- Historical states (e.g. GDR, USSR, Kosovo) are dropped for v1.0 and documented; they are to be loaded later as units of their own.
 - Several loaders still expect raw files in old locations (`docs/RAW_INVENTUR_2026-11.md`). New and reworked loaders follow `docs/PIPELINE_STANDARD.md`.
 
 ---
@@ -248,11 +253,13 @@ Backups live next to the repo in `../country-intelligence-backups/` (not in git)
 
 ## Status
 
-- ✅ 59 sources, 725 indicators across all 10 SIF domains, ~15.2M data points (15,171,177 rows)
+- ✅ **DB v1.0 reached (2 Dec 2026):** readiness check with all 17 mandatory checks passing, 85 known issues documented, none open
+- ✅ 59 sources, 725 indicators across all 10 SIF domains, ~16.4M data points (16,354,505 rows)
 - ✅ Comtrade fully reloaded (Nov 2026): 2000–2023 with 165–180 reporting countries per year
-- ✅ Metadata format v3 and review workflow; 604 indicators described and reviewed
+- ✅ Metadata format v3 and review workflow; 702 of 704 active indicators described and reviewed
+- ✅ All 18 relational tables described in `relational_table_metadata` and linked to their source
+- ✅ Central country mapping; reworked loaders follow the pipeline standard
 - ✅ Weekly automatic backup
 - ✅ Three domains documented in depth (Population, Economy, Politics), Bolivia vs. South America
-- ⏳ Clean-up towards milestone DB v1.0: central country mapping, loader standard, raw data paths
-- ⏳ Describe the remaining sources with the secretary agent
+- ⏳ After v1.0: rebuild locked loaders, new loading routes for documented gaps, getting to know the data through relationships
 - ⏳ Platform: API routes to blueprint level, dashboard, world map

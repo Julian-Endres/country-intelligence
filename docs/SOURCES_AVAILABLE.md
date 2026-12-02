@@ -1,10 +1,10 @@
 # Sources – available
 
-**As of:** 2026-11-29 · Figures from `sql/checks/2026-11-10_quelleninventar.sql` · Counterpart: `SOURCES_CANDIDATES.md`
+**As of:** 2026-12-02 · Figures from `sql/checks/2026-11-10_quelleninventar.sql` · Counterpart: `SOURCES_CANDIDATES.md`
 
 ## Summary
 
-The database holds **59 sources in `sources`**, 48 of them with values (4,091,229 values in `indicators`), plus **18 relational tables** with 11,079,948 rows; **7 sources exist only as relational tables** (no codes in `indicators`). The status column points to the Notion backlog, where the explanation lives.
+The database holds **59 sources in `sources`**, 48 of them with values (5,274,806 values in `indicators`), plus **18 relational tables** with 11,079,699 rows; **7 sources exist only as relational tables** (no codes in `indicators`). The status column points to the Notion backlog, where the explanation lives.
 
 Status: ✅ usable · ⚠️ usable with a known issue · ❌ not usable
 
@@ -12,17 +12,17 @@ Status: ✅ usable · ⚠️ usable with a known issue · ❌ not usable
 
 | Code | Source | Codes | Values | Countries | Period | Also in | Status | Loader |
 |---|---|---|---|---|---|---|---|---|
-| `UNHCR` | UNHCR – UN Refugee Agency | 6 | 15,161 | 209 | 2000–2024 | – | ⚠️ values without source_id (#1) | `unhcr.py` |
+| `UNHCR` | UNHCR – UN Refugee Agency | 6 | 15,161 | 209 | 2000–2024 | – | ✅ | `unhcr.py` |
 
 ## 02 · Health & Survival
 
 | Code | Source | Codes | Values | Countries | Period | Also in | Status | Loader |
 |---|---|---|---|---|---|---|---|---|
-| `WHO` | World Health Organization | 28 | 180,469 | 229 | 1931–2025 | 06 | ⚠️ `TB_c_new_tsr` suspended, old values unverified (#66); row as of 2026-11-30 | `who/who.py`, `owid/who_unodc_sipri.py` |
-| `FAO_FOOD_GRP` | FAOSTAT Food Balance Sheets – Food Groups | 26 | 61,683 | 178 | 2010–2023 | – | ✅ | `fao_food_grp.py` |
+| `WHO` | World Health Organization | 28 | 180,469 | 229 | 1931–2025 | 06 | ⚠️ 2 codes without data (#63), zero values in adolescent birth rate (#92) | `who/who.py`, `who/quickwins.py` |
+| `FAO_FOOD_GRP` | FAOSTAT Food Balance Sheets – Food Groups | 26 | 68,821 | 185 | 2010–2024 | – | ✅ | `fao_food_grp.py` |
 | `UNDP` | UN Development Programme | 19 | 37,409 | 195 | 1990–2024 | 03, 04, 08 | ⚠️ NaN values in MPI (#85) | `undp.py` |
-| `FAO_FOOD` | FAOSTAT Food Balance Sheets | 3 | 7,233 | 178 | 2010–2023 | – | ✅ | `fao_food.py` |
-| `GHI` | Global Hunger Index – Concern Worldwide / Welthungerhilfe | 1 | 493 | 126 | 2000–2025 | – | ⚠️ values without source_id, duplicate rows (#1) | `ghi.py` |
+| `FAO_FOOD` | FAOSTAT Food Balance Sheets | 3 | 8,064 | 185 | 2010–2024 | – | ✅ | `fao_food.py` |
+| `GHI` | Global Hunger Index – Concern Worldwide / Welthungerhilfe | 1 | 493 | 126 | 2000–2025 | – | ✅ | `ghi.py` |
 
 ## 03 · Education, Science & Innovation
 
@@ -34,16 +34,16 @@ Status: ✅ usable · ⚠️ usable with a known issue · ❌ not usable
 
 | Code | Source | Codes | Values | Countries | Period | Also in | Status | Loader |
 |---|---|---|---|---|---|---|---|---|
-| `WB` | World Bank | 253 | 1,118,104 | 216 | 1963–2025 | 01, 02, 05, 06, 07 | ⚠️ outdated vintage (#106), poverty lines mislabelled (#91) | `several (#14)` |
-| `WID` | WID.world — World Inequality Database | 38 | 274,558 | 215 | 1800–2024 | 06 | ⚠️ values without source_id (#1) | `wid.py` |
-| `PWT` | Penn World Table 11.0 – GGDC Groningen | 21 | 211,399 | 185 | 1950–2023 | 01 | ⚠️ values without source_id (#1) | `pwt.py` |
-| `ILO` | ILOSTAT – International Labour Organization | 9 | 22,248 | 225 | 2000–2027 | – | ⚠️ duplicate rows without source_id (#1), projections up to 2027 (#86) | `ilo.py` |
+| `WB` | World Bank | 253 | 2,196,968 | 216 | 1960–2025 | 01, 02, 05, 06, 07 | ⚠️ outdated vintage (#106), poverty lines mislabelled (#91) | `several (#14)` |
+| `WID` | WID.world — World Inequality Database | 38 | 274,558 | 215 | 1800–2024 | 06 | ⚠️ extrapolated and imputed series, negative values and Gini above 1 are source values (known issues) | `wid.py` |
+| `PWT` | Penn World Table 11.0 – GGDC Groningen | 21 | 211,399 | 185 | 1950–2023 | 01 | ✅ | `pwt.py` |
+| `ILO` | ILOSTAT – International Labour Organization | 9 | 22,248 | 225 | 2000–2027 | – | ⚠️ projections up to 2027 (#86) | `ilo.py` |
 
 Relational tables:
 
 | Code | Source | Tables | Rows | Period | Status | Loader |
 |---|---|---|---|---|---|---|
-| `COMTRADE` | UN Comtrade (goods by HS4, trading partners) | `trade.trade_products`, `trade.trade_partners` | 9,443,845 | 2000–2025 | ⚠️ incomplete, USA/FRA/IND/NOR/CHE missing (#88), table metadata not linked (#81) | `comtrade.py` |
+| `COMTRADE` | UN Comtrade (goods by HS4, trading partners) | `trade.trade_products`, `trade.trade_partners` | 9,443,845 | 2000–2025 | ⚠️ incomplete, USA/FRA/IND/NOR/CHE missing (#88) | `comtrade.py` |
 
 ## 05 · Infrastructure & Technology
 
@@ -56,7 +56,7 @@ Relational tables:
 | Code | Source | Codes | Values | Countries | Period | Also in | Status | Loader |
 |---|---|---|---|---|---|---|---|---|
 | `OWID_CO2` | Our World in Data – CO2 & GHG Emissions | 10 | 218,554 | 215 | 1750–2024 | – | ✅ | `owid/co2.py` |
-| `FAO_LAND` | FAOSTAT Land Use | 13 | 134,130 | 236 | 1961–2025 | – | ✅ | `fao_land.py` |
+| `FAO_LAND` | FAOSTAT Land Use | 13 | 136,190 | 236 | 1961–2025 | – | ✅ | `fao_land.py` |
 | `EI` | Energy Institute – Statistical Review of World Energy | 7 | 57,785 | 215 | 1900–2024 | 04 | ✅ | `owid/energy.py` |
 | `GBIF` | Global Biodiversity Information Facility | 12 | 42,302 | 249 | 2000–2024 | – | ⚠️ 2024 value is the all-time total (#90) | – (entfernt 29.11.2026, GBIF wird neu aufgesetzt) |
 | `EMBER` | Ember – Yearly Electricity Data | 4 | 25,716 | 213 | 1985–2025 | – | ✅ | `owid/energy.py` |
@@ -66,7 +66,7 @@ Relational tables:
 
 | Code | Source | Tables | Rows | Period | Status | Loader |
 |---|---|---|---|---|---|---|
-| `GBIF` | GBIF – species occurrences | `biodiversity.species_occurrences` | 2,490 | – | ⚠️ experimental (#15), no table metadata (#81) | – (entfernt 29.11.2026, GBIF wird neu aufgesetzt) |
+| `GBIF` | GBIF – species occurrences | `biodiversity.species_occurrences` | 2,490 | – | ⚠️ experimental (#15) | – (entfernt 29.11.2026, GBIF wird neu aufgesetzt) |
 
 Lost:
 
@@ -79,15 +79,15 @@ Lost:
 | Code | Source | Codes | Values | Countries | Period | Also in | Status | Loader |
 |---|---|---|---|---|---|---|---|---|
 | `VDEM` | V-Dem Institute | 59 | 1,126,533 | 175 | 1900–2025 | – | ⚠️ open findings (#6) | `vdem.py` |
-| `POLITY5` | Polity5 – Center for Systemic Peace | 6 | 92,439 | 166 | 1776–2020 | – | ⚠️ values without source_id (#1), special codes stored as values (#89) | `polity5.py` |
-| `FH` | Freedom House | 3 | 15,898 | 193 | 1972–2024 | – | ⚠️ FH:STATUS has no data (#63) | `fh.py` |
+| `POLITY5` | Polity5 – Center for Systemic Peace | 6 | 92,439 | 166 | 1776–2020 | – | ⚠️ special codes stored as values (#89) | `polity5.py` |
+| `FH` | Freedom House | 3 | 27,813 | 194 | 1972–2024 | – | ⚠️ FH:STATUS has no data (#63) | `fh.py` |
 | `ACLED` | Armed Conflict Location & Event Data Project | 5 | 13,917 | 243 | 1997–2026 | – | ✅ API authentication changed (#66) | `acled.py` |
 | `UNODC` | UN Office on Drugs and Crime | 4 | 10,806 | 228 | 1990–2026 | – | ⚠️ partly loaded via OWID (#2), no loader in repo (#69) | – |
-| `SIPRI` | SIPRI Military Expenditure Database | 1 | 8,523 | 166 | 1949–2025 | – | ⚠️ values without source_id (#1), no loader in repo (#69) | – |
-| `GITOC` | GI-TOC Global Organized Crime Index | 17 | 8,110 | 185 | 2021–2025 | – | ✅ | `owid/who_unodc_sipri.py` |
+| `GITOC` | GI-TOC Global Organized Crime Index | 17 | 9,650 | 193 | 2021–2025 | – | ✅ | `owid/who_unodc_sipri.py` |
+| `SIPRI` | SIPRI Military Expenditure Database | 1 | 8,523 | 166 | 1949–2025 | – | ⚠️ no loader in repo (#69) | – |
 | `UCDP` | Uppsala Conflict Data Program | 3 | 6,396 | 126 | 1989–2025 | – | ✅ token required (#66) | `ucdp/*.py` |
-| `TI` | Transparency International | 1 | 2,286 | 180 | 2012–2024 | – | ✅ | `ti.py` |
-| `FSI` | Fragile States Index (Fund for Peace) | 13 | 2,249 | 173 | 2022–2022 | – | ✅ 2022 only | `owid/who_unodc_sipri.py` |
+| `TI` | Transparency International | 1 | 2,480 | 182 | 2012–2025 | – | ✅ | `ti.py` |
+| `FSI` | Fragile States Index (Fund for Peace) | 13 | 2,327 | 179 | 2022–2022 | – | ✅ 2022 only | `owid/who_unodc_sipri.py` |
 | `RSF` | Reporters Without Borders – Press Freedom Index | 1 | 1,591 | 177 | 2013–2021 | – | ⚠️ ends 2021 (#10) | `rsf.py` |
 | `WEF_GGGI` | WEF Global Gender Gap Index | 5 | 795 | 159 | static | 02, 03, 04 | ⚠️ static, actually a time series (#87) | `wef_gggi.py` |
 
@@ -96,9 +96,9 @@ Relational tables:
 | Code | Source | Tables | Rows | Period | Status | Loader |
 |---|---|---|---|---|---|---|
 | `UCDP` | UCDP – conflict tables | `politics.conflicts_state`, `politics.conflicts_state_actors`, `politics.conflicts_nonstate`, `politics.conflicts_onesided`, `politics.conflict_context` | 11,688 | 1946–2025 | ✅ | `ucdp/*.py` |
-| `MARPOR` | Manifesto Project (MARPOR) | `politics.marpor_elections`, `politics.political_parties` | 6,697 | – | ⚠️ table metadata not linked to `sources` (#81) | `marpor.py` |
-| `CCP` | Comparative Constitutions Project v6 | `politics.constitutional_events` | 4,335 | 1789–today | ⚠️ table metadata not linked to `sources` (#81) | `ccp.py` |
-| `CLINE` | Cline Center Coup d'État Project | `politics.coups` | 957 | 1945–2026 | ⚠️ table metadata not linked (#81); `load_coups.py` contains the DDR loader, own loader missing (#69) | – |
+| `MARPOR` | Manifesto Project (MARPOR) | `politics.marpor_elections`, `politics.political_parties` | 6,697 | – | ✅ | `marpor.py` |
+| `CCP` | Comparative Constitutions Project v6 | `politics.constitutional_events` | 4,124 | 1789–today | ✅ | `ccp.py` |
+| `CLINE` | Cline Center Coup d'État Project | `politics.coups` | 919 | 1945–2026 | ⚠️ `coups.py` contains the DDR loader, own loader missing (#69) | – |
 
 ## 08 · Culture, Society & Beliefs
 
@@ -106,10 +106,10 @@ Relational tables:
 |---|---|---|---|---|---|---|---|---|
 | `IMDB` | IMDb Non-Commercial Datasets | 3 | 30,820 | 229 | 1900–2025 | – | ✅ | `imdb.py` |
 | `EDELMAN` | Edelman Trust Barometer | 36 | 12,340 | 28 | 2012–2025 | – | ✅ only 28 countries | `edelman.py` |
-| `WHR` | World Happiness Report | 7 | 8,091 | 164 | 2011–2025 | – | ✅ | `whr.py` |
-| `CAF_WGI` | CAF World Giving Index | 4 | 6,964 | 161 | 2010–2024 | – | ⚠️ values without source_id (#1) | `caf_wgi.py` |
+| `WHR` | World Happiness Report | 7 | 8,137 | 164 | 2011–2025 | – | ✅ | `whr.py` |
+| `CAF_WGI` | CAF World Giving Index | 4 | 6,964 | 161 | 2010–2024 | – | ✅ | `caf_wgi.py` |
 | `WVS` | World Values Survey | 21 | 5,625 | 107 | 1981–2023 | – | ✅ | `wvs.py` |
-| `PEW_REL` | Pew Research Center – Global Religious Composition | 8 | 3,184 | 199 | 2010–2020 | – | ⚠️ values without source_id (#1) | `pew_rel.py` |
+| `PEW_REL` | Pew Research Center – Global Religious Composition | 8 | 3,184 | 199 | 2010–2020 | – | ✅ | `pew_rel.py` |
 | `UNESCO_ICH` | UNESCO Intangible Cultural Heritage | 3 | 1,717 | 157 | 2008–2025 | – | ✅ | `unesco_ich.py` |
 | `SAMAYO` | samayo/country-json | 5 | 956 | 236 | static | 02, 06, 09 | ✅ static (#87), unofficial source | `samayo/fakten.py`, `samayo/gerichte.py` |
 | `GLOTTOLOG` | Glottolog 5.3 | 3 | 732 | 244 | static | – | ✅ static (#87) | `glottolog.py` |
@@ -121,7 +121,7 @@ Relational tables:
 
 | Code | Source | Tables | Rows | Period | Status | Loader |
 |---|---|---|---|---|---|---|
-| `SAMAYO` | samayo/country-json – extra tables | `culture.country_facts`, `culture.national_dishes` | 473 | static | ⚠️ no table metadata (#81) | `samayo/fakten.py`, `samayo/gerichte.py` |
+| `SAMAYO` | samayo/country-json – extra tables | `culture.country_facts`, `culture.national_dishes` | 473 | static | ✅ | `samayo/fakten.py`, `samayo/gerichte.py` |
 
 ## 09 · History & Collective Memory
 
@@ -135,25 +135,25 @@ Relational tables:
 
 | Code | Source | Tables | Rows | Period | Status | Loader |
 |---|---|---|---|---|---|---|
-| `EPR` | EPR – ethnic groups | `history.ethnic_groups` | 10,763 | 1946–2023 | ⚠️ no table metadata (#81) | `epr.py` |
-| `COLDAT` | COLDAT Colonial Dates (Uni Bremen) | `international.colonial_history` | 161 | – | ⚠️ no table metadata (#81) | `coldat.py` |
+| `EPR` | EPR – ethnic groups | `history.ethnic_groups` | 10,763 | 1946–2023 | ⚠️ to be rebuilt after v1.0, EPR codes quarantined | `epr.py` |
+| `COLDAT` | COLDAT Colonial Dates (Uni Bremen) | `international.colonial_history` | 161 | – | ✅ | `coldat.py` |
 
 ## 10 · International Relations & Global Integration
 
 | Code | Source | Codes | Values | Countries | Period | Also in | Status | Loader |
 |---|---|---|---|---|---|---|---|---|
 | `UNVOTE` | UN General Assembly Voting Data | 16 | 151,205 | 193 | 1946–2025 | – | ✅ | `unvote.py` |
-| `KOF` | KOF Swiss Economic Institute – Globalisation Index | 9 | 86,290 | 197 | 1970–2023 | – | ✅ | `kof.py` |
+| `KOF` | KOF Swiss Economic Institute – Globalisation Index | 9 | 88,164 | 202 | 1970–2023 | – | ✅ | `kof.py` |
 | `ATOP` | Alliance Treaty Obligations and Provisions (ATOP) | 6 | 66,474 | 187 | 1815–2018 | – | ✅ ends 2018 | `atop.py` |
-| `IGO` | COW IGO Membership Data v3.0 | 3 | 40,077 | 193 | 1816–2014 | – | ✅ ends 2014 | `igo.py` |
-| `HENLEY` | Henley Passport Index | 4 | 784 | 196 | static | – | ✅ static (#87) | `henley.py` |
+| `IGO` | COW IGO Membership Data v3.0 | 3 | 43,899 | 194 | 1816–2014 | – | ✅ ends 2014 | `igo.py` |
+| `HENLEY` | Henley Passport Index | 4 | 792 | 198 | static | – | ✅ static (#87) | `henley.py` |
 
 Relational tables:
 
 | Code | Source | Tables | Rows | Period | Status | Loader |
 |---|---|---|---|---|---|---|
-| `DASID` | DASID Dyadic Annual State Interactions (Pardee Center) | `international.diplomatic_relations` | 1,165,894 | – | ⚠️ no table metadata (#81) | `dasid.py` |
-| `DDR` | Diplometrics Diplomatic Representation 1960–2024 | `international.diplomatic_representation` | 432,645 | 1960–2024 | ⚠️ no table metadata (#81) | `ddr.py` |
+| `DASID` | DASID Dyadic Annual State Interactions (Pardee Center) | `international.diplomatic_relations` | 1,165,894 | – | ⚠️ ISO3 columns of the source are faulty, loader locked, rebuild after v1.0 (known issue) | `dasid.py` |
+| `DDR` | Diplometrics Diplomatic Representation 1960–2024 | `international.diplomatic_representation` | 432,645 | 1960–2024 | ⚠️ Czechoslovakia and Yugoslavia mapped to Czechia and Serbia (known issue) | `ddr.py` |
 
 ## Cross-cutting and base data
 
@@ -169,7 +169,7 @@ API changes affecting loaded sources, check before the next reload (#66): ACLED 
 ## Provenance and rules
 
 - **Loader** paths are relative to `src/ci/loader/`.
-- **Values** counts all rows in `indicators` whose code is assigned to this source in `indicator_metadata`, including values without a source_id (#1). **Countries** = distinct `iso_numeric`. **Period** = first and last year; "static" = values without a year (#87).
+- **Values** counts all rows in `indicators` whose code is assigned to this source in `indicator_metadata`; every value has a `source_id` (`NOT NULL` since 15 Nov 2026). **Countries** = distinct `iso_numeric`. **Period** = first and last year; "static" = values without a year (#87).
 - **Main domain** = the domain holding most of the source's codes; "Also in" lists the others. For mixed sources (`SAMAYO`, `EI`) the content decides.
 - Every source appears **exactly once** in one of the two files. When a candidate source is loaded, its row moves here.
 - Check: `python3 scripts/check_sources.py` (add `--db` to compare against the database). Regenerate: `python3 scripts/gen_sources_available.py`.

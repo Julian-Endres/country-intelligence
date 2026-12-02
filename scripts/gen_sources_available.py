@@ -37,17 +37,17 @@ DOM = [
 
 # code -> (main domain, also in, status, loader)
 A = {
- "UNHCR": ("01", "", "⚠️ values without source_id (#1)", "unhcr.py"),
+ "UNHCR": ("01", "", "✅", "unhcr.py"),
  "WHO": ("02", "06", "⚠️ 2 codes without data (#63), zero values in adolescent birth rate (#92)", "who/who.py, who/quickwins.py"),
  "FAO_FOOD_GRP": ("02", "", "✅", "fao_food_grp.py"),
  "FAO_FOOD": ("02", "", "✅", "fao_food.py"),
- "GHI": ("02", "", "⚠️ values without source_id, duplicate rows (#1)", "ghi.py"),
+ "GHI": ("02", "", "✅", "ghi.py"),
  "UNDP": ("02", "03, 04, 08", "⚠️ NaN values in MPI (#85)", "undp.py"),
  "NOBEL": ("03", "08", "✅", "nobel.py"),
  "WB": ("04", "01, 02, 05, 06, 07", "⚠️ outdated vintage (#106), poverty lines mislabelled (#91)", "several (#14)"),
- "WID": ("04", "06", "⚠️ values without source_id (#1)", "wid.py"),
- "PWT": ("04", "01", "⚠️ values without source_id (#1)", "pwt.py"),
- "ILO": ("04", "", "⚠️ duplicate rows without source_id (#1), projections up to 2027 (#86)", "ilo.py"),
+ "WID": ("04", "06", "⚠️ extrapolated and imputed series, negative values and Gini above 1 are source values (known issues)", "wid.py"),
+ "PWT": ("04", "01", "✅", "pwt.py"),
+ "ILO": ("04", "", "⚠️ projections up to 2027 (#86)", "ilo.py"),
  "EIA": ("05", "", "✅", "owid/energy.py"),
  "FAO_LAND": ("06", "", "✅", "fao_land.py"),
  "OWID_CO2": ("06", "", "✅", "owid/co2.py"),
@@ -56,23 +56,23 @@ A = {
  "GBIF": ("06", "", "⚠️ 2024 value is the all-time total (#90)", "– (entfernt 29.11.2026, GBIF wird neu aufgesetzt)"),
  "OPENMETEO": ("06", "", "✅ only 48 countries", "openmeteo.py"),
  "VDEM": ("07", "", "⚠️ open findings (#6)", "vdem.py"),
- "POLITY5": ("07", "", "⚠️ values without source_id (#1), special codes stored as values (#89)", "polity5.py"),
+ "POLITY5": ("07", "", "⚠️ special codes stored as values (#89)", "polity5.py"),
  "FH": ("07", "", "⚠️ FH:STATUS has no data (#63)", "fh.py"),
  "GITOC": ("07", "", "✅", "owid/who_unodc_sipri.py"),
  "FSI": ("07", "", "✅ 2022 only", "owid/who_unodc_sipri.py"),
  "ACLED": ("07", "", "✅ API authentication changed (#66)", "acled.py"),
  "UNODC": ("07", "", "⚠️ partly loaded via OWID (#2), no loader in repo (#69)", "–"),
- "SIPRI": ("07", "", "⚠️ values without source_id (#1), no loader in repo (#69)", "–"),
+ "SIPRI": ("07", "", "⚠️ no loader in repo (#69)", "–"),
  "UCDP": ("07", "", "✅ token required (#66)", "ucdp/*.py"),
  "TI": ("07", "", "✅", "ti.py"),
  "RSF": ("07", "", "⚠️ ends 2021 (#10)", "rsf.py"),
  "WEF_GGGI": ("07", "02, 03, 04", "⚠️ static, actually a time series (#87)", "wef_gggi.py"),
  "EDELMAN": ("08", "", "✅ only 28 countries", "edelman.py"),
  "WVS": ("08", "", "✅", "wvs.py"),
- "PEW_REL": ("08", "", "⚠️ values without source_id (#1)", "pew_rel.py"),
+ "PEW_REL": ("08", "", "✅", "pew_rel.py"),
  "WHR": ("08", "", "✅", "whr.py"),
  "HOFSTEDE": ("08", "", "❌ values assigned to wrong countries (#102)", "hofstede.py"),
- "CAF_WGI": ("08", "", "⚠️ values without source_id (#1)", "caf_wgi.py"),
+ "CAF_WGI": ("08", "", "✅", "caf_wgi.py"),
  "UNESCO_WHC": ("08", "", "✅", "unesco_whc.py"),
  "IMDB": ("08", "", "✅", "imdb.py"),
  "GLOTTOLOG": ("08", "", "✅ static (#87)", "glottolog.py"),
@@ -95,27 +95,27 @@ A = {
 R = [
  # (main domain, code, name, tables, period, status, loader)
  ("04", "COMTRADE", "UN Comtrade (goods by HS4, trading partners)", ["trade.trade_products", "trade.trade_partners"], "2000–2025",
-  "⚠️ incomplete, USA/FRA/IND/NOR/CHE missing (#88), table metadata not linked (#81)", "comtrade.py"),
+  "⚠️ incomplete, USA/FRA/IND/NOR/CHE missing (#88)", "comtrade.py"),
  ("07", "UCDP", "UCDP – conflict tables", ["politics.conflicts_state", "politics.conflicts_state_actors", "politics.conflicts_nonstate", "politics.conflicts_onesided", "politics.conflict_context"], "1946–2025",
   "✅", "ucdp/*.py"),
  ("07", "MARPOR", "Manifesto Project (MARPOR)", ["politics.marpor_elections", "politics.political_parties"], "–",
-  "⚠️ table metadata not linked to `sources` (#81)", "marpor.py"),
+  "✅", "marpor.py"),
  ("07", "CCP", "Comparative Constitutions Project v6", ["politics.constitutional_events"], "1789–today",
-  "⚠️ table metadata not linked to `sources` (#81)", "ccp.py"),
+  "✅", "ccp.py"),
  ("07", "CLINE", "Cline Center Coup d'État Project", ["politics.coups"], "1945–2026",
-  "⚠️ table metadata not linked (#81); `load_coups.py` contains the DDR loader, own loader missing (#69)", "–"),
+  "⚠️ `coups.py` contains the DDR loader, own loader missing (#69)", "–"),
  ("08", "SAMAYO", "samayo/country-json – extra tables", ["culture.country_facts", "culture.national_dishes"], "static",
-  "⚠️ no table metadata (#81)", "samayo/fakten.py, samayo/gerichte.py"),
+  "✅", "samayo/fakten.py, samayo/gerichte.py"),
  ("06", "GBIF", "GBIF – species occurrences", ["biodiversity.species_occurrences"], "–",
-  "⚠️ experimental (#15), no table metadata (#81)", "– (entfernt 29.11.2026, GBIF wird neu aufgesetzt)"),
+  "⚠️ experimental (#15)", "– (entfernt 29.11.2026, GBIF wird neu aufgesetzt)"),
  ("09", "EPR", "EPR – ethnic groups", ["history.ethnic_groups"], "1946–2023",
-  "⚠️ no table metadata (#81)", "epr.py"),
+  "⚠️ to be rebuilt after v1.0, EPR codes quarantined", "epr.py"),
  ("09", "COLDAT", "COLDAT Colonial Dates (Uni Bremen)", ["international.colonial_history"], "–",
-  "⚠️ no table metadata (#81)", "coldat.py"),
+  "✅", "coldat.py"),
  ("10", "DASID", "DASID Dyadic Annual State Interactions (Pardee Center)", ["international.diplomatic_relations"], "–",
-  "⚠️ no table metadata (#81)", "dasid.py"),
+  "⚠️ ISO3 columns of the source are faulty, loader locked, rebuild after v1.0 (known issue)", "dasid.py"),
  ("10", "DDR", "Diplometrics Diplomatic Representation 1960–2024", ["international.diplomatic_representation"], "1960–2024",
-  "⚠️ no table metadata (#81)", "ddr.py"),
+  "⚠️ Czechoslovakia and Yugoslavia mapped to Czechia and Serbia (known issue)", "ddr.py"),
 ]
 LOST = [("06", "NDGAIN", "ND-GAIN Country Index", "❌ data lost, loader still exists (#93)", "ndgain.py")]
 
@@ -204,7 +204,7 @@ L.append("")
 L.append("## Provenance and rules")
 L.append("")
 L.append("- **Loader** paths are relative to `src/ci/loader/`.")
-L.append("- **Values** counts all rows in `indicators` whose code is assigned to this source in `indicator_metadata`, including values without a source_id (#1). **Countries** = distinct `iso_numeric`. **Period** = first and last year; \"static\" = values without a year (#87).")
+L.append("- **Values** counts all rows in `indicators` whose code is assigned to this source in `indicator_metadata`; every value has a `source_id` (`NOT NULL` since 15 Nov 2026). **Countries** = distinct `iso_numeric`. **Period** = first and last year; \"static\" = values without a year (#87).")
 L.append("- **Main domain** = the domain holding most of the source's codes; \"Also in\" lists the others. For mixed sources (`SAMAYO`, `EI`) the content decides.")
 L.append("- Every source appears **exactly once** in one of the two files. When a candidate source is loaded, its row moves here.")
 L.append("- Check: `python3 scripts/check_sources.py` (add `--db` to compare against the database). Regenerate: `python3 scripts/gen_sources_available.py`.")
