@@ -29,7 +29,7 @@ def main():
             RETURNING id
         """, ('Reporters Without Borders – Press Freedom Index', 'RSF',
               'https://rsf.org/en/index',
-              'Press Freedom Index – 180 countries, 2013–2025'))
+              'Press Freedom Index (old scale, 0 = best), 2013–2021, via Our World in Data'))
         result = cur.fetchone()
         if result:
             source_id = result[0]
