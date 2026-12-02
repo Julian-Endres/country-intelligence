@@ -17,7 +17,7 @@ ghi,GHI,2025,02,ghi.py,Global Hunger Index Bericht 2025
 gitoc,GITOC,2021-2025,07,gitoc.py,Global Organized Crime Index 2021/2023/2025
 henley,HENLEY,unbekannt,10,henley.py,Passport Index (tidy)
 hofstede,HOFSTEDE,2015-12-08,08,hofstede.py,Hofstede 6 Dimensions
-igo,IGO,v3,10,igo.py,IGO Membership dyadisch v3
+igo,IGO,v3,10,igo.py,IGO Membership Länder-Jahr v3 (state_year_formatv3.csv)
 ilo,ILO,2026-11-14,04,ilo.py,ILOSTAT-Abruf (ein Ordner je Abrufdatum; ilo.py legt neue Datumsordner selbst an)
 imdb,IMDB,unbekannt,08,imdb.py,IMDb basics und akas
 kof,KOF,2026-05-28,10,kof.py,KOF Globalisation Index (Export 28.05.2026)

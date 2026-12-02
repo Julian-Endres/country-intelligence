@@ -198,6 +198,13 @@ HINTS_EXTRA = {
                 "download_file und belege wörtlich mit URL und Zitat. Findest du sie nicht, schreibe das ehrlich als nicht gefunden "
                 "und rate die Beschreibung nicht aus dem Namen. FAO_LAND ist am 01.12.2026 neu geladen (Datei 2026-10-01, Flags A/I/X, "
                 "siehe known_issues). Für die Länder-Stichprobe data/reference/fao_kontrolle_landuse_2026-10-01.csv lesen, nicht die ZIP-Datei.",
+    "IGO": "Achtung, der Befund im Leitfaden vom 25.11. (n_observer immer 0, n_memberships = n_full, nur ccode1 gezählt) ist BEHOBEN: "
+           "Der Loader src/ci/loader/igo.py wurde neu gefasst (CI-186) und lädt seit dem 02.12.2026 aus der Länder-Jahr-Datei "
+           "data/raw/igo/v3/state_year_formatv3.csv (Codebook 3.0b, data/reference/IGO-Codebook_v3_short-copy.txt S. 6-7), nicht mehr aus der Dyaden-Datei. "
+           "n_full = Code 1, n_observer = Codes 2 und 3 (assoziiert und Beobachter), n_memberships = Summe; -9 zählt nicht (Untergrenze). "
+           "Historische Staaten sind verworfen (Liste src/ci/gemeinsam/laender/listen/IGO.csv), Deutschland ohne Werte 1955-1989. "
+           "Die drei known_issues 'IGO: ...' vorher lesen und nicht als neuen Befund melden. Zahlen bei uns nur per Abfrage in diesem Lauf. "
+           "Für die Länder-Stichprobe die Länder-Jahr-Datei lesen (22 MB), nicht die Dyaden-Datei (1,3 GB).",
 }
 
 
