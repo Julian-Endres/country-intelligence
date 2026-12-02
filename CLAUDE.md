@@ -46,6 +46,7 @@ PostgreSQL-Datenbank (`country_intelligence`), die Länderdaten aus über 50 int
 - **Volumen sparen** (Anlass 10./11.11.: ein Dauer-Chat mit 252 Anfragen kostete rund 20 € Zusatzbudget, 60 % davon Grundanweisungen, die jede Anfrage neu liest): neue Session je Arbeitsblock, Änderungen bündeln statt Einzelaufrufe, Dokumente gezielt ändern statt neu schreiben, ungenutzte Verbindungen trennen.
 - **Kontext klein halten:** `/clear` zwischen unabhängigen Aufgaben, ein Thema je Session. Nur die nötigen Zeilen lesen (`head`, `grep`, `LIMIT`), keine ganzen Dumps oder Logs. Ein voller Notion-Seitenabruf kostet **8–15 Tsd. Token**, höchstens etwa 8 Seiten je Session. Lange Ausgaben in eine Datei, in den Chat nur die Auswertung.
 - **Vor teuren Schritten** (Sekretär-Serie, viele Notion-Seiten, große Rohdateien, Subagenten-Fächer) nennt Claude den Umfang als **Schätzung** und wartet auf Julians Ja.
+- **Gemessener Stand** (Woche 25.11.–01.12., nur lokale Sessions): 117,72 USD rechnerisch, davon 79 % Kontext (Cache) und **52 % Opus entgegen der Modellregel**. Haupttreiber ist die Kontextgröße langer Threads, nicht das Modell. Details, Lehren und Verlauf: `docs/VERBRAUCH.md`.
 - **Verbrauchs-Check zu Beginn und am Ende jeder Session (Pflicht):**
   - Claude kennt das Modell der eigenen Session (Systemangabe, sonst `/model` oder `/status`), **nicht aber den Verbrauch** und nicht, was in anderen Sessions oder in claude.ai lief. Deshalb fragt Claude zu Beginn und am Ende nach dem **Wochenstand** (Julian liest ab: in Claude Code mit `/usage`, in der Claude-App unter Einstellungen → Nutzung; beides zeigt dasselbe Kontingent).
   - Am Ende nennt Claude: **Modell(e) der Session**, **Wochenstand vorher → nachher**, den **teuersten Schritt** und **eine Empfehlung** für die nächste Session. Die Zeile „Verbrauch“ kommt in die Chat-Doku.
@@ -66,6 +67,7 @@ PostgreSQL-Datenbank (`country_intelligence`), die Länderdaten aus über 50 int
 | Länder (Regeln, Listen, Stammtabelle) | `src/ci/gemeinsam/laender/README.md` |
 | Sekretär-Agent | `src/ci/agent/README.md` |
 | Läufe des Sekretärs | `runs/` (ein Ordner je Lauf) |
+| Token-Verbrauch: Stand, Lehren, Verlauf | `docs/VERBRAUCH.md`; Rohzahlen täglich automatisch in `reports/verbrauch/` (`scripts/token_abzug.py`) |
 | Belege: Kennzahlen, Kontrollen, Migrationsläufe, Readiness | `reports/`, Einzeldateien `JJJJ-MM-TT_thema.ext`; `logs/` nur `.log`. Entwürfe von Claude liegen sofort am Zielort (`ENTWURF_…`), einen Übergabeordner gibt es nicht mehr. Alte Pfade: `reports/UMZUG_2026-11.md` |
 | Alte Chat-Dokus und Projektwissen (nur nachschlagen, per `grep`) | `kontext/` (lokal, nicht im Repo) |
 

@@ -96,6 +96,7 @@ Ablauf: **Lauf → Auto-Prüfung → `review.py` (Julian) → `apply.py` (Julian
 - `git add <datei1> <datei2>` und `git commit -m "…"` – **Dateien einzeln adden, nie `git add .`**; `git push` danach. Commit und Push macht Julian.
 
 ## 8. Claude Code
+- `python3 scripts/token_abzug.py --von 2026-11-24 --projekt country-intelligence` (Shell, Repo-Wurzel, ohne venv) – Token-Verbrauch je Arbeitsschritt aus den lokalen Sitzungsdateien, drei CSVs nach `reports/`. Täglich automatisch: `--tageweise --ziel reports/verbrauch` per launchd (`scripts/launchd/de.julian.ci-token-abzug.plist`, 12:00); `launchctl start de.julian.ci-token-abzug` testet sofort, Log `logs/token_abzug.log`.
 - `/model` zeigt das aktive Modell, `/model sonnet` bzw. `/model opus` wechselt (wird als Standard gespeichert). `/status` zeigt Sitzung und Modell, `/usage` den Verbrauch gegen die Limits (nur lokaler Verlauf dieses Rechners). `/clear` leert den Kontext zwischen unabhängigen Aufgaben.
 
 ---

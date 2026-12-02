@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Täglicher Token-Abzug, 12:00 (läuft nach dem Aufwachen nach, wenn der Mac schlief). Liest nur ~/.claude/projects,
+  schreibt je fehlendem Tag bis gestern reports/verbrauch/JJJJ-MM-TT_token_*.csv. Fragt nichts, schreibt nicht in die DB.
+  Einrichten (Shell auf dem Mac):
+    cp scripts/launchd/de.julian.ci-token-abzug.plist ~/Library/LaunchAgents/
+    launchctl load ~/Library/LaunchAgents/de.julian.ci-token-abzug.plist
+  Sofort testen:   launchctl start de.julian.ci-token-abzug   (Ergebnis: logs/token_abzug.log)
+  Abschalten:      launchctl unload ~/Library/LaunchAgents/de.julian.ci-token-abzug.plist
+-->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>de.julian.ci-token-abzug</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/usr/bin/env</string>
+    <string>python3</string>
+    <string>/Users/julianendres/Projekte/country-intelligence/scripts/token_abzug.py</string>
+    <string>--tageweise</string>
+    <string>--ziel</string>
+    <string>reports/verbrauch</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key>
+    <string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+  </dict>
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key><integer>12</integer>
+    <key>Minute</key><integer>0</integer>
+  </dict>
+  <key>StandardOutPath</key>
+  <string>/Users/julianendres/Projekte/country-intelligence/logs/token_abzug.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/julianendres/Projekte/country-intelligence/logs/token_abzug.log</string>
+</dict>
+</plist>
