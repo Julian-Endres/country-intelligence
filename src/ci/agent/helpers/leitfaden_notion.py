@@ -104,11 +104,25 @@ def herkunft(run_dir: Path) -> str:
     kosten = f"{float(k.group(1)):.2f}".replace(".", ",") + " USD" if k else "Kosten ?"
     if not m or not k:
         print("WARNUNG: Modell oder Kosten nicht im protokoll.md gefunden")
-    zeilen = [
-        f"Entwurf vom {datum}, noch nicht freigegeben.",
-        f"Entwurf des Sekretär-Agenten, Lauf `{run_dir.name}` ({modell}, {kosten}).",
+    # Kasten-Modus: Leitfaden stammt aus einem älteren Lauf, nur kasten.md ist neu (Fund 01.12.2026)
+    quelle = next((re.search(r"aus (\S+)", v.get("notiz", "")).group(1) for v in st.get("verlauf", [])
+                   if "Leitfaden übernommen aus" in v.get("notiz", "")), None)
+    if quelle:
+        qd = quelle[:10]
+        zeilen = [
+            f"Leitfaden: Entwurf vom {qd[8:10]}.{qd[5:7]}.{qd[0:4]}, noch nicht freigegeben, Lauf `{quelle}`.",
+            f"Kasten: Lauf `{run_dir.name}` vom {datum} (Kasten-Modus, {modell}, {kosten}).",
+        ]
+    else:
+        zeilen = [
+            f"Entwurf vom {datum}, noch nicht freigegeben.",
+            f"Entwurf des Sekretär-Agenten, Lauf `{run_dir.name}` ({modell}, {kosten}).",
+        ]
+    zeilen += [
         "Belege pro Abschnitt: `leitfaden_belege.md`, Datenbefunde: `befunde.md`, beide im Lauf-Ordner.",
-        "Nachträge von Claude sind kursiv markiert." + (" Kasten von Claude." if (run_dir / "kasten.md").exists() else ""),
+        # Seit 24.11. schreibt der Agent den Kasten selbst (kasten.md); „Kasten von Claude“ war falsch (Fund 01.12.2026)
+        "Nachträge von Claude sind kursiv markiert."
+        + (" Kasten vom Sekretär-Agenten (`kasten.md` im Lauf-Ordner)." if (run_dir / "kasten.md").exists() else ""),
     ]
     return '<toggle heading="h2">Herkunft und Belege\n\n' + "\n".join(f"- {z}" for z in zeilen) + "\n</toggle>\n"
 

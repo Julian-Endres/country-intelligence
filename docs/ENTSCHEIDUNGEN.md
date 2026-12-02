@@ -141,6 +141,17 @@ Kürzel: `CI-123` und `#123` meinen denselben Backlog-Eintrag. Belege: Chat-Doku
 
 ## Quellenverzeichnis
 - **10.11. `docs/SOURCES_AVAILABLE.md`** (aus dem DB-Inventar erzeugt, `scripts/gen_sources_available.py`) und **`docs/SOURCES_CANDIDATES.md`** (nicht geladene Quellen) ersetzen `SOURCES_ENCYCLOPEDIA.md` und `SOURCES_ROADMAP.md`. Prüfskript `scripts/check_sources.py`.
+- **30.11. Quellenverzeichnis als Tabelle zum Suchen,** der Leitfaden ist darin ein klickbarer Punkt; erzeugt wird es per Skript (`src/ci/agent/verzeichnis.py`). Konzept: `reports/ENTWURF_2026-11-30_konzept_kasten_standard.md`, Abschnitt 5 (E1).
+- **02.12. Kasten-Standard, E2–E9** (Julian auf die Empfehlungen im Konzept, Abschnitt 5):
+  - **E2 Form: vorerst die Excel-Tabelle,** weiter Informationen eintragen. Die eigene Notion-Datenbank als Leseansicht ist zurückgestellt.
+  - **E3 `sources.notion_url` ist die Wahrheit für die Seiten-URL.** Die Migration gehört zum Umbau der Tabelle `sources` (eigener Thread, Konzept `reports/ENTWURF_2026-12-01_konzept_sources.md`).
+  - **E4 Übertragen vor der Freigabe bleibt,** der Freigabestand steht in einer eigenen Spalte des Verzeichnisses.
+  - **E5 Nachprüfen in Notion:** neue Seiten ganz abrufen; beim Kasten-Tausch Suche plus eine Stichprobe je fünf Seiten.
+  - **E6 Veraltete Kasten-Zahl:** Umfang-Zeile aus der DB als kursiven Nachtrag aktualisieren, ein neuer Lauf nur bei inhaltlicher Änderung.
+  - **E7 Belege-Ordner `reports/quellen/<kürzel>/`** für Abgleiche, privat, Schlüssel ist das Rohdaten-Kürzel, `STAND.md` wird nur erzeugt.
+  - **E8 Backlog:** an CI-169, CI-120 als Teil davon, Verweise auf CI-135 und CI-157. Pilot jetzt, Ausrollen des Abgleichs nach v1.0.
+  - **E9 Thema-Spalte:** Themen 01–10 aus `quellen.csv`.
+- **02.12. Juni-Inhalte der Datensatz-Seiten entfernt** (Julian: „ja“): FSI, GHI, PWT, MADDISON, SIPRI, IMDB, COW, EI, EMBER, EIA, IGO, OPENMETEO; UNODC schon am 01.12. Die alten Leitfaden-Läufe dieser Quellen werden mit der Notion-Adresse „erledigt“ statt verworfen, weil `batch.py` (`leitfaden_hint`) sonst keinen Leitfaden mehr findet.
 
 ## Umzug auf Claude Code
 - **05.11. Claude Code im Berechtigungsmodus Manual** (ob dauerhaft gesetzt, prüft #101).
