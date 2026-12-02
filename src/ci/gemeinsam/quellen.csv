@@ -9,7 +9,8 @@ cow,COW,unbekannt,09,cow.py,Correlates of War Inter-State Wars
 dasid,DASID,unbekannt,10,dasid.py,Diplomatic Representation (DASID)
 ddr,DDR,unbekannt,10,"ddr.py, coups.py",Diplometrics Diplomatic Representation
 edelman,EDELMAN,unbekannt,08,edelman.py,Edelman Trust Barometer
-fao_food,FAO_FOOD,unbekannt,02,"fao_food.py, fao_food_grp.py",FAOSTAT Food Balances
+fao_food,FAO_FOOD,2026-11-23,02,fao_food.py,FAOSTAT Food Balances (Datei vom 23.11.2026; lädt FAO_FOOD und FAO_FOOD_GRP)
+fao_land,FAO_LAND,2026-10-01,06,fao_land.py,FAOSTAT Land Use (Datei vom 01.10.2026)
 fh,FH,1973-2024,07,fh.py,Freedom in the World 1973–2024
 fsi,FSI,2006-2022,07,fsi.py,Fragile States Index 2006–2022
 ghi,GHI,2025,02,ghi.py,Global Hunger Index Bericht 2025

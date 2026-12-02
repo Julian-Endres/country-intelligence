@@ -183,7 +183,7 @@ def test_neue_loader_ohne_unscharfe_wege():
     verboten = ["search_fuzzy(", "import pycountry", "import countrycode", "from countrycode", ".str.contains(", " in name.lower()"]
     for rel in ["fh.py", "henley.py",
                 "ti.py", "whr.py",
-                "gitoc.py", "fsi.py",
+                "gitoc.py", "fsi.py", "fao_land.py", "fao_food.py",
                 "kof.py", "wvs.py",
                 "ghi.py", "polity5.py", "hofstede.py"]:   # Stufe C, 29.11.2026
         assert (loader / rel).exists(), f"{rel} fehlt – Pfad in diesem Test nachziehen"

@@ -1,3 +1,7 @@
+"""GESPERRT (01.12.2026): ersetzt durch src/ci/loader/fao_food.py, der FAO_FOOD und FAO_FOOD_GRP aus
+derselben Rohdatei lädt (eine Rohdatei, ein Ladeweg, Entscheidung 29.11. E5). Entfernen nach Julians Okay."""
+raise SystemExit("fao_food_grp.py ist ersetzt durch: python3 -m ci.loader.fao_food")
+
 import os
 import zipfile
 import psycopg2

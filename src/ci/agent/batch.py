@@ -86,13 +86,6 @@ HINTS = {
                "in Prozent; time_period ist das Ausgabejahr (Feldzeit meist im Herbst davor, nur fuer 2025 belegt). Die Gruppen (Alter, "
                "Geschlecht, Einkommen niedrig/mittel/hoch) sind laut Leitfaden nur teilweise definiert: nichts erfinden, Offenes in key_info als Note. "
                "edelman.com antwortet per WebFetch oft mit 403, deshalb nicht dort suchen.",
-    "FAO_FOOD": "Zuerst den Leitfaden lesen: read_text mit dem Pfad runs/2026-11-19_1242_sekretaer_fao_food_leitfaden/leitfaden.md "
-                "(danach leitfaden_belege.md und befunde.md). Loader lesen: src/ci/loader/fao_food.py (kcal_per_capita, "
-                "protein_per_capita, fat_per_capita: Item 'Grand Total', Elemente siehe ELEMENTS) und src/ci/loader/fao_food_grp.py "
-                "(26 Gruppen-Codes: FAO-Item je Code im Dict ITEMS, Element 'Food supply quantity (kg/capita/yr)'). Der FAO-Itemname aus ITEMS "
-                "gehoert in key_info und ist der Beleg fuer die Zuordnung. Food Balance Sheets messen das Angebot (food supply), nicht den Verzehr. "
-                "In der DB nur 2010-2023 (neue FBS-Methodik). Die ZIP-Datei nicht oeffnen. Bekannt aus befunde.md, nicht erneut untersuchen: "
-                "Japan fehlt, obs_status ueberall 'A'.",
     "KOF": "Zuerst den Leitfaden lesen: read_text mit dem Pfad runs/2026-11-19_1247_sekretaer_kof_leitfaden/leitfaden.md "
            "(danach leitfaden_belege.md und befunde.md). Loader: src/ci/loader/kof.py (Datei "
            "kof_data_export_2026-05-28_22_06_58.xlsx, Spalten ch.kof.globidx.v2020.<code>.<iso3>, also die kombinierten Indizes ohne _df/_dj). "
@@ -180,7 +173,32 @@ BELEG_REGEL = (" Belegdateien ausserhalb des Referenzordners (z. B. Loader unter
 
 
 # Quellen, die sich einen Leitfaden teilen (ein Loader, eine Bezugsdatei) (23.11.2026)
-LEITFADEN_ALIAS = {"EI": "owid_energy", "EMBER": "owid_energy", "EIA": "owid_energy"}
+LEITFADEN_ALIAS = {"EI": "owid_energy", "EMBER": "owid_energy", "EIA": "owid_energy",
+                   "FAO_LAND": "faostat", "FAO_FOOD": "faostat", "FAO_FOOD_GRP": "faostat"}   # FAOSTAT: ein Leitfaden, 3 Präfixe (01.12.2026)
+
+
+# Zusätze je Quelle, die zum Leitfaden-Hinweis dazukommen (02.12.2026)
+HINTS_EXTRA = {
+    "FAO_FOOD": "Die Codes sind seit 19.11. beschrieben, die alte Beschreibung ist veraltet: Die Daten wurden am 01.12.2026 aus der "
+                "Ausgabe 23.11.2026 neu geladen (Loader src/ci/loader/fao_food.py, filtert über den Item Code, nicht über den Namen). "
+                "Alle Werte tragen obs_status E (FAO-Schätzung, nicht A), Zeitraum 2010-2024, 185 Länder; Seychellen und Nicaragua 2023 "
+                "sind Altwerte, fünf Länder fehlen (known_issues, vorher lesen, nicht als neuen Befund melden). "
+                "Beschreibung, key_info und reference auf diesen Stand bringen. Für die Länder-Stichprobe die kleine Tabelle "
+                "data/reference/fao_kontrolle_fbs_2026-11-23.csv lesen, nicht die ZIP-Datei (über 50 MB).",
+    "FAO_FOOD_GRP": "Die Codes sind seit 19.11. beschrieben, die alte Beschreibung ist veraltet: Die Daten wurden am 01.12.2026 aus der "
+                    "Ausgabe 23.11.2026 neu geladen (Loader src/ci/loader/fao_food.py, filtert über den Item Code, nicht über den Namen). "
+                    "Alle Werte tragen obs_status E (FAO-Schätzung, nicht A), Zeitraum 2010-2024, 185 Länder; Seychellen und Nicaragua 2023 "
+                    "sind Altwerte (known_issues, vorher lesen). Die Gruppen überschneiden sich (Cereals enthält Rice, Wheat, Maize; "
+                    "Meat enthält Beef, Pork, Poultry, Mutton und Goat), nicht addierbar. Fisch: Item Code 2960, bei der FAO jetzt "
+                    "Aquatic Animals, vorher Fish, Seafood. Beschreibung, key_info und reference auf diesen Stand bringen. Für die "
+                    "Länder-Stichprobe data/reference/fao_kontrolle_fbs_2026-11-23.csv lesen, nicht die ZIP-Datei (über 50 MB).",
+    "FAO_LAND": "Offen sind nur die Waldcodes primary_forest, nat_regen_forest und planted_forest: Im ersten Lauf (01.12.) fehlte der "
+                "Definitionstext, die Beschreibung war aus dem Namen abgeleitet und wurde nicht übernommen. Suche die FRA-Definitionen "
+                "(Global Forest Resources Assessment 2020, Terms and Definitions, FRA Working Paper 188, fao.org) per Websuche oder "
+                "download_file und belege wörtlich mit URL und Zitat. Findest du sie nicht, schreibe das ehrlich als nicht gefunden "
+                "und rate die Beschreibung nicht aus dem Namen. FAO_LAND ist am 01.12.2026 neu geladen (Datei 2026-10-01, Flags A/I/X, "
+                "siehe known_issues). Für die Länder-Stichprobe data/reference/fao_kontrolle_landuse_2026-10-01.csv lesen, nicht die ZIP-Datei.",
+}
 
 
 def leitfaden_hint(source: str) -> str:
@@ -212,7 +230,7 @@ def task_for(source: str, codes: list[str], nr: int, defs_file: str | None = Non
             hint += (f" Nicht darin enthalten sind: {', '.join(missing)}; dafür einzeln "
                      f"https://api.worldbank.org/v2/indicator/<CODE>?format=json mit download_file holen.")
     else:
-        hint = HINTS.get(source) or leitfaden_hint(source)
+        hint = (HINTS.get(source) or leitfaden_hint(source)) + " " + HINTS_EXTRA.get(source, "")
     hint += BELEG_REGEL
     return (f"{source} Metadaten v3, Paket {nr}: Beschreibe genau diese {len(codes)} Indikatoren "
             f"(keine anderen): {', '.join(codes)}. {hint} "
