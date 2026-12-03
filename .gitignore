@@ -24,6 +24,7 @@ Thumbs.db
 !src/ci/gemeinsam/laender/stamm/*.csv
 !src/ci/gemeinsam/quellen.csv
 !src/ci/gemeinsam/rohdaten_umzug.csv
+!src/ci/loader/comtrade_auftraege.csv
 *.html
 
 # Backups (bis Stufe E noch im Repo-Ordner), Lauf-Ausgaben, Belege, Logs

@@ -1,0 +1,6 @@
+teil,prio,beschreibung,freq,cl,cmd,melder,melder_je_call,partner,flows,breakdown,von,bis,perioden_je_call
+1_monat_bilateral,1,"Monatsdaten bilateral HS4, Fokus, große Spieler und Drehscheiben",M,HS,AG4,DEU;COL;PER;ARG;BOL;MEX;USA;CHN;IND;BRA;RUS;JPN;ARE;CHE;SGP;HKG;NLD;TUR;CHL;ZAF,1,ALLE,"X,M",classic,2019-01,heute,3
+2_jahr2025_hs6,2,"Jahr 2025 bilateral HS6, alle Melder (Anschluss an BACI)",A,HS,AG6,ALLE,1,ALLE,"X,M",classic,2025,2025,1
+3_rohstoffe_monat,3,"Rohstoffliste monatlich, alle Melder und Partner, mit Menge und Einheit (Spiegeldaten)",M,HS,7108;7106;7103;2805;2846;2603;7402;7403;2701;2709;2836;2825;2841;2915;4403;4407;0302;0303;0304,ALLE,10,ALLE,"X,M",classic,2019-01,heute,3
+4_rohstoffe_jahr_hs6,4,"Rohstoffliste jährlich auf HS6 (Rohgold, Quecksilber, Lithiumcarbonat), alle Melder, Spiegeldaten",A,HS,710812;710813;710820;710610;710691;280540;284690;260300;740311;270112;270900;283691;282520;284161;291524,ALLE,10,ALLE,"X,M",classic,2019,2025,7
+5_drehscheiben,5,"Drehscheiben: Re-Exporte, Transportweg, Ursprungsland, HS2",A,HS,AG2,ARE;CHE;SGP;HKG;NLD;PAN;TUR,1,ALLE,"X,M,RX,RM",plus,2019,2025,1
