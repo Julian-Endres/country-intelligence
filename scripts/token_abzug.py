@@ -10,11 +10,15 @@ Liest nur ~/.claude/projects/**/*.jsonl (Claude Code schreibt dort jede Session 
                                             Kontextsprünge, Opus bei reiner Lesearbeit
     reports/JJJJ-MM-TT_token_fenster.csv    je 5-Stunden-Fenster × Modell × Befehlsart: Schritte, USD, Anteil am
                                             Fenster, Modellregel aus CLAUDE.md, Kosten zum Regelmodell
+    reports/JJJJ-MM-TT_token_threads.csv    je session_id (= Thread, Nebenzweige eingerechnet): Schritte, USD,
+                                            größter Kontext, Opus-Anteil, Titel aus der App-Liste, falls vorhanden
 Vorhandene Dateien werden nicht überschrieben (außer mit --ueberschreiben).
 
 Automatisch (launchd, täglich 12:00, scripts/launchd/de.julian.ci-token-abzug.plist):
     python3 scripts/token_abzug.py --tageweise --ziel reports/verbrauch
 schreibt je fehlendem Tag bis gestern eigene Dateien JJJJ-MM-TT_token_*.csv nach reports/verbrauch/.
+Die Thread-Datei zählt dann nur die Schritte dieses Tages; eine Summe je Thread über mehrere Tage liefert ein Lauf
+mit --von/--bis (Spalten erster_schritt/letzter_schritt zeigen, ob ein Thread über die Grenze reicht).
 
 Grenzen: Nur was lokal auf diesem Rechner lief. claude.ai-Chats und Cloud-Sessions fehlen, obwohl sie vom selben
 Pro-Kontingent ziehen. usd_rechnerisch = Tokens × Listenpreis, kein Abo-Verbrauch (ARBEITSREGELN Abschnitt 13).
@@ -47,6 +51,9 @@ PREISE = {
 }
 LESEWERKZEUGE = {"Read", "Grep", "Glob", "LS", "NotebookRead"}
 WIEDERHOLT_AB = 3
+# Titel-Zeilen in den jsonl-Dateien (Zeilentypen laut Log 02.12.: custom-title 29, ai-title 1666, summary 0).
+# Vorrang: vom Menschen oder Projekt gesetzter Titel vor KI-Titel vor alter summary-Zeile; je Art gilt der letzte.
+TITEL_ARTEN = ("custom-title", "ai-title", "summary")
 FENSTER_STUNDEN = 5   # Pro-Kontingent: Fenster beginnt zur vollen Stunde des ersten Schritts (wie ccusage)
 
 # Befehlsart je Werkzeug. Hat ein Schritt mehrere, gilt die erste Art in dieser Reihenfolge.
@@ -132,8 +139,17 @@ def ergebnis_zeichen(inhalt):
     return len(json.dumps(inhalt)) if inhalt is not None else 0
 
 
-def lies_datei(pfad, stat):
-    """Gibt (aufrufe, titel, ergebnisgroessen) einer jsonl-Datei zurück. Zählt alles Verworfene in stat."""
+def titel_feld(d):
+    """Text einer Titel-Zeile: erstes nichtleeres Textfeld, dessen Name 'title' oder 'summary' enthält."""
+    for k, v in d.items():
+        if k != "type" and isinstance(v, str) and v.strip() and ("title" in k.lower() or k == "summary"):
+            return v
+    return None
+
+
+def lies_datei(pfad, stat, titel_app=None):
+    """Gibt (aufrufe, titel, ergebnisgroessen) einer jsonl-Datei zurück. Zählt alles Verworfene in stat.
+    titel_app (dict, optional) sammelt je session_id und Titel-Art den letzten Titel für die Thread-Datei."""
     aufrufe = {}          # (message.id, requestId) → Aufruf
     ergebnis = {}         # tool_use_id → Zeichen
     titel_summary, titel_erste = None, None
@@ -150,6 +166,12 @@ def lies_datei(pfad, stat):
             stat["typen"][typ] += 1
             if typ == "summary" and d.get("summary") and titel_summary is None:
                 titel_summary = d["summary"]
+            if titel_app is not None and typ in TITEL_ARTEN:
+                t = titel_feld(d)
+                if t is None:
+                    stat["titel_ohne_text"] += 1
+                else:
+                    titel_app.setdefault(d.get("sessionId") or pfad.stem, {})[typ] = t
             msg = d.get("message") if isinstance(d.get("message"), dict) else {}
             if typ == "user":
                 inhalt = msg.get("content")
@@ -244,12 +266,12 @@ def main():
 
     stat = {"zeilen": 0, "json_fehler": 0, "json_fehler_orte": [], "typen": Counter(), "assistant_ohne_usage": 0,
             "synthetisch": 0, "ohne_id": 0, "doppelzeilen": 0, "usage_felder": Counter(),
-            "ausserhalb_zeitraum": 0, "ohne_zeit": 0}
+            "ausserhalb_zeitraum": 0, "ohne_zeit": 0, "titel_ohne_text": 0}
     dateien = sorted(p for p in quelle.rglob("*.jsonl")
                      if not arg.projekt or arg.projekt in p.relative_to(quelle).parts[0])
-    zeilen, unbekannt = [], Counter()
+    zeilen, unbekannt, titel_app = [], Counter(), {}
     for pfad in dateien:
-        aufrufe, titel, ergebnis = lies_datei(pfad, stat)
+        aufrufe, titel, ergebnis = lies_datei(pfad, stat, titel_app)
         projekt = pfad.relative_to(quelle).parts[0]
         aufrufe.sort(key=lambda a: a["zeit"])
         vorher = {}
@@ -288,6 +310,8 @@ def main():
           f"{stat['synthetisch']} <synthetic>, {stat['ohne_zeit']} ohne Zeitstempel, "
           f"{stat['ausserhalb_zeitraum']} außerhalb des Zeitraums; {stat['doppelzeilen']} Doppelzeilen "
           f"zusammengefasst, {stat['ohne_id']} Aufrufe ohne message.id/requestId")
+    print(f"Titel-Zeilen: {sum(len(v) for v in titel_app.values())} Titel für {len(titel_app)} Sessions, "
+          f"{stat['titel_ohne_text']} Titel-Zeilen ohne Text")
     for o in stat["json_fehler_orte"][:10]:
         print(f"  JSON-Fehler: {o}", file=sys.stderr)
     if unbekannt:
@@ -307,20 +331,74 @@ def main():
                 print(f"{stempel}: kein lokaler Verbrauch (0 Schritte), keine Datei geschrieben")
             else:
                 print(f"\n== {stempel} ==")
-                schreibe(teil, ziel, stempel, arg.top, arg.ueberschreiben)
+                schreibe(teil, ziel, stempel, arg.top, arg.ueberschreiben, titel_app)
             tag += timedelta(days=1)
         return
     if not zeilen:
         sys.exit("Leeres Ergebnis: keine Aufrufe im Zeitraum. Das ist ein Befund, kein Erfolg (Quelle, Filter prüfen).")
-    schreibe(zeilen, ziel, date.today().isoformat(), arg.top, arg.ueberschreiben)
+    schreibe(zeilen, ziel, date.today().isoformat(), arg.top, arg.ueberschreiben, titel_app)
 
 
-def schreibe(zeilen, ziel, stempel, top, ueberschreiben):
-    """Schreibt Schritte-, Muster- und Fenster-CSV mit dem Datumsstempel `stempel`."""
+def thread_zeilen(zeilen, titel_app=None):
+    """Summe je session_id aus Schritt-Zeilen (wie in _token_schritte.csv), teuerste zuerst.
+    Funktioniert auch mit Zeilen aus csv.DictReader (Zahlen als Text). Nebenzweige (Subagenten) zählen zum Thread,
+    der größte Kontext nur aus dem Hauptzweig (der Kontext, den der Thread selbst bei jedem Schritt neu liest)."""
+    titel_app = titel_app or {}
+    je = {}
+    for z in zeilen:
+        g = je.get(z["session_id"])
+        if g is None:
+            g = je[z["session_id"]] = {"projekt": z["projekt"], "titel_alt": z["titel"], "zeiten": [], "schritte": 0,
+                                       "neben": 0, "modelle": Counter(), "usd": 0.0, "usd_opus": 0.0,
+                                       "opus_schritte": 0, "ohne_preis": 0, "kmax": 0, "ksum": 0, "kn": 0, "output": 0}
+        u = float(z["usd_rechnerisch"]) if z["usd_rechnerisch"] not in ("", None) else None
+        k = int(z["kontext_gesamt"])
+        g["zeiten"].append(z["zeit"])
+        g["schritte"] += 1
+        g["modelle"][z["modell"]] += 1
+        g["output"] += int(z["output"])
+        if u is None:
+            g["ohne_preis"] += 1
+        else:
+            g["usd"] += u
+            if "opus" in z["modell"]:
+                g["usd_opus"] += u
+        if "opus" in z["modell"]:
+            g["opus_schritte"] += 1
+        if z["nebenzweig"] == "ja":
+            g["neben"] += 1
+        else:
+            g["kmax"] = max(g["kmax"], k)
+            g["ksum"] += k
+            g["kn"] += 1
+    aus = []
+    for sid, g in je.items():
+        t = titel_app.get(sid, {})
+        art = next((a for a in TITEL_ARTEN if t.get(a)), None)
+        titel, quelle = (t[art], art) if art else (g["titel_alt"], "erste_nachricht" if g["titel_alt"] else "leer")
+        aus.append({
+            "session_id": sid, "projekt": g["projekt"], "titel": kurz(titel, 80), "titel_quelle": quelle,
+            "erster_schritt": min(g["zeiten"]), "letzter_schritt": max(g["zeiten"]),
+            "schritte": g["schritte"], "schritte_nebenzweig": g["neben"],
+            "modelle": " + ".join(f"{m}:{n}" for m, n in g["modelle"].most_common()),
+            "usd_rechnerisch": round(g["usd"], 4),
+            "usd_je_schritt": round(g["usd"] / g["schritte"], 4),
+            "opus_anteil_usd_pct": round(100 * g["usd_opus"] / g["usd"], 1) if g["usd"] else 0.0,
+            "opus_schritte": g["opus_schritte"],
+            "kontext_max": g["kmax"], "kontext_mittel": round(g["ksum"] / g["kn"]) if g["kn"] else 0,
+            "output_summe": g["output"], "schritte_ohne_preis": g["ohne_preis"],
+        })
+    aus.sort(key=lambda r: r["usd_rechnerisch"], reverse=True)
+    return aus
+
+
+def schreibe(zeilen, ziel, stempel, top, ueberschreiben, titel_app=None):
+    """Schreibt Schritte-, Muster-, Fenster- und Thread-CSV mit dem Datumsstempel `stempel`."""
     datei_schritte = ziel / f"{stempel}_token_schritte.csv"
     datei_muster = ziel / f"{stempel}_token_muster.csv"
     datei_fenster = ziel / f"{stempel}_token_fenster.csv"
-    for p in (datei_schritte, datei_muster, datei_fenster):
+    datei_threads = ziel / f"{stempel}_token_threads.csv"
+    for p in (datei_schritte, datei_muster, datei_fenster, datei_threads):
         if p.exists() and not ueberschreiben:
             sys.exit(f"{p} gibt es schon. Mit --ueberschreiben neu schreiben.")
     ziel.mkdir(parents=True, exist_ok=True)
@@ -401,8 +479,17 @@ def schreibe(zeilen, ziel, stempel, top, ueberschreiben):
         wr.writeheader()
         wr.writerows(fzeilen)
 
+    tzeilen = thread_zeilen(zeilen, titel_app)
+    with open(datei_threads, "w", newline="", encoding="utf-8") as f:
+        wr = csv.DictWriter(f, fieldnames=list(tzeilen[0]))
+        wr.writeheader()
+        wr.writerows(tzeilen)
+
     print(f"\nGeschrieben: {datei_schritte} ({len(zeilen)} Schritte), {datei_muster} ({len(muster)} Zeilen), "
-          f"{datei_fenster} ({len(fenster)} Fenster, {len(fzeilen)} Zeilen)")
+          f"{datei_fenster} ({len(fenster)} Fenster, {len(fzeilen)} Zeilen), {datei_threads} ({len(tzeilen)} Threads)")
+    quellen = Counter(r["titel_quelle"] for r in tzeilen)
+    print(f"Kontrolle Threads: Summe usd {sum(r['usd_rechnerisch'] for r in tzeilen):.2f}, "
+          f"Schritte {sum(r['schritte'] for r in tzeilen)}, Titel-Quelle {dict(quellen.most_common())}")
     print(f"Kontrolle Fenster: Summe usd {sum(r['usd_rechnerisch'] for r in fzeilen):.2f}, "
           f"davon Abweichung von der Modellregel {sum(r['usd_rechnerisch'] for r in fzeilen if r['abweichung'] == 'ja'):.2f}, "
           f"Differenz zum Regelmodell {sum(r['differenz_usd'] for r in fzeilen):.2f} (Schätzung: gleiche Tokens angenommen)")
