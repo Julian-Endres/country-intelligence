@@ -1,0 +1,191 @@
+# Kontext-Kurzfassung – Country Intelligence
+
+<!-- ERZEUGT von scripts/kontext_kurz.py, nicht von Hand ändern. Quelle: docs/ENTSCHEIDUNGEN.md. Quellen-Fingerabdruck: a3c3fe27b55ec293 -->
+
+Pflichtlektüre neben `CLAUDE.md` (automatisch geladen). Hier steht je Entscheidung **Datum, Kernsatz und Backlog-Nummer**. Begründung und Zusammenhang stehen in `docs/ENTSCHEIDUNGEN.md`: bei Widerspruch oder Unklarheit dort nachschlagen (`grep -n` auf Datum oder Stichwort). Abgelöste Einträge fehlen hier. Neue Entscheidungen kommen nur in `docs/ENTSCHEIDUNGEN.md`, danach `python3 scripts/kontext_kurz.py`.
+
+## Zuordnung: Aufgabe → was zusätzlich lesen
+
+Aus `docs/ARBEITSREGELN.md` nur die genannten Abschnitte lesen (`grep -n '^## ' docs/ARBEITSREGELN.md` zeigt die Zeilen).
+
+| Aufgabe | Abschnitte in `ARBEITSREGELN.md` | Weitere Dateien |
+|---|---|---|
+| Sekretär-Agent, Serien, Kästen, Leitfäden | §9 Sekretär-Agent, §2 Belegte Zahlen und Ehrlichkeit | `src/ci/agent/README.md` |
+| Migration, Löschen, Backup | §4 Erst lesen, dann schreiben, §5 Ursache statt Symptom, §8 Datenarbeit | `docs/PIPELINE_STANDARD.md`, `docs/BEFEHLE.md` |
+| Loader, neue Quelle, Länderzuordnung | §8 Datenarbeit, §5 Ursache statt Symptom, §7 Nichts still schlucken | `docs/PIPELINE_STANDARD.md`, `src/ci/gemeinsam/laender/README.md` |
+| Datenprüfung, Analyse, Zusammenhänge | §2 Belegte Zahlen und Ehrlichkeit, §3 Prüfen statt vermuten, §8 Datenarbeit | `docs/SOURCES_AVAILABLE.md` (Stand per Abfrage prüfen) |
+| Notion (Backlog, Datensatz-Seiten) | §10 Notion | Notion-Regeln in `CLAUDE.md` |
+| Skripte, Terminal, Befehle für Julian | §11 Terminal und Technik | `docs/BEFEHLE.md` |
+| Verbrauch, Modellwahl, Session-Planung | §13 Verbrauch | `docs/VERBRAUCH.md` |
+| Zusammenarbeit, Schreibstil, Antworten | §1 Zusammenarbeit und Rollen, §12 Schreiben | - |
+
+## Meilenstein und Ausrichtung
+- 10.07. Das Projekt ist eine Plattform, aus der Kurzprojekte wachsen
+- 10.07. International Relations als Encyclopedia-Domain bewusst zurückgestellt;
+- 10.11. Neuausrichtung: Die Datenbank ist das Fundament („etwas fürs Leben“), aktueller Fokus Aufräumen
+- 10.11. Karriere- und Weiterbildungsthemen stehen nicht im Backlog, sondern in Julians Aufgaben-App.
+- 15.11. Meilenstein „DB v1.0“ mit 6 Prüfpunkten (Ladefehler, Zuordnung, Struktur, Metadaten, dokumentierte Grenzen, Sicherung)
+- 15.11. Regel gegen das Nachwachsen: Neue Befunde kommen nur in v1.0, wenn sie Datenfehler in bereits geladenen Werten sind.
+- 23.11. Deadline DB v1.0 ist der 01.12.2026.
+- 24.11. Taxonomie (Domain → Category → Dimension) ist nicht Teil von v1.0.
+- 25.11. Nach v1.0: Daten kennenlernen über Zusammenhänge (CI-184, CI-185) *[teilweise ersetzt: Bolivien als Faden ersetzt durch den Länderfokus vom 29.11.]*
+- 29.11. Neuer Länderfokus: Deutschland ist der Bezugspunkt (macht Projekte für andere nachvollziehbarer), die Lateinamerika-Auswahl Kolumbien, Peru, Argentinien, Bolivien und...
+- 02.12. DB v1.0 erreicht (Julian: „technischer Stand für V1 durch“)
+
+## Arbeitsweise und Doku
+- 05.11. Repo-Ordner nur für Code und Repo-Doku; private Dateien liegen außerhalb (Repo ist öffentlich).
+- 09.11. Der Notion-Backlog ist die einzige Liste offener Arbeit.
+- 10.11. Chat-Dokus bleiben, aber kurz: Entscheidungen, Korrekturen, Muster
+- 10.11. Arbeitsgrundsätze (10 Punkte + Arbeitsrahmen) sind die Projekt-Anweisung
+- 10.11. Backlog-Bereiche: Daten, Agenten, Infrastruktur, Encyclopedia, Doku & Organisation, Plattform, Datenprojekte.
+- 10.11. DB-Audit: Teil 1–4, weitere Teile erst bei Bedarf.
+- 11.11. Reden ist Standard: Claude antwortet aus dem Bekannten, gearbeitet wird erst auf klare Ansage („mach“, „los“, „umsetzen“); vor größeren Aufgaben Umfang nennen und auf...
+- 11.11. Volumen sparen: neue Session je Arbeitsblock, Änderungen bündeln, Dokumente nicht komplett neu schreiben, ungenutzte Verbindungen trennen
+- 14.11. Reihenfolge strikt einhalten, eins nach dem anderen.
+- 14.11. Lange Rechenschritte laufen als Befehl auf dem Mac (CI-40)
+- 14.11. README.md und PROJECT_CONTEXT.md auf Englisch.
+- 15.11. Ausgaben von Prüfläufen und Migrationen nach logs/
+- 28.11. SQL-Rezepte direkt im Chat, mit Erklärung je Baustein.
+- 28.11. Projektordner soll für Julian selbst lesbar sein:
+
+## Datenmodell und Struktur
+- 15.05. Code-Konvention QUELLE:ORIGINALCODE (z
+- 15.05. Kern-Tabellen: countries (PK iso_numeric, ISO 3166-1) nur für stabile Fakten, Mehrfach- oder zeitabhängige Werte in eigene Tabellen
+- 25.05. Comtrade in zwei getrennten Strukturen: Produkte (HS-4, alle Partner) und Partner
+- 25.05. API nach Blueprint: erst Demography vollständig, dann verallgemeinern
+- 27.05. SIF (Societal Intelligence Framework) und „Country Intelligence Layer“ sind dasselbe;
+- 07.06. SIF v2 mit 10 Domains: Education & Innovation und Infrastructure & Technology neu, Communication & Media aufgelöst (Pressefreiheit → Politics, Digitales → Infrastructu...
+- Juli. Tabelle oder Zeitreihe je Quelle bewusst entscheiden:
+- 10.07. Im öffentlichen Repo steht nur die Struktur.
+
+## Metadaten und Benennung
+- 09.11. Metadaten v2 (Migration): neue Felder in indicator_metadata, sources, relational_table_metadata; Tabelle known_issues; Sicht indicator_coverage.
+- 09.11. Wissensebenen: Katalog (Notion) → Quellen-Leitfaden → Indikator (DB)
+- 10.11. Metadaten v3: Texte auf Englisch
+- 12.11. description sachlich mit gängigen Fachwörtern
+- 14.11. name = offizieller Name der Quelle. (CI-84) *[teilweise ersetzt: Teilweise ersetzt am 24.11.: Präfixe wurden umbenannt (#84), der Teil nach dem Doppelpunkt]*
+- 14.11. data_origin Regel B (#124, niedrige Priorität): Prüffrage „Beruht der Wert auf einer eigenen Beobachtung genau dieses Land-Jahres?“ Ja → Art der Beobachtung, nein →... (CI-124)
+- 14.11. Sicherheitsstufe eines Vorschlags = schwächstes Feld, data_origin zählt nicht mit (#125). (CI-125)
+- 14.11. static nur für Eigenschaften ohne Zeitbezug.
+- 14.11. indicator_catalog ist nur noch ein Suchverzeichnis (CI-143)
+- 15.11. indicators.source_id ist NOT NULL.
+- 15.11. Readiness R4.2 folgt Metadaten v3: Codes ohne unit zählen nur, wenn scale_type nicht index, ordinal, binary oder categorical ist.
+- 15.11. Hofstede: Code HOFSTEDE:lto bleibt.
+- 19.11. direction bei Mengen: Absolute Mengen sind neutral, Intensitäten (per_capita, per_gdp) behalten ihre Wertung
+- 23.11. name bleibt der offizielle Name, auch wenn er sperrig ist (WHR „Explained by: …“) (CI-157)
+- 24.11. Präfix = Urheber, Bezugsweg ist Pflichtangabe (CI-157)
+- 24.11. short_code = Datensatz, Präfix = short_code (CI-84)
+- 24.11. Namen: NOBEL:total „(excl
+- 24.11. deprecated: WB:poverty_3_day (Doppelung zu SI.POV.DDAY); COW intrastate/total bis nach v1.0.
+- 24.11. ILO-Flags als known_issue dokumentieren, die 366 Prognosewerte auf F; saubere Abbildung nach v1.0 (#32). (CI-32)
+- 25.11. FH:STATUS ist ordinal.
+- 30.11. FSI-Namen bleiben lang („Economic Decline“, „Uneven Economic Development“, „Human Rights and Rule of Law“), wie auf der Website des Herausgebers (abgerufen 30.11.) und...
+- 30.11. WHO:alcohol_per_capita bekommt wieder eine Einheit,
+- 30.11. relational_table_metadata (CI-81, CI-65): Alle 18 relationalen Tabellen haben Eintrag, source_id, grain und join_keys (Migration 2026-11-30_ci81_rtm_felder.sq... (CI-65, CI-81, CI-180)
+
+## Länderzuordnung (CI-105, CI-172, CI-177)
+- 14.11. V-Dem: DEU 1945–48/BRD und „nur Punktschätzer“ sind accepted (CI-105)
+- 15.11. Länderzuordnung allumfassend, mit klaren Regeln für historische Staaten.
+- 15.11. Historische Staaten für v1.0 verwerfen, dokumentieren und später als eigene Einheiten nachladen (Weg A, #105) (CI-105)
+- 15.11. „Die Quelle bestimmt die Einheit“: Ein Code, der einen heutigen Staat bezeichnet, kommt mit seiner ganzen Reihe (POLITY5: Deutschland mit Preußen und Reich)
+- 24.11. Länderlisten als CSV je Quelle im Repo, mit Spalten von/bis (1B)
+- 24.11. Weg für v1.0 (2B): Quarantäne, Sperre der 17 Loader, Modul-Pilot an FH und HENLEY, danach TI (aus der TI-Datei) und WHR neu
+- 24.11. EPR wird nach v1.0 neu aufgebaut (3B), alle drei EPR-Codes bis dahin in Quarantäne
+- 25.11. „umsetzen“: Modul scripts/pipeline/lib/laender.py, Listen und neue Loader für FH, HENLEY, TI, WHR, GITOC, FSI, KOF liegen im Repo
+- 25.11. Die Löschmigration CI-163 bleibt ENTWURF_, bis Julian die Listen geprüft hat (CI-163)
+- 01.12. CI-163 löschen (Julian: „CI-163 löschen“), beide Teile: (CI-163, CI-180)
+
+## Loader, Pipeline-Standard und Nachladen
+- 14.11. ILO: DB auf den ILO-Stand bringen, zurückgezogene Werte löschen (sie bleiben im Backup).
+- 14.11. Pipeline-Standard in docs/PIPELINE_STANDARD.md als dem einen Ort für Loader-Pflichten (CI-110)
+- 15.11. Der Pipeline-Standard ist Werkzeug, kein Ziel:
+- 15.11. GHI nur Bericht 2025, weil Werte laut Herausgeber nur innerhalb eines Berichts vergleichbar sind
+- 15.11. CAF: 4 Zeilen von Kanada auf Kolumbien 2011 umhängen, nicht löschen.
+- 24.11. FH:STATUS laden (mit CI-172/177) (CI-106, CI-119, CI-172)
+- 29.11. WB-Neuaufbau (#106): Zeitraum ab 1960, so weit der WDI reicht (bisher 2000–2024) (CI-106)
+- 29.11. WGI (CC/GE/PV/RL/RQ/VA) für v1.0 nur als known_issue (CI-118)
+- 29.11. WB: 2.600 Werte, die nur in der DB stehen, bleiben (CI-106)
+- 29.11. wb/governance.py bleibt als Herkunft der sechs WGI-Codes (CI-118, CI-144)
+- 30.11. WHO: je Code genau eine Bevölkerungsgruppe (CI-174). (CI-66, CI-174)
+- 30.11. WID (CI-149): Negative Werte und Gini über 1 sind Quellwerte (Vergleich Rohdatei gegen DB: 274.558 Werte, keine Abweichung) und als known_issue accepted geführt (CI-149, CI-207, CI-208)
+- 02.12. WVS: D006 und D019 sind für v1.0 deprecated (CI-160). (CI-160)
+- 02.12. R1.6 (Mediansprünge) geprüft, kein Reparaturfall (CI-226, CI-227)
+
+## Rohdaten und Backup
+- 26.05. data/raw/ gehört nicht ins Repo (.gitignore) *[teilweise ersetzt: für die Rohdaten ersetzt durch die Zielstruktur vom 14.11.]*
+- 11.07. Erstes vollständiges Backup (DB-Dump und data/raw als tar.gz) nach Google Drive CountryIntelligence/backups/.
+- 14.11. Backup über Drive für Desktop, wöchentlich Sonntag 20:00 per launchd (scripts/backup_drive.sh, scripts/launchd/de.julian.ci-backup.plist), das Skript löscht nichts... (CI-138)
+- 14.11. Zielstruktur Rohdaten (#135, noch nicht umgesetzt): Ablage flach nach Quelle data/raw/<kürzel>/<version oder datum>/, Belege in data/reference/<kürzel>/, Ungenutzt... (CI-135)
+
+## Sekretär-Agent
+- 05.11. Agenten-Architektur: drei Rollen in einem Gerüst (scripts/agent/): Sekretär (Hygiene), Quellen-Pfleger (neue Versionen), Unterstützer (neue Quellen, lädt nie selbst)
+- 05.11. Sekretär-Regeln: jeder Befund mit Beleg, Stichprobe 10–15 vor Bulk, Abgleich gegen known_issues
+- 05.11. DB-Rolle ci_agent_readonly (SELECT auf 7 Schemas, default_transaction_read_only = on)
+- 09.11. Prüfablauf: Lauf (KI) → Auto-Prüfung (ohne KI) → Julians Prüfung (⚠️/UNSICHER + 3 zufällige ✅) → Übertragen per apply.py (Backup, Transaktion, Kontrolle)
+- 10.11. Taste k = Text übernehmen und Datenproblem nach known_issues
+- 14.11. Sonnet ist Standardmodell des Sekretärs (#126; 94 Sonnet-Vorschläge, 0 verworfen). (CI-126)
+- 15.11. Lauf-Ordner scripts/agent/output sind für den Sekretär lesbar
+- 15.11. Leitfaden vor dem Loader, Metadatenlauf erst nach der Bereinigung
+- 15.11. Leitfäden WB, WID, UNDP, GITOC, ILO freigegeben.
+- 19.11. Leseordner scripts/pipeline, damit der Sekretär die Loader sieht.
+- 19.11. Leitfaden und Metadaten in einer Serie, Review am nächsten Tag
+- 24.11. Der Agent schreibt den Kasten selbst (kasten.md, jede Zeile mit Beleg, Zahlen „bei uns“ per Abfrage)
+- 25.11. Excel-Reader table_to_text (#154) als Entwurf, Fix in checks.py für PDF-/xlsx-Belege freigegeben. (CI-154)
+- 27.11. Kasten-Regel verschärft: Alte Befunde gelten als veraltet, Zustand bei uns im selben Lauf per Abfrage (CI-187)
+- 29.11. Jeder Sekretär-Lauf schreibt kosten.json (Tokens je Modell, total_cost_usd, session_id; Patch reports/ENTWURF_2026-11-29_kosten_json.patch), damit die rechneri...
+- 29.11. Serie GHI und FH (Metadaten GHI:score und FH:PR, CL, STATUS, dazu Leitfaden und Kasten FH), FH erst nach dem Neuladen (CI-177; Trockenlauf davor: 15.898 gleich, 0 nur... (CI-177)
+- 29.11. Vor einer Serie: Quelle erst nach dem Neuladen beschreiben,
+- 30.11. DASID für v1.0 gesperrt und dokumentiert (CI-206). (CI-206)
+- 01.12. DDR: Tschechoslowakei und Jugoslawien bleiben für v1.0 auf Tschechien (203) und Serbien (688) (CI-206)
+- 30.11. Ein Leitfaden-Lauf wird nur mit der Notion-Adresse der Datensatz-Seite „erledigt“;
+- 30.11. Leitfäden WHO, MARPOR und COLDAT freigegeben.
+- 01.12. Leitfäden UNODC und COMTRADE freigegeben. (CI-81, CI-153)
+
+## Notion
+- 29./30.05. Encyclopedia in Notion (Domain-, Category-, Dimension-Seiten, Bolivien als Anker mit SAM-Vergleich) *[teilweise ersetzt: Seitenformat für Quellen ersetzt am 23.11.]*
+- 23.11. Datensatz-Seiten im neuen Format: Der Leitfaden ist die Hauptseite
+- 24.11. Alte Hauptseiten in den Papierkorb, sobald die neue Seite steht (jeweils nach Bestätigung)
+- 24.11. UNESCO bekommt zwei Seiten (WHC, ICH)
+- 28.11. Der Encyclopedia-Blueprint (Juni) ist durch dieses Format abgelöst
+- 01.12. Energie: je Urheber eine Datensatz-Seite (EI, EMBER, EIA), OWID Energy ist der Bezugsweg
+
+## Quellenverzeichnis
+- 10.11. docs/SOURCES_AVAILABLE.md (aus dem DB-Inventar erzeugt, scripts/gen_sources_available.py) und docs/SOURCES_CANDIDATES.md (nicht geladene Quellen) ersetzen SOURC...
+- 30.11. Quellenverzeichnis als Tabelle zum Suchen, der Leitfaden ist darin ein klickbarer Punkt; erzeugt wird es per Skript (src/ci/agent/verzeichnis.py)
+- 02.12. Kasten-Standard, E2–E9 (Julian auf die Empfehlungen im Konzept, Abschnitt 5): E2 Form: vorerst die Excel-Tabelle, weiter Informationen eintragen (CI-120, CI-135, CI-157, CI-169)
+- 02.12. Juni-Inhalte der Datensatz-Seiten entfernt (Julian: „ja“): FSI, GHI, PWT, MADDISON, SIPRI, IMDB, COW, EI, EMBER, EIA, IGO, OPENMETEO; UNODC schon am 01.12. Die alten L...
+
+## Umzug auf Claude Code
+- 05.11. Claude Code im Berechtigungsmodus Manual (ob dauerhaft gesetzt, prüft #101). (CI-101)
+- 27.11. Tarif Pro, kein Max; Standardmodell Sonnet (.claude/settings.json).
+- 28.11. Verbrauchsziel: Arbeit innerhalb des Pro-Kontingents, ohne Zusatznutzung.
+- 01.12. Token-Verbrauch wird je Arbeitsschritt gemessen, ohne Rückfrage
+- 27.11. Private Inhalte nicht ins öffentliche Repo: Claude outputs/, CLAUDE.local.md und kontext/ stehen in .gitignore.
+- 28.11. Proxmox-Server (Ubuntu, Claude Code) wird erst nach Abschluss des Umzugs ins Projekt integriert.
+- 28.11. Archiv kontext/ (lokal) mit dem Projektwissen aus claude.ai, nur zum Nachschlagen per grep
+- 28.11. Rechte von Claude Code (Entscheidung B): DB-Zugang für Claude nur über das Lese-Skript scripts/db_lesen.sh (fester Benutzer ci_agent_readonly), kein freigegebenes... (CI-27)
+- 29.11. Ordner- und Paketaufbau (CI-188). (CI-188)
+- 29.11. Ausgaben nach Art getrennt: runs/ (ein Ordner je Agenten-Lauf), reports/ (Belege), logs/ (nur .log), kontext/ (Archiv, Privates)
+- 29.11. „Entfernen“ heißt aus dem Repo löschen (Git-Historie bleibt), kein archive/ (CI-14, CI-71, CI-106)
+- 29.11. Paket und Schutz beim Import (CI-188, Stufe B). (CI-172, CI-174, CI-188)
+- 29.11. Länder-Teil schon in B3, als reines Verschieben (F1).
+- 29.11. Repo-Pfad zentral, nie aus der Ordnertiefe (F2).
+- 29.11. Verbote für apply.py und review.py ziehen mit um (F3). (CI-198)
+- 29.11. Loader über einen Bezugsweg liegen nach Bezugsweg (E5):
+- 29.11. Plan im Repo, offene Arbeit im Backlog (E7). (CI-188)
+- 29.11. Seed- und Kategorie-Dateien vom Mai entfernt (sql/02_seed/ ohne 03_update_regions.sql, sql/04_categories/), nach einer DB-Stichprobe von Julian: Die Dateien nenn...
+- 29.11. Doku nach dem Umbau: RAW_INVENTUR_2026-11.md bleibt auf dem Stand vom 14.11., mit einem Hinweissatz oben und einer Namenstabelle alt → neu am Ende
+- 29.11. Serien-Skripte des Sekretärs heißen künftig scripts/serie_<datum>.sh (Vorlage in src/ci/agent/README.md)
+- 29.11. CI-71: Metadaten-Migration ohne Test-DB ausgeführt, nach Probelauf und Backup (Entscheidung Julian, Ausnahme von der Regel „erst an einer Test-DB“) (CI-71, CI-188)
+- 29.11. Länder-Modul fertig (CI-188, Stufe C). (CI-188)
+- 29.11. Rohdaten flach nach Quelle (CI-135, Stufe D). (CI-135)
+- 29.11. Backups außerhalb des Repos (Stufe E): ~/Projekte/country-intelligence-backups/ (pfade.BACKUPS, änderbar über CI_BACKUPS)
+- 29.11. Sessionstart und Sessionende als Skills /sessionstart und /sessionende (.claude/skills/)
+- 29.11. Auto Memory von Claude Code aus ("autoMemoryEnabled": false in .claude/settings.json)
+- 01.12. FAOSTAT ist eine Sammelquelle (Julian): zwei Datensätze (Land Use RL, Food Balances FBS), drei Präfixe (FAO_LAND, FAO_FOOD, FAO_FOOD_GRP)
+- 01.12. FAO-Loader filtern Food Balances über den Item Code, nie über den Namen
+- 02.12. Metadaten einer neu geladenen Quelle: Freigabevermerk per Migration zurücksetzen.
+- 02.12. ENTWURF_-Migrationen nach dem Lauf umbenennen: Noch nicht versionierte Dateien mit mv, nicht mit git mv.
+- 02.12. IGO lädt aus der Länder-Jahr-Datei (CI-186) state_year_formatv3.csv (Codebook 3.0b), nicht aus der Dyaden-Datei, die nur gemeinsame volle Mitgliedschaften kennt (CI-186)
+- 02.12. SAMAYO:coastline_km ist für v1.0 deprecated
+- 02.12. NOBEL und RSF für v1.0 als known_issue (accepted) (CI-168, CI-173)

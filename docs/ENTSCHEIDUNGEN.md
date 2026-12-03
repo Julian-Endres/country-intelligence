@@ -4,6 +4,8 @@
 
 Hier steht, **was Julian entschieden hat**, mit Datum und Backlog-Bezug. Nicht hier: offene Arbeit (Notion-Backlog), Arbeitsregeln (`CLAUDE.md`, `docs/ARBEITSREGELN.md`), Loader-Pflichten (`docs/PIPELINE_STANDARD.md`), Zahlen zum Stand (DB). Je Thema in zeitlicher Reihenfolge. Eine abgelöste Entscheidung bleibt stehen und bekommt **„ersetzt durch …“**, damit alte Chat-Dokus lesbar bleiben. *Kursiv* = Vorschlag oder von Claude umgesetzt, nicht ausdrücklich entschieden.
 
+**Eintragsform (03.12., Kurzfassung):** Jeder Eintrag beginnt mit dem Datum und einem **fetten Kernsatz, der allein verständlich ist**; Begründung folgt danach. Abgeschlossene Umbau-Einträge bekommen `[Archiv]` am Zeilenanfang und fehlen in `docs/KONTEXT_KURZ.md`. Nach jeder Änderung hier: `python3 scripts/kontext_kurz.py` (der Lauf bricht bei einem Eintrag ohne Datum oder Kernsatz ab).
+
 Kürzel: `CI-123` und `#123` meinen denselben Backlog-Eintrag. Belege: Chat-Dokus in `kontext/chats/` (lokal).
 
 ## Meilenstein und Ausrichtung
@@ -129,7 +131,7 @@ Kürzel: `CI-123` und `#123` meinen denselben Backlog-Eintrag. Belege: Chat-Doku
 - **29.11. Vor einer Serie: Quelle erst nach dem Neuladen beschreiben,** der Trockenlauf des Loaders zeigt 0 Abweichungen oder nur erwartete Neuzugänge (Fall FH: neu CL 1.322, PR 1.322, STATUS 9.271 vor dem Laden). Präzisiert die Regel vom 15.11. „Metadatenlauf erst nach der Bereinigung“.
 - **30.11. DASID für v1.0 gesperrt und dokumentiert (CI-206).** Die ISO3-Spalten der Quelle sind fehlerhaft (u. a. tragen die Zeilen von Palau die Werte Palästinas, Marokko fehlt fast ganz). Der Loader ist gesperrt, der Befund wird `known_issue` (`accepted` mit Warnung), **gelöscht wird nichts**. Neuaufbau nach v1.0 über die eigenen Kürzel der Quelle (`srcname`/`tgtname`).
 - **01.12. DDR: Tschechoslowakei und Jugoslawien bleiben für v1.0 auf Tschechien (203) und Serbien (688)** und sind als `known_issue` (`accepted`) dokumentiert, 8.653 Zeilen, nichts gelöscht (Migration `ENTWURF_2026-12-01_ddr_nachfolger_known_issue.sql`, von Julian ausgeführt). Die Zuordnung stammt aus den OVERRIDES im Loader, nicht aus der Quelle, und weicht von der Regel 15.11. ab. Behebung beim Neuaufbau nach v1.0, wie bei DASID (CI-206).
-- *30.11. (Vorschlag Claude, nach dem Fall WHO, COLDAT, MARPOR):* Ein Leitfaden-Lauf wird nur mit der Notion-Adresse der Datensatz-Seite „erledigt“; bis dahin Status „notion offen“.
+- *30.11. (Vorschlag Claude, nach dem Fall WHO, COLDAT, MARPOR):* **Ein Leitfaden-Lauf wird nur mit der Notion-Adresse der Datensatz-Seite „erledigt“;** bis dahin Status „notion offen“.
 - **30.11. Leitfäden WHO, MARPOR und COLDAT freigegeben.** Die alten Inhalte der Datensatz-Seiten von WHO und MARPOR (Stand 03.06.) sind durch Kasten und Leitfaden ersetzt, die COLDAT-Seite ist neu.
 - **01.12. Leitfäden UNODC und COMTRADE freigegeben.** Die Juni-Inhalte beider Datensatz-Seiten sind durch Kasten und Leitfaden ersetzt. **COMTRADE ist nicht mehr zurückgestellt:** Bei der relationalen Quelle beschreibt Abschnitt 7 die Tabellen statt einzelner Indikatoren, die Tabellen-Metadaten stehen in `relational_table_metadata` (CI-81, CI-153). Ersetzt 15.11. „COMTRADE zurückgestellt“.
 
