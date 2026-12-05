@@ -18,6 +18,10 @@ Grundsätze:
   erst Perioden, dann Melder, dann Flüsse, dann Partner (P8-Gedanke: nichts halb übernehmen).
 - Tageskontingent: DAILY_LIMIT echte Calls je UTC-Tag; danach Ende mit Zusammenfassung.
 - Der API-Schlüssel steht nur im Header, nie im Log und nie in den Rohdaten.
+- Für den späteren Loader (Entscheidung 05.12.): nur Abrufe mit Status "ok" laden, nie "geteilt"
+  (abgeschnittene Datei, Teilmenge; die Daten stehen vollständig in den Teilabrufen).
+- Große Melder stehen mit perioden_je_call=1 in einer eigenen Zeile unter demselben Teilnamen, damit
+  die Schlüssel die schon geholten Einzelmonats-Teilabrufe treffen (Entscheidung 05.12.).
 
 Aufruf (im venv, Repo-Wurzel):
     python3 -m ci.loader.comtrade_abholer --plan                  # nur zählen, kein Netz für Daten

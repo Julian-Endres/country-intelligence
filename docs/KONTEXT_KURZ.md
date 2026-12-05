@@ -1,6 +1,6 @@
 # Kontext-Kurzfassung – Country Intelligence
 
-<!-- ERZEUGT von scripts/kontext_kurz.py, nicht von Hand ändern. Quelle: docs/ENTSCHEIDUNGEN.md. Quellen-Fingerabdruck: e044828ce94e25d8 -->
+<!-- ERZEUGT von scripts/kontext_kurz.py, nicht von Hand ändern. Quelle: docs/ENTSCHEIDUNGEN.md. Quellen-Fingerabdruck: aa9904513bf8ffad -->
 
 Pflichtlektüre neben `CLAUDE.md` (automatisch geladen). Hier steht je Entscheidung **Datum, Kernsatz und Backlog-Nummer**. Begründung und Zusammenhang stehen in `docs/ENTSCHEIDUNGEN.md`: bei Widerspruch oder Unklarheit dort nachschlagen (`grep -n` auf Datum oder Stichwort). Abgelöste Einträge fehlen hier. Neue Entscheidungen kommen nur in `docs/ENTSCHEIDUNGEN.md`, danach `python3 scripts/kontext_kurz.py`.
 
@@ -51,6 +51,7 @@ Aus `docs/ARBEITSREGELN.md` nur die genannten Abschnitte lesen (`grep -n '^## ' 
 - 05.12. Ein Standard-Abzug je Indikator für alle Ausgaben (CI-232)
 - 05.12. Ergebnisse von Analysen und Metaanalysen nach reports/analysen/JJJJ-MM-TT_thema.md
 - 05.12. Abnahme der Datenkarte über Julians Testfragen, mit und ohne Karte
+- 05.12. SQL-Rezepte in docs/DATENKARTE.md bleiben, als Ausnahme von 10.07. und 28.11.
 
 ## Datenmodell und Struktur
 - 15.05. Code-Konvention QUELLE:ORIGINALCODE (z
@@ -148,6 +149,7 @@ Aus `docs/ARBEITSREGELN.md` nur die genannten Abschnitte lesen (`grep -n '^## ' 
 - 30.11. Ein Leitfaden-Lauf wird nur mit der Notion-Adresse der Datensatz-Seite „erledigt“;
 - 30.11. Leitfäden WHO, MARPOR und COLDAT freigegeben.
 - 01.12. Leitfäden UNODC und COMTRADE freigegeben. (CI-81, CI-153)
+- 05.12. Gesamtgrenze einer Sekretär-Serie nur über ci.agent.serie, nie mit awk oder printf (CI-205)
 
 ## Notion
 - 29./30.05. Encyclopedia in Notion (Domain-, Category-, Dimension-Seiten, Bolivien als Anker mit SAM-Vergleich) *[teilweise ersetzt: Seitenformat für Quellen ersetzt am 23.11.]*
@@ -173,6 +175,8 @@ Aus `docs/ARBEITSREGELN.md` nur die genannten Abschnitte lesen (`grep -n '^## ' 
 - 01.12. Der Heimserver ist dauerhafter Teil des Projekts. (CI-190)
 - 03.12. Code nur vom Mac auf den Server.
 - 03.12. Comtrade-Abholer als systemd-Dienst mit Timer auf dem Server.
+- 05.12. Comtrade-Abholer: große Melder (DEU, USA, CHN, NLD) mit einer Periode je Call
+- 05.12. Der spätere Comtrade-Loader liest nur Abrufe mit Status ok aus data/state/comtrade_abholer.json,
 - 03.12. Dienste auf dem Server nur im Tailnet.
 - 03.12. Sicherung der VM wöchentlich, Sonntag 03:00, letzte 3 Stände auf local.
 - 28.11. Archiv kontext/ (lokal) mit dem Projektwissen aus claude.ai, nur zum Nachschlagen per grep
