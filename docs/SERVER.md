@@ -1,0 +1,67 @@
+# Heimserver – Country Intelligence
+
+**Stand:** 05.12.2026 · freigegeben von Julian am 05.12.2026 (CI-218). **Status: in Betrieb.** v1.0 ist seit 02.12. erreicht, der Server ist seitdem Teil des Projekts. Grundpflege und Sicherung stehen, die einfache Seite läuft im Tailnet, der Comtrade-Abholer läuft seit 03.12. täglich, der Mac gleicht täglich ab.
+
+**Kurzfassung:** Ein Proxmox-Host mit der Ubuntu-VM DevEnv (`koelschensa`) läuft dauerhaft und ist nur über Tailscale erreichbar. Er zeigt die einfache Projektseite im Tailnet und holt täglich die Comtrade-Rohdaten. Die DB bleibt bis dahin auf dem Mac. Mittel- bis kurzfristig ziehen DB und Projektordner ganz auf den Server, als Basis auch für die Plattform. Engpass ist der Arbeitsspeicher.
+
+Adressen, IPs, Tailnet-Name, Benutzer und Zugänge stehen **nicht hier** (öffentliches Repo), sondern in `kontext/privat/HEIMSERVER_2026-11-28.md` (lokal).
+
+## Aufbau
+
+| Teil | Name | Rolle |
+|---|---|---|
+| Proxmox-Host | `wuendertuete` | Hypervisor, hier wird nicht entwickelt |
+| VM 250 „DevEnv“ | `koelschensa` | Ubuntu 26.04.1 LTS, Arbeitsort für das Projekt |
+| VM 350 „Windows“ | – | Power BI Desktop (gibt es nur für Windows) für Visualisierung; teilt sich RAM mit DevEnv; startet nicht automatisch |
+| Mac | `macbook-air` | heute maßgeblicher Arbeitsort mit der DB |
+
+## Daten (gemessen, mit Datum)
+
+| Was | Wert | Stand, Quelle |
+|---|---|---|
+| Host-CPU | Intel i5-8265U, 4 Kerne / 8 Threads | 01.12., Statusbericht |
+| Host-RAM | 15 GiB gesamt, 2,7 GiB verfügbar; VMs zusammen 13 GiB zugewiesen | 01.12., Statusbericht |
+| Host-Kernel | 7.0.14-31-pve | 03.12., `uname -r` |
+| DevEnv RAM | 2,5 GiB in Ubuntu, 1,7 GiB verfügbar, Swap 2,8 GiB | 02.12., `free -h` |
+| DevEnv Platte | 64 GiB virtuell; `/` 60 GB, 13 % belegt (vergrößert 03.12.) | 03.12., `df -h /` |
+| DevEnv Software | Python 3.14.4, git, Tailscale mit SSH, QEMU-Gastagent; Updates vom 03.12. | 02./03.12. |
+| Auf DevEnv fehlt | PostgreSQL/psql, docker, node, `claude`-Befehl | 28.11. |
+| Host-Speicher | `local` ~68 GiB (nimmt Sicherungen an, vor der ersten Sicherung 57 GiB frei), `local-lvm` ~141 GiB, USB-Stick 15 GiB (65 %, SMART nicht lesbar) | 03.12., `pvesm status` |
+| Sicherung | VM 250 wöchentlich, Sonntag 03:00, auf `local`, die letzten 3 Stände; erste Sicherung 4,0 GB in 71 s, später gemessen 7,5 GB, `local` 27 % belegt | 03.–05.12., `vzdump`, `pvesm status` |
+
+## Zugang
+- **Nur über Tailscale**, per Gerätename (`koelschensa`, `wuendertuete`). Die LAN-Adresse wechselt und wird nirgends fest eingetragen, auch nicht für die Weboberfläche (`https://wuendertuete:8006`).
+- SSH über Tailscale SSH: `ssh je@koelschensa`, `ssh root@wuendertuete`. Tailscale verlangt zwischendurch eine Bestätigung im Browser.
+- Rechte wie auf dem Mac (Entscheidung B, 28.11.): Claude liest und schlägt Befehle vor, alles was einrichtet, schreibt oder Schlüssel ablegt, startet Julian. Jeder Befehl nennt seinen Ort (Shell auf dem Mac, Shell auf `koelschensa`, Proxmox-Host).
+
+## Code und Daten zwischen Mac und Server
+- **Code nur vom Mac:** Mac → `git push` → GitHub → `git pull` auf `koelschensa` (Klon unter `~/country-intelligence`, venv dort). Auf dem Server wird kein Code geändert und nichts committet.
+- **Was nicht in Git ist** (`.env`, `data/`, `logs/`, `ENTWURF_`-Dateien, gitignorierte Dateien), kommt nur per `scp` auf den Server. Die `.env` auf dem Server enthält nur `COMTRADE_KEY`, keine DB-Zugangsdaten.
+- **Daten in Gegenrichtung:** Rohdaten holt der Mac per `rsync` (ohne `--delete`).
+- Lose Kopien per `scp` blockieren später ein `git pull`, sobald dieselbe Datei versioniert ist; dann die Kopie auf dem Server entfernen und neu ziehen.
+
+## Rollen
+1. **Seite im Tailnet (seit 03.12.):** Die einfache Projektseite liegt unter `~/web/ci-seite` und ist über `tailscale serve` per HTTPS **nur im Tailnet** erreichbar (Gegenprobe ohne Tailscale: nicht erreichbar). Das Paket stellt keine Anfragen nach außen, d3 und Schriften liegen lokal. Aktualisieren vom Mac: `scp -r reports/server/ci-seite je@koelschensa:~/web/`. Öffentlich (`tailscale funnel`) ist nicht vorgesehen.
+2. **Use Case 1: Comtrade-Abholer.** Ein systemd-Timer auf `koelschensa` holt die Rohdaten täglich, der Mac zieht sie per `rsync` über Tailscale nach `data/raw/` und lädt in `trade.trade_flows`. Die DB bleibt auf dem Mac. Läuft seit 03.12. (Dienst `comtrade-abholer.service`, Timer täglich 03:30 UTC, `flock`-Sperre, Exit 1 = `failed` = laut). Auf dem Mac läuft täglich 13:00 `scripts/comtrade_abgleich.sh` (launchd): `rsync` ohne `--delete`, Dienststatus, letzte Zusammenfassung, Alter des neuesten Ordners; ein Alarm erscheint als Mitteilung (Alarmtest 05.12. bestanden). Ist `offen=0`, werden Timer und Mac-Job abgeschaltet.
+3. **Mittel- bis kurzfristig:** DB und Projektordner ziehen ganz auf den Server, als Basis auch für die Plattform (CI-190). Weg offen; der Testballon (Entwurf 29.11.: DB-Kopie `ci_test`, nur lesend, Abnahme per Tabellenzählung) liefert die Belege dafür.
+
+## Grenzen
+- **RAM:** Der Host ist fast voll (2,7 GiB frei, 01.12.). Mehr RAM für DevEnv geht nur auf Kosten der Windows-VM. Für den Abholer reicht DevEnv, für die DB und große Loader eher nicht (**Schätzung**). Für DB, Windows und Power BI gleichzeitig muss mehr RAM in den Host (ob der i5-8265U 32 GB nimmt, ist nicht nachgeschlagen).
+- **Sicherung nur auf derselben Platte:** `local` liegt auf der NVMe des Hosts. Das schützt vor einer kaputten VM, nicht vor einer kaputten Platte. Deshalb hält der Server nie die einzige Kopie von irgendetwas; ein Ziel außerhalb des Hosts braucht es spätestens mit dem DB-Umzug.
+- **USB-Stick** (SMART nicht lesbar, 65 % voll) taugt nicht als Backup-Ziel.
+- **PostgreSQL 18** ist auf Ubuntu 26.04 nicht geprüft (ein Dump von 18 geht nicht in eine ältere Version).
+- **Fehler müssen laut sein:** Ein Timer, der still scheitert, verletzt Grundsatz 7. Beim Abholer übernimmt das der Mac-Job (siehe Rollen). Jeder weitere Timer braucht eine Prüfung, die auf dem Mac auffällt.
+- **Sicherungsplatz (Schätzung):** Wachsen die Rohdaten auf etwa 10 GB, ist jede Sicherung etwa 14 GB; mit drei Ständen plus der neuen auf der Platte reicht `local` (rund 57 GB frei vor der ersten Sicherung) nicht mehr. Prüfung am 13.12., dann evtl. `keep-last` 2.
+- **Updates über Tailscale SSH:** Aktualisiert `apt` Tailscale, bricht die Verbindung ab, und `needrestart` bleibt im toten Terminal hängen (Anker 03.12.). Updates daher mit `NEEDRESTART_MODE=a` und in `tmux`.
+
+## Offene Punkte (gehören ins Backlog)
+1. Comtrade-Abholer abschalten, sobald `offen=0` (Timer und Mac-Job), voraussichtlich um den 12.12.
+2. CI-190: wo die DB künftig läuft; vorher RAM und Sicherungsziel außerhalb des Hosts.
+3. Herkunft der 5 fehlgeschlagenen root-Logins vom 28.11. klären; root-Login per Passwort am Host sperren (`PermitRootLogin prohibit-password`).
+4. Windows-VM: Autostart ja oder nein (heute nein).
+5. Locale `de_DE.UTF-8` fehlt auf dem Host (nur Warnungen, die Einstellung schickt der Mac mit).
+
+Erledigt: CI-189 Tailscale-Schlüssel (02.12.), Platte vergrößert, Updates, Gastagent, Backup-Job, Kernel-Neustart, Seite im Tailnet, Comtrade-Abholer (alle 03.12.), Mac-Abgleich mit Alarmtest (05.12.).
+
+---
+Herkunft: `kontext/proxmox-status.md` (Statusbericht Host, 01.12.), `kontext/privat/HEIMSERVER_2026-11-28.md`, Bestandsaufnahme auf `koelschensa` (02.12.), Einrichtung mit Julian (03.12., Befehle und Ausgaben im Thread „Server-Planung für Datenabzug“, Ablauf in `server/2026-12-03_einrichtung.md` im Projektordner), Entwurf Server-Testballon 29.11., `docs/ENTSCHEIDUNGEN.md` (28.11.; 02.12. „DB v1.0 erreicht“).

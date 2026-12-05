@@ -126,7 +126,7 @@ Always "Dimension", never "sub-category". The `category` field in `indicator_met
 - **Credentials:** only in `.env` (not in git)
 - **Backup:** `scripts/backup_drive.sh`, run by `launchd` every Sunday at 20:00 (`scripts/launchd/de.julian.ci-backup.plist`): `pg_dump` to Google Drive; raw data are backed up separately
 - **Claude Code** is the working tool from late Nov 2026 (rules in `CLAUDE.md`); before that, Claude worked through claude.ai with a connection to the Mac
-- **Home server:** a Proxmox host with an Ubuntu development VM exists. It joins the project only after the move to Claude Code; until then the Mac and its database are the working place
+- **Home server:** a Proxmox host with an Ubuntu development VM exists. Since 02.12. it is a permanent part of the project (see `docs/SERVER.md`): it hosts the site in the tailnet and runs the daily Comtrade collector; until the DB moves the Mac and its database are the working place
 
 ### Dependencies
 

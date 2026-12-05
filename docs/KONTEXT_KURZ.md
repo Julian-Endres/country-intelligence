@@ -1,6 +1,6 @@
 # Kontext-Kurzfassung – Country Intelligence
 
-<!-- ERZEUGT von scripts/kontext_kurz.py, nicht von Hand ändern. Quelle: docs/ENTSCHEIDUNGEN.md. Quellen-Fingerabdruck: 7d088bc89f21f69b -->
+<!-- ERZEUGT von scripts/kontext_kurz.py, nicht von Hand ändern. Quelle: docs/ENTSCHEIDUNGEN.md. Quellen-Fingerabdruck: e044828ce94e25d8 -->
 
 Pflichtlektüre neben `CLAUDE.md` (automatisch geladen). Hier steht je Entscheidung **Datum, Kernsatz und Backlog-Nummer**. Begründung und Zusammenhang stehen in `docs/ENTSCHEIDUNGEN.md`: bei Widerspruch oder Unklarheit dort nachschlagen (`grep -n` auf Datum oder Stichwort). Abgelöste Einträge fehlen hier. Neue Entscheidungen kommen nur in `docs/ENTSCHEIDUNGEN.md`, danach `python3 scripts/kontext_kurz.py`.
 
@@ -170,6 +170,11 @@ Aus `docs/ARBEITSREGELN.md` nur die genannten Abschnitte lesen (`grep -n '^## ' 
 - 01.12. Token-Verbrauch wird je Arbeitsschritt gemessen, ohne Rückfrage
 - 27.11. Private Inhalte nicht ins öffentliche Repo: Claude outputs/, CLAUDE.local.md und kontext/ stehen in .gitignore.
 - 28.11. Proxmox-Server (Ubuntu, Claude Code) wird erst nach Abschluss des Umzugs ins Projekt integriert.
+- 01.12. Der Heimserver ist dauerhafter Teil des Projekts. (CI-190)
+- 03.12. Code nur vom Mac auf den Server.
+- 03.12. Comtrade-Abholer als systemd-Dienst mit Timer auf dem Server.
+- 03.12. Dienste auf dem Server nur im Tailnet.
+- 03.12. Sicherung der VM wöchentlich, Sonntag 03:00, letzte 3 Stände auf local.
 - 28.11. Archiv kontext/ (lokal) mit dem Projektwissen aus claude.ai, nur zum Nachschlagen per grep
 - 28.11. Rechte von Claude Code (Entscheidung B): DB-Zugang für Claude nur über das Lese-Skript scripts/db_lesen.sh (fester Benutzer ci_agent_readonly), kein freigegebenes... (CI-27)
 - 29.11. Ordner- und Paketaufbau (CI-188). (CI-188)

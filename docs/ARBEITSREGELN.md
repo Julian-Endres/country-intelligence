@@ -132,6 +132,9 @@ Die Kurzfassung der Regeln steht in `CLAUDE.md` und wird bei jedem Start geladen
 - **Server langsam ≠ kaputt;** bei geänderter Schnittstelle zuerst die offizielle Client-Bibliothek lesen. *Anker 10.11.: `Reporters.json` 19 s; 14.11.: ILO-Aufruf stand im R-Paket Rilostat.*
 - **Fortsetzbare Läufe:** Daten (Cache) und Prüfstand trennen, den DB-Stand jedes Mal neu lesen. Lange Läufe mit `caffeinate -i`. *Anker 14.11.: WB-Abgleich meldete #3 aus dem Cache als offen.*
 - **Grenzwerte an den echten Dateien messen.** *Anker 26.11.: Kappung 50.000 Zeilen hätte bei MADDISON die USA abgeschnitten; KOF hat CSV-Zeilen mit 180.604 Zeichen.*
+- **Ein Hintergrundlauf braucht eine Prüfung, die auf dem Mac auffällt,** und einen Alarmtest mit absichtlich falschem Ziel. *Anker 05.12.: Comtrade-Abgleich, Alarm erst im zweiten Test ausgelöst.*
+- **Eine übertragene Datei auf dem Ziel zurücklesen** (`grep` auf eine geänderte Zeile), bevor getestet wird. *Anker 05.12.: Die Übertragung lieferte die alte Fassung, der erste Alarmtest bestand fälschlich.*
+- **Updates über SSH in `tmux` und mit `NEEDRESTART_MODE=a`;** die Sperrdatei von dpkg nie löschen. *Anker 03.12.: Tailscale-Update kappte die Verbindung, `needrestart` hing im toten Terminal.*
 
 ## 12. Schreiben
 - **Kurzfassung oben,** sonst nur Datum und Status; Herkunft, Belege, Methode ans Ende. *Julians Wunsch 10.11.*

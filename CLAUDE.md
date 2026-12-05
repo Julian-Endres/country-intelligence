@@ -21,6 +21,7 @@ PostgreSQL-Datenbank (`country_intelligence`), die Länderdaten aus über 50 int
 ## Rollen und Rechte in Claude Code
 > Entscheidung B (28.11.): DB-Zugang für Claude nur über `scripts/db_lesen.sh` (fest `ci_agent_readonly`), kein freigegebenes `psql`. Gesperrt in `.claude/settings.json`: `git commit`/`push`/`add`, `apply.py`, `review.py`, `.env`; Bypass-Modus abgeschaltet. Routine im Auto-Modus, Erweiterungen im Modus Manual.
 - **Claude darf selbst:** Dateien lesen und durchsuchen, Code und SQL schreiben, Tests und Trockenläufe gegen Wegwerf-/Testdatenbanken, **lesende Abfragen nur als `ci_agent_readonly`**.
+- **Auf dem Heimserver** führt Claude nichts aus: Claude schlägt Befehle vor, Julian startet sie, jeder Befehl nennt seinen Ort (Mac, `koelschensa`, Proxmox-Host). Auf dem Server wird kein Code geändert (`docs/SERVER.md`).
 - **Nur Julian startet:** alles, was in `country_intelligence` schreibt (Migrationen mit `-v ausfuehren=1`, Loader, `apply.py`), dazu `review.py`, `git commit` und `git push`.
 - **Reden ist Standard** (11.11.): Claude antwortet aus dem Bekannten, höchstens 1–2 schnelle Nachschlagen. Gearbeitet wird erst auf klare Ansage („mach“, „los“, „umsetzen“); vor größeren Aufgaben den Umfang in einer Zeile nennen und auf Okay warten.
 - **Claude-Erklärungen zum Code** (was eine Taste, ein Flag oder ein Skript tut) erst **im Code nachlesen**, dann erklären.
@@ -66,6 +67,7 @@ PostgreSQL-Datenbank (`country_intelligence`), die Länderdaten aus über 50 int
 | Rohdateien: Kürzel, Version, Loader | `src/ci/gemeinsam/quellen.csv` (Übersicht `data/raw/INDEX.md`, Pfad im Loader nur über `pfade.rohdatei`); Stand 14.11.: `docs/RAW_INVENTUR_2026-11.md` |
 | Länder (Regeln, Listen, Stammtabelle) | `src/ci/gemeinsam/laender/README.md` |
 | Sekretär-Agent | `src/ci/agent/README.md` |
+| Heimserver (Rollen, Grenzen, offene Punkte; ohne Adressen) | `docs/SERVER.md`; Adressen und Zugänge: `kontext/privat/HEIMSERVER_2026-11-28.md` |
 | Läufe des Sekretärs | `runs/` (ein Ordner je Lauf) |
 | Token-Verbrauch: Stand, Lehren, Verlauf | `docs/VERBRAUCH.md`; Rohzahlen täglich automatisch in `reports/verbrauch/` (`scripts/token_abzug.py`) |
 | Belege: Kennzahlen, Kontrollen, Migrationsläufe, Readiness | `reports/`, Einzeldateien `JJJJ-MM-TT_thema.ext`; `logs/` nur `.log`. Entwürfe von Claude liegen sofort am Zielort (`ENTWURF_…`), einen Übergabeordner gibt es nicht mehr. Alte Pfade: `reports/UMZUG_2026-11.md` |
