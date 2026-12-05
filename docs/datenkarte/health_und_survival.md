@@ -1,14 +1,14 @@
 # Datenkarte: Health & Survival
 
-**Erzeugt** 05.12.2026 13:48 von `scripts/datenkarte.py` aus der DB, nie von Hand ändern · Fingerabdruck `04b8a3bf5c7490f4` · Abdeckung Stand 2026-12-02 · Übersicht und Arbeitsablauf: `docs/DATENKARTE.md`
+**Erzeugt** 05.12.2026 13:52 von `scripts/datenkarte.py` aus der DB, nie von Hand ändern · Fingerabdruck `04b8a3bf5c7490f4` · Abdeckung Stand 2026-12-02 · Übersicht und Arbeitsablauf: `docs/DATENKARTE.md`
 
 **121 aktive Codes** aus 8 Quellen (WB 50, WHO 27, FAO_FOOD_GRP 26, UNDP 12, FAO_FOOD 3, GHI 1, SAMAYO 1, WEF_GGGI 1); 101 mit allen 6 Fokusländern; 6 mit nicht behobenem known_issue.
 
-Spalten: Richtung (↑ gut = höher ist besser, · = neutral), Fokus = Fokusländer mit Werten, ≥J = jedes davon hat Werte bis mindestens J (letzten Wert je Land nehmen, CI-95), KI = nicht behobene known_issues am Code (meist accepted), Begriff = Rolle in der Begriffsebene (Pilot). Lesehinweise und known_issues stehen unter der Tabelle.
+Spalten: Richtung (↑ gut = höher ist besser, · = neutral), Fokus = Fokusländer mit Werten, ≥J = jedes davon hat Werte bis mindestens J (letzten Wert je Land nehmen, CI-95), Issues = nicht behobene known_issues am Code (meist accepted), Begriff = Rolle in der Begriffsebene (Pilot). Lesehinweise und known_issues stehen unter der Tabelle.
 
 ## Disease & Burden
 
-| Code | Name | Einheit | Richtung | Länder | Zeitraum | Fokus | KI | Begriff |
+| Code | Name | Einheit | Richtung | Länder | Zeitraum | Fokus | Issues | Begriff |
 |---|---|---|---|---:|---|---|---:|---|
 | `WB:SH.DYN.AIDS.FE.ZS` | Women's share of population ages 15+ living with HIV (%) | percent of people ages 15+… | · | 172 | 1990–2024 | 6/6, ≥2024 |  |  |
 | `WB:SH.DYN.AIDS.ZS` | Prevalence of HIV, total (% of population ages 15-49) | percent of population ages… | ↑ schlecht | 153 | 1990–2024 | 6/6, ≥2024 |  |  |
@@ -38,7 +38,7 @@ Spalten: Richtung (↑ gut = höher ist besser, · = neutral), Fokus = Fokuslän
 
 ## Environment & WASH
 
-| Code | Name | Einheit | Richtung | Länder | Zeitraum | Fokus | KI | Begriff |
+| Code | Name | Einheit | Richtung | Länder | Zeitraum | Fokus | Issues | Begriff |
 |---|---|---|---|---:|---|---|---:|---|
 | `WB:SH.H2O.BASW.RU.ZS` | People using at least basic drinking water services, rural (% of rura… | percent of rural population | ↑ gut | 174 | 2000–2024 | 6/6, ≥2016 |  |  |
 | `WB:SH.H2O.BASW.UR.ZS` | People using at least basic drinking water services, urban (% of urba… | percent of urban population | ↑ gut | 184 | 2000–2024 | 6/6, ≥2024 |  |  |
@@ -54,7 +54,7 @@ Spalten: Richtung (↑ gut = höher ist besser, · = neutral), Fokus = Fokuslän
 
 ## Health System
 
-| Code | Name | Einheit | Richtung | Länder | Zeitraum | Fokus | KI | Begriff |
+| Code | Name | Einheit | Richtung | Länder | Zeitraum | Fokus | Issues | Begriff |
 |---|---|---|---|---:|---|---|---:|---|
 | `WB:SH.MED.BEDS.ZS` | Hospital beds (per 1,000 people) | beds per 1,000 people | · | 200 | 1960–2023 | 6/6, ≥2020 |  |  |
 | `WB:SH.MED.NUMW.P3` | Nurses and midwives (per 1,000 people) | nurses and midwives per 1,0… | · | 198 | 1990–2023 | 6/6, ≥2021 |  |  |
@@ -68,7 +68,7 @@ Spalten: Richtung (↑ gut = höher ist besser, · = neutral), Fokus = Fokuslän
 
 ## Nutrition & Food
 
-| Code | Name | Einheit | Richtung | Länder | Zeitraum | Fokus | KI | Begriff |
+| Code | Name | Einheit | Richtung | Länder | Zeitraum | Fokus | Issues | Begriff |
 |---|---|---|---|---:|---|---|---:|---|
 | `FAO_FOOD:fat_per_capita` | Fat supply quantity (g/capita/day) | grams per capita per day | · | 185 | 2010–2024 | 6/6, ≥2024 |  |  |
 | `FAO_FOOD:kcal_per_capita` | Food supply (kcal/capita/day) | kcal per capita per day | · | 185 | 2010–2024 | 6/6, ≥2024 |  |  |
@@ -118,7 +118,7 @@ Spalten: Richtung (↑ gut = höher ist besser, · = neutral), Fokus = Fokuslän
 
 ## Risk Behavior
 
-| Code | Name | Einheit | Richtung | Länder | Zeitraum | Fokus | KI | Begriff |
+| Code | Name | Einheit | Richtung | Länder | Zeitraum | Fokus | Issues | Begriff |
 |---|---|---|---|---:|---|---|---:|---|
 | `WHO:MDG_0000000003` | Adolescent birth rate (per 1000 women) | births per 1,000 women aged… | · | 198 | 2000–2023 | 6/6, ≥2015 |  |  |
 | `WB:SH.ALC.PCAP.FE.LI` | Total alcohol consumption per capita, female (liters of pure alcohol,… | liters of pure alcohol per… | ↑ schlecht | 187 | 2000–2020 | 6/6, ≥2020 |  |  |
@@ -131,7 +131,7 @@ Spalten: Richtung (↑ gut = höher ist besser, · = neutral), Fokus = Fokuslän
 
 ## Survival & Mortality
 
-| Code | Name | Einheit | Richtung | Länder | Zeitraum | Fokus | KI | Begriff |
+| Code | Name | Einheit | Richtung | Länder | Zeitraum | Fokus | Issues | Begriff |
 |---|---|---|---|---:|---|---|---:|---|
 | `SAMAYO:avg_male_height` | Average male height (cm) | cm | · | 86 | static | keins | 1 |  |
 | `WHO:CHILDMORT5TO14` | Mortality rate for 5-14 year-olds (probability of dying per 1000 chil… | deaths per 1,000 children a… | ↑ schlecht | 199 | 1990–2024 | 6/6, ≥2024 |  | Kindersterblichkeit (variante) |

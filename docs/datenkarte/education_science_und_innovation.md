@@ -1,14 +1,14 @@
 # Datenkarte: Education, Science & Innovation
 
-**Erzeugt** 05.12.2026 13:48 von `scripts/datenkarte.py` aus der DB, nie von Hand ändern · Fingerabdruck `04b8a3bf5c7490f4` · Abdeckung Stand 2026-12-02 · Übersicht und Arbeitsablauf: `docs/DATENKARTE.md`
+**Erzeugt** 05.12.2026 13:52 von `scripts/datenkarte.py` aus der DB, nie von Hand ändern · Fingerabdruck `04b8a3bf5c7490f4` · Abdeckung Stand 2026-12-02 · Übersicht und Arbeitsablauf: `docs/DATENKARTE.md`
 
 **10 aktive Codes** aus 3 Quellen (UNDP 5, NOBEL 4, WEF_GGGI 1); 3 mit allen 6 Fokusländern; 0 mit nicht behobenem known_issue.
 
-Spalten: Richtung (↑ gut = höher ist besser, · = neutral), Fokus = Fokusländer mit Werten, ≥J = jedes davon hat Werte bis mindestens J (letzten Wert je Land nehmen, CI-95), KI = nicht behobene known_issues am Code (meist accepted), Begriff = Rolle in der Begriffsebene (Pilot). Lesehinweise und known_issues stehen unter der Tabelle.
+Spalten: Richtung (↑ gut = höher ist besser, · = neutral), Fokus = Fokusländer mit Werten, ≥J = jedes davon hat Werte bis mindestens J (letzten Wert je Land nehmen, CI-95), Issues = nicht behobene known_issues am Code (meist accepted), Begriff = Rolle in der Begriffsebene (Pilot). Lesehinweise und known_issues stehen unter der Tabelle.
 
 ## Educational Attainment & Quality
 
-| Code | Name | Einheit | Richtung | Länder | Zeitraum | Fokus | KI | Begriff |
+| Code | Name | Einheit | Richtung | Länder | Zeitraum | Fokus | Issues | Begriff |
 |---|---|---|---|---:|---|---|---:|---|
 | `UNDP:hdi` | Human Development Index |  | ↑ gut | 193 | 1990–2023 | 6/6, ≥2023 |  |  |
 | `UNDP:mpi_attendance` | Contribution of deprivation in school attendance to the Multidimensio… | percent of the MPI | · | 107 | 2013–2024 | 5/6, ≥2016 (ohne DEU) |  | Armut (teil) |
@@ -16,7 +16,7 @@ Spalten: Richtung (↑ gut = höher ist besser, · = neutral), Fokus = Fokuslän
 
 ## Literacy & Schooling
 
-| Code | Name | Einheit | Richtung | Länder | Zeitraum | Fokus | KI | Begriff |
+| Code | Name | Einheit | Richtung | Länder | Zeitraum | Fokus | Issues | Begriff |
 |---|---|---|---|---:|---|---|---:|---|
 | `WEF_GGGI:gggi_eas` | Global Gender Gap Educational Attainment Subindex |  | ↑ gut | 159 | static | keins |  |  |
 | `UNDP:eys` | Expected years of schooling | years | ↑ gut | 195 | 1990–2023 | 6/6, ≥2023 |  | Bildung (haupt) |
@@ -24,7 +24,7 @@ Spalten: Richtung (↑ gut = höher ist besser, · = neutral), Fokus = Fokuslän
 
 ## Science & Achievement
 
-| Code | Name | Einheit | Richtung | Länder | Zeitraum | Fokus | KI | Begriff |
+| Code | Name | Einheit | Richtung | Länder | Zeitraum | Fokus | Issues | Begriff |
 |---|---|---|---|---:|---|---|---:|---|
 | `NOBEL:che` | Nobel Prize Laureates – Chemistry | laureates | · | 38 | 1901–2025 | 2/6, ≥1995 (ohne ARG, BOL, COL, PER) |  |  |
 | `NOBEL:med` | Nobel Prize Laureates – Medicine | laureates | · | 37 | 1901–2025 | 2/6, ≥1984 (ohne BOL, COL, MEX, PER) |  |  |

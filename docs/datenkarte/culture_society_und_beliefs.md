@@ -1,14 +1,14 @@
 # Datenkarte: Culture, Society & Beliefs
 
-**Erzeugt** 05.12.2026 13:48 von `scripts/datenkarte.py` aus der DB, nie von Hand ändern · Fingerabdruck `04b8a3bf5c7490f4` · Abdeckung Stand 2026-12-02 · Übersicht und Arbeitsablauf: `docs/DATENKARTE.md`
+**Erzeugt** 05.12.2026 13:52 von `scripts/datenkarte.py` aus der DB, nie von Hand ändern · Fingerabdruck `04b8a3bf5c7490f4` · Abdeckung Stand 2026-12-02 · Übersicht und Arbeitsablauf: `docs/DATENKARTE.md`
 
 **97 aktive Codes** aus 13 Quellen (EDELMAN 36, WVS 19, PEW_REL 8, WHR 7, HOFSTEDE 6, CAF_WGI 4, UNESCO_WHC 4, IMDB 3, UNESCO_ICH 3, GLOTTOLOG 3, NOBEL 2, SAMAYO 1, UNDP 1); 47 mit allen 6 Fokusländern; 1 mit nicht behobenem known_issue.
 
-Spalten: Richtung (↑ gut = höher ist besser, · = neutral), Fokus = Fokusländer mit Werten, ≥J = jedes davon hat Werte bis mindestens J (letzten Wert je Land nehmen, CI-95), KI = nicht behobene known_issues am Code (meist accepted), Begriff = Rolle in der Begriffsebene (Pilot). Lesehinweise und known_issues stehen unter der Tabelle.
+Spalten: Richtung (↑ gut = höher ist besser, · = neutral), Fokus = Fokusländer mit Werten, ≥J = jedes davon hat Werte bis mindestens J (letzten Wert je Land nehmen, CI-95), Issues = nicht behobene known_issues am Code (meist accepted), Begriff = Rolle in der Begriffsebene (Pilot). Lesehinweise und known_issues stehen unter der Tabelle.
 
 ## Civic Life
 
-| Code | Name | Einheit | Richtung | Länder | Zeitraum | Fokus | KI | Begriff |
+| Code | Name | Einheit | Richtung | Länder | Zeitraum | Fokus | Issues | Begriff |
 |---|---|---|---|---:|---|---|---:|---|
 | `CAF_WGI:donating_money` | Donated money in past month | percent of respondents | · | 161 | 2010–2024 | 6/6, ≥2024 |  |  |
 | `CAF_WGI:helping_stranger` | Helped a stranger in past month | percent of respondents | · | 161 | 2010–2024 | 6/6, ≥2024 |  |  |
@@ -17,7 +17,7 @@ Spalten: Richtung (↑ gut = höher ist besser, · = neutral), Fokus = Fokuslän
 
 ## Cultural Production
 
-| Code | Name | Einheit | Richtung | Länder | Zeitraum | Fokus | KI | Begriff |
+| Code | Name | Einheit | Richtung | Länder | Zeitraum | Fokus | Issues | Begriff |
 |---|---|---|---|---:|---|---|---:|---|
 | `IMDB:movies` | IMDb – Movies Produced | number of titles | · | 221 | 1900–2025 | 6/6, ≥2025 |  |  |
 | `IMDB:total` | IMDb – Total Titles Produced | number of titles | · | 229 | 1900–2025 | 6/6, ≥2025 |  |  |
@@ -28,7 +28,7 @@ Spalten: Richtung (↑ gut = höher ist besser, · = neutral), Fokus = Fokuslän
 
 ## Heritage & Memory
 
-| Code | Name | Einheit | Richtung | Länder | Zeitraum | Fokus | KI | Begriff |
+| Code | Name | Einheit | Richtung | Länder | Zeitraum | Fokus | Issues | Begriff |
 |---|---|---|---|---:|---|---|---:|---|
 | `UNESCO_ICH:rl` | UNESCO ICH – Representative List Elements | number of elements | · | 152 | 2008–2025 | 6/6, ≥2023 |  |  |
 | `UNESCO_ICH:total` | UNESCO Intangible Cultural Heritage – Total Elements | number of elements | · | 157 | 2008–2025 | 6/6, ≥2023 |  |  |
@@ -40,7 +40,7 @@ Spalten: Richtung (↑ gut = höher ist besser, · = neutral), Fokus = Fokuslän
 
 ## Identity & Values
 
-| Code | Name | Einheit | Richtung | Länder | Zeitraum | Fokus | KI | Begriff |
+| Code | Name | Einheit | Richtung | Länder | Zeitraum | Fokus | Issues | Begriff |
 |---|---|---|---|---:|---|---|---:|---|
 | `HOFSTEDE:idv` | Individualism |  | · | 69 | 2015–2015 | 5/6, ≥2015 (ohne BOL) |  |  |
 | `HOFSTEDE:ivr` | Indulgence versus Restraint |  | · | 93 | 2015–2015 | 5/6, ≥2015 (ohne BOL) |  |  |
@@ -73,7 +73,7 @@ Spalten: Richtung (↑ gut = höher ist besser, · = neutral), Fokus = Fokuslän
 
 ## Religion & Belief
 
-| Code | Name | Einheit | Richtung | Länder | Zeitraum | Fokus | KI | Begriff |
+| Code | Name | Einheit | Richtung | Länder | Zeitraum | Fokus | Issues | Begriff |
 |---|---|---|---|---:|---|---|---:|---|
 | `PEW_REL:buddhists` | Buddhists (share of population) | percent of total population | · | 199 | 2010–2020 | 6/6, ≥2020 |  |  |
 | `PEW_REL:christians` | Christians (share of population) | percent of total population | · | 199 | 2010–2020 | 6/6, ≥2020 |  |  |
@@ -86,7 +86,7 @@ Spalten: Richtung (↑ gut = höher ist besser, · = neutral), Fokus = Fokuslän
 
 ## Trust & Social Cohesion
 
-| Code | Name | Einheit | Richtung | Länder | Zeitraum | Fokus | KI | Begriff |
+| Code | Name | Einheit | Richtung | Länder | Zeitraum | Fokus | Issues | Begriff |
 |---|---|---|---|---:|---|---|---:|---|
 | `UNDP:gii` | Gender Inequality Index |  | ↑ schlecht | 172 | 1990–2023 | 6/6, ≥2023 |  | Ungleichheit (nicht_gleich) |
 | `EDELMAN:trust_business:age18_34` | Trust in Business (Ages 18-34) | percent of respondents | · | 28 | 2012–2025 | 4/6, ≥2025 (ohne BOL, PER) |  |  |
@@ -128,7 +128,7 @@ Spalten: Richtung (↑ gut = höher ist besser, · = neutral), Fokus = Fokuslän
 
 ## Wellbeing
 
-| Code | Name | Einheit | Richtung | Länder | Zeitraum | Fokus | KI | Begriff |
+| Code | Name | Einheit | Richtung | Länder | Zeitraum | Fokus | Issues | Begriff |
 |---|---|---|---|---:|---|---|---:|---|
 | `WHR:corruption` | Explained by: Perceptions of corruption | ladder points (contribution) | · | 154 | 2019–2025 | 6/6, ≥2025 |  | Korruption (nicht_gleich) |
 | `WHR:freedom` | Explained by: Freedom to make life choices | ladder points (contribution) | · | 154 | 2019–2025 | 6/6, ≥2025 |  |  |

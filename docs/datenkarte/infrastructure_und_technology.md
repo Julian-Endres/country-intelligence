@@ -1,14 +1,14 @@
 # Datenkarte: Infrastructure & Technology
 
-**Erzeugt** 05.12.2026 13:48 von `scripts/datenkarte.py` aus der DB, nie von Hand ändern · Fingerabdruck `04b8a3bf5c7490f4` · Abdeckung Stand 2026-12-02 · Übersicht und Arbeitsablauf: `docs/DATENKARTE.md`
+**Erzeugt** 05.12.2026 13:52 von `scripts/datenkarte.py` aus der DB, nie von Hand ändern · Fingerabdruck `04b8a3bf5c7490f4` · Abdeckung Stand 2026-12-02 · Übersicht und Arbeitsablauf: `docs/DATENKARTE.md`
 
 **17 aktive Codes** aus 2 Quellen (WB 16, EIA 1); 14 mit allen 6 Fokusländern; 1 mit nicht behobenem known_issue.
 
-Spalten: Richtung (↑ gut = höher ist besser, · = neutral), Fokus = Fokusländer mit Werten, ≥J = jedes davon hat Werte bis mindestens J (letzten Wert je Land nehmen, CI-95), KI = nicht behobene known_issues am Code (meist accepted), Begriff = Rolle in der Begriffsebene (Pilot). Lesehinweise und known_issues stehen unter der Tabelle.
+Spalten: Richtung (↑ gut = höher ist besser, · = neutral), Fokus = Fokusländer mit Werten, ≥J = jedes davon hat Werte bis mindestens J (letzten Wert je Land nehmen, CI-95), Issues = nicht behobene known_issues am Code (meist accepted), Begriff = Rolle in der Begriffsebene (Pilot). Lesehinweise und known_issues stehen unter der Tabelle.
 
 ## Digital Access & Connectivity
 
-| Code | Name | Einheit | Richtung | Länder | Zeitraum | Fokus | KI | Begriff |
+| Code | Name | Einheit | Richtung | Länder | Zeitraum | Fokus | Issues | Begriff |
 |---|---|---|---|---:|---|---|---:|---|
 | `WB:IT.CEL.SETS.P2` | Mobile cellular subscriptions (per 100 people) | subscriptions per 100 people | · | 213 | 1960–2024 | 6/6, ≥2024 |  |  |
 | `WB:IT.NET.BBND.P2` | Fixed broadband subscriptions (per 100 people) | subscriptions per 100 people | · | 208 | 1998–2024 | 6/6, ≥2024 |  |  |
@@ -18,7 +18,7 @@ Spalten: Richtung (↑ gut = höher ist besser, · = neutral), Fokus = Fokuslän
 
 ## Energy & Electricity
 
-| Code | Name | Einheit | Richtung | Länder | Zeitraum | Fokus | KI | Begriff |
+| Code | Name | Einheit | Richtung | Länder | Zeitraum | Fokus | Issues | Begriff |
 |---|---|---|---|---:|---|---|---:|---|
 | `EIA:energy_per_capita` | Primary energy consumption per capita | kilowatt-hours per person | · | 216 | 1965–2024 | 6/6, ≥2023 |  |  |
 | `WB:EG.ELC.ACCS.RU.ZS` | Access to electricity, rural (% of rural population) | percent of rural population | ↑ gut | 212 | 1990–2024 | 6/6, ≥2024 |  |  |
@@ -29,7 +29,7 @@ Spalten: Richtung (↑ gut = höher ist besser, · = neutral), Fokus = Fokuslän
 
 ## Transport & Logistics
 
-| Code | Name | Einheit | Richtung | Länder | Zeitraum | Fokus | KI | Begriff |
+| Code | Name | Einheit | Richtung | Länder | Zeitraum | Fokus | Issues | Begriff |
 |---|---|---|---|---:|---|---|---:|---|
 | `WB:IS.AIR.GOOD.MT.K1` | Air transport, freight (million ton-km) | million ton-km | · | 184 | 1970–2023 | 6/6, ≥2023 |  |  |
 | `WB:IS.AIR.PSGR` | Air transport, passengers carried | passengers | · | 185 | 1970–2023 | 6/6, ≥2023 |  |  |

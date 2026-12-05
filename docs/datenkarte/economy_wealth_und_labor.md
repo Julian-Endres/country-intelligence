@@ -1,14 +1,14 @@
 # Datenkarte: Economy, Wealth & Labor
 
-**Erzeugt** 05.12.2026 13:48 von `scripts/datenkarte.py` aus der DB, nie von Hand ändern · Fingerabdruck `04b8a3bf5c7490f4` · Abdeckung Stand 2026-12-02 · Übersicht und Arbeitsablauf: `docs/DATENKARTE.md`
+**Erzeugt** 05.12.2026 13:52 von `scripts/datenkarte.py` aus der DB, nie von Hand ändern · Fingerabdruck `04b8a3bf5c7490f4` · Abdeckung Stand 2026-12-02 · Übersicht und Arbeitsablauf: `docs/DATENKARTE.md`
 
 **144 aktive Codes** aus 7 Quellen (WB 79, WID 31, PWT 20, ILO 9, EI 3, WEF_GGGI 1, UNDP 1); 126 mit allen 6 Fokusländern; 10 mit nicht behobenem known_issue.
 
-Spalten: Richtung (↑ gut = höher ist besser, · = neutral), Fokus = Fokusländer mit Werten, ≥J = jedes davon hat Werte bis mindestens J (letzten Wert je Land nehmen, CI-95), KI = nicht behobene known_issues am Code (meist accepted), Begriff = Rolle in der Begriffsebene (Pilot). Lesehinweise und known_issues stehen unter der Tabelle.
+Spalten: Richtung (↑ gut = höher ist besser, · = neutral), Fokus = Fokusländer mit Werten, ≥J = jedes davon hat Werte bis mindestens J (letzten Wert je Land nehmen, CI-95), Issues = nicht behobene known_issues am Code (meist accepted), Begriff = Rolle in der Begriffsebene (Pilot). Lesehinweise und known_issues stehen unter der Tabelle.
 
 ## Energy & Resources
 
-| Code | Name | Einheit | Richtung | Länder | Zeitraum | Fokus | KI | Begriff |
+| Code | Name | Einheit | Richtung | Länder | Zeitraum | Fokus | Issues | Begriff |
 |---|---|---|---|---:|---|---|---:|---|
 | `EI:coal_production` | Coal production | terawatt-hours (TWh) | · | 215 | 1900–2024 | 6/6, ≥2016 |  |  |
 | `EI:gas_production` | Gas production | terawatt-hours (TWh) | · | 215 | 1900–2024 | 6/6, ≥2024 |  |  |
@@ -21,7 +21,7 @@ Spalten: Richtung (↑ gut = höher ist besser, · = neutral), Fokus = Fokuslän
 
 ## Equality & Distribution
 
-| Code | Name | Einheit | Richtung | Länder | Zeitraum | Fokus | KI | Begriff |
+| Code | Name | Einheit | Richtung | Länder | Zeitraum | Fokus | Issues | Begriff |
 |---|---|---|---|---:|---|---|---:|---|
 | `WB:SI.DST.10TH.10` | Income share held by highest 10% | % of total income or consum… | · | 170 | 1963–2025 | 6/6, ≥2022 |  | Ungleichheit (variante) |
 | `WB:SI.DST.FRST.20` | Income share held by lowest 20% | % of total income or consum… | · | 170 | 1963–2025 | 6/6, ≥2022 |  | Ungleichheit (variante) |
@@ -63,7 +63,7 @@ Spalten: Richtung (↑ gut = höher ist besser, · = neutral), Fokus = Fokuslän
 
 ## Labour & Employment
 
-| Code | Name | Einheit | Richtung | Länder | Zeitraum | Fokus | KI | Begriff |
+| Code | Name | Einheit | Richtung | Länder | Zeitraum | Fokus | Issues | Begriff |
 |---|---|---|---|---:|---|---|---:|---|
 | `ILO:EMP_2EMP_SEX_STE_NB` | Employment by sex and status in employment -- ILO modelled estimates,… | thousands of persons | · | 188 | 2000–2025 | 6/6, ≥2025 |  |  |
 | `ILO:EMP_TEMP_SEX_ECO_NB` | Employment by sex and economic activity (thousands) | thousands of persons | · | 182 | 2000–2025 | 6/6, ≥2025 |  |  |
@@ -100,7 +100,7 @@ Spalten: Richtung (↑ gut = höher ist besser, · = neutral), Fokus = Fokuslän
 
 ## Output & Growth
 
-| Code | Name | Einheit | Richtung | Länder | Zeitraum | Fokus | KI | Begriff |
+| Code | Name | Einheit | Richtung | Länder | Zeitraum | Fokus | Issues | Begriff |
 |---|---|---|---|---:|---|---|---:|---|
 | `WB:FI.RES.TOTL.CD` | Total reserves (includes gold, current US$) | current US dollars | · | 181 | 1960–2025 | 6/6, ≥2025 |  |  |
 | `WB:FI.RES.TOTL.DT.ZS` | Total reserves (% of total external debt) | percent of total external d… | · | 112 | 1971–2024 | 5/6, ≥2024 (ohne DEU) |  |  |
@@ -150,7 +150,7 @@ Spalten: Richtung (↑ gut = höher ist besser, · = neutral), Fokus = Fokuslän
 
 ## Public Finance
 
-| Code | Name | Einheit | Richtung | Länder | Zeitraum | Fokus | KI | Begriff |
+| Code | Name | Einheit | Richtung | Länder | Zeitraum | Fokus | Issues | Begriff |
 |---|---|---|---|---:|---|---|---:|---|
 | `WB:DT.ODA.ALLD.CD` | Net official development assistance and official aid received (curren… | current US dollars | · | 179 | 1960–2023 | 5/6, ≥2023 (ohne DEU) |  |  |
 | `WB:DT.ODA.ODAT.GN.ZS` | Net ODA received (% of GNI) | percent of GNI | · | 161 | 1960–2023 | 5/6, ≥2023 (ohne DEU) |  |  |
@@ -161,7 +161,7 @@ Spalten: Richtung (↑ gut = höher ist besser, · = neutral), Fokus = Fokuslän
 
 ## Trade & External Sector
 
-| Code | Name | Einheit | Richtung | Länder | Zeitraum | Fokus | KI | Begriff |
+| Code | Name | Einheit | Richtung | Länder | Zeitraum | Fokus | Issues | Begriff |
 |---|---|---|---|---:|---|---|---:|---|
 | `WB:BM.GSR.TRVL.ZS` | Travel services (% of service imports, BoP) | percent of service imports | · | 197 | 1960–2025 | 6/6, ≥2025 |  |  |
 | `WB:BM.TRF.PWKR.CD.DT` | Personal remittances, paid (current US$) | current US dollars | · | 201 | 1966–2025 | 6/6, ≥2025 | 1 | Migration und Flüchtlinge (verwandt) |

@@ -1,14 +1,14 @@
 # Datenkarte: Population & Demographics
 
-**Erzeugt** 05.12.2026 13:48 von `scripts/datenkarte.py` aus der DB, nie von Hand ändern · Fingerabdruck `04b8a3bf5c7490f4` · Abdeckung Stand 2026-12-02 · Übersicht und Arbeitsablauf: `docs/DATENKARTE.md`
+**Erzeugt** 05.12.2026 13:52 von `scripts/datenkarte.py` aus der DB, nie von Hand ändern · Fingerabdruck `04b8a3bf5c7490f4` · Abdeckung Stand 2026-12-02 · Übersicht und Arbeitsablauf: `docs/DATENKARTE.md`
 
 **84 aktive Codes** aus 3 Quellen (WB 77, UNHCR 6, PWT 1); 82 mit allen 6 Fokusländern; 0 mit nicht behobenem known_issue.
 
-Spalten: Richtung (↑ gut = höher ist besser, · = neutral), Fokus = Fokusländer mit Werten, ≥J = jedes davon hat Werte bis mindestens J (letzten Wert je Land nehmen, CI-95), KI = nicht behobene known_issues am Code (meist accepted), Begriff = Rolle in der Begriffsebene (Pilot). Lesehinweise und known_issues stehen unter der Tabelle.
+Spalten: Richtung (↑ gut = höher ist besser, · = neutral), Fokus = Fokusländer mit Werten, ≥J = jedes davon hat Werte bis mindestens J (letzten Wert je Land nehmen, CI-95), Issues = nicht behobene known_issues am Code (meist accepted), Begriff = Rolle in der Begriffsebene (Pilot). Lesehinweise und known_issues stehen unter der Tabelle.
 
 ## Demographics
 
-| Code | Name | Einheit | Richtung | Länder | Zeitraum | Fokus | KI | Begriff |
+| Code | Name | Einheit | Richtung | Länder | Zeitraum | Fokus | Issues | Begriff |
 |---|---|---|---|---:|---|---|---:|---|
 | `WB:SP.POP.0004.FE.5Y` | Population ages 00-04, female (% of female population) | % of female population | · | 215 | 1960–2025 | 6/6, ≥2025 |  |  |
 | `WB:SP.POP.0004.MA.5Y` | Population ages 00-04, male (% of male population) | % of male population | · | 215 | 1960–2025 | 6/6, ≥2025 |  |  |
@@ -89,7 +89,7 @@ Spalten: Richtung (↑ gut = höher ist besser, · = neutral), Fokus = Fokuslän
 
 ## Urbanization
 
-| Code | Name | Einheit | Richtung | Länder | Zeitraum | Fokus | KI | Begriff |
+| Code | Name | Einheit | Richtung | Länder | Zeitraum | Fokus | Issues | Begriff |
 |---|---|---|---|---:|---|---|---:|---|
 | `WB:EN.POP.DNST` | Population density (people per sq. km of land area) | people per sq. km of land a… | · | 215 | 1961–2024 | 6/6, ≥2024 |  |  |
 | `WB:EN.POP.SLUM.UR.ZS` | Population living in slums (% of urban population) | % of urban population | ↑ schlecht | 196 | 2000–2022 | 6/6, ≥2022 |  |  |

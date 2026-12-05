@@ -1,6 +1,6 @@
 # Datenkarte – Country Intelligence
 
-**Erzeugt** 05.12.2026 13:48 von `scripts/datenkarte.py` aus der DB, nie von Hand ändern · Fingerabdruck `04b8a3bf5c7490f4` · Abdeckung Stand 2026-12-02
+**Erzeugt** 05.12.2026 13:52 von `scripts/datenkarte.py` aus der DB, nie von Hand ändern · Fingerabdruck `04b8a3bf5c7490f4` · Abdeckung Stand 2026-12-02
 
 Lesen bei Datenprüfung, Analyse und Zusammenhängen. Erst diese Übersicht, dann genau eine Domain-Datei in `docs/datenkarte/`. Zahlen aus der DB zum Zeitpunkt oben; vor einer Aussage den Stand abfragen.
 
@@ -57,7 +57,7 @@ Join-Wege aus `relational_table_metadata`, inhaltlich ungeprüft bis CI-97. Zeil
 ## 5. Domains
 Fokus 6/6 = Werte für DEU und alle fünf Lateinamerika-Länder.
 
-| Domain | Codes | Quellen (Codes) | Fokus 6/6 | mit KI | Datei |
+| Domain | Codes | Quellen (Codes) | Fokus 6/6 | mit Issues | Datei |
 |---|---:|---|---:|---:|---|
 | Culture, Society & Beliefs | 97 | EDELMAN 36, WVS 19, PEW_REL 8, WHR 7, +9 | 47 (48 %) | 1 | `docs/datenkarte/culture_society_und_beliefs.md` |
 | Economy, Wealth & Labor | 144 | WB 79, WID 31, PWT 20, ILO 9, +3 | 126 (88 %) | 10 | `docs/datenkarte/economy_wealth_und_labor.md` |

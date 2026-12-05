@@ -1,14 +1,14 @@
 # Datenkarte: Politics, Governance & Law
 
-**Erzeugt** 05.12.2026 13:48 von `scripts/datenkarte.py` aus der DB, nie von Hand ändern · Fingerabdruck `04b8a3bf5c7490f4` · Abdeckung Stand 2026-12-02 · Übersicht und Arbeitsablauf: `docs/DATENKARTE.md`
+**Erzeugt** 05.12.2026 13:52 von `scripts/datenkarte.py` aus der DB, nie von Hand ändern · Fingerabdruck `04b8a3bf5c7490f4` · Abdeckung Stand 2026-12-02 · Übersicht und Arbeitsablauf: `docs/DATENKARTE.md`
 
 **124 aktive Codes** aus 13 Quellen (VDEM 59, GITOC 17, FSI 13, WB 9, POLITY5 6, ACLED 5, UNODC 4, FH 3, UCDP 3, WEF_GGGI 2, TI 1, RSF 1, SIPRI 1); 119 mit allen 6 Fokusländern; 8 mit nicht behobenem known_issue.
 
-Spalten: Richtung (↑ gut = höher ist besser, · = neutral), Fokus = Fokusländer mit Werten, ≥J = jedes davon hat Werte bis mindestens J (letzten Wert je Land nehmen, CI-95), KI = nicht behobene known_issues am Code (meist accepted), Begriff = Rolle in der Begriffsebene (Pilot). Lesehinweise und known_issues stehen unter der Tabelle.
+Spalten: Richtung (↑ gut = höher ist besser, · = neutral), Fokus = Fokusländer mit Werten, ≥J = jedes davon hat Werte bis mindestens J (letzten Wert je Land nehmen, CI-95), Issues = nicht behobene known_issues am Code (meist accepted), Begriff = Rolle in der Begriffsebene (Pilot). Lesehinweise und known_issues stehen unter der Tabelle.
 
 ## Democracy & Elections
 
-| Code | Name | Einheit | Richtung | Länder | Zeitraum | Fokus | KI | Begriff |
+| Code | Name | Einheit | Richtung | Länder | Zeitraum | Fokus | Issues | Begriff |
 |---|---|---|---|---:|---|---|---:|---|
 | `FH:CL` | Civil Liberties |  | ↑ schlecht | 194 | 1972–2024 | 6/6, ≥2024 |  |  |
 | `FH:PR` | Political Rights |  | ↑ schlecht | 194 | 1972–2024 | 6/6, ≥2024 |  | Demokratie (haupt) |
@@ -52,7 +52,7 @@ Spalten: Richtung (↑ gut = höher ist besser, · = neutral), Fokus = Fokuslän
 
 ## Rule of Law & Rights
 
-| Code | Name | Einheit | Richtung | Länder | Zeitraum | Fokus | KI | Begriff |
+| Code | Name | Einheit | Richtung | Länder | Zeitraum | Fokus | Issues | Begriff |
 |---|---|---|---|---:|---|---|---:|---|
 | `VDEM:v2x_civlib` | Civil liberties index |  | ↑ gut | 175 | 1900–2025 | 6/6, ≥2025 |  |  |
 | `VDEM:v2x_clphy` | Physical violence index |  | ↑ gut | 175 | 1900–2025 | 6/6, ≥2025 |  |  |
@@ -93,7 +93,7 @@ Spalten: Richtung (↑ gut = höher ist besser, · = neutral), Fokus = Fokuslän
 
 ## Security & Conflict
 
-| Code | Name | Einheit | Richtung | Länder | Zeitraum | Fokus | KI | Begriff |
+| Code | Name | Einheit | Richtung | Länder | Zeitraum | Fokus | Issues | Begriff |
 |---|---|---|---|---:|---|---|---:|---|
 | `UCDP:ged_deaths_civilians` | Civilian Deaths from Organized Violence (GED) | civilian deaths | ↑ schlecht | 126 | 1989–2025 | 6/6, ≥2023 |  |  |
 | `UCDP:ged_deaths_total` | Organized Violence Deaths (Total, GED) | deaths | ↑ schlecht | 126 | 1989–2025 | 6/6, ≥2023 |  |  |
@@ -127,7 +127,7 @@ Spalten: Richtung (↑ gut = höher ist besser, · = neutral), Fokus = Fokuslän
 
 ## State Capacity & Institutions
 
-| Code | Name | Einheit | Richtung | Länder | Zeitraum | Fokus | KI | Begriff |
+| Code | Name | Einheit | Richtung | Länder | Zeitraum | Fokus | Issues | Begriff |
 |---|---|---|---|---:|---|---|---:|---|
 | `WB:GE.EST` | Government Effectiveness: Estimate |  | ↑ gut | 193 | 1996–2023 | 6/6, ≥2023 | 1 |  |
 | `WB:PV.EST` | Political Stability and Absence of Violence/Terrorism: Estimate |  | ↑ gut | 193 | 1996–2023 | 6/6, ≥2023 | 1 |  |

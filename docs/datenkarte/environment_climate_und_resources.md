@@ -1,14 +1,14 @@
 # Datenkarte: Environment, Climate & Resources
 
-**Erzeugt** 05.12.2026 13:48 von `scripts/datenkarte.py` aus der DB, nie von Hand ändern · Fingerabdruck `04b8a3bf5c7490f4` · Abdeckung Stand 2026-12-02 · Übersicht und Arbeitsablauf: `docs/DATENKARTE.md`
+**Erzeugt** 05.12.2026 13:52 von `scripts/datenkarte.py` aus der DB, nie von Hand ändern · Fingerabdruck `04b8a3bf5c7490f4` · Abdeckung Stand 2026-12-02 · Übersicht und Arbeitsablauf: `docs/DATENKARTE.md`
 
 **64 aktive Codes** aus 9 Quellen (WB 21, FAO_LAND 13, OWID_CO2 10, WID 7, EI 4, EMBER 4, OPENMETEO 3, WHO 1, SAMAYO 1); 55 mit allen 6 Fokusländern; 2 mit nicht behobenem known_issue.
 
-Spalten: Richtung (↑ gut = höher ist besser, · = neutral), Fokus = Fokusländer mit Werten, ≥J = jedes davon hat Werte bis mindestens J (letzten Wert je Land nehmen, CI-95), KI = nicht behobene known_issues am Code (meist accepted), Begriff = Rolle in der Begriffsebene (Pilot). Lesehinweise und known_issues stehen unter der Tabelle.
+Spalten: Richtung (↑ gut = höher ist besser, · = neutral), Fokus = Fokusländer mit Werten, ≥J = jedes davon hat Werte bis mindestens J (letzten Wert je Land nehmen, CI-95), Issues = nicht behobene known_issues am Code (meist accepted), Begriff = Rolle in der Begriffsebene (Pilot). Lesehinweise und known_issues stehen unter der Tabelle.
 
 ## Climate & Emissions
 
-| Code | Name | Einheit | Richtung | Länder | Zeitraum | Fokus | KI | Begriff |
+| Code | Name | Einheit | Richtung | Länder | Zeitraum | Fokus | Issues | Begriff |
 |---|---|---|---|---:|---|---|---:|---|
 | `WB:EN.ATM.PM25.MC.M3` | PM2.5 air pollution, mean annual exposure (micrograms per cubic meter) | micrograms per cubic meter | ↑ schlecht | 200 | 1990–2023 | 6/6, ≥2023 |  |  |
 | `WB:EN.ATM.PM25.MC.ZS` | PM2.5 air pollution, population exposed to levels exceeding WHO guide… | percent of population | ↑ schlecht | 194 | 1990–2017 | 6/6, ≥2017 |  |  |
@@ -46,7 +46,7 @@ Spalten: Richtung (↑ gut = höher ist besser, · = neutral), Fokus = Fokuslän
 
 ## Environmental Inequality
 
-| Code | Name | Einheit | Richtung | Länder | Zeitraum | Fokus | KI | Begriff |
+| Code | Name | Einheit | Richtung | Länder | Zeitraum | Fokus | Issues | Begriff |
 |---|---|---|---|---:|---|---|---:|---|
 | `WID:lpfghgi999:p0p100` | Personal carbon footprint (Average per capita group emissions, total… | tonnes CO2 equivalent per c… | · | 170 | 1980–2019 | 6/6, ≥2019 |  |  |
 | `WID:lpfghgi999:p0p50` | Personal carbon footprint (Average per capita group emissions, bottom… | tonnes CO2 equivalent per c… | · | 170 | 1980–2019 | 6/6, ≥2019 |  |  |
@@ -55,7 +55,7 @@ Spalten: Richtung (↑ gut = höher ist besser, · = neutral), Fokus = Fokuslän
 
 ## Land & Ecosystems
 
-| Code | Name | Einheit | Richtung | Länder | Zeitraum | Fokus | KI | Begriff |
+| Code | Name | Einheit | Richtung | Länder | Zeitraum | Fokus | Issues | Begriff |
 |---|---|---|---|---:|---|---|---:|---|
 | `WB:ER.LND.PTLD.ZS` | Terrestrial protected areas (% of total land area) | percent of land area | · | 213 | 2013–2025 | 6/6, ≥2025 |  |  |
 | `WB:ER.PTD.TOTL.ZS` | Terrestrial and marine protected areas (% of total territorial area) | percent of total territoria… | · | 213 | 2013–2025 | 6/6, ≥2025 |  |  |
@@ -82,7 +82,7 @@ Spalten: Richtung (↑ gut = höher ist besser, · = neutral), Fokus = Fokuslän
 
 ## Water & Weather
 
-| Code | Name | Einheit | Richtung | Länder | Zeitraum | Fokus | KI | Begriff |
+| Code | Name | Einheit | Richtung | Länder | Zeitraum | Fokus | Issues | Begriff |
 |---|---|---|---|---:|---|---|---:|---|
 | `OPENMETEO:precip_sum` | Annual Precipitation | mm | · | 48 | 2000–2023 | 2/6, ≥2022 (ohne DEU, COL, MEX, PER) |  |  |
 | `OPENMETEO:sunshine` | Annual Sunshine Duration | seconds | · | 48 | 2000–2023 | 2/6, ≥2022 (ohne DEU, COL, MEX, PER) |  |  |

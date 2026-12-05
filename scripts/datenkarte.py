@@ -168,14 +168,14 @@ def schreibe_domain(domain, zeilen, begriff, kopf):
             f"({', '.join(f'{q} {c}' for q, c in quellen.most_common())}); "
             f"{voll} mit allen 6 Fokusländern; {sum(1 for z in zeilen if z['ki_offen'])} mit nicht behobenem known_issue.", "",
             "Spalten: Richtung (↑ gut = höher ist besser, · = neutral), Fokus = Fokusländer mit Werten, ≥J = jedes davon hat "
-            "Werte bis mindestens J (letzten Wert je Land nehmen, CI-95), KI = nicht behobene known_issues am Code (meist accepted), "
+            "Werte bis mindestens J (letzten Wert je Land nehmen, CI-95), Issues = nicht behobene known_issues am Code (meist accepted), "
             "Begriff = Rolle in der Begriffsebene (Pilot). Lesehinweise und known_issues stehen unter der Tabelle.", ""]
     nach_kat = defaultdict(list)
     for z in zeilen:
         nach_kat[z["category"] or "(ohne Category)"].append(z)
     for kat in sorted(nach_kat):
         out += [f"## {kat}", "",
-                "| Code | Name | Einheit | Richtung | Länder | Zeitraum | Fokus | KI | Begriff |",
+                "| Code | Name | Einheit | Richtung | Länder | Zeitraum | Fokus | Issues | Begriff |",
                 "|---|---|---|---|---:|---|---|---:|---|"]
         for z in sorted(nach_kat[kat], key=lambda r: (r["dimension"] or "", r["indicator_code"])):
             b = "; ".join(f"{x['konzept']} ({x['rolle']})" for x in begriff.get(z["indicator_code"], []))
@@ -335,7 +335,7 @@ def schreibe_karte(codes, stand, obs, tabellen, begriff, themen, themen_codes, r
     out.append("")
     # 5. Domains
     out += ["## 5. Domains", "Fokus 6/6 = Werte für DEU und alle fünf Lateinamerika-Länder.", "",
-            "| Domain | Codes | Quellen (Codes) | Fokus 6/6 | mit KI | Datei |", "|---|---:|---|---:|---:|---|"]
+            "| Domain | Codes | Quellen (Codes) | Fokus 6/6 | mit Issues | Datei |", "|---|---:|---|---:|---:|---|"]
     for d in sorted(nach_domain):
         z = nach_domain[d]
         q = Counter(r["quelle"] for r in z)

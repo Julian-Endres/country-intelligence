@@ -1,21 +1,21 @@
 # Datenkarte: History & Collective Memory
 
-**Erzeugt** 05.12.2026 13:48 von `scripts/datenkarte.py` aus der DB, nie von Hand ändern · Fingerabdruck `04b8a3bf5c7490f4` · Abdeckung Stand 2026-12-02 · Übersicht und Arbeitsablauf: `docs/DATENKARTE.md`
+**Erzeugt** 05.12.2026 13:52 von `scripts/datenkarte.py` aus der DB, nie von Hand ändern · Fingerabdruck `04b8a3bf5c7490f4` · Abdeckung Stand 2026-12-02 · Übersicht und Arbeitsablauf: `docs/DATENKARTE.md`
 
 **5 aktive Codes** aus 3 Quellen (MADDISON 2, COW 2, SAMAYO 1); 4 mit allen 6 Fokusländern; 1 mit nicht behobenem known_issue.
 
-Spalten: Richtung (↑ gut = höher ist besser, · = neutral), Fokus = Fokusländer mit Werten, ≥J = jedes davon hat Werte bis mindestens J (letzten Wert je Land nehmen, CI-95), KI = nicht behobene known_issues am Code (meist accepted), Begriff = Rolle in der Begriffsebene (Pilot). Lesehinweise und known_issues stehen unter der Tabelle.
+Spalten: Richtung (↑ gut = höher ist besser, · = neutral), Fokus = Fokusländer mit Werten, ≥J = jedes davon hat Werte bis mindestens J (letzten Wert je Land nehmen, CI-95), Issues = nicht behobene known_issues am Code (meist accepted), Begriff = Rolle in der Begriffsebene (Pilot). Lesehinweise und known_issues stehen unter der Tabelle.
 
 ## Economic History
 
-| Code | Name | Einheit | Richtung | Länder | Zeitraum | Fokus | KI | Begriff |
+| Code | Name | Einheit | Richtung | Länder | Zeitraum | Fokus | Issues | Begriff |
 |---|---|---|---|---:|---|---|---:|---|
 | `MADDISON:gdppc` | Real GDP per capita (gdppc) | 2011 international dollars… | · | 166 | 1–2022 | 6/6, ≥2022 |  | BIP pro Kopf (haupt) |
 | `MADDISON:pop` | Population (pop) | thousands of persons | · | 166 | 1–2022 | 6/6, ≥2022 |  |  |
 
 ## State & Sovereignty
 
-| Code | Name | Einheit | Richtung | Länder | Zeitraum | Fokus | KI | Begriff |
+| Code | Name | Einheit | Richtung | Länder | Zeitraum | Fokus | Issues | Begriff |
 |---|---|---|---|---:|---|---|---:|---|
 | `COW:battle_deaths` | Battle Deaths (Interstate Wars) | battle-related combatant de… | · | 80 | 1823–2003 | 6/6, ≥1862 |  |  |
 | `COW:interstate_wars` | Interstate Wars Participated | war participations (records) | · | 82 | 1823–2003 | 6/6, ≥1862 |  |  |
