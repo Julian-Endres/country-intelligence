@@ -129,7 +129,15 @@ cd "$(dirname "$0")/.." || exit 1
 LOG="logs/sekretaer_serie_<datum>.log"
 OUT="runs"
 WARTE_MIN=40
+GRENZE_USD="${GRENZE_USD:-2.5}"   # Gesamtgrenze der Serie in USD (rechnerisch), Punkt als Dezimalzeichen
+MARKE="logs/.serie_<datum>.start"  # Läufe mit protokoll.md neuer als diese Datei gehören zur Serie
 declare -a ERG=()
+mkdir -p logs; touch "$MARKE"
+
+# Kosten und Grenze nur über ci.agent.serie, nie mit awk oder printf rechnen (CI-205: awk las unter
+# de_DE.UTF-8 „0.43“ als 0, die Grenze griff nie). Jeder Exit ungleich 0 von budget_frei heißt „nicht starten“.
+kosten_serie() { python3 -m ci.agent.serie kosten --seit "$MARKE"; }
+budget_frei()  { python3 -m ci.agent.serie frei --seit "$MARKE" --grenze "$GRENZE_USD"; }
 
 ok_leitfaden() {  # neuester regulär fertiger, nicht verworfener Lauf mit leitfaden.md zum Thema (oder leer)
   for d in $(ls -d "$OUT"/*_sekretaer_"$1" 2>/dev/null | sort -r); do
@@ -159,7 +167,8 @@ leitfaden() {  # $1 Thema (ohne _leitfaden), $2 Präfix, $3 Budget, $4 Auftrag
   d=$(ok_leitfaden "$t")
   if [ -n "$d" ]; then ERG+=("$t: schon fertig ($(basename "$d")), nicht neu geschrieben"); return; fi
   for v in 1 2 3; do
-    echo "=== $(date +%H:%M) Leitfaden $t (Versuch $v)" | tee -a "$LOG"
+    if ! budget_frei; then ERG+=("$t: NICHT gestartet, Grenze $GRENZE_USD USD (bisher $(kosten_serie))"); return 1; fi
+    echo "=== $(date +%H:%M) Leitfaden $t (Versuch $v, Serie bisher $(kosten_serie) USD)" | tee -a "$LOG"
     python3 -m ci.agent.secretary "$auftrag $G" --thema "$t" --budget "$budget" --max-turns 120 2>&1 | tee -a "$LOG"
     d=$(ok_leitfaden "$t"); [ -n "$d" ] && break
     last=$(ls -d "$OUT"/*_sekretaer_"$t" 2>/dev/null | sort | tail -1)
@@ -180,7 +189,8 @@ kasten() {  # $1 Präfix, $2 Thema des alten Leitfadens (z. B. wb_leitfaden), $3
   quelle=$(ok_leitfaden "$2")
   if [ -z "$quelle" ]; then ERG+=("$t: KEIN fertiger Leitfaden-Lauf für $2 gefunden"); return 1; fi
   for v in 1 2 3; do
-    echo "=== $(date +%H:%M) Kasten $t aus $(basename "$quelle") (Versuch $v)" | tee -a "$LOG"
+    if ! budget_frei; then ERG+=("$t: NICHT gestartet, Grenze $GRENZE_USD USD (bisher $(kosten_serie))"); return 1; fi
+    echo "=== $(date +%H:%M) Kasten $t aus $(basename "$quelle") (Versuch $v, Serie bisher $(kosten_serie) USD)" | tee -a "$LOG"
     python3 -m ci.agent.secretary "$p. ${3:-}" --thema "$t" --kasten-aus "$(basename "$quelle")" --praefix "$p" \
       --budget 0.5 --max-turns 40 2>&1 | tee -a "$LOG"
     last=$(ls -d "$OUT"/*_sekretaer_"$t" 2>/dev/null | sort | tail -1)
@@ -198,9 +208,10 @@ kasten KOF kof_leitfaden
 
 echo; echo "===== Zusammenfassung =====" | tee -a "$LOG"
 for z in "${ERG[@]}"; do echo "$z" | tee -a "$LOG"; done
+echo "Rechnerische Kosten der Serie: $(kosten_serie) USD (Grenze $GRENZE_USD)" | tee -a "$LOG"
 ```
 
-Wiederanlauf am Nutzungslimit: Lauf verwerfen, 40 Minuten warten, höchstens drei Versuche je Schritt. Wiederholbar: Fertige Leitfäden und saubere Kästen werden nicht neu geschrieben.
+Wiederanlauf am Nutzungslimit: Lauf verwerfen, 40 Minuten warten, höchstens drei Versuche je Schritt. Gesamtgrenze: Vor jedem Versuch prüft `budget_frei` die Summe aller Läufe seit der Startmarke (`python3 -m ci.agent.serie`, Punkt als Dezimalzeichen unabhängig von der Locale; Test: `LC_ALL=de_DE.UTF-8 python3 -m pytest tests/test_serie.py -q`). Wiederholbar: Fertige Leitfäden und saubere Kästen werden nicht neu geschrieben.
 
 ## Wenn etwas hakt
 
