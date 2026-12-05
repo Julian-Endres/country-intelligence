@@ -89,6 +89,11 @@ Ablauf: **Lauf → Auto-Prüfung → `review.py` (Julian) → `apply.py` (Julian
 - `python3 scripts/check_sources.py` – prüft `docs/SOURCES_AVAILABLE.md` und `SOURCES_CANDIDATES.md` (Aufbau, Eindeutigkeit); `--db` gleicht zusätzlich mit der DB ab (nur lesend).
 - Neu erzeugen: erst das Inventar (`psql … -f sql/checks/2026-11-10_quelleninventar.sql > <inventar>.txt 2>&1`), dann `python3 scripts/gen_sources_available.py <inventar>.txt docs/SOURCES_AVAILABLE.md`. *Ablageort des Inventars seit 29.11.2026: `reports/` (Stufe A von CI-188, vorher `scripts/agent/output/`).*
 
+## 6a. Datenkarte (`docs/DATENKARTE.md`, `docs/datenkarte/`)
+- **Neu erzeugen** – Shell, venv aktiv, nach jeder Migration und bei `/sessionende`: `PYTHONPATH=src python3 scripts/datenkarte.py`. Liest nur als `ci_agent_readonly`; bricht ab, wenn `indicator_coverage` nicht zum Bestand passt (dann erst in psql `REFRESH MATERIALIZED VIEW indicator_coverage;`).
+- **Prüfen, ob aktuell** – Shell: `PYTHONPATH=src python3 scripts/datenkarte.py --pruefen` (Exit 1 = veraltet).
+- **Standard-Abzug** je Indikator (Grundlage für Karte, PDF-Karten, Übersichtsseite) – Shell: `scripts/db_lesen.sh -f sql/queries/standard_abzug_indikatoren.sql`.
+
 ## 7. Git (öffentliches Repo)
 - `git status` – was geändert oder neu ist. **Vor jedem Commit.**
 - `git --no-pager diff <datei>` – Änderungen ansehen, ohne Pager (in `less` würde eingefügter Text Befehle starten; Beenden dort mit `q`).

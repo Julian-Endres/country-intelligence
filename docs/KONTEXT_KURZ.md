@@ -1,6 +1,6 @@
 # Kontext-Kurzfassung – Country Intelligence
 
-<!-- ERZEUGT von scripts/kontext_kurz.py, nicht von Hand ändern. Quelle: docs/ENTSCHEIDUNGEN.md. Quellen-Fingerabdruck: a3c3fe27b55ec293 -->
+<!-- ERZEUGT von scripts/kontext_kurz.py, nicht von Hand ändern. Quelle: docs/ENTSCHEIDUNGEN.md. Quellen-Fingerabdruck: 7d088bc89f21f69b -->
 
 Pflichtlektüre neben `CLAUDE.md` (automatisch geladen). Hier steht je Entscheidung **Datum, Kernsatz und Backlog-Nummer**. Begründung und Zusammenhang stehen in `docs/ENTSCHEIDUNGEN.md`: bei Widerspruch oder Unklarheit dort nachschlagen (`grep -n` auf Datum oder Stichwort). Abgelöste Einträge fehlen hier. Neue Entscheidungen kommen nur in `docs/ENTSCHEIDUNGEN.md`, danach `python3 scripts/kontext_kurz.py`.
 
@@ -13,7 +13,7 @@ Aus `docs/ARBEITSREGELN.md` nur die genannten Abschnitte lesen (`grep -n '^## ' 
 | Sekretär-Agent, Serien, Kästen, Leitfäden | §9 Sekretär-Agent, §2 Belegte Zahlen und Ehrlichkeit | `src/ci/agent/README.md` |
 | Migration, Löschen, Backup | §4 Erst lesen, dann schreiben, §5 Ursache statt Symptom, §8 Datenarbeit | `docs/PIPELINE_STANDARD.md`, `docs/BEFEHLE.md` |
 | Loader, neue Quelle, Länderzuordnung | §8 Datenarbeit, §5 Ursache statt Symptom, §7 Nichts still schlucken | `docs/PIPELINE_STANDARD.md`, `src/ci/gemeinsam/laender/README.md` |
-| Datenprüfung, Analyse, Zusammenhänge | §2 Belegte Zahlen und Ehrlichkeit, §3 Prüfen statt vermuten, §8 Datenarbeit | `docs/SOURCES_AVAILABLE.md` (Stand per Abfrage prüfen) |
+| Datenprüfung, Analyse, Zusammenhänge | §2 Belegte Zahlen und Ehrlichkeit, §3 Prüfen statt vermuten, §8 Datenarbeit | `docs/DATENKARTE.md`, dann eine Datei in `docs/datenkarte/`; `docs/SOURCES_AVAILABLE.md` (Stand per Abfrage prüfen) |
 | Notion (Backlog, Datensatz-Seiten) | §10 Notion | Notion-Regeln in `CLAUDE.md` |
 | Skripte, Terminal, Befehle für Julian | §11 Terminal und Technik | `docs/BEFEHLE.md` |
 | Verbrauch, Modellwahl, Session-Planung | §13 Verbrauch | `docs/VERBRAUCH.md` |
@@ -47,6 +47,10 @@ Aus `docs/ARBEITSREGELN.md` nur die genannten Abschnitte lesen (`grep -n '^## ' 
 - 15.11. Ausgaben von Prüfläufen und Migrationen nach logs/
 - 28.11. SQL-Rezepte direkt im Chat, mit Erklärung je Baustein.
 - 28.11. Projektordner soll für Julian selbst lesbar sein:
+- 05.12. Datenkarte in zwei Ebenen, nur per Skript erzeugt (CI-26)
+- 05.12. Ein Standard-Abzug je Indikator für alle Ausgaben (CI-232)
+- 05.12. Ergebnisse von Analysen und Metaanalysen nach reports/analysen/JJJJ-MM-TT_thema.md
+- 05.12. Abnahme der Datenkarte über Julians Testfragen, mit und ohne Karte
 
 ## Datenmodell und Struktur
 - 15.05. Code-Konvention QUELLE:ORIGINALCODE (z
@@ -82,6 +86,10 @@ Aus `docs/ARBEITSREGELN.md` nur die genannten Abschnitte lesen (`grep -n '^## ' 
 - 30.11. FSI-Namen bleiben lang („Economic Decline“, „Uneven Economic Development“, „Human Rights and Rule of Law“), wie auf der Website des Herausgebers (abgerufen 30.11.) und...
 - 30.11. WHO:alcohol_per_capita bekommt wieder eine Einheit,
 - 30.11. relational_table_metadata (CI-81, CI-65): Alle 18 relationalen Tabellen haben Eintrag, source_id, grain und join_keys (Migration 2026-11-30_ci81_rtm_felder.sq... (CI-65, CI-81, CI-180)
+- 03.12. Suche ohne Fachvokabular über eine Begriffsebene (CI-26)
+- 05.12. Keywords sind Synonyme genau eines Codes (E9; Julian: „ok“)
+- 05.12. Leitindikatoren stehen nur in der Begriffsebene (Rolle haupt), is_lead_indicator wird gestrichen (CI-244)
+- 05.12. scale_max = 100 bleibt bei Anteilen, auch wenn die Quelle Werte darüber liefert.
 
 ## Länderzuordnung (CI-105, CI-172, CI-177)
 - 14.11. V-Dem: DEU 1945–48/BRD und „nur Punktschätzer“ sind accepted (CI-105)
