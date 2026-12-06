@@ -159,23 +159,30 @@ SELECT n.indicator_code,
        COALESCE(n.name, m.name || ', ' || n.geschlecht),
        n.description, n.keywords,
        m.unit, m.source_id, m.category, m.domain, m.dimension, m.direction, m.scale_type, m.scale_min, m.scale_max,
-       m.data_origin, m.temporal_type, m.reference, m.loader_script, m.key_info, m.producer_definition, m.value_labels,
+       m.data_origin, m.temporal_type, m.reference, m.loader_script,
+       -- key_info: „for both sexes“ des Gesamtcodes wird zu „for females“/„for males“ (Probelauf 06.12.: 11 WHO-Codes)
+       CASE WHEN m.key_info IS NULL THEN NULL ELSE ARRAY(
+           SELECT replace(u.k, 'for both sexes', 'for ' || CASE n.geschlecht WHEN 'female' THEN 'females' ELSE 'males' END)
+             FROM unnest(m.key_info) WITH ORDINALITY AS u(k, o) ORDER BY u.o) END,
+       m.producer_definition, m.value_labels,
        'active'
   FROM neu_geschlecht n
   JOIN indicator_metadata m ON m.indicator_code = n.basis_code AND m.status = 'active'
  WHERE NOT EXISTS (SELECT 1 FROM indicator_metadata x WHERE x.indicator_code = n.indicator_code);
 
 DO $$
-DECLARE n integer; n_lang integer;
+DECLARE n integer; n_lang integer; n_beide integer;
 BEGIN
     SELECT count(*) INTO n FROM indicator_metadata m JOIN neu_geschlecht g USING (indicator_code);
     SELECT count(*) INTO n_lang FROM indicator_metadata m JOIN neu_geschlecht g USING (indicator_code)
      WHERE length(m.name) > 200;
-    RAISE NOTICE 'Nachher: neue Codes in indicator_metadata % (erwartet 28), Name über 200 Zeichen % (erwartet 0)', n, n_lang;
-    IF n <> 28 OR n_lang <> 0 THEN RAISE EXCEPTION 'Nachher-Kontrolle verletzt – Abbruch'; END IF;
+    SELECT count(*) INTO n_beide FROM indicator_metadata m JOIN neu_geschlecht g USING (indicator_code)
+     WHERE array_to_string(m.key_info, ' ') ~* 'both sexes';
+    RAISE NOTICE 'Nachher: neue Codes in indicator_metadata % (erwartet 28), Name über 200 Zeichen % (erwartet 0), key_info mit „both sexes“ % (erwartet 0)', n, n_lang, n_beide;
+    IF n <> 28 OR n_lang <> 0 OR n_beide <> 0 THEN RAISE EXCEPTION 'Nachher-Kontrolle verletzt – Abbruch'; END IF;
 END $$;
 
-SELECT m.indicator_code, g.basis_code, m.name, m.unit, m.direction, m.scale_type, m.temporal_type, m.loader_script
+SELECT m.indicator_code, g.basis_code, m.name, m.unit, m.direction, m.scale_type, m.temporal_type, m.key_info
   FROM indicator_metadata m JOIN neu_geschlecht g USING (indicator_code)
  ORDER BY g.basis_code, m.indicator_code;
 
