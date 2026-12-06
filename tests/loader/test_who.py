@@ -103,5 +103,36 @@ def test_auswahl_deckt_alle_codes_der_alten_loader():
            "NCD_DIABETES_PREVALENCE_AGESTD", "NCD_DIABETES_TREATMENT_AGESTD", "NCD_BMI_PLUS1C", "NCD_BMI_MINUS2C",
            "WHS3_62", "WHS3_57", "WHS3_41", "WHS3_43", "WHS3_53", "TB_c_newinc", "TB_c_new_tsr",
            "NCD_PAA", "UHC_INDEX_REPORTED"}
-    neu = {c.split(":")[1] for c in list(W.AUSWAHL) + list(W.AUSGESETZT)}
+    neu = set(W.API_CODE.values()) | {c.split(":")[1] for c in W.AUSGESETZT}
     assert alt == neu
+
+
+# ─── Geschlechtergetrennte Zielcodes (Entscheidung 06.12.) ───────────────────
+
+def test_geschlechtercodes_vollstaendig_und_benannt():
+    assert len(W.GETRENNT) == 11 and len(W.AUSWAHL) == 23 + 22
+    for basis in W.GETRENNT:
+        _, d2, d3 = W.AUSWAHL[basis]
+        for g in W.GESCHLECHTER:
+            ziel = f"{basis}_{g}"
+            assert W.AUSWAHL[ziel] == (g, d2, d3)          # gleiche Gruppe wie der Gesamtcode, nur das Geschlecht anders
+            assert W.API_CODE[ziel] == basis.split(":")[1]  # Abruf über den Originalcode
+    assert "WHO:WHOSIS_000014_SEX_FMLE" not in W.AUSWAHL    # Totgeburten: API nur SEX_BTSX
+
+
+def test_eine_antwort_drei_zielcodes(tmp_path):
+    zeilen = [zeile("BOL", 2024, 30.0, "SEX_BTSX", "AGEGROUP_YEARS18-PLUS"),
+              zeile("BOL", 2024, 35.9, "SEX_FMLE", "AGEGROUP_YEARS18-PLUS"),
+              zeile("BOL", 2024, 23.4, "SEX_MLE", "AGEGROUP_YEARS18-PLUS"),
+              zeile("BOL", 2024, 40.0, "SEX_FMLE", "AGEGROUP_YEARS60-69")]
+    zz = z(tmp_path)
+    assert W.waehle("WHO:NCD_BMI_30A", zeilen, zz)[0] == {("068", "2024"): 30.0}
+    assert W.waehle("WHO:NCD_BMI_30A_SEX_FMLE", zeilen, zz)[0] == {("068", "2024"): 35.9}
+    out, b = W.waehle("WHO:NCD_BMI_30A_SEX_MLE", zeilen, zz)
+    assert out == {("068", "2024"): 23.4} and b["andere_dimension"] == 3
+
+
+def test_geschlechtercode_ohne_passende_zeilen_bricht_ab(tmp_path):
+    zeilen = [zeile("BOL", 2024, 30.0, "SEX_BTSX", "AGEGROUP_YEARS18-PLUS")]
+    with pytest.raises(W.LadeFehler, match="0 Zeilen mit Auswahl.*SEX_MLE"):
+        W.waehle("WHO:NCD_BMI_30A_SEX_MLE", zeilen, z(tmp_path))

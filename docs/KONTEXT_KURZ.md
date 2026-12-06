@@ -1,6 +1,6 @@
 # Kontext-Kurzfassung – Country Intelligence
 
-<!-- ERZEUGT von scripts/kontext_kurz.py, nicht von Hand ändern. Quelle: docs/ENTSCHEIDUNGEN.md. Quellen-Fingerabdruck: aa9904513bf8ffad -->
+<!-- ERZEUGT von scripts/kontext_kurz.py, nicht von Hand ändern. Quelle: docs/ENTSCHEIDUNGEN.md. Quellen-Fingerabdruck: 5ac0856f8ad86153 -->
 
 Pflichtlektüre neben `CLAUDE.md` (automatisch geladen). Hier steht je Entscheidung **Datum, Kernsatz und Backlog-Nummer**. Begründung und Zusammenhang stehen in `docs/ENTSCHEIDUNGEN.md`: bei Widerspruch oder Unklarheit dort nachschlagen (`grep -n` auf Datum oder Stichwort). Abgelöste Einträge fehlen hier. Neue Entscheidungen kommen nur in `docs/ENTSCHEIDUNGEN.md`, danach `python3 scripts/kontext_kurz.py`.
 
@@ -90,7 +90,16 @@ Aus `docs/ARBEITSREGELN.md` nur die genannten Abschnitte lesen (`grep -n '^## ' 
 - 03.12. Suche ohne Fachvokabular über eine Begriffsebene (CI-26)
 - 05.12. Keywords sind Synonyme genau eines Codes (E9; Julian: „ok“)
 - 05.12. Leitindikatoren stehen nur in der Begriffsebene (Rolle haupt), is_lead_indicator wird gestrichen (CI-244)
+- 05.12. Begriffsebene Charge 2 abgenommen (Julian: „freigegeben“, CI-26) (CI-26)
+- 05.12. Suche: Code-Reihenfolge über Keywords (S4) und Regelwerk SUCHE_REGELN.md (CI-26)
+- 05.12. Fehlende Keywords an haupt-Codes werden ergänzt
+- 05.12. Verschiedene Größen derselben Messart werden Unterkonzepte, nicht Ausnahmen (CI-26)
+- 05.12. Themen gewinnen nur bei starkem Treffer, Hintergrundfragen über Themen mit 3–5 Konzepten (CI-26)
+- 05.12. Wortschatz der Pilot-Suche: 104 Suchwörter und Regel S9 (weiche Stoppwörter) (CI-26)
+- 05.12. Code-Reihenfolge B2: Die Suchwörter eines Konzepts gehören seinem haupt (CI-26)
+- 06.12. Unterkonzept Diabetes (R3-Teilung) und Testerwartung zur Regierungskorruption (CI-26)
 - 05.12. scale_max = 100 bleibt bei Anteilen, auch wenn die Quelle Werte darüber liefert.
+- 06.12. Gesundheitsdaten nach Geschlecht als eigener Code je Geschlecht (Variante A), keine Spalte sex in indicators (CI-174)
 
 ## Länderzuordnung (CI-105, CI-172, CI-177)
 - 14.11. V-Dem: DEU 1945–48/BRD und „nur Punktschätzer“ sind accepted (CI-105)

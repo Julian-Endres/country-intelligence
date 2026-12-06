@@ -1,6 +1,6 @@
 """
-load_who.py — WHO Global Health Observatory (GHO OData API), 23 Codes
-=====================================================================
+load_who.py — WHO Global Health Observatory (GHO OData API), 23 API-Codes, 45 Zielcodes
+=======================================================================================
 CI-174. Ersetzt load_who.py UND load_who_quickwins.py. Erster Schreiblauf gegen die API am 30.11.2026.
 Die Auswahl je Code stützt sich auf das Prüfskript vom 24.11. (reports/2026-11-24_who_dims.csv und
 _nachlauf.csv), die Logik ist mit Testdaten geprüft (tests/loader/test_who.py).
@@ -29,6 +29,9 @@ Regeln
   Entscheidung Julian 30.11. (docs/ENTSCHEIDUNGEN.md): Gesamtbevölkerung (SEX_BTSX, RESIDENCEAREATYPE_TOTL,
   WEALTHQUINTILE_TOTL); Teenager-Geburten 15–19; Diabetes-Häufigkeit und Bewegungsmangel 18+;
   Diabetes-Behandlung 30+ (die API hat nur 30+); Kinder-BMI 5–19.
+- Geschlechtergetrennt (Entscheidung Julian 06.12.): 11 Codes zusätzlich je SEX_FMLE und SEX_MLE als eigener
+  Zielcode (Originalcode + "_SEX_FMLE" bzw. "_SEX_MLE"), siehe GETRENNT. Jeder Zielcode hat genau eine
+  Bevölkerungsgruppe (CI-174 gilt weiter). Die API wird je Originalcode nur einmal abgerufen.
 - Kommt in der API eine Dimensionskombination vor, die in AUSWAHL nicht vorgesehen ist, wird sie gezählt
   und gemeldet (nicht still verworfen).
 - Nur SpatialDimType = COUNTRY. Länder über die ISO3-Spalte der Quelle (src/ci/gemeinsam/laender/zuordnung.py,
@@ -97,6 +100,28 @@ AUSWAHL = {
     "WHO:TB_c_newinc":                   (None, None, None),
     "WHO:UHC_INDEX_REPORTED":            (None, None, None),
 }
+# Geschlechtergetrennte Reihen (Entscheidung Julian 06.12., Variante A): je Geschlecht ein eigener Zielcode
+# = WHO-Originalcode + "_" + Dim1-Wert der API, z. B. WHO:NCD_BMI_30A_SEX_FMLE. Alter und übrige Dimensionen
+# wie beim Gesamtcode, damit Frauen, Männer und beide Geschlechter dieselbe Gruppe beschreiben.
+# Geprüft 06.12. (API, BOL/DEU): alle 11 liefern SEX_FMLE und SEX_MLE in der Auswahl des Gesamtcodes.
+# WHO:WHOSIS_000014 (Totgeburten) hat nur SEX_BTSX und fehlt deshalb.
+GESCHLECHTER = ("SEX_FMLE", "SEX_MLE")
+GETRENNT = [
+    "WHO:MDG_0000000001", "WHO:MDG_0000000007", "WHO:CHILDMORT5TO14",
+    "WHO:NCD_BMI_30A", "WHO:NCD_BMI_25A", "WHO:NCD_BMI_18A",
+    "WHO:NCD_DIABETES_PREVALENCE_AGESTD", "WHO:NCD_DIABETES_TREATMENT_AGESTD",
+    "WHO:NCD_BMI_PLUS1C", "WHO:NCD_BMI_MINUS2C", "WHO:NCD_PAA",
+]
+# Zielcode → Code der API. Für Gesamtcodes ist es der Teil nach dem Doppelpunkt.
+API_CODE = {c: c.split(":", 1)[1] for c in AUSWAHL}
+for _basis in GETRENNT:
+    _sex, _d2, _d3 = AUSWAHL[_basis]
+    if _sex != BTSX:
+        raise RuntimeError(f"{_basis}: Gesamtcode muss {BTSX} haben, hat {_sex}")
+    for _g in GESCHLECHTER:
+        AUSWAHL[f"{_basis}_{_g}"] = (_g, _d2, _d3)
+        API_CODE[f"{_basis}_{_g}"] = API_CODE[_basis]
+
 # Liefert die API heute 0 Zeilen (Prüfskript 24.11.); vermutlich umgestellt (#66). DB-Werte bleiben.
 AUSGESETZT = {"WHO:TB_c_new_tsr": "API liefert 0 Zeilen (24.11.), Code vermutlich umgestellt, #66"}
 
@@ -236,11 +261,15 @@ def main():
         if AUSGESETZT:
             log.warning(f"  ausgesetzt (nicht geladen, DB-Werte bleiben): {AUSGESETZT}")
         sess = requests.Session()
+        abgerufen = {}  # API-Code → Zeilen; Gesamt- und Geschlechtercodes teilen sich einen Abruf
         for code in codes:
-            zeilen = hole(code.split(":", 1)[1], sess)
-            if args.rohdaten:
-                args.rohdaten.mkdir(parents=True, exist_ok=True)
-                (args.rohdaten / f"{code.replace(':', '_')}.json").write_text(json.dumps(zeilen), encoding="utf-8")
+            api = API_CODE[code]
+            if api not in abgerufen:
+                abgerufen[api] = hole(api, sess)
+                if args.rohdaten:
+                    args.rohdaten.mkdir(parents=True, exist_ok=True)
+                    (args.rohdaten / f"WHO_{api}.json").write_text(json.dumps(abgerufen[api]), encoding="utf-8")
+            zeilen = abgerufen[api]
             neu, bericht = waehle(code, zeilen, z)
             v = vergleiche(cur, source_id, code, neu)
             ergebnis[code] = neu
