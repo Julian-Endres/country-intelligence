@@ -1,6 +1,6 @@
 # Kontext-Kurzfassung – Country Intelligence
 
-<!-- ERZEUGT von scripts/kontext_kurz.py, nicht von Hand ändern. Quelle: docs/ENTSCHEIDUNGEN.md. Quellen-Fingerabdruck: 5ac0856f8ad86153 -->
+<!-- ERZEUGT von scripts/kontext_kurz.py, nicht von Hand ändern. Quelle: docs/ENTSCHEIDUNGEN.md. Quellen-Fingerabdruck: d7decdc6871fdd01 -->
 
 Pflichtlektüre neben `CLAUDE.md` (automatisch geladen). Hier steht je Entscheidung **Datum, Kernsatz und Backlog-Nummer**. Begründung und Zusammenhang stehen in `docs/ENTSCHEIDUNGEN.md`: bei Widerspruch oder Unklarheit dort nachschlagen (`grep -n` auf Datum oder Stichwort). Abgelöste Einträge fehlen hier. Neue Entscheidungen kommen nur in `docs/ENTSCHEIDUNGEN.md`, danach `python3 scripts/kontext_kurz.py`.
 
@@ -100,6 +100,16 @@ Aus `docs/ARBEITSREGELN.md` nur die genannten Abschnitte lesen (`grep -n '^## ' 
 - 06.12. Unterkonzept Diabetes (R3-Teilung) und Testerwartung zur Regierungskorruption (CI-26)
 - 05.12. scale_max = 100 bleibt bei Anteilen, auch wenn die Quelle Werte darüber liefert.
 - 06.12. Gesundheitsdaten nach Geschlecht als eigener Code je Geschlecht (Variante A), keine Spalte sex in indicators (CI-174)
+- 06.12. Länder und Gruppen in der Pilot-Suche (S6).
+- 06.12. Neutraler Test mit 300 Fragen, geteilt in Übung und Klausur (Julian: „holdout passt“).
+- 06.12. Regel S10: Ortswörter stehlen keine Konzepte (Julian: „behebe das“)
+- 06.12. Hintergrund-Tabelle als Pilot (S11, Julian: „ja“).
+- 06.12. 13 neue Unterkonzepte aus Codes, die bisher nur verwandt waren (CI-26)
+- 11.12. Gesundheitscodes nach Geschlecht stehen in der Begriffsebene immer als teil im Konzept ihres Gesamtcodes (CI-26)
+- 11.12. Die Pilot-Suche meldet Orte, die sie nicht sicher zuordnen kann, statt zu raten (S12, CI-26). (CI-26)
+- 11.12. Die Suchstruktur V1 zieht in die Datenbank, danach liegt die Wahrheit dort (CI-26)
+- 11.12. „Amerika“ meint in der Suche den Doppelkontinent, nie nur die USA (CI-26)
+- 11.12. Einwohnerbezeichnungen und „arme/reiche Länder“ gehören in die Suche (CI-256)
 
 ## Länderzuordnung (CI-105, CI-172, CI-177)
 - 14.11. V-Dem: DEU 1945–48/BRD und „nur Punktschätzer“ sind accepted (CI-105)
@@ -133,6 +143,7 @@ Aus `docs/ARBEITSREGELN.md` nur die genannten Abschnitte lesen (`grep -n '^## ' 
 - 26.05. data/raw/ gehört nicht ins Repo (.gitignore) *[teilweise ersetzt: für die Rohdaten ersetzt durch die Zielstruktur vom 14.11.]*
 - 11.07. Erstes vollständiges Backup (DB-Dump und data/raw als tar.gz) nach Google Drive CountryIntelligence/backups/.
 - 14.11. Backup über Drive für Desktop, wöchentlich Sonntag 20:00 per launchd (scripts/backup_drive.sh, scripts/launchd/de.julian.ci-backup.plist), das Skript löscht nichts... (CI-138)
+- 08.12. launchd-Jobs halten den Mac wach (Julian)
 - 14.11. Zielstruktur Rohdaten (#135, noch nicht umgesetzt): Ablage flach nach Quelle data/raw/<kürzel>/<version oder datum>/, Belege in data/reference/<kürzel>/, Ungenutzt... (CI-135)
 
 ## Sekretär-Agent
@@ -184,9 +195,13 @@ Aus `docs/ARBEITSREGELN.md` nur die genannten Abschnitte lesen (`grep -n '^## ' 
 - 01.12. Der Heimserver ist dauerhafter Teil des Projekts. (CI-190)
 - 03.12. Code nur vom Mac auf den Server.
 - 03.12. Comtrade-Abholer als systemd-Dienst mit Timer auf dem Server.
+- 08.12. Comtrade-Abgleich wartet aufs Netz und bricht tote Verbindungen schnell ab
 - 05.12. Comtrade-Abholer: große Melder (DEU, USA, CHN, NLD) mit einer Periode je Call
 - 05.12. Der spätere Comtrade-Loader liest nur Abrufe mit Status ok aus data/state/comtrade_abholer.json,
 - 03.12. Dienste auf dem Server nur im Tailnet.
+- 11.12. Comtrade-Abholer weiterlaufen lassen und ausweiten statt abschalten
+- 11.12. Nachlader für Datei-Quellen, Stufe 1 (Julian: „1-2 anfangen“)
+- 11.12. Rohdaten auf dem Server liegen auf einer eigenen Platte ohne VM-Sicherung
 - 03.12. Sicherung der VM wöchentlich, Sonntag 03:00, letzte 3 Stände auf local.
 - 28.11. Archiv kontext/ (lokal) mit dem Projektwissen aus claude.ai, nur zum Nachschlagen per grep
 - 28.11. Rechte von Claude Code (Entscheidung B): DB-Zugang für Claude nur über das Lese-Skript scripts/db_lesen.sh (fester Benutzer ci_agent_readonly), kein freigegebenes... (CI-27)

@@ -1,0 +1,1198 @@
+concept_id,term,lang,kind
+K_BIP_KOPF,wie reich ist ein Land,de,alltag
+K_BIP_KOPF,Wohlstand,de,alltag
+K_BIP_KOPF,Einkommen pro Person,de,alltag
+K_BIP_KOPF,was verdient man im Durchschnitt,de,alltag
+K_BIP_KOPF,Wirtschaftskraft,de,alltag
+K_BIP_KOPF,Lebensstandard,de,alltag
+K_BIP_KOPF,BIP pro Kopf,de,fach
+K_BIP_KOPF,Bruttoinlandsprodukt pro Kopf,de,fach
+K_BIP_KOPF,KKP,de,fach
+K_BIP_KOPF,Kaufkraftparität,de,fach
+K_BIP_KOPF,GDP per capita,en,fach
+K_BIP_KOPF,income per person,en,fach
+K_BIP_KOPF,purchasing power parity,en,fach
+K_BIP_KOPF,PPP,en,abk
+K_BIP_KOPF,wohlhabend,de,alltag
+K_BIP_KOPF,wohlhabende Länder,de,alltag
+K_BIP_KOPF,reiche Länder,de,alltag
+K_ARMUT,arme Menschen,de,alltag
+K_ARMUT,wie viele sind arm,de,alltag
+K_ARMUT,zu wenig zum Leben,de,alltag
+K_ARMUT,Hunger und Not,de,alltag
+K_ARMUT,Menschen unter der Armutsgrenze,de,alltag
+K_ARMUT,Armutsquote,de,fach
+K_ARMUT,extreme Armut,de,fach
+K_ARMUT,mehrdimensionale Armut,de,fach
+K_ARMUT,Armutsgrenze,de,fach
+K_ARMUT,poverty rate,en,fach
+K_ARMUT,extreme poverty,en,fach
+K_ARMUT,multidimensional poverty,en,fach
+K_ARMUT,poverty line,en,fach
+K_ARMUT,poverty headcount,en,fach
+K_ARMUT,Armut,de,alltag
+K_ARMUT,poverty,en,fach
+K_UNGLEICHHEIT,Reiche und Arme,de,alltag
+K_UNGLEICHHEIT,Kluft zwischen arm und reich,de,alltag
+K_UNGLEICHHEIT,ungerechte Verteilung,de,alltag
+K_UNGLEICHHEIT,Ungleichheit,de,fach
+K_UNGLEICHHEIT,inequality,en,fach
+K_UNGLEICHHEIT,Gini index,en,fach
+K_LEBENSERWARTUNG,wie alt werden Menschen,de,alltag
+K_LEBENSERWARTUNG,wie lange leben die Leute,de,alltag
+K_LEBENSERWARTUNG,Lebensdauer,de,alltag
+K_LEBENSERWARTUNG,wie gesund ist ein Land,de,alltag
+K_LEBENSERWARTUNG,Lebenserwartung,de,fach
+K_LEBENSERWARTUNG,gesunde Lebenserwartung,de,fach
+K_LEBENSERWARTUNG,life expectancy,en,fach
+K_LEBENSERWARTUNG,healthy life expectancy,en,fach
+K_KINDERSTERBLICHKEIT,wie viele Kinder sterben,de,alltag
+K_KINDERSTERBLICHKEIT,Babys die sterben,de,alltag
+K_KINDERSTERBLICHKEIT,Kinder sterben früh,de,alltag
+K_KINDERSTERBLICHKEIT,Säuglinge,de,alltag
+K_KINDERSTERBLICHKEIT,Kindersterblichkeit,de,fach
+K_KINDERSTERBLICHKEIT,Säuglingssterblichkeit,de,fach
+K_KINDERSTERBLICHKEIT,Sterblichkeit unter 5,de,fach
+K_KINDERSTERBLICHKEIT,child mortality,en,fach
+K_KINDERSTERBLICHKEIT,infant mortality,en,fach
+K_KINDERSTERBLICHKEIT,under-5 mortality,en,fach
+K_DEMOKRATIE,wie demokratisch ist ein Land,de,alltag
+K_DEMOKRATIE,darf man frei wählen,de,alltag
+K_WAHLEN,sind die Wahlen fair,de,alltag
+K_DEMOKRATIE,Diktatur oder Demokratie,de,alltag
+K_DEMOKRATIE,Freiheit im Land,de,alltag
+K_DEMOKRATIE,Demokratie,de,fach
+K_DEMOKRATIE,Wahldemokratie,de,fach
+K_DEMOKRATIE,Regimetyp,de,fach
+K_DEMOKRATIE,Autokratie,de,fach
+K_DEMOKRATIE,politische Rechte,de,fach
+K_DEMOKRATIE,democracy,en,fach
+K_DEMOKRATIE,electoral democracy,en,fach
+K_DEMOKRATIE,regime type,en,fach
+K_DEMOKRATIE,autocracy,en,fach
+K_DEMOKRATIE,political rights,en,fach
+K_DEMOKRATIE,demokratisch,de,alltag
+K_KORRUPTION,Bestechung,de,alltag
+K_KORRUPTION,Schmiergeld,de,alltag
+K_KORRUPTION,Vetternwirtschaft,de,alltag
+K_KORRUPTION,sind Politiker käuflich,de,alltag
+K_KORRUPTION,wie sauber ist der Staat,de,alltag
+K_KORRUPTION,Korruption,de,fach
+K_KORRUPTION,Korruptionswahrnehmung,de,fach
+K_KORRUPTION,Korruptionskontrolle,de,fach
+K_KORRUPTION,corruption,en,fach
+K_KORRUPTION,corruption perceptions,en,fach
+K_KORRUPTION,control of corruption,en,fach
+K_CO2,Klimasünder,de,alltag
+K_CO2,wer verschmutzt die Luft,de,alltag
+K_CO2,Abgase,de,alltag
+K_TREIBHAUSGASE,Klimagase,de,alltag
+K_CO2,was stößt ein Land aus,de,alltag
+K_CO2,CO2-Emissionen,de,fach
+K_TREIBHAUSGASE,Treibhausgase,de,fach
+K_CO2,Kohlendioxid,de,fach
+K_CO2,CO2 pro Kopf,de,fach
+K_TREIBHAUSGASE,CO2-Äquivalente,de,fach
+K_CO2,CO2 emissions,en,fach
+K_TREIBHAUSGASE,greenhouse gas emissions,en,fach
+K_CO2,carbon dioxide,en,fach
+K_CO2,CO2 per capita,en,fach
+K_CO2,Luft verpesten,de,alltag
+K_ARBEITSLOSIGKEIT,keine Arbeit,de,alltag
+K_ARBEITSLOSIGKEIT,wie viele haben keinen Job,de,alltag
+K_ARBEITSLOSIGKEIT,Jobsuche ohne Erfolg,de,alltag
+K_ARBEITSLOSIGKEIT,Erwerbslose,de,alltag
+K_ARBEITSLOSIGKEIT,Arbeitslosenquote,de,fach
+K_ARBEITSLOSIGKEIT,Arbeitslosigkeit,de,fach
+K_ARBEITSLOSIGKEIT,Jugendarbeitslosigkeit,de,fach
+K_ARBEITSLOSIGKEIT,unemployment rate,en,fach
+K_ARBEITSLOSIGKEIT,unemployment,en,fach
+K_ARBEITSLOSIGKEIT,youth unemployment,en,fach
+K_ARBEITSLOSIGKEIT,arbeitslos,de,alltag
+K_MIGRATION,wer kommt ins Land,de,alltag
+K_MIGRATION,wer wandert aus,de,alltag
+K_MIGRATION,Menschen auf der Flucht,de,alltag
+K_MIGRATION,Geflüchtete,de,alltag
+K_MIGRATION,Auswanderer,de,alltag
+K_MIGRATION,Migration,de,fach
+K_MIGRATION,Nettomigration,de,fach
+K_MIGRATION,Flüchtlinge,de,fach
+K_MIGRATION,Asyl,de,fach
+K_RUECKUEBERWEISUNGEN,Heimatüberweisungen,de,fach
+K_MIGRATION,migration,en,fach
+K_MIGRATION,net migration,en,fach
+K_MIGRATION,refugees,en,fach
+K_MIGRATION,asylum,en,fach
+K_RUECKUEBERWEISUNGEN,remittances,en,fach
+K_BILDUNG,Schulbildung,de,alltag
+K_BILDUNG,wie gebildet sind die Leute,de,alltag
+K_BILDUNG,Bildung,de,fach
+K_BILDUNG,Schulbesuch,de,alltag
+K_BILDUNG,Lesen und Schreiben,de,alltag
+K_BILDUNG,Alphabetisierung,de,fach
+K_BILDUNG,years of schooling,en,fach
+K_BILDUNG,literacy,en,fach
+K_KRIMINALITAET,Kriminalität,de,fach
+K_KRIMINALITAET,Verbrechen,de,alltag
+K_KRIMINALITAET,wie gefährlich ist es,de,alltag
+K_KRIMINALITAET,wie sicher ist ein Land,de,alltag
+K_KRIMINALITAET,Morde,de,alltag
+K_KRIMINALITAET,Mafia,de,alltag
+K_KRIMINALITAET,Banden,de,alltag
+K_KRIMINALITAET,Mordrate,de,fach
+K_KRIMINALITAET,Tötungsdelikte,de,fach
+K_KRIMINALITAET,organisierte Kriminalität,de,fach
+K_KRIMINALITAET,Menschenhandel,de,fach
+K_KRIMINALITAET,Waffenhandel,de,fach
+K_KRIMINALITAET,crime,en,fach
+K_KRIMINALITAET,homicide,en,fach
+K_KRIMINALITAET,organized crime,en,fach
+K_DROGENMARKT,Drogen,de,alltag
+K_DROGENMARKT,Drogenhandel,de,fach
+K_DROGENMARKT,Drogenschmuggel,de,fach
+K_DROGENMARKT,Rauschgift,de,fach
+K_DROGENMARKT,drug trade,en,fach
+K_DROGENMARKT,illicit drugs,en,fach
+K_ERNAEHRUNG,Ernährung,de,fach
+K_ERNAEHRUNG,Essgewohnheiten,de,alltag
+K_ERNAEHRUNG,was essen die Leute,de,alltag
+K_ERNAEHRUNG,wie viel essen,de,alltag
+K_ERNAEHRUNG,Fleisch,de,alltag
+K_ERNAEHRUNG,Fleischkonsum,de,alltag
+K_ERNAEHRUNG,Reis,de,alltag
+K_ERNAEHRUNG,Zucker,de,alltag
+K_ERNAEHRUNG,Kalorien,de,alltag
+K_ERNAEHRUNG,Nahrungsangebot,de,fach
+K_ERNAEHRUNG,Lebensmittelversorgung,de,fach
+K_ERNAEHRUNG,diet,en,fach
+K_ERNAEHRUNG,food supply,en,fach
+K_ERNAEHRUNG,calories,en,fach
+K_FOSSILE_ENERGIE,fossile Energie,de,fach
+K_FOSSILE_ENERGIE,fossile Brennstoffe,de,fach
+K_FOSSILE_ENERGIE,fossil fuels,en,fach
+K_BEVOELKERUNG,Einwohner,de,alltag
+K_BEVOELKERUNG,Bevölkerungswachstum,de,alltag
+K_BEVOELKERUNG,Bevölkerung,de,fach
+K_BEVOELKERUNG,Einwohnerzahl,de,fach
+K_BEVOELKERUNGSDICHTE,Bevölkerungsdichte,de,fach
+K_BEVOELKERUNG,population,en,fach
+K_BEVOELKERUNG,population growth,en,fach
+K_ALTERSSTRUKTUR,wie alt ist die Bevölkerung,de,alltag
+K_ALTERSSTRUKTUR,Überalterung,de,alltag
+K_ALTERSSTRUKTUR,viele junge Leute,de,alltag
+K_ALTERSSTRUKTUR,Rentner,de,alltag
+K_ALTERSSTRUKTUR,Alterspyramide,de,alltag
+K_ALTERSSTRUKTUR,Altersstruktur,de,fach
+K_ALTERSSTRUKTUR,Altenquotient,de,fach
+K_ALTERSSTRUKTUR,Abhängigkeitsquotient,de,fach
+K_ALTERSSTRUKTUR,demografischer Wandel,de,fach
+K_ALTERSSTRUKTUR,age structure,en,fach
+K_ALTERSSTRUKTUR,ageing population,en,fach
+K_ALTERSSTRUKTUR,dependency ratio,en,fach
+K_GEBURTEN,wie viele Kinder bekommen Frauen,de,alltag
+K_GEBURTEN,Kinder pro Frau,de,alltag
+K_GEBURTEN,Babys,de,alltag
+K_GEBURTEN,Teenagerschwangerschaft,de,alltag
+K_GEBURTEN,Geburtenrate,de,fach
+K_GEBURTEN,Fertilität,de,fach
+K_GEBURTEN,Fruchtbarkeitsrate,de,fach
+K_GEBURTEN,Sterberate,de,fach
+K_GEBURTEN,fertility rate,en,fach
+K_GEBURTEN,birth rate,en,fach
+K_GEBURTEN,teen pregnancy,en,fach
+K_STADT_LAND,Städte,de,alltag
+K_STADT_LAND,Landflucht,de,alltag
+K_STADT_LAND,Slums,de,alltag
+K_STADT_LAND,Großstädte,de,alltag
+K_STADT_LAND,Urbanisierung,de,fach
+K_STADT_LAND,Verstädterung,de,fach
+K_STADT_LAND,Stadtbevölkerung,de,fach
+K_STADT_LAND,Landbevölkerung,de,fach
+K_STADT_LAND,urbanisation,en,fach
+K_STADT_LAND,urban population,en,fach
+K_STADT_LAND,slums,en,fach
+K_VERTRAUEN,wem vertrauen die Leute,de,alltag
+K_VERTRAUEN,Vertrauen in die Regierung,de,alltag
+K_VERTRAUEN,Vertrauen in Medien,de,alltag
+K_VERTRAUEN,kann man Menschen trauen,de,alltag
+K_VERTRAUEN,Vertrauen,de,fach
+K_VERTRAUEN,Institutionenvertrauen,de,fach
+K_VERTRAUEN,soziales Vertrauen,de,fach
+K_VERTRAUEN,trust,en,fach
+K_VERTRAUEN,trust in government,en,fach
+K_VERTRAUEN,social trust,en,fach
+K_WERTE,was ist den Leuten wichtig,de,alltag
+K_WERTE,wie konservativ,de,alltag
+K_WERTE,wie liberal,de,alltag
+K_WERTE,Homosexualität,de,alltag
+K_WERTE,Abtreibung,de,alltag
+K_WERTE,Scheidung,de,alltag
+K_WERTE,Wertewandel,de,fach
+K_WERTE,Einstellungen,de,fach
+K_WERTE,Inglehart-Welzel,de,fach
+K_WERTE,traditionelle Werte,de,fach
+K_WERTE,Selbstentfaltungswerte,de,fach
+K_WERTE,values,en,fach
+K_WERTE,attitudes,en,fach
+K_WERTE,traditional values,en,fach
+K_WERTE,self-expression values,en,fach
+K_KULTURDIMENSIONEN,Mentalität,de,alltag
+K_KULTURDIMENSIONEN,wie ticken die Leute,de,alltag
+K_KULTURDIMENSIONEN,Hofstede,de,fach
+K_KULTURDIMENSIONEN,Kulturdimensionen,de,fach
+K_KULTURDIMENSIONEN,cultural dimensions,en,fach
+K_RELIGION,Kirche,de,alltag
+K_RELIGION,Religion,de,fach
+K_RELIGION,religion,en,fach
+K_GLUECK,wie glücklich,de,alltag
+K_GLUECK,Zufriedenheit,de,alltag
+K_GLUECK,wo ist das Leben am schönsten,de,alltag
+K_GLUECK,Lebensqualität,de,alltag
+K_GLUECK,Lebenszufriedenheit,de,fach
+K_GLUECK,Glück,de,fach
+K_GLUECK,World Happiness Report,de,fach
+K_GLUECK,happiness,en,fach
+K_GLUECK,life satisfaction,en,fach
+K_GLUECK,wellbeing,en,fach
+K_HILFSBEREITSCHAFT,wer spendet am meisten,de,alltag
+K_HILFSBEREITSCHAFT,hilfsbereit,de,alltag
+K_HILFSBEREITSCHAFT,Ehrenamt,de,alltag
+K_HILFSBEREITSCHAFT,Fremden helfen,de,alltag
+K_HILFSBEREITSCHAFT,Spendenbereitschaft,de,fach
+K_HILFSBEREITSCHAFT,World Giving Index,de,fach
+K_HILFSBEREITSCHAFT,Freiwilligenarbeit,de,fach
+K_HILFSBEREITSCHAFT,giving,en,fach
+K_HILFSBEREITSCHAFT,donations,en,fach
+K_HILFSBEREITSCHAFT,volunteering,en,fach
+K_KULTURERBE,Sehenswürdigkeiten,de,alltag
+K_KULTURERBE,Welterbe,de,alltag
+K_KULTURERBE,Kulturschätze,de,alltag
+K_KULTURERBE,UNESCO-Welterbe,de,fach
+K_KULTURERBE,immaterielles Kulturerbe,de,fach
+K_KULTURERBE,Weltnaturerbe,de,fach
+K_KULTURERBE,world heritage,en,fach
+K_KULTURERBE,cultural heritage,en,fach
+K_KULTURERBE,intangible heritage,en,fach
+K_SPRACHEN,wie viele Sprachen,de,alltag
+K_SPRACHEN,Sprachenvielfalt,de,alltag
+K_SPRACHEN,Dialekte,de,alltag
+K_SPRACHEN,Sprachvielfalt,de,fach
+K_SPRACHEN,Sprachfamilien,de,fach
+K_SPRACHEN,Mehrsprachigkeit,de,fach
+K_SPRACHEN,languages,en,fach
+K_SPRACHEN,linguistic diversity,en,fach
+K_NOBELPREIS,Nobelpreisträger,de,alltag
+K_NOBELPREIS,kluge Köpfe,de,alltag
+K_NOBELPREIS,Spitzenforschung,de,alltag
+K_NOBELPREIS,Nobelpreis,de,fach
+K_NOBELPREIS,Nobel prize,en,fach
+K_NOBELPREIS,laureates,en,fach
+K_FILM,Filme,de,alltag
+K_FILM,Serien,de,alltag
+K_FILM,Kino,de,alltag
+K_FILM,Filmproduktion,de,fach
+K_FILM,Fernsehserien,de,fach
+K_FILM,movies,en,fach
+K_FILM,tv series,en,fach
+K_FILM,film production,en,fach
+K_WIRTSCHAFTSLEISTUNG,wie groß ist die Wirtschaft,de,alltag
+K_WIRTSCHAFTSLEISTUNG,Wirtschaftswachstum,de,alltag
+K_WIRTSCHAFTSLEISTUNG,Rezession,de,alltag
+K_WIRTSCHAFTSLEISTUNG,Konjunktur,de,alltag
+K_WIRTSCHAFTSLEISTUNG,BIP,de,fach
+K_WIRTSCHAFTSLEISTUNG,Bruttoinlandsprodukt,de,fach
+K_WIRTSCHAFTSLEISTUNG,Wachstumsrate,de,fach
+K_WIRTSCHAFTSLEISTUNG,Bruttonationaleinkommen,de,fach
+K_WIRTSCHAFTSLEISTUNG,GDP,en,fach
+K_WIRTSCHAFTSLEISTUNG,economic growth,en,fach
+K_WIRTSCHAFTSLEISTUNG,GNI,en,fach
+K_INFLATION,Preissteigerung,de,alltag
+K_INFLATION,alles wird teurer,de,alltag
+K_INFLATION,Teuerung,de,alltag
+K_WECHSELKURS,Wechselkurs,de,alltag
+K_WECHSELKURS,Währung,de,alltag
+K_INFLATION,Inflation,de,fach
+K_INFLATION,Verbraucherpreisindex,de,fach
+K_PREISNIVEAU,Preisniveau,de,fach
+K_INFLATION,inflation,en,fach
+K_INFLATION,consumer prices,en,fach
+K_WECHSELKURS,exchange rate,en,fach
+K_DEVISENRESERVEN,Devisenreserven,de,alltag
+K_AUSSENHANDEL,Außenhandel,de,fach
+K_AUSSENHANDEL,Handelsoffenheit,de,fach
+K_AUSSENHANDEL,trade,en,fach
+K_INVESTITIONEN,wer investiert,de,alltag
+K_INVESTITIONEN,Auslandsinvestitionen,de,alltag
+K_INVESTITIONEN,Fabriken bauen,de,alltag
+K_INVESTITIONEN,Investitionsquote,de,fach
+K_INVESTITIONEN,Bruttoanlageinvestitionen,de,fach
+K_INVESTITIONEN,Direktinvestitionen,de,fach
+K_INVESTITIONEN,Kapitalstock,de,fach
+K_INVESTITIONEN,investment,en,fach
+K_INVESTITIONEN,foreign direct investment,en,fach
+K_INVESTITIONEN,FDI,en,fach
+K_INVESTITIONEN,capital stock,en,fach
+K_PRODUKTIVITAET,wie produktiv,de,alltag
+K_PRODUKTIVITAET,Effizienz der Wirtschaft,de,alltag
+K_PRODUKTIVITAET,Produktivität,de,fach
+K_PRODUKTIVITAET,totale Faktorproduktivität,de,fach
+K_PRODUKTIVITAET,productivity,en,fach
+K_PRODUKTIVITAET,TFP,en,fach
+K_WIRTSCHAFTSSTRUKTUR,wovon lebt ein Land,de,alltag
+K_WIRTSCHAFTSSTRUKTUR,Wirtschaftssektoren,de,fach
+K_WIRTSCHAFTSSTRUKTUR,Wertschöpfung,de,fach
+K_WIRTSCHAFTSSTRUKTUR,Beschäftigung nach Sektor,de,fach
+K_WIRTSCHAFTSSTRUKTUR,economic structure,en,fach
+K_BESCHAEFTIGUNG,wer arbeitet,de,alltag
+K_BESCHAEFTIGUNG,Jobs,de,alltag
+K_INFORMELLE_ARBEIT,Schwarzarbeit,de,alltag
+K_BESCHAEFTIGUNG,Selbstständige,de,alltag
+K_GEWERKSCHAFTEN,Gewerkschaften,de,alltag
+K_BESCHAEFTIGUNG,Erwerbsquote,de,fach
+K_BESCHAEFTIGUNG,Erwerbstätigkeit,de,fach
+K_INFORMELLE_ARBEIT,informelle Beschäftigung,de,fach
+K_GEWERKSCHAFTEN,Gewerkschaftsdichte,de,fach
+K_BESCHAEFTIGUNG,employment,en,fach
+K_BESCHAEFTIGUNG,labour force participation,en,fach
+K_INFORMELLE_ARBEIT,informal employment,en,fach
+K_STAATSFINANZEN,Haushalt,de,fach
+K_STAATSFINANZEN,öffentliche Finanzen,de,fach
+K_ENTWICKLUNGSHILFE,Hilfe aus dem Ausland,de,alltag
+K_ENTWICKLUNGSHILFE,Hilfsgelder,de,alltag
+K_ENTWICKLUNGSHILFE,Geberländer,de,alltag
+K_ENTWICKLUNGSHILFE,Entwicklungshilfe,de,fach
+K_ENTWICKLUNGSHILFE,Entwicklungszusammenarbeit,de,fach
+K_ENTWICKLUNGSHILFE,ODA,de,fach
+K_ENTWICKLUNGSHILFE,development aid,en,fach
+K_ENTWICKLUNGSHILFE,official development assistance,en,fach
+K_ENTWICKLUNGSHILFE,ODA,en,fach
+K_TOURISMUS,Touristen,de,alltag
+K_TOURISMUS,Urlaub,de,alltag
+K_TOURISMUS,Urlaubsreisen,de,alltag
+K_TOURISMUS,Urlaubsland,de,alltag
+K_TOURISMUS,Tourismus,de,fach
+K_TOURISMUS,Fremdenverkehr,de,fach
+K_TOURISMUS,Touristenankünfte,de,fach
+K_TOURISMUS,tourism,en,fach
+K_TOURISMUS,tourist arrivals,en,fach
+K_TOURISMUS,tourism receipts,en,fach
+K_ROHSTOFFE,Bodenschätze,de,alltag
+K_ROHSTOFFE,Bergbau,de,alltag
+K_ROHSTOFFE,Seltene Erden,de,alltag
+K_ROHSTOFFE,Minen,de,alltag
+K_ROHSTOFFE,Ressourcenfluch,de,alltag
+K_ROHSTOFFE,Rohstoffrenten,de,fach
+K_ROHSTOFFE,Rohstoffabhängigkeit,de,fach
+K_ROHSTOFFE,Mineralien,de,fach
+K_ROHSTOFFE,natural resources,en,fach
+K_ROHSTOFFE,mining,en,fach
+K_ROHSTOFFE,resource rents,en,fach
+K_ROHSTOFFE,minerals,en,fach
+K_ENERGIEMIX,Strom,de,alltag
+K_ENERGIEMIX,Windkraft,de,alltag
+K_ENERGIEMIX,Atomkraft,de,alltag
+K_ENERGIEMIX,Energiewende,de,alltag
+K_ENERGIEMIX,Energieverbrauch,de,alltag
+K_ENERGIEMIX,erneuerbare Energien,de,fach
+K_ENERGIEMIX,Energiemix,de,fach
+K_ENERGIEMIX,Primärenergie,de,fach
+K_ENERGIEMIX,Kernenergie,de,fach
+K_ENERGIEMIX,Wasserkraft,de,fach
+K_ENERGIEMIX,renewables,en,fach
+K_ENERGIEMIX,energy mix,en,fach
+K_ENERGIEMIX,wind power,en,fach
+K_ENERGIEMIX,nuclear power,en,fach
+K_ENERGIEMIX,Strom aus Sonne,de,alltag
+K_ENERGIEMIX,Sonnenenergie,de,alltag
+K_STROMZUGANG,wer hat keinen Strom,de,alltag
+K_STROMZUGANG,Stromanschluss,de,alltag
+K_STROMZUGANG,Elektrifizierung,de,fach
+K_STROMZUGANG,Stromzugang,de,fach
+K_STROMZUGANG,access to electricity,en,fach
+K_STROMZUGANG,electrification,en,fach
+K_LUFTVERSCHMUTZUNG,dreckige Luft,de,alltag
+K_LUFTVERSCHMUTZUNG,Smog,de,alltag
+K_LUFTVERSCHMUTZUNG,Luftqualität,de,alltag
+K_LUFTVERSCHMUTZUNG,Feinstaub,de,fach
+K_LUFTVERSCHMUTZUNG,"PM2,5",de,fach
+K_LUFTVERSCHMUTZUNG,Luftverschmutzung,de,fach
+K_LUFTVERSCHMUTZUNG,air pollution,en,fach
+K_LUFTVERSCHMUTZUNG,PM2.5,en,fach
+K_LUFTVERSCHMUTZUNG,particulate matter,en,fach
+K_LUFTVERSCHMUTZUNG,Luft verpesten,de,alltag
+K_LANDNUTZUNG,Wald,de,alltag
+K_LANDNUTZUNG,Abholzung,de,alltag
+K_LANDNUTZUNG,Regenwald,de,alltag
+K_LANDNUTZUNG,Ackerland,de,alltag
+K_SCHUTZGEBIETE,Naturschutz,de,alltag
+K_LANDNUTZUNG,Landnutzung,de,fach
+K_LANDNUTZUNG,Waldfläche,de,fach
+K_LANDNUTZUNG,Entwaldung,de,fach
+K_LANDNUTZUNG,landwirtschaftliche Fläche,de,fach
+K_SCHUTZGEBIETE,Schutzgebiete,de,fach
+K_LANDNUTZUNG,forest,en,fach
+K_LANDNUTZUNG,deforestation,en,fach
+K_LANDNUTZUNG,land use,en,fach
+K_LANDNUTZUNG,agricultural land,en,fach
+K_SCHUTZGEBIETE,protected areas,en,fach
+K_GEOGRAFIE,wie groß ist ein Land,de,alltag
+K_GEOGRAFIE,Fläche,de,alltag
+K_GEOGRAFIE,Binnenland,de,alltag
+K_GEOGRAFIE,kein Meer,de,alltag
+K_GEOGRAFIE,Landfläche,de,fach
+K_GEOGRAFIE,Binnenstaat,de,fach
+K_GEOGRAFIE,Staatsfläche,de,fach
+K_GEOGRAFIE,land area,en,fach
+K_GEOGRAFIE,landlocked,en,fach
+K_KLIMA_WETTER,wie warm,de,alltag
+K_KLIMA_WETTER,Wetter,de,alltag
+K_KLIMA_WETTER,sonnig,de,alltag
+K_KLIMA_WETTER,Regen,de,alltag
+K_KLIMA_WETTER,Temperatur,de,alltag
+K_KLIMA_WETTER,Jahresmitteltemperatur,de,fach
+K_KLIMA_WETTER,Niederschlag,de,fach
+K_KLIMA_WETTER,Sonnenscheindauer,de,fach
+K_KLIMA_WETTER,temperature,en,fach
+K_KLIMA_WETTER,precipitation,en,fach
+K_KLIMA_WETTER,sunshine,en,fach
+K_WASSER,Wassermangel,de,alltag
+K_WASSER,Dürre,de,alltag
+K_WASSER,genug Wasser,de,alltag
+K_WASSER,Wasserstress,de,fach
+K_WASSER,Süßwasser,de,fach
+K_WASSER,Wasserressourcen,de,fach
+K_WASSER,water stress,en,fach
+K_WASSER,freshwater,en,fach
+K_SAUBERES_WASSER,Hygiene,de,alltag
+K_SAUBERES_WASSER,WASH,de,fach
+K_SAUBERES_WASSER,WASH,en,fach
+K_INFEKTIONEN,Seuchen,de,alltag
+K_INFEKTIONEN,ansteckende Krankheiten,de,alltag
+K_INFEKTIONEN,Infektionskrankheiten,de,fach
+K_INFEKTIONEN,Inzidenz,de,fach
+K_INFEKTIONEN,infectious diseases,en,fach
+K_IMPFUNG,Impfquote,de,alltag
+K_IMPFUNG,geimpft,de,alltag
+K_IMPFUNG,Impfen,de,alltag
+K_IMPFUNG,Impfung,de,fach
+K_IMPFUNG,Durchimpfung,de,fach
+K_IMPFUNG,Masernimpfung,de,fach
+K_IMPFUNG,immunisation,en,fach
+K_IMPFUNG,vaccination coverage,en,fach
+K_DIABETES,Diabetes,de,alltag
+K_CHRONISCHE_KRANKHEITEN,Krebs,de,alltag
+K_CHRONISCHE_KRANKHEITEN,Herzinfarkt,de,alltag
+K_CHRONISCHE_KRANKHEITEN,Volkskrankheiten,de,alltag
+K_CHRONISCHE_KRANKHEITEN,nichtübertragbare Krankheiten,de,fach
+K_CHRONISCHE_KRANKHEITEN,NCD,de,fach
+K_DIABETES,Diabetesprävalenz,de,fach
+K_CHRONISCHE_KRANKHEITEN,non-communicable diseases,en,fach
+K_DIABETES,diabetes,en,fach
+K_CHRONISCHE_KRANKHEITEN,cancer,en,fach
+K_CHRONISCHE_KRANKHEITEN,cardiovascular,en,fach
+K_GESUNDHEITSSYSTEM,Ärzte,de,alltag
+K_GESUNDHEITSSYSTEM,Krankenhaus,de,alltag
+K_GESUNDHEITSSYSTEM,Krankenversicherung,de,alltag
+K_GESUNDHEITSSYSTEM,wie gut ist die Versorgung,de,alltag
+K_GESUNDHEITSSYSTEM,Gesundheitsausgaben,de,fach
+K_GESUNDHEITSSYSTEM,Ärztedichte,de,fach
+K_GESUNDHEITSSYSTEM,Krankenhausbetten,de,fach
+K_GESUNDHEITSSYSTEM,Gesundheitsversorgung,de,fach
+K_GESUNDHEITSSYSTEM,health system,en,fach
+K_GESUNDHEITSSYSTEM,health expenditure,en,fach
+K_GESUNDHEITSSYSTEM,physicians,en,fach
+K_GESUNDHEITSSYSTEM,universal health coverage,en,fach
+K_GESUNDHEITSSYSTEM,Gesundheitssystem,de,fach
+K_GESUNDHEITSSYSTEM,Gesundheitswesen,de,fach
+K_UEBERGEWICHT,zu dick,de,alltag
+K_UEBERGEWICHT,dick,de,alltag
+K_UEBERGEWICHT,Fettleibigkeit,de,alltag
+K_UEBERGEWICHT,Übergewicht,de,fach
+K_UEBERGEWICHT,Adipositas,de,fach
+K_UEBERGEWICHT,BMI,de,fach
+K_UEBERGEWICHT,overweight,en,fach
+K_UEBERGEWICHT,obesity,en,fach
+K_UNTERERNAEHRUNG,zu dünn,de,alltag
+K_UNTERERNAEHRUNG,Mangelernährung,de,alltag
+K_UNTERERNAEHRUNG,Kinder zu klein,de,alltag
+K_UNTERERNAEHRUNG,Unterernährung,de,fach
+K_UNTERERNAEHRUNG,Wachstumsverzögerung,de,fach
+K_UNTERERNAEHRUNG,Anämie,de,fach
+K_UNTERERNAEHRUNG,Untergewicht,de,fach
+K_UNTERERNAEHRUNG,undernutrition,en,fach
+K_UNTERERNAEHRUNG,stunting,en,fach
+K_UNTERERNAEHRUNG,anaemia,en,fach
+K_UNTERERNAEHRUNG,underweight,en,fach
+K_SUIZID,Selbstmord,de,alltag
+K_SUIZID,psychische Gesundheit,de,alltag
+K_SUIZID,Suizidrate,de,fach
+K_SUIZID,suicide rate,en,fach
+K_SUIZID,mental health,en,fach
+K_MUETTERGESUNDHEIT,Mütter sterben,de,alltag
+K_MUETTERGESUNDHEIT,Geburt gefährlich,de,alltag
+K_MUETTERGESUNDHEIT,Totgeburten,de,alltag
+K_MUETTERGESUNDHEIT,Müttersterblichkeit,de,fach
+K_MUETTERGESUNDHEIT,Totgeburtenrate,de,fach
+K_MUETTERGESUNDHEIT,maternal mortality,en,fach
+K_MUETTERGESUNDHEIT,stillbirth,en,fach
+K_GLEICHSTELLUNG,Frauenrechte,de,alltag
+K_GLEICHSTELLUNG,Frauen in der Politik,de,alltag
+K_GLEICHSTELLUNG,Gleichberechtigung,de,alltag
+K_GLEICHSTELLUNG,Frauenquote,de,alltag
+K_GLEICHSTELLUNG,Gleichstellung,de,fach
+K_GLEICHSTELLUNG,Gender Gap,de,fach
+K_GLEICHSTELLUNG,Geschlechtergerechtigkeit,de,fach
+K_GLEICHSTELLUNG,gender equality,en,fach
+K_GLEICHSTELLUNG,gender gap,en,fach
+K_GLEICHSTELLUNG,women empowerment,en,fach
+K_FREIHEITSRECHTE,Meinungsfreiheit,de,alltag
+K_FREIHEITSRECHTE,darf man sagen was man denkt,de,alltag
+K_FREIHEITSRECHTE,Unterdrückung,de,alltag
+K_FREIHEITSRECHTE,Folter,de,alltag
+K_FREIHEITSRECHTE,Bürgerrechte,de,fach
+K_FREIHEITSRECHTE,bürgerliche Freiheiten,de,fach
+K_FREIHEITSRECHTE,Versammlungsfreiheit,de,fach
+K_FREIHEITSRECHTE,civil liberties,en,fach
+K_FREIHEITSRECHTE,freedom of expression,en,fach
+K_FREIHEITSRECHTE,freedom of association,en,fach
+K_PRESSEFREIHEIT,Journalisten,de,alltag
+K_PRESSEFREIHEIT,Zensur,de,alltag
+K_PRESSEFREIHEIT,freie Medien,de,alltag
+K_PRESSEFREIHEIT,Pressefreiheit,de,fach
+K_PRESSEFREIHEIT,Medienfreiheit,de,fach
+K_PRESSEFREIHEIT,press freedom,en,fach
+K_PRESSEFREIHEIT,censorship,en,fach
+K_RECHTSSTAAT,unabhängige Gerichte,de,alltag
+K_RECHTSSTAAT,Willkür,de,alltag
+K_RECHTSSTAAT,Richter,de,alltag
+K_RECHTSSTAAT,Rechtsstaatlichkeit,de,fach
+K_RECHTSSTAAT,Gewaltenteilung,de,fach
+K_RECHTSSTAAT,Rechenschaftspflicht,de,fach
+K_RECHTSSTAAT,rule of law,en,fach
+K_RECHTSSTAAT,judicial independence,en,fach
+K_RECHTSSTAAT,accountability,en,fach
+K_REGIERUNGSQUALITAET,funktioniert der Staat,de,alltag
+K_REGIERUNGSQUALITAET,Bürokratie,de,alltag
+K_REGIERUNGSQUALITAET,Verwaltung,de,alltag
+K_REGIERUNGSQUALITAET,stabile Regierung,de,alltag
+K_REGIERUNGSQUALITAET,Regierungsführung,de,fach
+K_REGIERUNGSQUALITAET,Governance,de,fach
+K_REGIERUNGSQUALITAET,Regulierungsqualität,de,fach
+K_REGIERUNGSQUALITAET,politische Stabilität,de,fach
+K_REGIERUNGSQUALITAET,government effectiveness,en,fach
+K_REGIERUNGSQUALITAET,governance,en,fach
+K_REGIERUNGSQUALITAET,regulatory quality,en,fach
+K_REGIERUNGSQUALITAET,political stability,en,fach
+K_FRAGILITAET,gescheiterter Staat,de,alltag
+K_FRAGILITAET,Staatszerfall,de,alltag
+K_FRAGILITAET,instabil,de,alltag
+K_FRAGILITAET,Fragilität,de,fach
+K_FRAGILITAET,Fragile States Index,de,fach
+K_FRAGILITAET,state fragility,en,fach
+K_FRAGILITAET,failed state,en,fach
+K_MILITAER,Armee,de,alltag
+K_MILITAER,Rüstung,de,alltag
+K_MILITAER,Militärausgaben,de,alltag
+K_MILITAER,Verteidigungsausgaben,de,fach
+K_MILITAER,Militärbudget,de,fach
+K_MILITAER,military expenditure,en,fach
+K_MILITAER,defence spending,en,fach
+K_MILITAER,Militär,de,alltag
+K_KRIEG,Krieg,de,alltag
+K_KRIEG,Kämpfe,de,alltag
+K_KRIEG,Kriegstote,de,alltag
+K_KRIEG,Bürgerkrieg,de,alltag
+K_KRIEG,Terror,de,alltag
+K_KRIEG,bewaffneter Konflikt,de,fach
+K_KRIEG,politische Gewalt,de,fach
+K_KRIEG,Konflikttote,de,fach
+K_KRIEG,armed conflict,en,fach
+K_KRIEG,battle deaths,en,fach
+K_KRIEG,political violence,en,fach
+K_PROTESTE,Demos,de,alltag
+K_PROTESTE,Demonstrationen,de,alltag
+K_PROTESTE,Aufstände,de,alltag
+K_PROTESTE,Unruhen,de,alltag
+K_PROTESTE,Protestereignisse,de,fach
+K_PROTESTE,protests,en,fach
+K_PROTESTE,demonstrations,en,fach
+K_PROTESTE,riots,en,fach
+K_GLOBALISIERUNG,vernetzt mit der Welt,de,alltag
+K_GLOBALISIERUNG,offen zur Welt,de,alltag
+K_GLOBALISIERUNG,Globalisierung,de,fach
+K_GLOBALISIERUNG,KOF-Index,de,fach
+K_GLOBALISIERUNG,globalisation,en,fach
+K_GLOBALISIERUNG,KOF index,en,fach
+K_REISEPASS,stärkster Pass,de,alltag
+K_REISEPASS,ohne Visum reisen,de,alltag
+K_REISEPASS,Reisefreiheit,de,alltag
+K_REISEPASS,Visafreiheit,de,fach
+K_REISEPASS,Henley Passport Index,de,fach
+K_REISEPASS,passport,en,fach
+K_REISEPASS,visa-free travel,en,fach
+K_UN_ABSTIMMUNG,auf wessen Seite,de,alltag
+K_UN_ABSTIMMUNG,wer hält zu Russland,de,alltag
+K_UN_ABSTIMMUNG,wer hält zu China,de,alltag
+K_UN_ABSTIMMUNG,Westen,de,alltag
+K_UN_ABSTIMMUNG,UN-Abstimmungsverhalten,de,fach
+K_UN_ABSTIMMUNG,Vollversammlung,de,fach
+K_UN_ABSTIMMUNG,außenpolitische Ausrichtung,de,fach
+K_UN_ABSTIMMUNG,UN voting,en,fach
+K_UN_ABSTIMMUNG,General Assembly,en,fach
+K_UN_ABSTIMMUNG,foreign policy alignment,en,fach
+K_BUENDNISSE,IGO,de,fach
+K_BUENDNISSE,alliances,en,fach
+K_INTERNET,Handy,de,alltag
+K_INTERNET,online,de,alltag
+K_INTERNET,wer hat Internet,de,alltag
+K_INTERNET,Internetnutzung,de,fach
+K_INTERNET,Breitband,de,fach
+K_INTERNET,Mobilfunk,de,fach
+K_INTERNET,internet use,en,fach
+K_INTERNET,broadband,en,fach
+K_INTERNET,mobile subscriptions,en,fach
+K_VERKEHR,Häfen,de,alltag
+K_VERKEHR,Hafen,de,alltag
+K_VERKEHR,Schiffe,de,alltag
+K_VERKEHR,Eisenbahn,de,alltag
+K_VERKEHR,Flugverkehr,de,alltag
+K_VERKEHR,Logistik,de,fach
+K_VERKEHR,Infrastruktur,de,fach
+K_VERKEHR,Containerschifffahrt,de,fach
+K_VERKEHR,logistics,en,fach
+K_VERKEHR,ports,en,fach
+K_VERKEHR,shipping,en,fach
+K_VERKEHR,rail,en,fach
+K_VERKEHR,air transport,en,fach
+K_ENTWICKLUNG,wie entwickelt ist ein Land,de,alltag
+K_ENTWICKLUNG,Entwicklungsland,de,alltag
+K_ENTWICKLUNG,Human Development Index,de,fach
+K_ENTWICKLUNG,HDI,de,fach
+K_ENTWICKLUNG,human development,en,fach
+K_ENTWICKLUNG,HDI,en,fach
+K_UNABHAENGIGKEIT,seit wann gibt es das Land,de,alltag
+K_UNABHAENGIGKEIT,Kolonie,de,alltag
+K_UNABHAENGIGKEIT,Staatsgründung,de,alltag
+K_UNABHAENGIGKEIT,Unabhängigkeit,de,fach
+K_UNABHAENGIGKEIT,Staatsalter,de,fach
+K_UNABHAENGIGKEIT,independence,en,fach
+K_UNABHAENGIGKEIT,state age,en,fach
+K_EINKOMMENSUNGLEICHHEIT,Einkommen ungleich,de,alltag
+K_EINKOMMENSUNGLEICHHEIT,wer verdient wie viel,de,alltag
+K_EINKOMMENSUNGLEICHHEIT,Einkommensungleichheit,de,fach
+K_EINKOMMENSUNGLEICHHEIT,Einkommensverteilung,de,fach
+K_EINKOMMENSUNGLEICHHEIT,Gini-Index,de,fach
+K_EINKOMMENSUNGLEICHHEIT,income inequality,en,fach
+K_EINKOMMENSUNGLEICHHEIT,income distribution,en,fach
+K_VERMOEGENSUNGLEICHHEIT,Vermögen ungleich,de,alltag
+K_VERMOEGENSUNGLEICHHEIT,wer besitzt was,de,alltag
+K_VERMOEGENSUNGLEICHHEIT,Superreiche,de,alltag
+K_VERMOEGENSUNGLEICHHEIT,reichstes Prozent,de,alltag
+K_VERMOEGENSUNGLEICHHEIT,Vermögensungleichheit,de,fach
+K_VERMOEGENSUNGLEICHHEIT,Vermögensverteilung,de,fach
+K_VERMOEGENSUNGLEICHHEIT,Vermögenskonzentration,de,fach
+K_VERMOEGENSUNGLEICHHEIT,wealth inequality,en,fach
+K_VERMOEGENSUNGLEICHHEIT,wealth distribution,en,fach
+K_FLUCHT_AUFNAHME,Flüchtlinge aufnehmen,de,alltag
+K_FLUCHT_AUFNAHME,wie viele Flüchtlinge nimmt,de,alltag
+K_FLUCHT_AUFNAHME,Asylbewerber,de,alltag
+K_FLUCHT_AUFNAHME,Flüchtlingsaufnahme,de,fach
+K_FLUCHT_AUFNAHME,Asylsuchende,de,fach
+K_FLUCHT_AUFNAHME,Aufnahmeland,de,fach
+K_FLUCHT_AUFNAHME,refugees hosted,en,fach
+K_FLUCHT_AUFNAHME,asylum seekers,en,fach
+K_FLUCHT_AUFNAHME,host country,en,fach
+K_FLUCHT_HERKUNFT,Flüchtlinge kommen aus,de,alltag
+K_FLUCHT_HERKUNFT,geflohen aus,de,alltag
+K_FLUCHT_HERKUNFT,Menschen fliehen,de,alltag
+K_FLUCHT_HERKUNFT,Flucht aus,de,alltag
+K_FLUCHT_HERKUNFT,Herkunftsland,de,fach
+K_FLUCHT_HERKUNFT,Fluchtbewegung,de,fach
+K_FLUCHT_HERKUNFT,refugees by origin,en,fach
+K_FLUCHT_HERKUNFT,country of origin,en,fach
+K_HIV,Aids,de,alltag
+K_HIV,HIV,de,alltag
+K_HIV,HIV-Prävalenz,de,fach
+K_HIV,HIV-Inzidenz,de,fach
+K_HIV,HIV,en,fach
+K_HIV,AIDS,en,fach
+K_TUBERKULOSE,Tuberkulose,de,alltag
+K_TUBERKULOSE,TB,de,alltag
+K_TUBERKULOSE,Schwindsucht,de,alltag
+K_TUBERKULOSE,Tuberkulose-Inzidenz,de,fach
+K_TUBERKULOSE,tuberculosis,en,fach
+K_TUBERKULOSE,TB,en,fach
+K_MALARIA,Malaria,de,alltag
+K_MALARIA,Mücken,de,alltag
+K_MALARIA,Malaria-Inzidenz,de,fach
+K_MALARIA,malaria,en,fach
+K_KINDERKRANKHEITEN,Masern,de,alltag
+K_KINDERKRANKHEITEN,Keuchhusten,de,alltag
+K_KINDERKRANKHEITEN,Mumps,de,alltag
+K_KINDERKRANKHEITEN,Röteln,de,alltag
+K_KINDERKRANKHEITEN,Diphtherie,de,fach
+K_KINDERKRANKHEITEN,meldepflichtige Krankheiten,de,fach
+K_KINDERKRANKHEITEN,measles,en,fach
+K_KINDERKRANKHEITEN,pertussis,en,fach
+K_KINDERKRANKHEITEN,mumps,en,fach
+K_KINDERKRANKHEITEN,rubella,en,fach
+K_STROMMIX,Strom aus,de,alltag
+K_STROMMIX,Ökostrom,de,alltag
+K_STROMMIX,Solar,de,alltag
+K_STROMMIX,Solarstrom,de,alltag
+K_STROMMIX,Windstrom,de,alltag
+K_STROMMIX,Strommix,de,fach
+K_STROMMIX,Stromerzeugung,de,fach
+K_STROMMIX,erneuerbarer Strom,de,fach
+K_STROMMIX,electricity mix,en,fach
+K_STROMMIX,electricity generation,en,fach
+K_STROMMIX,renewable electricity,en,fach
+K_KOHLE,Kohle,de,alltag
+K_KOHLE,Kohle verbrennen,de,alltag
+K_KOHLE,Kohleförderung,de,fach
+K_KOHLE,Kohleanteil,de,fach
+K_KOHLE,Kohleverbrauch,de,fach
+K_KOHLE,coal,en,fach
+K_KOHLE,coal production,en,fach
+K_OEL,Öl,de,alltag
+K_OEL,Ölstaat,de,alltag
+K_OEL,Ölland,de,alltag
+K_OEL,Erdöl,de,fach
+K_OEL,Ölförderung,de,fach
+K_OEL,Ölrenten,de,fach
+K_OEL,oil,en,fach
+K_OEL,oil production,en,fach
+K_OEL,oil rents,en,fach
+K_GAS,Gas,de,alltag
+K_GAS,Erdgas,de,fach
+K_GAS,Gasförderung,de,fach
+K_GAS,natural gas,en,fach
+K_GAS,gas production,en,fach
+K_KOKAIN,Kokain,de,alltag
+K_KOKAIN,Koks,de,alltag
+K_KOKAIN,Kokainhandel,de,fach
+K_KOKAIN,cocaine,en,fach
+K_CANNABIS,kiffen,de,alltag
+K_CANNABIS,Gras,de,alltag
+K_CANNABIS,Marihuana,de,alltag
+K_CANNABIS,Cannabis,de,fach
+K_CANNABIS,Cannabishandel,de,fach
+K_CANNABIS,cannabis,en,fach
+K_CANNABIS,marijuana,en,fach
+K_HEROIN,Heroin,de,alltag
+K_HEROIN,Opiate,de,fach
+K_HEROIN,Heroinhandel,de,fach
+K_HEROIN,heroin,en,fach
+K_HEROIN,opiates,en,fach
+K_SYNTHETISCHE_DROGEN,Crystal Meth,de,alltag
+K_SYNTHETISCHE_DROGEN,Fentanyl,de,alltag
+K_SYNTHETISCHE_DROGEN,Pillen,de,alltag
+K_SYNTHETISCHE_DROGEN,synthetische Drogen,de,fach
+K_SYNTHETISCHE_DROGEN,Methamphetamin,de,fach
+K_SYNTHETISCHE_DROGEN,synthetic drugs,en,fach
+K_SYNTHETISCHE_DROGEN,fentanyl,en,fach
+K_SYNTHETISCHE_DROGEN,methamphetamine,en,fach
+K_MACHTDISTANZ,Hierarchie,de,alltag
+K_MACHTDISTANZ,Respekt vor Chefs,de,alltag
+K_MACHTDISTANZ,Machtdistanz,de,fach
+K_MACHTDISTANZ,power distance,en,fach
+K_INDIVIDUALISMUS,individualistisch,de,alltag
+K_INDIVIDUALISMUS,Ich oder Wir,de,alltag
+K_INDIVIDUALISMUS,Familie zuerst,de,alltag
+K_INDIVIDUALISMUS,Individualismus,de,fach
+K_INDIVIDUALISMUS,Kollektivismus,de,fach
+K_INDIVIDUALISMUS,individualism,en,fach
+K_INDIVIDUALISMUS,collectivism,en,fach
+K_MASKULINITAET,Leistungsdenken,de,alltag
+K_MASKULINITAET,Konkurrenz,de,alltag
+K_MASKULINITAET,Maskulinität,de,fach
+K_MASKULINITAET,Femininität,de,fach
+K_MASKULINITAET,masculinity,en,fach
+K_UNSICHERHEITSVERMEIDUNG,Angst vor Neuem,de,alltag
+K_UNSICHERHEITSVERMEIDUNG,Sicherheitsdenken,de,alltag
+K_UNSICHERHEITSVERMEIDUNG,Unsicherheitsvermeidung,de,fach
+K_UNSICHERHEITSVERMEIDUNG,uncertainty avoidance,en,fach
+K_UNSICHERHEITSVERMEIDUNG,Regeltreue,de,alltag
+K_LANGZEITORIENTIERUNG,langfristig denken,de,alltag
+K_LANGZEITORIENTIERUNG,Sparsamkeit,de,alltag
+K_LANGZEITORIENTIERUNG,Langzeitorientierung,de,fach
+K_LANGZEITORIENTIERUNG,long-term orientation,en,fach
+K_GENUSS,Lebensfreude,de,alltag
+K_GENUSS,Spaß haben,de,alltag
+K_GENUSS,Genuss,de,alltag
+K_GENUSS,Nachgiebigkeit,de,fach
+K_GENUSS,Zurückhaltung,de,fach
+K_GENUSS,indulgence,en,fach
+K_GENUSS,restraint,en,fach
+K_RELIGIOSITAET,wie religiös,de,alltag
+K_RELIGIOSITAET,wie gläubig,de,alltag
+K_RELIGIOSITAET,Gott,de,alltag
+K_RELIGIOSITAET,Glaube,de,alltag
+K_RELIGIOSITAET,Religiosität,de,fach
+K_RELIGIOSITAET,religiosity,en,fach
+K_RELIGIONSZUGEHOERIGKEIT,Muslime,de,alltag
+K_RELIGIONSZUGEHOERIGKEIT,Christen,de,alltag
+K_RELIGIONSZUGEHOERIGKEIT,Juden,de,alltag
+K_RELIGIONSZUGEHOERIGKEIT,Hindus,de,alltag
+K_RELIGIONSZUGEHOERIGKEIT,Buddhisten,de,alltag
+K_RELIGIONSZUGEHOERIGKEIT,Konfessionslose,de,alltag
+K_RELIGIONSZUGEHOERIGKEIT,Religionszugehörigkeit,de,fach
+K_RELIGIONSZUGEHOERIGKEIT,Konfession,de,fach
+K_RELIGIONSZUGEHOERIGKEIT,religious affiliation,en,fach
+K_LANDWIRTSCHAFT,Landwirtschaft,de,alltag
+K_LANDWIRTSCHAFT,Agrarland,de,alltag
+K_LANDWIRTSCHAFT,Agrarsektor,de,fach
+K_LANDWIRTSCHAFT,landwirtschaftliche Wertschöpfung,de,fach
+K_LANDWIRTSCHAFT,agriculture,en,fach
+K_LANDWIRTSCHAFT,agricultural sector,en,fach
+K_INDUSTRIE,Industrie,de,alltag
+K_INDUSTRIE,Fabriken,de,alltag
+K_INDUSTRIE,Industrieland,de,alltag
+K_INDUSTRIE,Industriesektor,de,fach
+K_INDUSTRIE,verarbeitendes Gewerbe,de,fach
+K_INDUSTRIE,Industrieanteil,de,fach
+K_INDUSTRIE,industry,en,fach
+K_INDUSTRIE,manufacturing,en,fach
+K_DIENSTLEISTUNGEN,Dienstleistungen,de,alltag
+K_DIENSTLEISTUNGEN,Dienstleistungssektor,de,fach
+K_DIENSTLEISTUNGEN,tertiärer Sektor,de,fach
+K_DIENSTLEISTUNGEN,services,en,fach
+K_DIENSTLEISTUNGEN,service sector,en,fach
+K_UN_USA,zu den USA,de,alltag
+K_UN_USA,wie die USA,de,alltag
+K_UN_USA,amerikafreundlich,de,alltag
+K_UN_USA,Abstimmungsnähe USA,de,fach
+K_UN_USA,voting with USA,en,fach
+K_UN_CHINA,zu China,de,alltag
+K_UN_CHINA,wie China,de,alltag
+K_UN_CHINA,chinafreundlich,de,alltag
+K_UN_CHINA,Abstimmungsnähe China,de,fach
+K_UN_CHINA,voting with China,en,fach
+K_UN_RUSSLAND,zu Russland,de,alltag
+K_UN_RUSSLAND,wie Russland,de,alltag
+K_UN_RUSSLAND,russlandfreundlich,de,alltag
+K_UN_RUSSLAND,Abstimmungsnähe Russland,de,fach
+K_UN_RUSSLAND,voting with Russia,en,fach
+K_UN_EU,zur EU,de,alltag
+K_UN_EU,wie die EU,de,alltag
+K_UN_EU,europafreundlich,de,alltag
+K_UN_EU,Abstimmungsnähe EU,de,fach
+K_UN_EU,voting with EU,en,fach
+K_UN_BRICS,zu den BRICS,de,alltag
+K_UN_BRICS,wie die BRICS,de,alltag
+K_UN_BRICS,Abstimmungsnähe BRICS,de,fach
+K_UN_BRICS,voting with BRICS,en,fach
+K_TRINKWASSER,sauberes Wasser,de,alltag
+K_TRINKWASSER,Trinkwasser,de,alltag
+K_TRINKWASSER,Wasserversorgung,de,alltag
+K_TRINKWASSER,Trinkwasserversorgung,de,fach
+K_TRINKWASSER,drinking water,en,fach
+K_SANITAER,Toiletten,de,alltag
+K_SANITAER,Klo,de,alltag
+K_SANITAER,Abwasser,de,alltag
+K_SANITAER,Sanitärversorgung,de,fach
+K_SANITAER,sanitation,en,fach
+K_SANITAER,toilets,en,fach
+K_MILITAERBUENDNISSE,Verbündete,de,alltag
+K_MILITAERBUENDNISSE,Bündnispartner,de,alltag
+K_MILITAERBUENDNISSE,NATO,de,alltag
+K_MILITAERBUENDNISSE,Militärbündnisse,de,fach
+K_MILITAERBUENDNISSE,Verteidigungsbündnis,de,fach
+K_MILITAERBUENDNISSE,military alliances,en,fach
+K_MILITAERBUENDNISSE,defence pact,en,fach
+K_IGO,internationale Organisationen,de,alltag
+K_IGO,Mitgliedschaften,de,alltag
+K_IGO,IGO-Mitgliedschaften,de,fach
+K_IGO,international organisations,en,fach
+K_IGO,IGO membership,en,fach
+K_ALKOHOL,saufen,de,alltag
+K_ALKOHOL,wer trinkt am meisten,de,alltag
+K_ALKOHOL,Alkohol,de,alltag
+K_ALKOHOL,Alkoholkonsum,de,fach
+K_ALKOHOL,Rauschtrinken,de,fach
+K_ALKOHOL,alcohol consumption,en,fach
+K_ALKOHOL,binge drinking,en,fach
+K_TABAK,rauchen,de,alltag
+K_TABAK,Zigaretten,de,alltag
+K_TABAK,Raucher,de,alltag
+K_TABAK,Tabakkonsum,de,fach
+K_TABAK,smoking,en,fach
+K_TABAK,tobacco,en,fach
+K_BEWEGUNG,Sport,de,alltag
+K_BEWEGUNG,zu wenig Bewegung,de,alltag
+K_BEWEGUNG,Couch,de,alltag
+K_BEWEGUNG,Bewegungsmangel,de,fach
+K_BEWEGUNG,physical inactivity,en,fach
+K_STAATSSCHULDEN,Staatsverschuldung,de,alltag
+K_STAATSSCHULDEN,Schulden des Staates,de,alltag
+K_STAATSSCHULDEN,Staatsschulden,de,fach
+K_STAATSSCHULDEN,government debt,en,fach
+K_STAATSSCHULDEN,Staat pleite,de,alltag
+K_STAATSSCHULDEN,wie verschuldet,de,alltag
+K_STAATSSCHULDEN,Schuldenquote,de,fach
+K_STAATSSCHULDEN,public debt,en,fach
+K_STEUERN,Steuern,de,alltag
+K_STEUERN,Steuerquote,de,fach
+K_STEUERN,tax revenue,en,fach
+K_STEUERN,wie viel Steuern,de,alltag
+K_STEUERN,Steuereinnahmen,de,fach
+K_STEUERN,taxes,en,fach
+K_STAATSAUSGABEN,Staatsausgaben,de,alltag
+K_STAATSAUSGABEN,public spending,en,fach
+K_STAATSAUSGABEN,Ausgaben des Staates,de,alltag
+K_STAATSAUSGABEN,Staatskonsum,de,fach
+K_STAATSAUSGABEN,government expenditure,en,fach
+K_EXPORTE,Exporte,de,alltag
+K_EXPORTE,Exportweltmeister,de,alltag
+K_EXPORTE,Warenexporte,de,fach
+K_EXPORTE,exports,en,fach
+K_EXPORTE,exportiert,de,alltag
+K_EXPORTE,verkauft ins Ausland,de,alltag
+K_EXPORTE,Ausfuhren,de,fach
+K_IMPORTE,Importe,de,alltag
+K_IMPORTE,imports,en,fach
+K_IMPORTE,importiert,de,alltag
+K_IMPORTE,kauft im Ausland,de,alltag
+K_IMPORTE,Warenimporte,de,fach
+K_IMPORTE,Einfuhren,de,fach
+K_LEISTUNGSBILANZ,Handelsbilanz,de,alltag
+K_LEISTUNGSBILANZ,Leistungsbilanz,de,fach
+K_LEISTUNGSBILANZ,current account,en,fach
+K_LEISTUNGSBILANZ,Überschuss,de,alltag
+K_LEISTUNGSBILANZ,Defizit,de,alltag
+K_LEISTUNGSBILANZ,Leistungsbilanzdefizit,de,fach
+K_LEISTUNGSBILANZ,Leistungsbilanzüberschuss,de,fach
+K_LEISTUNGSBILANZ,trade balance,en,fach
+K_ARBEITSZEIT,wie lange arbeiten die Leute,de,alltag
+K_ARBEITSZEIT,Arbeitsstunden,de,alltag
+K_ARBEITSZEIT,Arbeitszeit,de,fach
+K_ARBEITSZEIT,working hours,en,fach
+K_ARBEITSZEIT,wie viele Stunden arbeiten,de,alltag
+K_ARBEITSZEIT,Wochenarbeitszeit,de,fach
+K_ARBEITSZEIT,hours worked,en,fach
+K_LOEHNE,Lohn,de,alltag
+K_LOEHNE,Gehalt,de,alltag
+K_LOEHNE,Stundenlohn,de,fach
+K_LOEHNE,Lohnquote,de,fach
+K_LOEHNE,wages,en,fach
+K_LOEHNE,earnings,en,fach
+K_LOEHNE,labour share,en,fach
+K_LOEHNE,was verdient man,de,alltag
+K_LOEHNE,Löhne,de,fach
+K_LANDWIRTSCHAFT_JOBS,Bauern,de,alltag
+K_LANDWIRTSCHAFT_JOBS,arbeiten in der Landwirtschaft,de,alltag
+K_LANDWIRTSCHAFT_JOBS,landwirtschaftliche Beschäftigung,de,fach
+K_LANDWIRTSCHAFT_JOBS,agricultural employment,en,fach
+K_INDUSTRIE_JOBS,arbeiten in Fabriken,de,alltag
+K_INDUSTRIE_JOBS,Fabrikarbeiter,de,alltag
+K_INDUSTRIE_JOBS,arbeiten in der Industrie,de,alltag
+K_INDUSTRIE_JOBS,Industriebeschäftigung,de,fach
+K_INDUSTRIE_JOBS,industrial employment,en,fach
+K_DIENSTLEISTUNGEN_JOBS,Servicejobs,de,alltag
+K_DIENSTLEISTUNGEN_JOBS,arbeiten im Dienstleistungssektor,de,alltag
+K_DIENSTLEISTUNGEN_JOBS,Dienstleistungsbeschäftigung,de,fach
+K_DIENSTLEISTUNGEN_JOBS,services employment,en,fach
+K_INFLATION,Preise,de,alltag
+K_INFLATION,steigende Preise,de,alltag
+K_GEBURTEN,Teenager schwanger,de,alltag
+K_GEBURTEN,Schwangerschaft,de,alltag
+K_MIGRATION,Migranten,de,alltag
+K_MIGRATION,Ausländer,de,alltag
+K_MIGRATION,Einwanderer,de,alltag
+K_MIGRATION,Zuwanderung,de,alltag
+K_MIGRATION,vertrieben,de,alltag
+K_MIGRATION,Binnenvertriebene,de,fach
+K_MIGRATION,Staatenlose,de,fach
+K_LEBENSERWARTUNG,lebt länger,de,alltag
+K_KINDERKRANKHEITEN,Masernfälle,de,alltag
+K_RECHTSSTAAT,Justiz,de,alltag
+K_RECHTSSTAAT,Gerichte,de,alltag
+K_REGIERUNGSQUALITAET,gut regiert,de,alltag
+K_PRESSEFREIHEIT,freie Presse,de,alltag
+K_GLEICHSTELLUNG,Frauen im Parlament,de,alltag
+K_PROTESTE,demonstrieren,de,alltag
+K_PROTESTE,Proteste,de,alltag
+K_LUFTVERSCHMUTZUNG,schmutzige Luft,de,alltag
+K_LUFTVERSCHMUTZUNG,schlechte Luft,de,alltag
+K_WASSER,Wasser,de,alltag
+K_STROMMIX,Atomstrom,de,alltag
+K_STROMMIX,Atomkraftwerke,de,alltag
+K_STROMMIX,Kernkraft,de,fach
+K_MILITAER,Waffenkäufe,de,alltag
+K_BIP_KOPF,Pro-Kopf-Einkommen,de,alltag
+K_VERMOEGENSUNGLEICHHEIT,Vermögen,de,alltag
+K_EINKOMMENSUNGLEICHHEIT,Gini,de,fach
+K_EINKOMMENSUNGLEICHHEIT,ärmste Prozent,de,alltag
+K_FRAGILITAET,gespaltene Eliten,de,alltag
+K_FRAGILITAET,verwundbar,de,alltag
+K_FREIHEITSRECHTE,freie Bürger,de,alltag
+K_KRIMINALITAET,Geldwäsche,de,alltag
+K_FLUCHT_AUFNAHME,Asylanträge,de,alltag
+K_FLUCHT_AUFNAHME,aufgenommen,de,alltag
+K_REISEPASS,Reisepass,de,alltag
+K_UN_ABSTIMMUNG,enthält,de,alltag
+K_UN_ABSTIMMUNG,Enthaltung,de,fach
+K_GLOBALISIERUNG,finanziell verflochten,de,alltag
+K_GESUNDHEITSSYSTEM,Pflegekräfte,de,alltag
+K_GESUNDHEITSSYSTEM,Krankenschwestern,de,alltag
+K_UNTERERNAEHRUNG,Blutarmut,de,alltag
+K_ALKOHOL,betrinken,de,alltag
+K_ERNAEHRUNG,Rindfleisch,de,alltag
+K_ERNAEHRUNG,Schweinefleisch,de,alltag
+K_ERNAEHRUNG,Geflügel,de,alltag
+K_STADT_LAND,Stadt,de,alltag
+K_GLUECK,Leben frei gestalten,de,alltag
+K_GLUECK,verlassen können,de,alltag
+K_WERTE,Familie wichtig,de,alltag
+K_WERTE,Umverteilung,de,alltag
+K_INDIVIDUALISMUS,Einzelgänger,de,alltag
+K_UNSICHERHEITSVERMEIDUNG,Unsicherheit meiden,de,alltag
+K_GENUSS,genießen,de,alltag
+K_MASKULINITAET,wettbewerbsorientiert,de,alltag
+K_MASKULINITAET,Wettbewerb,de,alltag
+K_HILFSBEREITSCHAFT,großzügig,de,alltag
+K_KULTURERBE,Welterbestätten,de,alltag
+K_KULTURERBE,Naturerbestätten,de,alltag
+K_NOBELPREIS,Literaturnobelpreis,de,alltag
+K_NOBELPREIS,Friedensnobelpreis,de,alltag
+K_CO2,CO2,de,abk
+K_GEOGRAFIE,Wasserfläche,de,alltag
+K_GEOGRAFIE,Meerzugang,de,alltag
+K_KLIMA_WETTER,regnet,de,alltag
+K_KLIMA_WETTER,Sonnenstunden,de,alltag
+K_INTERNET,Handyverträge,de,alltag
+K_VERKEHR,fliegen,de,alltag
+K_VERKEHR,Luftfracht,de,alltag
+K_VERKEHR,Fluggäste,de,alltag
+K_BILDUNG,lesen,de,alltag
+K_BILDUNG,Schuljahre,de,alltag
+K_BILDUNG,ausgebildet,de,alltag
+K_KRIEG,Friedensabkommen,de,alltag
+K_UNABHAENGIGKEIT,Kolonialismus,de,alltag
+K_UNABHAENGIGKEIT,Kolonialzeit,de,alltag
+K_KULTURDIMENSIONEN,Kulturen,de,alltag
+K_STAATSFINANZEN,über ihre Verhältnisse,de,alltag
+K_BEVOELKERUNG,Menschen leben,de,alltag
+K_STADT_LAND,auf dem Land leben,de,alltag
+K_SUIZID,sich das Leben nehmen,de,alltag
+K_VERKEHR,Schienennetz,de,alltag
+K_GEOGRAFIE,Zugang zum Meer,de,alltag
+K_STROMZUGANG,haben Strom,de,alltag
+K_STROMZUGANG,alle Strom,de,alltag
+K_KRIEG,Zivilisten getötet,de,alltag
+K_FREIHEITSRECHTE,frei versammeln,de,alltag
+K_GLEICHSTELLUNG,Lücke zwischen Männern und Frauen,de,alltag
+K_FLUCHT_HERKUNFT,Rückkehrer,de,alltag
+K_FLUCHT_HERKUNFT,kehren zurück,de,alltag
+K_MUETTERGESUNDHEIT,Schwangerschaft gefährlich,de,alltag
+K_REGIERUNGSQUALITAET,Regeln für Unternehmen,de,alltag
+K_MILITAER,Bundeswehr,de,alltag
+K_WIRTSCHAFTSLEISTUNG,Konsum der Haushalte,de,alltag
+K_WIRTSCHAFTSLEISTUNG,konsumieren Haushalte,de,alltag
+K_EINKOMMENSUNGLEICHHEIT,Einkommen der Reichsten,de,alltag
+K_GLOBALISIERUNG,kultureller Einfluss,de,alltag
+K_CO2,klimaschädlich,de,alltag
+K_INFORMELLE_ARBEIT,informell arbeiten,de,alltag
+K_BESCHAEFTIGUNG,festes Gehalt,de,alltag
+K_INVESTITIONEN,Kapital,de,alltag
+K_STADT_LAND,ziehen vom Land weg,de,alltag
+K_DIABETES,Diabetiker,de,alltag
+K_DIABETES,Zuckerkrankheit,de,alltag
+K_DIABETES,Blutzucker,de,alltag
+K_DIABETES,diabetes prevalence,en,fach
+K_DIABETES,diabetes treatment,en,fach
+K_INFLATION,Inflationsrate,de,alltag
+K_STAATSSCHULDEN,höhere Schulden,de,alltag
+K_FRAGILITAET,politisch stabil,de,alltag
+K_UEBERGEWICHT,ungesund essen,de,alltag
+K_UNTERERNAEHRUNG,Menschen hungern,de,alltag
+K_UNTERERNAEHRUNG,hungern,de,alltag
+K_HILFSBEREITSCHAFT,gespendet,de,alltag
+K_KULTURERBE,Weltkulturerbe,de,alltag
+K_GESUNDHEITSSYSTEM,schnell zum Arzt,de,alltag
+K_WAHLEN,freie Wahlen,de,alltag
+K_ERNAEHRUNG,mehr gegessen,de,alltag
+K_FREIHEITSRECHTE,wie frei sind die Menschen,de,alltag
+K_REISEPASS,wie weit kommt man mit dem Pass,de,alltag
+K_MILITAER,Soldaten,de,alltag
+K_INTERNET,überall Netz,de,alltag
+K_STROMZUGANG,ans Stromnetz angeschlossen,de,alltag
+K_BILDUNG,junge Leute studieren,de,alltag
+K_ALTERSSTRUKTUR,alte Menschen,de,alltag
+K_GEBURTEN,Größe der Familien,de,alltag
+K_KRIEG,gewalttätig,de,alltag
+K_KORRUPTION,sauber ist die Verwaltung,de,alltag
+K_AUSSENHANDEL,Handelspartner,de,alltag
+K_INDIVIDUALISMUS,Gemeinschaft oder Einzelner,de,alltag
+K_UN_ABSTIMMUNG,Vereinten Nationen abstimmen,de,alltag
+K_BIP_KOPF,verdient im Durchschnitt,de,alltag
+K_MIGRATION,Menschen verlassen,de,alltag
+K_GEFAENGNIS,Gefängnis,de,alltag
+K_GEFAENGNIS,Gefangene,de,alltag
+K_GEFAENGNIS,Häftlinge,de,alltag
+K_GEFAENGNIS,Knast,de,alltag
+K_GEFAENGNIS,im Gefängnis sitzen,de,alltag
+K_GEFAENGNIS,überfüllte Gefängnisse,de,alltag
+K_GEFAENGNIS,Inhaftierte,de,fach
+K_GEFAENGNIS,Gefängnisrate,de,fach
+K_GEFAENGNIS,Überbelegung,de,fach
+K_GEFAENGNIS,prison population,en,fach
+K_GEFAENGNIS,incarceration,en,fach
+K_GEFAENGNIS,prison overcrowding,en,fach
+K_DEVISENRESERVEN,Währungsreserven,de,alltag
+K_DEVISENRESERVEN,Goldreserven,de,alltag
+K_DEVISENRESERVEN,Reserven der Zentralbank,de,alltag
+K_DEVISENRESERVEN,Importdeckung,de,fach
+K_DEVISENRESERVEN,foreign exchange reserves,en,fach
+K_DEVISENRESERVEN,international reserves,en,fach
+K_PREISNIVEAU,teuer im Vergleich,de,alltag
+K_PREISNIVEAU,Lebenshaltungskosten,de,alltag
+K_PREISNIVEAU,price level,en,fach
+K_PREISNIVEAU,cost of living,en,fach
+K_WECHSELKURS,Abwertung,de,alltag
+K_WECHSELKURS,Peso,de,alltag
+K_WECHSELKURS,Devisenkurs,de,fach
+K_WECHSELKURS,currency,en,fach
+K_TREIBHAUSGASE,Methan,de,alltag
+K_TREIBHAUSGASE,CO2-Fußabdruck,de,alltag
+K_TREIBHAUSGASE,Treibhausgasemissionen,de,fach
+K_TREIBHAUSGASE,methane,en,fach
+K_TREIBHAUSGASE,nitrous oxide,en,fach
+K_TREIBHAUSGASE,carbon footprint,en,fach
+K_RUECKUEBERWEISUNGEN,Rücküberweisungen,de,alltag
+K_RUECKUEBERWEISUNGEN,Geldsendungen,de,alltag
+K_RUECKUEBERWEISUNGEN,Geld schicken,de,alltag
+K_RUECKUEBERWEISUNGEN,Geld nach Hause schicken,de,alltag
+K_RUECKUEBERWEISUNGEN,remittances received,en,fach
+K_SCHUTZGEBIETE,Naturschutzgebiete,de,alltag
+K_SCHUTZGEBIETE,Meeresschutzgebiete,de,alltag
+K_SCHUTZGEBIETE,nature reserves,en,fach
+K_BEVOELKERUNGSDICHTE,dicht besiedelt,de,alltag
+K_BEVOELKERUNGSDICHTE,dünn besiedelt,de,alltag
+K_BEVOELKERUNGSDICHTE,Besiedlung,de,alltag
+K_BEVOELKERUNGSDICHTE,überbevölkert,de,alltag
+K_BEVOELKERUNGSDICHTE,Einwohner pro Quadratkilometer,de,fach
+K_BEVOELKERUNGSDICHTE,population density,en,fach
+K_GEWERKSCHAFTEN,Gewerkschaftsmitglieder,de,alltag
+K_GEWERKSCHAFTEN,trade unions,en,fach
+K_GEWERKSCHAFTEN,union density,en,fach
+K_INFORMELLE_ARBEIT,informeller Sektor,de,alltag
+K_INFORMELLE_ARBEIT,ohne Arbeitsvertrag,de,alltag
+K_INFORMELLE_ARBEIT,Informalität,de,fach
+K_POLARISIERUNG,Polarisierung,de,alltag
+K_POLARISIERUNG,politische Spaltung,de,alltag
+K_POLARISIERUNG,gespaltene Gesellschaft,de,alltag
+K_POLARISIERUNG,gesellschaftliche Spaltung,de,alltag
+K_POLARISIERUNG,polarization,en,fach
+K_POLARISIERUNG,polarisation,en,fach
+K_WAHLEN,faire Wahlen,de,alltag
+K_WAHLEN,Wahlbetrug,de,alltag
+K_WAHLEN,Wahlfälschung,de,alltag
+K_WAHLEN,Wahlintegrität,de,fach
+K_WAHLEN,electoral integrity,en,fach
+K_WAHLEN,free and fair elections,en,fach
+K_GESCHLECHT_GEBURT,Geschlechterverhältnis bei der Geburt,de,alltag
+K_GESCHLECHT_GEBURT,Jungenüberschuss,de,alltag
+K_GESCHLECHT_GEBURT,mehr Jungen als Mädchen,de,alltag
+K_GESCHLECHT_GEBURT,fehlende Mädchen,de,alltag
+K_GESCHLECHT_GEBURT,sex ratio at birth,en,fach

@@ -1,0 +1,56 @@
+concept_id,linked_concept_id,kind,reason_de,origin,checked
+K_ARMUT,K_INFLATION,ursache,Steigende Preise zehren niedrige Einkommen auf,"Wissen von Claude 06.12.2026, nicht aus einer Quelle",false
+K_ARMUT,K_ARBEITSLOSIGKEIT,ursache,Ohne Arbeit fehlt Einkommen,"Wissen von Claude 06.12.2026, nicht aus einer Quelle",false
+K_ARMUT,K_REGIERUNGSQUALITAET,ursache,Schwache Verwaltung und Institutionen bremsen Entwicklung,"Wissen von Claude 06.12.2026, nicht aus einer Quelle",false
+K_ARMUT,K_BILDUNG,ursache,Geringe Bildung begrenzt Einkommenschancen,"Wissen von Claude 06.12.2026, nicht aus einer Quelle",false
+K_UNGLEICHHEIT,K_BILDUNG,ursache,Ungleicher Zugang zu Bildung verfestigt Einkommensunterschiede,"Wissen von Claude 06.12.2026, nicht aus einer Quelle",false
+K_UNGLEICHHEIT,K_ARBEITSLOSIGKEIT,ursache,Arbeitslosigkeit trifft Gruppen unterschiedlich,"Wissen von Claude 06.12.2026, nicht aus einer Quelle",false
+K_BIP_KOPF,K_BILDUNG,ursache,Bildung hebt Produktivität,"Wissen von Claude 06.12.2026, nicht aus einer Quelle",false
+K_BIP_KOPF,K_RECHTSSTAAT,ursache,Verlässliche Regeln fördern Investitionen,"Wissen von Claude 06.12.2026, nicht aus einer Quelle",false
+K_BIP_KOPF,K_ROHSTOFFE,ursache,Rohstoffe können Einkommen treiben oder abhängig machen,"Wissen von Claude 06.12.2026, nicht aus einer Quelle",false
+K_WIRTSCHAFTSLEISTUNG,K_INVESTITIONEN,ursache,Investitionen treiben Wachstum,"Wissen von Claude 06.12.2026, nicht aus einer Quelle",false
+K_WIRTSCHAFTSLEISTUNG,K_AUSSENHANDEL,ursache,Handel erweitert Märkte,"Wissen von Claude 06.12.2026, nicht aus einer Quelle",false
+K_INFLATION,K_STAATSFINANZEN,ursache,Hohe Defizite können Preissteigerungen anheizen,"Wissen von Claude 06.12.2026, nicht aus einer Quelle",false
+K_INFLATION,K_AUSSENHANDEL,ursache,Importpreise und Wechselkurse wirken auf Preise,"Wissen von Claude 06.12.2026, nicht aus einer Quelle",false
+K_STAATSSCHULDEN,K_STAATSFINANZEN,ursache,Ausgaben und Einnahmen bestimmen die Schuldenentwicklung,"Wissen von Claude 06.12.2026, nicht aus einer Quelle",false
+K_ARBEITSLOSIGKEIT,K_WIRTSCHAFTSLEISTUNG,ursache,Konjunktur bestimmt Arbeitsplätze,"Wissen von Claude 06.12.2026, nicht aus einer Quelle",false
+K_ARBEITSLOSIGKEIT,K_BILDUNG,ursache,Qualifikation und Stellenprofile müssen zusammenpassen,"Wissen von Claude 06.12.2026, nicht aus einer Quelle",false
+K_GEBURTEN,K_BILDUNG,ursache,Mehr Bildung für Frauen senkt meist die Kinderzahl,"Wissen von Claude 06.12.2026, nicht aus einer Quelle",false
+K_GEBURTEN,K_ARMUT,ursache,Armut und Kinderzahl hängen oft zusammen,"Wissen von Claude 06.12.2026, nicht aus einer Quelle",false
+K_GEBURTEN,K_KINDERSTERBLICHKEIT,ursache,Niedrige Kindersterblichkeit senkt den Wunsch nach vielen Kindern,"Wissen von Claude 06.12.2026, nicht aus einer Quelle",false
+K_BEVOELKERUNG,K_GEBURTEN,ursache,Geburten bestimmen das Wachstum,"Wissen von Claude 06.12.2026, nicht aus einer Quelle",false
+K_BEVOELKERUNG,K_MIGRATION,ursache,Zu- und Abwanderung verändern die Bevölkerung,"Wissen von Claude 06.12.2026, nicht aus einer Quelle",false
+K_ALTERSSTRUKTUR,K_GEBURTEN,ursache,Wenig Geburten lassen eine Bevölkerung altern,"Wissen von Claude 06.12.2026, nicht aus einer Quelle",false
+K_ALTERSSTRUKTUR,K_LEBENSERWARTUNG,ursache,Längeres Leben erhöht das Durchschnittsalter,"Wissen von Claude 06.12.2026, nicht aus einer Quelle",false
+K_LEBENSERWARTUNG,K_GESUNDHEITSSYSTEM,ursache,Versorgung wirkt auf die Lebensdauer,"Wissen von Claude 06.12.2026, nicht aus einer Quelle",false
+K_LEBENSERWARTUNG,K_ERNAEHRUNG,ursache,Ernährung wirkt auf Gesundheit,"Wissen von Claude 06.12.2026, nicht aus einer Quelle",false
+K_LEBENSERWARTUNG,K_ARMUT,ursache,Armut verkürzt oft das Leben,"Wissen von Claude 06.12.2026, nicht aus einer Quelle",false
+K_KINDERSTERBLICHKEIT,K_SAUBERES_WASSER,ursache,Sauberes Wasser verhindert Durchfallerkrankungen,"Wissen von Claude 06.12.2026, nicht aus einer Quelle",false
+K_KINDERSTERBLICHKEIT,K_IMPFUNG,ursache,Impfungen verhindern Kinderkrankheiten,"Wissen von Claude 06.12.2026, nicht aus einer Quelle",false
+K_KINDERSTERBLICHKEIT,K_GESUNDHEITSSYSTEM,ursache,Versorgung bei der Geburt,"Wissen von Claude 06.12.2026, nicht aus einer Quelle",false
+K_MIGRATION,K_KRIEG,ursache,Konflikte treiben Menschen aus dem Land,"Wissen von Claude 06.12.2026, nicht aus einer Quelle",false
+K_MIGRATION,K_ARMUT,ursache,Armut treibt Arbeitsmigration,"Wissen von Claude 06.12.2026, nicht aus einer Quelle",false
+K_MIGRATION,K_ARBEITSZEIT_LOHN,ursache,Lohnunterschiede ziehen Menschen an,"Wissen von Claude 06.12.2026, nicht aus einer Quelle",false
+K_FLUCHT_HERKUNFT,K_KRIEG,ursache,Krieg ist ein häufiger Fluchtgrund,"Wissen von Claude 06.12.2026, nicht aus einer Quelle",false
+K_FLUCHT_HERKUNFT,K_FRAGILITAET,ursache,Staatszerfall treibt Menschen fort,"Wissen von Claude 06.12.2026, nicht aus einer Quelle",false
+K_KRIEG,K_FRAGILITAET,ursache,Schwache Staaten erleben häufiger Gewalt,"Wissen von Claude 06.12.2026, nicht aus einer Quelle",false
+K_KRIEG,K_MILITAER,ursache,Rüstung und Streitkräfte gehören zum Konfliktbild,"Wissen von Claude 06.12.2026, nicht aus einer Quelle",false
+K_KRIMINALITAET,K_UNGLEICHHEIT,ursache,Große Unterschiede stehen oft mit mehr Gewalt in Verbindung,"Wissen von Claude 06.12.2026, nicht aus einer Quelle",false
+K_KRIMINALITAET,K_ARBEITSLOSIGKEIT,ursache,Perspektivlosigkeit kann Kriminalität begünstigen,"Wissen von Claude 06.12.2026, nicht aus einer Quelle",false
+K_KRIMINALITAET,K_DROGENMARKT,ursache,Drogenhandel und Gewalt hängen oft zusammen,"Wissen von Claude 06.12.2026, nicht aus einer Quelle",false
+K_DROGENMARKT,K_FRAGILITAET,ursache,Schwache Staaten bieten Spielraum für Netzwerke,"Wissen von Claude 06.12.2026, nicht aus einer Quelle",false
+K_DROGENMARKT,K_KORRUPTION,ursache,Korruption schützt den Handel,"Wissen von Claude 06.12.2026, nicht aus einer Quelle",false
+K_KORRUPTION,K_RECHTSSTAAT,ursache,"Wo Gerichte schwach sind, bleibt Korruption folgenlos","Wissen von Claude 06.12.2026, nicht aus einer Quelle",false
+K_KORRUPTION,K_PRESSEFREIHEIT,ursache,Freie Presse deckt Korruption auf,"Wissen von Claude 06.12.2026, nicht aus einer Quelle",false
+K_DEMOKRATIE,K_BIP_KOPF,ursache,Wohlstand und Demokratie hängen statistisch zusammen,"Wissen von Claude 06.12.2026, nicht aus einer Quelle",false
+K_DEMOKRATIE,K_BILDUNG,ursache,Bildung stützt politische Teilhabe,"Wissen von Claude 06.12.2026, nicht aus einer Quelle",false
+K_CO2,K_FOSSILE_ENERGIE,ursache,"Kohle, Öl und Gas sind die Hauptquelle","Wissen von Claude 06.12.2026, nicht aus einer Quelle",false
+K_CO2,K_INDUSTRIE,ursache,Industrie verbraucht viel Energie,"Wissen von Claude 06.12.2026, nicht aus einer Quelle",false
+K_LUFTVERSCHMUTZUNG,K_INDUSTRIE,ursache,Industrieabgase belasten die Luft,"Wissen von Claude 06.12.2026, nicht aus einer Quelle",false
+K_LUFTVERSCHMUTZUNG,K_KOHLE,ursache,Kohleverbrennung erzeugt Feinstaub,"Wissen von Claude 06.12.2026, nicht aus einer Quelle",false
+K_WASSER,K_KLIMA_WETTER,ursache,Niederschlag bestimmt das Wasserangebot,"Wissen von Claude 06.12.2026, nicht aus einer Quelle",false
+K_UNTERERNAEHRUNG,K_ARMUT,ursache,Ohne Einkommen fehlt Nahrung,"Wissen von Claude 06.12.2026, nicht aus einer Quelle",false
+K_UNTERERNAEHRUNG,K_KRIEG,ursache,Konflikte zerstören Versorgung,"Wissen von Claude 06.12.2026, nicht aus einer Quelle",false
+K_GLUECK,K_VERTRAUEN,ursache,Vertrauen hängt mit Zufriedenheit zusammen,"Wissen von Claude 06.12.2026, nicht aus einer Quelle",false
+K_GLUECK,K_UNGLEICHHEIT,ursache,Ungleichheit wirkt auf das Wohlbefinden,"Wissen von Claude 06.12.2026, nicht aus einer Quelle",false
+K_UEBERGEWICHT,K_ERNAEHRUNG,ursache,Ernährungsweise bestimmt das Gewicht,"Wissen von Claude 06.12.2026, nicht aus einer Quelle",false

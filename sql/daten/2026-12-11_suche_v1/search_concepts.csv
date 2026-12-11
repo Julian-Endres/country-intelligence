@@ -1,0 +1,140 @@
+concept_id,label_de,label_en,description_de,parent_concept_id
+K_BIP_KOPF,BIP pro Kopf,GDP per capita,"Was ein Land im Jahr pro Einwohner erwirtschaftet, grob: wie reich ein Land ist.",K_WIRTSCHAFTSLEISTUNG
+K_ARMUT,Armut,Poverty,"Wie viele Menschen zu wenig zum Leben haben, gemessen am Einkommen oder an mehreren Mängeln.",
+K_UNGLEICHHEIT,Ungleichheit,Inequality,Wie ungleich Einkommen und Vermögen verteilt sind.,
+K_LEBENSERWARTUNG,Lebenserwartung,Life expectancy,Wie alt Menschen im Durchschnitt werden.,
+K_KINDERSTERBLICHKEIT,Kindersterblichkeit,Child mortality,Wie viele Kinder vor dem fünften Geburtstag sterben.,
+K_DEMOKRATIE,Demokratie,Democracy,Wie frei und fair gewählt wird und wie weit Bürgerrechte gelten.,
+K_KORRUPTION,Korruption,Corruption,Wie verbreitet Bestechung und Vorteilsnahme in Staat und Politik sind.,
+K_CO2,CO2-Ausstoß,CO2 emissions,Wie viel Kohlendioxid ein Land ausstößt.,
+K_ARBEITSLOSIGKEIT,Arbeitslosigkeit,Unemployment,"Wie viele Menschen, die arbeiten wollen, keine Arbeit finden.",K_BESCHAEFTIGUNG
+K_MIGRATION,Migration und Flüchtlinge,Migration and refugees,"Wie viele Menschen ein Land verlassen, aufnehmen oder auf der Flucht sind.",K_BEVOELKERUNG
+K_BILDUNG,Bildung,Education,Wie lange Menschen zur Schule gehen und wie viele lesen und schreiben können.,
+K_KRIMINALITAET,Kriminalität,Crime,"Wie gefährlich ein Land ist: Morde, organisierte Kriminalität und wie der Staat dagegen hält.",
+K_DROGENMARKT,Drogenhandel,Drug trade,"Wo illegale Drogen wie Kokain, Cannabis oder Heroin hergestellt und gehandelt werden.",K_KRIMINALITAET
+K_ERNAEHRUNG,Ernährung,Diet and food supply,"Was und wie viel in einem Land gegessen wird, gemessen am Nahrungsangebot pro Kopf.",
+K_FOSSILE_ENERGIE,"Kohle, Öl und Gas",Fossil fuels,"Wie viel Kohle, Öl und Gas ein Land fördert, verbraucht und daran verdient.",
+K_BEVOELKERUNG,Bevölkerung,Population,Wie viele Menschen in einem Land leben und wie schnell es mehr werden.,
+K_ALTERSSTRUKTUR,Altersstruktur,Age structure,"Wie alt oder jung die Bevölkerung ist: Kinder, Erwerbsalter, Alte.",K_BEVOELKERUNG
+K_GEBURTEN,Geburten und Kinderzahl,Fertility and births,Wie viele Kinder Frauen bekommen und wie viele Menschen geboren werden und sterben.,K_BEVOELKERUNG
+K_STADT_LAND,Stadt und Land,Urbanisation,Wie viele Menschen in Städten leben und wie schnell Städte wachsen.,K_BEVOELKERUNG
+K_VERTRAUEN,Vertrauen,Trust,"Wie sehr Menschen einander, der Regierung, Medien und Firmen vertrauen.",
+K_WERTE,Werte und Einstellungen,Values and attitudes,Was Menschen wichtig ist und wie traditionell oder liberal sie denken.,
+K_KULTURDIMENSIONEN,Kulturdimensionen nach Hofstede,Hofstede cultural dimensions,Kulturelle Grundhaltungen wie Individualismus oder Distanz zur Macht.,
+K_RELIGION,Religion,Religion,Welche Religionen es gibt und wie wichtig Glaube den Menschen ist.,
+K_GLUECK,Glück und Lebenszufriedenheit,Happiness and life satisfaction,Wie zufrieden und glücklich Menschen mit ihrem Leben sind.,
+K_HILFSBEREITSCHAFT,Spenden und Ehrenamt,Giving and volunteering,"Wie oft Menschen spenden, Fremden helfen oder ehrenamtlich arbeiten.",
+K_KULTURERBE,Kulturerbe,Cultural heritage,Welterbestätten und immaterielles Kulturerbe der UNESCO.,
+K_SPRACHEN,Sprachen,Languages,Wie viele Sprachen in einem Land gesprochen werden.,
+K_NOBELPREIS,Nobelpreise,Nobel prizes,Wie viele Nobelpreisträger aus einem Land kommen.,
+K_FILM,Film und Fernsehen,Film and TV,Wie viele Filme und Serien ein Land produziert.,
+K_WIRTSCHAFTSLEISTUNG,Wirtschaftsleistung und Wachstum,GDP and growth,Wie groß die Wirtschaft eines Landes ist und wie schnell sie wächst.,
+K_INFLATION,Inflation und Preise,Inflation and prices,Wie schnell Preise steigen und was die Währung wert ist.,
+K_AUSSENHANDEL,Außenhandel,Foreign trade,Wie viel ein Land exportiert und importiert und wie offen es handelt.,
+K_INVESTITIONEN,Investitionen und Kapital,Investment and capital,Wie viel ein Land investiert und wie viel Geld aus dem Ausland kommt.,
+K_PRODUKTIVITAET,Produktivität,Productivity,Wie effizient ein Land aus Arbeit und Kapital Leistung macht.,
+K_WIRTSCHAFTSSTRUKTUR,Wirtschaftsstruktur,Economic structure,"Welche Sektoren tragen die Wirtschaft: Landwirtschaft, Industrie, Dienstleistungen.",
+K_BESCHAEFTIGUNG,Arbeit und Beschäftigung,Employment,"Wie viele Menschen arbeiten, in welcher Form und wie viele informell.",
+K_ARBEITSZEIT_LOHN,Arbeitszeit und Löhne,Working hours and wages,Wie lange Menschen arbeiten und was sie pro Stunde verdienen.,
+K_STAATSFINANZEN,Staatsfinanzen,Public finance,"Wie viel der Staat einnimmt, ausgibt und schuldet.",
+K_ENTWICKLUNGSHILFE,Entwicklungshilfe,Development aid,Wie viel Hilfe ein Land von außen bekommt.,
+K_TOURISMUS,Tourismus,Tourism,Wie viele Touristen kommen und was sie ausgeben.,
+K_ROHSTOFFE,Rohstoffe und Bergbau,Natural resources and mining,Wie stark ein Land von Bodenschätzen lebt.,
+K_ENERGIEMIX,Energiemix und Erneuerbare,Energy mix and renewables,"Woher Strom und Energie kommen: Kohle, Gas, Atom, Sonne, Wind, Wasser.",
+K_STROMZUGANG,Zugang zu Strom,Access to electricity,Wie viele Menschen überhaupt Strom haben.,
+K_LUFTVERSCHMUTZUNG,Luftverschmutzung,Air pollution,Wie viel Feinstaub die Menschen einatmen.,
+K_LANDNUTZUNG,Wald und Landnutzung,Forests and land use,"Wie viel Fläche Wald, Acker, Weide oder geschützt ist.",
+K_GEOGRAFIE,Fläche und Geografie,Area and geography,Wie groß ein Land ist und ob es am Meer liegt.,
+K_KLIMA_WETTER,Wetter und Klima vor Ort,Weather and climate,"Wie warm, sonnig oder regnerisch es ist.",
+K_WASSER,Wasser,Water resources,Wie knapp Süßwasser ist.,
+K_SAUBERES_WASSER,Trinkwasser und Toiletten,Drinking water and sanitation,Wie viele Menschen sauberes Wasser und Toiletten haben.,
+K_INFEKTIONEN,Infektionskrankheiten,Infectious diseases,"Wie verbreitet HIV, Tuberkulose, Malaria und Kinderkrankheiten sind.",
+K_IMPFUNG,Impfungen,Immunisation,Wie viele Kinder geimpft sind.,K_GESUNDHEITSSYSTEM
+K_CHRONISCHE_KRANKHEITEN,Chronische Krankheiten,Chronic diseases,"Herz-Kreislauf, Krebs, Diabetes: woran Menschen vorzeitig sterben.",
+K_GESUNDHEITSSYSTEM,Gesundheitssystem,Health system,"Wie gut die Versorgung ist: Ärzte, Betten, Ausgaben, Abdeckung.",
+K_UEBERGEWICHT,Übergewicht,Overweight and obesity,Wie viele Menschen zu dick sind.,
+K_UNTERERNAEHRUNG,Unterernährung,Undernutrition,"Wie viele Menschen, vor allem Kinder, zu wenig oder schlecht ernährt sind.",
+K_ALKOHOL_TABAK,"Alkohol, Rauchen, Bewegung","Alcohol, smoking, inactivity","Wie viel Menschen trinken, rauchen und sich zu wenig bewegen.",
+K_SUIZID,Suizid,Suicide,Wie viele Menschen sich das Leben nehmen.,
+K_MUETTERGESUNDHEIT,Müttergesundheit,Maternal health,Wie gefährlich Schwangerschaft und Geburt für Mütter sind.,
+K_GLEICHSTELLUNG,Gleichstellung der Geschlechter,Gender equality,"Wie gleich Frauen und Männer in Politik, Arbeit, Bildung und Rechten sind.",
+K_FREIHEITSRECHTE,Freiheitsrechte,Civil liberties,"Was Menschen sagen, glauben und tun dürfen, ohne Angst vor dem Staat.",
+K_PRESSEFREIHEIT,Pressefreiheit,Press freedom,Wie frei Journalisten arbeiten können.,K_FREIHEITSRECHTE
+K_RECHTSSTAAT,Rechtsstaat,Rule of law,Ob Gesetze für alle gelten und Gerichte die Regierung kontrollieren.,
+K_REGIERUNGSQUALITAET,Regierungsqualität,Government effectiveness,"Wie gut der Staat funktioniert: Verwaltung, Regeln, Stabilität.",
+K_FRAGILITAET,Fragile Staaten,State fragility,Wie nah ein Staat am Zerfall ist.,
+K_MILITAER,Militär,Military,Wie viel ein Land für sein Militär ausgibt.,
+K_KRIEG,Krieg und bewaffnete Konflikte,War and armed conflict,Wo gekämpft wird und wie viele Menschen dabei sterben.,
+K_PROTESTE,Proteste,Protests,Wie oft Menschen demonstrieren.,
+K_GLOBALISIERUNG,Globalisierung,Globalisation,"Wie stark ein Land wirtschaftlich, sozial und politisch mit der Welt verflochten ist.",
+K_REISEPASS,Reisepass und Visa,Passport and visa,Wie viele Länder man mit dem Pass ohne Visum bereisen kann.,
+K_UN_ABSTIMMUNG,Außenpolitische Nähe (UN),UN voting alignment,Mit wem ein Land in der UN-Vollversammlung abstimmt.,
+K_BUENDNISSE,Bündnisse und Mitgliedschaften,Alliances and memberships,In wie vielen Militärbündnissen und internationalen Organisationen ein Land ist.,
+K_INTERNET,Internet und Mobilfunk,Internet and mobile,Wie viele Menschen online sind und ein Handy haben.,
+K_VERKEHR,Verkehr und Logistik,Transport and logistics,"Wie gut Häfen, Bahn, Flughäfen und Logistik sind.",
+K_ENTWICKLUNG,Menschliche Entwicklung,Human development,"Gesundheit, Bildung und Einkommen zusammen in einem Index.",
+K_UNABHAENGIGKEIT,Unabhängigkeit des Staates,Independence,Seit wann ein Staat unabhängig ist.,
+K_EINKOMMENSUNGLEICHHEIT,Einkommensungleichheit,Income inequality,Wie ungleich die Einkommen verteilt sind.,K_UNGLEICHHEIT
+K_VERMOEGENSUNGLEICHHEIT,Vermögensungleichheit,Wealth inequality,Wie ungleich Vermögen verteilt ist: wer besitzt wie viel.,K_UNGLEICHHEIT
+K_FLUCHT_AUFNAHME,Flüchtlinge im Land,Refugees hosted,Wie viele Geflüchtete ein Land aufnimmt.,K_MIGRATION
+K_FLUCHT_HERKUNFT,Flucht aus dem Land,Refugees by origin,Wie viele Menschen aus einem Land geflohen sind.,K_MIGRATION
+K_HIV,HIV und Aids,HIV and AIDS,Wie viele Menschen mit HIV leben und sich neu anstecken.,K_INFEKTIONEN
+K_TUBERKULOSE,Tuberkulose,Tuberculosis,Wie verbreitet Tuberkulose ist und wie gut sie behandelt wird.,K_INFEKTIONEN
+K_MALARIA,Malaria,Malaria,Wie viele Menschen an Malaria erkranken.,K_INFEKTIONEN
+K_KINDERKRANKHEITEN,Masern und Kinderkrankheiten,Measles and childhood diseases,"Gemeldete Fälle von Masern, Keuchhusten, Mumps, Röteln, Diphtherie.",K_INFEKTIONEN
+K_STROMMIX,Strommix,Electricity mix,"Woraus der Strom kommt: Sonne, Wind, Wasser, Atom.",K_ENERGIEMIX
+K_KOHLE,Kohle,Coal,Wie viel Kohle ein Land fördert und verbrennt.,K_FOSSILE_ENERGIE
+K_OEL,Öl,Oil,Wie viel Öl ein Land fördert und daran verdient.,K_FOSSILE_ENERGIE
+K_GAS,Erdgas,Natural gas,Wie viel Gas ein Land fördert und nutzt.,K_FOSSILE_ENERGIE
+K_KOKAIN,Kokain,Cocaine,Größe des illegalen Kokainmarkts.,K_DROGENMARKT
+K_CANNABIS,Cannabis,Cannabis,Größe des illegalen Cannabismarkts.,K_DROGENMARKT
+K_HEROIN,Heroin,Heroin,Größe des illegalen Heroinmarkts.,K_DROGENMARKT
+K_SYNTHETISCHE_DROGEN,Synthetische Drogen,Synthetic drugs,"Größe der Märkte für Fentanyl, Meth und Ähnliches.",K_DROGENMARKT
+K_MACHTDISTANZ,Machtdistanz,Power distance,Wie sehr Menschen Hierarchie und ungleiche Macht akzeptieren.,K_KULTURDIMENSIONEN
+K_INDIVIDUALISMUS,Individualismus,Individualism,Ob Menschen eher an sich oder an die Gruppe denken.,K_KULTURDIMENSIONEN
+K_MASKULINITAET,Maskulinität,Masculinity,Wie stark Wettbewerb und Leistung zählen.,K_KULTURDIMENSIONEN
+K_UNSICHERHEITSVERMEIDUNG,Unsicherheitsvermeidung,Uncertainty avoidance,Wie sehr Menschen Regeln und Sicherheit brauchen.,K_KULTURDIMENSIONEN
+K_LANGZEITORIENTIERUNG,Langzeitorientierung,Long-term orientation,Ob Menschen eher für morgen planen oder an Traditionen festhalten.,K_KULTURDIMENSIONEN
+K_GENUSS,Genuss gegen Zurückhaltung,Indulgence,Wie frei Menschen Spaß und Genuss ausleben.,K_KULTURDIMENSIONEN
+K_RELIGIOSITAET,Religiosität,Religiosity,Wie wichtig Menschen Glaube und Gott sind.,K_RELIGION
+K_RELIGIONSZUGEHOERIGKEIT,Religionszugehörigkeit,Religious affiliation,Welcher Religion die Menschen angehören.,K_RELIGION
+K_LANDWIRTSCHAFT,Landwirtschaft,Agriculture,Wie wichtig Landwirtschaft für Wirtschaft und Jobs ist.,K_WIRTSCHAFTSSTRUKTUR
+K_INDUSTRIE,Industrie,Industry,Wie wichtig Industrie und Fabriken sind.,K_WIRTSCHAFTSSTRUKTUR
+K_DIENSTLEISTUNGEN,Dienstleistungen,Services,Wie wichtig Dienstleistungen sind.,K_WIRTSCHAFTSSTRUKTUR
+K_UN_USA,Nähe zu den USA (UN),Alignment with the USA,Wie oft ein Land in der UN wie die USA abstimmt.,K_UN_ABSTIMMUNG
+K_UN_CHINA,Nähe zu China (UN),Alignment with China,Wie oft ein Land in der UN wie China abstimmt.,K_UN_ABSTIMMUNG
+K_UN_RUSSLAND,Nähe zu Russland (UN),Alignment with Russia,Wie oft ein Land in der UN wie Russland abstimmt.,K_UN_ABSTIMMUNG
+K_UN_EU,Nähe zur EU (UN),Alignment with the EU,Wie oft ein Land in der UN wie die EU abstimmt.,K_UN_ABSTIMMUNG
+K_UN_BRICS,Nähe zu BRICS (UN),Alignment with BRICS,Wie oft ein Land in der UN wie die BRICS-Staaten abstimmt.,K_UN_ABSTIMMUNG
+K_TRINKWASSER,Trinkwasser,Drinking water,Wie viele Menschen sauberes Trinkwasser haben.,K_SAUBERES_WASSER
+K_SANITAER,Toiletten und Abwasser,Sanitation,Wie viele Menschen eine Toilette und Abwasserentsorgung haben.,K_SAUBERES_WASSER
+K_MILITAERBUENDNISSE,Militärbündnisse,Military alliances,In wie vielen Militärbündnissen ein Land ist.,K_BUENDNISSE
+K_IGO,Internationale Organisationen,International organisations,In wie vielen internationalen Organisationen ein Land Mitglied ist.,K_BUENDNISSE
+K_ALKOHOL,Alkohol,Alcohol,Wie viel Alkohol Menschen trinken.,K_ALKOHOL_TABAK
+K_TABAK,Rauchen,Smoking,Wie viele Menschen rauchen.,K_ALKOHOL_TABAK
+K_BEWEGUNG,Bewegungsmangel,Physical inactivity,Wie viele Menschen sich zu wenig bewegen.,K_ALKOHOL_TABAK
+K_STAATSSCHULDEN,Staatsschulden,Government debt,Wie viele Schulden der Staat hat.,K_STAATSFINANZEN
+K_STEUERN,Steuern,Tax revenue,Wie viel der Staat an Steuern einnimmt.,K_STAATSFINANZEN
+K_STAATSAUSGABEN,Staatsausgaben,Government spending,Wie viel der Staat ausgibt und wofür.,K_STAATSFINANZEN
+K_EXPORTE,Exporte,Exports,Wie viel ein Land ins Ausland verkauft.,K_AUSSENHANDEL
+K_IMPORTE,Importe,Imports,Wie viel ein Land aus dem Ausland kauft.,K_AUSSENHANDEL
+K_LEISTUNGSBILANZ,Leistungsbilanz,Current account,Ob ein Land mehr einnimmt als es ans Ausland zahlt.,K_AUSSENHANDEL
+K_ARBEITSZEIT,Arbeitszeit,Working hours,Wie viele Stunden Menschen arbeiten.,K_ARBEITSZEIT_LOHN
+K_LOEHNE,Löhne,Wages,Was Menschen verdienen.,K_ARBEITSZEIT_LOHN
+K_LANDWIRTSCHAFT_JOBS,Beschäftigte in der Landwirtschaft,Employment in agriculture,Wie viele Menschen in der Landwirtschaft arbeiten.,K_LANDWIRTSCHAFT
+K_INDUSTRIE_JOBS,Beschäftigte in der Industrie,Employment in industry,Wie viele Menschen in Industrie und Fabriken arbeiten.,K_INDUSTRIE
+K_DIENSTLEISTUNGEN_JOBS,Beschäftigte in Dienstleistungen,Employment in services,Wie viele Menschen im Dienstleistungssektor arbeiten.,K_DIENSTLEISTUNGEN
+K_DIABETES,Diabetes,Diabetes,Wie viele Menschen Diabetes haben und wie viele behandelt werden.,K_CHRONISCHE_KRANKHEITEN
+K_GEFAENGNIS,Gefängnisse und Haft,Prisons and incarceration,Wie viele Menschen im Gefängnis sitzen und wie voll die Gefängnisse sind.,K_KRIMINALITAET
+K_DEVISENRESERVEN,Devisenreserven,Foreign exchange reserves,Wie viele Devisen und wie viel Gold die Zentralbank als Reserve hält.,K_AUSSENHANDEL
+K_PREISNIVEAU,Preisniveau,Price level,Wie teuer ein Land im Vergleich zu anderen ist (Preise gemessen an den USA).,K_INFLATION
+K_WECHSELKURS,Wechselkurs und Währung,Exchange rate,Wie viel die eigene Währung in US-Dollar wert ist.,K_INFLATION
+K_TREIBHAUSGASE,Treibhausgase,Greenhouse gases,"Wie viel Treibhausgas ein Land insgesamt ausstößt: CO2, Methan und Lachgas zusammen.",K_CO2
+K_RUECKUEBERWEISUNGEN,Geldsendungen von Migranten,Remittances,Wie viel Geld Migranten in ihre Heimat schicken.,K_MIGRATION
+K_SCHUTZGEBIETE,Schutzgebiete,Protected areas,Wie viel Fläche eines Landes unter Naturschutz steht.,K_LANDNUTZUNG
+K_BEVOELKERUNGSDICHTE,Bevölkerungsdichte,Population density,Wie viele Menschen auf einem Quadratkilometer leben.,K_BEVOELKERUNG
+K_GEWERKSCHAFTEN,Gewerkschaften,Trade unions,Wie viele Beschäftigte in einer Gewerkschaft organisiert sind.,K_BESCHAEFTIGUNG
+K_INFORMELLE_ARBEIT,Informelle Arbeit,Informal employment,Wie viele Menschen ohne Vertrag und soziale Absicherung arbeiten.,K_BESCHAEFTIGUNG
+K_POLARISIERUNG,Politische Polarisierung,Political polarisation,Wie tief eine Gesellschaft politisch in feindliche Lager gespalten ist.,K_DEMOKRATIE
+K_WAHLEN,Freie und faire Wahlen,Free and fair elections,Ob Wahlen frei und fair ablaufen.,K_DEMOKRATIE
+K_GESCHLECHT_GEBURT,Jungen und Mädchen bei der Geburt,Sex ratio at birth,Wie viele Jungen auf ein Mädchen geboren werden.,K_GEBURTEN

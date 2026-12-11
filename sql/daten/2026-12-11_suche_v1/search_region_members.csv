@@ -1,0 +1,1483 @@
+alias,iso_code_3
+Afghanistan,AFG
+Albanien,ALB
+Antarktis,ATA
+Antarctica,ATA
+Algerien,DZA
+Amerikanisch-Samoa,ASM
+Andorra,AND
+Angola,AGO
+Antigua und Barbuda,ATG
+Antigua,ATG
+Aserbaidschan,AZE
+Argentinien,ARG
+Australien,AUS
+Österreich,AUT
+Bahamas,BHS
+Bahrain,BHR
+Bangladesch,BGD
+Bangladesh,BGD
+Armenien,ARM
+Barbados,BRB
+Belgien,BEL
+Bermuda,BMU
+Bhutan,BTN
+Bolivien,BOL
+Bosnien und Herzegowina,BIH
+Bosnien,BIH
+Botswana,BWA
+Bouvetinsel,BVT
+Brasilien,BRA
+Belize,BLZ
+Britisches Territorium im Indischen Ozean,IOT
+Salomonen,SLB
+Salomonen-Inseln,SLB
+Britische Jungferninseln,VGB
+Brunei,BRN
+Bulgarien,BGR
+Myanmar,MMR
+Birma,MMR
+Burundi,BDI
+Belarus,BLR
+Weißrussland,BLR
+Kambodscha,KHM
+Kamerun,CMR
+Kanada,CAN
+Kap Verde,CPV
+Kapverden,CPV
+Kaimaninseln,CYM
+Zentralafrikanische Republik,CAF
+Sri Lanka,LKA
+Tschad,TCD
+Chile,CHL
+China,CHN
+Volksrepublik China,CHN
+Taiwan,TWN
+Weihnachtsinsel,CXR
+Kokosinseln,CCK
+Kolumbien,COL
+Komoren,COM
+Mayotte,MYT
+Republik Kongo,COG
+Kongo-Brazzaville,COG
+Demokratische Republik Kongo,COD
+DR Kongo,COD
+Kongo-Kinshasa,COD
+Cookinseln,COK
+Costa Rica,CRI
+Kroatien,HRV
+Kuba,CUB
+Zypern,CYP
+Tschechien,CZE
+Tschechische Republik,CZE
+Benin,BEN
+Dänemark,DNK
+Dominica,DMA
+Dominikanische Republik,DOM
+Ecuador,ECU
+El Salvador,SLV
+Äquatorialguinea,GNQ
+Äthiopien,ETH
+Eritrea,ERI
+Estland,EST
+Färöer,FRO
+Färöer-Inseln,FRO
+Falklandinseln,FLK
+Südgeorgien,SGS
+Fidschi,FJI
+Finnland,FIN
+Åland,ALA
+Alandinseln,ALA
+Frankreich,FRA
+Französisch-Guayana,GUF
+Französisch-Polynesien,PYF
+Französische Süd- und Antarktisgebiete,ATF
+Dschibuti,DJI
+Gabun,GAB
+Georgien,GEO
+Gambia,GMB
+Palästina,PSE
+Palästinensische Gebiete,PSE
+Deutschland,DEU
+Ghana,GHA
+Gibraltar,GIB
+Kiribati,KIR
+Griechenland,GRC
+Grönland,GRL
+Grenada,GRD
+Guadeloupe,GLP
+Guam,GUM
+Guatemala,GTM
+Guinea,GIN
+Guyana,GUY
+Haiti,HTI
+Heard und McDonaldinseln,HMD
+Vatikanstadt,VAT
+Vatikan,VAT
+Honduras,HND
+Hongkong,HKG
+Ungarn,HUN
+Island,ISL
+Indien,IND
+Indonesien,IDN
+Iran,IRN
+Irak,IRQ
+Irland,IRL
+Israel,ISR
+Italien,ITA
+Elfenbeinküste,CIV
+Côte d'Ivoire,CIV
+Cote d'Ivoire,CIV
+Jamaika,JAM
+Japan,JPN
+Kasachstan,KAZ
+Jordanien,JOR
+Kenia,KEN
+Nordkorea,PRK
+Südkorea,KOR
+Kuwait,KWT
+Kirgisistan,KGZ
+Kirgistan,KGZ
+Laos,LAO
+Libanon,LBN
+Lesotho,LSO
+Lettland,LVA
+Liberia,LBR
+Libyen,LBY
+Liechtenstein,LIE
+Litauen,LTU
+Luxemburg,LUX
+Macau,MAC
+Madagaskar,MDG
+Malawi,MWI
+Malaysia,MYS
+Malediven,MDV
+Mali,MLI
+Malta,MLT
+Martinique,MTQ
+Mauretanien,MRT
+Mauritius,MUS
+Mexiko,MEX
+Monaco,MCO
+Mongolei,MNG
+Moldau,MDA
+Moldawien,MDA
+Republik Moldau,MDA
+Montenegro,MNE
+Montserrat,MSR
+Marokko,MAR
+Mosambik,MOZ
+Oman,OMN
+Namibia,NAM
+Nauru,NRU
+Nepal,NPL
+Niederlande,NLD
+Holland,NLD
+Curaçao,CUW
+Curacao,CUW
+Aruba,ABW
+Sint Maarten,SXM
+Karibische Niederlande,BES
+Neukaledonien,NCL
+Vanuatu,VUT
+Neuseeland,NZL
+Nicaragua,NIC
+Niger,NER
+Nigeria,NGA
+Niue,NIU
+Norfolkinsel,NFK
+Norwegen,NOR
+Nördliche Marianen,MNP
+Amerikanische Überseeinseln,UMI
+Föderierte Staaten von Mikronesien,FSM
+Föderierte Staaten Mikronesiens,FSM
+Marshallinseln,MHL
+Palau,PLW
+Pakistan,PAK
+Panama,PAN
+Papua-Neuguinea,PNG
+Papua Neuguinea,PNG
+Paraguay,PRY
+Peru,PER
+Philippinen,PHL
+Pitcairninseln,PCN
+Polen,POL
+Portugal,PRT
+Guinea-Bissau,GNB
+Osttimor,TLS
+Timor-Leste,TLS
+Puerto Rico,PRI
+Katar,QAT
+Réunion,REU
+Reunion,REU
+Rumänien,ROU
+Russland,RUS
+Russische Föderation,RUS
+Ruanda,RWA
+Saint-Barthélemy,BLM
+St. Helena,SHN
+Sankt Helena,SHN
+St. Kitts und Nevis,KNA
+Saint Kitts und Nevis,KNA
+Anguilla,AIA
+St. Lucia,LCA
+Saint Lucia,LCA
+Saint-Martin,MAF
+Saint-Pierre und Miquelon,SPM
+St. Vincent und die Grenadinen,VCT
+Saint Vincent,VCT
+San Marino,SMR
+São Tomé und Príncipe,STP
+Sao Tome und Principe,STP
+Saudi-Arabien,SAU
+Saudi Arabien,SAU
+Senegal,SEN
+Serbien,SRB
+Seychellen,SYC
+Sierra Leone,SLE
+Singapur,SGP
+Slowakei,SVK
+Vietnam,VNM
+Slowenien,SVN
+Somalia,SOM
+Südafrika,ZAF
+Simbabwe,ZWE
+Spanien,ESP
+Südsudan,SSD
+Sudan,SDN
+Westsahara,ESH
+Suriname,SUR
+Spitzbergen,SJM
+Svalbard,SJM
+Eswatini,SWZ
+Swasiland,SWZ
+Schweden,SWE
+Schweiz,CHE
+Syrien,SYR
+Tadschikistan,TJK
+Thailand,THA
+Togo,TGO
+Tokelau,TKL
+Tonga,TON
+Trinidad und Tobago,TTO
+Trinidad,TTO
+Vereinigte Arabische Emirate,ARE
+Emirate,ARE
+VAE,ARE
+Tunesien,TUN
+Türkei,TUR
+Turkmenistan,TKM
+Turks- und Caicosinseln,TCA
+Tuvalu,TUV
+Uganda,UGA
+Ukraine,UKR
+Nordmazedonien,MKD
+Mazedonien,MKD
+Ägypten,EGY
+Vereinigtes Königreich,GBR
+Großbritannien,GBR
+England,GBR
+UK,GBR
+Tansania,TZA
+Guernsey,GGY
+Jersey,JEY
+Isle of Man,IMN
+Insel Man,IMN
+USA,USA
+Vereinigte Staaten,USA
+Vereinigte Staaten von Amerika,USA
+Amerikanische Jungferninseln,VIR
+Burkina Faso,BFA
+Uruguay,URY
+Usbekistan,UZB
+Venezuela,VEN
+Wallis und Futuna,WLF
+Samoa,WSM
+Jemen,YEM
+Sambia,ZMB
+Europa,ALA
+Europa,ALB
+Europa,AND
+Europa,AUT
+Europa,BEL
+Europa,BGR
+Europa,BIH
+Europa,BLR
+Europa,CHE
+Europa,CYP
+Europa,CZE
+Europa,DEU
+Europa,DNK
+Europa,ESP
+Europa,EST
+Europa,FIN
+Europa,FRA
+Europa,FRO
+Europa,GBR
+Europa,GGY
+Europa,GIB
+Europa,GRC
+Europa,HRV
+Europa,HUN
+Europa,IMN
+Europa,IRL
+Europa,ISL
+Europa,ITA
+Europa,JEY
+Europa,LIE
+Europa,LTU
+Europa,LUX
+Europa,LVA
+Europa,MCO
+Europa,MDA
+Europa,MKD
+Europa,MLT
+Europa,MNE
+Europa,NLD
+Europa,NOR
+Europa,POL
+Europa,PRT
+Europa,ROU
+Europa,RUS
+Europa,SJM
+Europa,SMR
+Europa,SRB
+Europa,SVK
+Europa,SVN
+Europa,SWE
+Europa,UKR
+Europa,VAT
+Afrika,AGO
+Afrika,BDI
+Afrika,BEN
+Afrika,BFA
+Afrika,BWA
+Afrika,CAF
+Afrika,CIV
+Afrika,CMR
+Afrika,COD
+Afrika,COG
+Afrika,COM
+Afrika,CPV
+Afrika,DJI
+Afrika,DZA
+Afrika,EGY
+Afrika,ERI
+Afrika,ESH
+Afrika,ETH
+Afrika,GAB
+Afrika,GHA
+Afrika,GIN
+Afrika,GMB
+Afrika,GNB
+Afrika,GNQ
+Afrika,IOT
+Afrika,KEN
+Afrika,LBR
+Afrika,LBY
+Afrika,LSO
+Afrika,MAR
+Afrika,MDG
+Afrika,MLI
+Afrika,MOZ
+Afrika,MRT
+Afrika,MUS
+Afrika,MWI
+Afrika,MYT
+Afrika,NAM
+Afrika,NER
+Afrika,NGA
+Afrika,REU
+Afrika,RWA
+Afrika,SDN
+Afrika,SEN
+Afrika,SHN
+Afrika,SLE
+Afrika,SOM
+Afrika,SSD
+Afrika,STP
+Afrika,SWZ
+Afrika,SYC
+Afrika,TCD
+Afrika,TGO
+Afrika,TUN
+Afrika,TZA
+Afrika,UGA
+Afrika,ZAF
+Afrika,ZMB
+Afrika,ZWE
+Asien,AFG
+Asien,ARE
+Asien,ARM
+Asien,AZE
+Asien,BGD
+Asien,BHR
+Asien,BRN
+Asien,BTN
+Asien,CHN
+Asien,GEO
+Asien,HKG
+Asien,IDN
+Asien,IND
+Asien,IRN
+Asien,IRQ
+Asien,ISR
+Asien,JOR
+Asien,JPN
+Asien,KAZ
+Asien,KGZ
+Asien,KHM
+Asien,KOR
+Asien,KWT
+Asien,LAO
+Asien,LBN
+Asien,LKA
+Asien,MAC
+Asien,MDV
+Asien,MMR
+Asien,MNG
+Asien,MYS
+Asien,NPL
+Asien,OMN
+Asien,PAK
+Asien,PHL
+Asien,PRK
+Asien,PSE
+Asien,QAT
+Asien,SAU
+Asien,SGP
+Asien,SYR
+Asien,THA
+Asien,TJK
+Asien,TKM
+Asien,TLS
+Asien,TUR
+Asien,TWN
+Asien,UZB
+Asien,VNM
+Asien,YEM
+Ozeanien,ASM
+Ozeanien,AUS
+Ozeanien,CCK
+Ozeanien,COK
+Ozeanien,CXR
+Ozeanien,FJI
+Ozeanien,FSM
+Ozeanien,GUM
+Ozeanien,KIR
+Ozeanien,MHL
+Ozeanien,MNP
+Ozeanien,NCL
+Ozeanien,NFK
+Ozeanien,NIU
+Ozeanien,NRU
+Ozeanien,NZL
+Ozeanien,PCN
+Ozeanien,PLW
+Ozeanien,PNG
+Ozeanien,PYF
+Ozeanien,SLB
+Ozeanien,TKL
+Ozeanien,TON
+Ozeanien,TUV
+Ozeanien,VUT
+Ozeanien,WLF
+Ozeanien,WSM
+Amerika,ABW
+Amerika,AIA
+Amerika,ARG
+Amerika,ATG
+Amerika,BES
+Amerika,BHS
+Amerika,BLM
+Amerika,BLZ
+Amerika,BMU
+Amerika,BOL
+Amerika,BRA
+Amerika,BRB
+Amerika,CAN
+Amerika,CHL
+Amerika,COL
+Amerika,CRI
+Amerika,CUB
+Amerika,CUW
+Amerika,CYM
+Amerika,DMA
+Amerika,DOM
+Amerika,ECU
+Amerika,FLK
+Amerika,GLP
+Amerika,GRD
+Amerika,GRL
+Amerika,GTM
+Amerika,GUF
+Amerika,GUY
+Amerika,HND
+Amerika,HTI
+Amerika,JAM
+Amerika,KNA
+Amerika,LCA
+Amerika,MAF
+Amerika,MEX
+Amerika,MSR
+Amerika,MTQ
+Amerika,NIC
+Amerika,PAN
+Amerika,PER
+Amerika,PRI
+Amerika,PRY
+Amerika,SLV
+Amerika,SPM
+Amerika,SUR
+Amerika,SXM
+Amerika,TCA
+Amerika,TTO
+Amerika,UMI
+Amerika,URY
+Amerika,USA
+Amerika,VCT
+Amerika,VEN
+Amerika,VGB
+Amerika,VIR
+Amerikas,ABW
+Amerikas,AIA
+Amerikas,ARG
+Amerikas,ATG
+Amerikas,BES
+Amerikas,BHS
+Amerikas,BLM
+Amerikas,BLZ
+Amerikas,BMU
+Amerikas,BOL
+Amerikas,BRA
+Amerikas,BRB
+Amerikas,CAN
+Amerikas,CHL
+Amerikas,COL
+Amerikas,CRI
+Amerikas,CUB
+Amerikas,CUW
+Amerikas,CYM
+Amerikas,DMA
+Amerikas,DOM
+Amerikas,ECU
+Amerikas,FLK
+Amerikas,GLP
+Amerikas,GRD
+Amerikas,GRL
+Amerikas,GTM
+Amerikas,GUF
+Amerikas,GUY
+Amerikas,HND
+Amerikas,HTI
+Amerikas,JAM
+Amerikas,KNA
+Amerikas,LCA
+Amerikas,MAF
+Amerikas,MEX
+Amerikas,MSR
+Amerikas,MTQ
+Amerikas,NIC
+Amerikas,PAN
+Amerikas,PER
+Amerikas,PRI
+Amerikas,PRY
+Amerikas,SLV
+Amerikas,SPM
+Amerikas,SUR
+Amerikas,SXM
+Amerikas,TCA
+Amerikas,TTO
+Amerikas,UMI
+Amerikas,URY
+Amerikas,USA
+Amerikas,VCT
+Amerikas,VEN
+Amerikas,VGB
+Amerikas,VIR
+Ostafrika,BDI
+Ostafrika,COM
+Ostafrika,DJI
+Ostafrika,ERI
+Ostafrika,ETH
+Ostafrika,IOT
+Ostafrika,KEN
+Ostafrika,MDG
+Ostafrika,MOZ
+Ostafrika,MUS
+Ostafrika,MWI
+Ostafrika,MYT
+Ostafrika,REU
+Ostafrika,RWA
+Ostafrika,SOM
+Ostafrika,SYC
+Ostafrika,TZA
+Ostafrika,UGA
+Ostafrika,ZMB
+Zentralafrika,AGO
+Zentralafrika,CAF
+Zentralafrika,CMR
+Zentralafrika,COD
+Zentralafrika,COG
+Zentralafrika,GAB
+Zentralafrika,GNQ
+Zentralafrika,SSD
+Zentralafrika,STP
+Zentralafrika,TCD
+Nordafrika,DZA
+Nordafrika,EGY
+Nordafrika,ESH
+Nordafrika,LBY
+Nordafrika,MAR
+Nordafrika,SDN
+Nordafrika,TUN
+Südliches Afrika,BWA
+Südliches Afrika,LSO
+Südliches Afrika,NAM
+Südliches Afrika,SWZ
+Südliches Afrika,ZAF
+Südliches Afrika,ZWE
+Westafrika,BEN
+Westafrika,BFA
+Westafrika,CIV
+Westafrika,CPV
+Westafrika,GHA
+Westafrika,GIN
+Westafrika,GMB
+Westafrika,GNB
+Westafrika,LBR
+Westafrika,MLI
+Westafrika,MRT
+Westafrika,NER
+Westafrika,NGA
+Westafrika,SEN
+Westafrika,SHN
+Westafrika,SLE
+Westafrika,TGO
+Karibik,ABW
+Karibik,AIA
+Karibik,ATG
+Karibik,BES
+Karibik,BHS
+Karibik,BLM
+Karibik,BRB
+Karibik,CUB
+Karibik,CUW
+Karibik,CYM
+Karibik,DMA
+Karibik,DOM
+Karibik,GLP
+Karibik,GRD
+Karibik,HTI
+Karibik,JAM
+Karibik,KNA
+Karibik,LCA
+Karibik,MAF
+Karibik,MSR
+Karibik,MTQ
+Karibik,PRI
+Karibik,SXM
+Karibik,TCA
+Karibik,TTO
+Karibik,VCT
+Karibik,VGB
+Karibik,VIR
+Mittelamerika,BLZ
+Mittelamerika,CRI
+Mittelamerika,GTM
+Mittelamerika,HND
+Mittelamerika,NIC
+Mittelamerika,PAN
+Mittelamerika,SLV
+Nordamerika,BMU
+Nordamerika,CAN
+Nordamerika,GRL
+Nordamerika,MEX
+Nordamerika,SPM
+Nordamerika,UMI
+Nordamerika,USA
+Südamerika,ARG
+Südamerika,BOL
+Südamerika,BRA
+Südamerika,CHL
+Südamerika,COL
+Südamerika,ECU
+Südamerika,FLK
+Südamerika,GUF
+Südamerika,GUY
+Südamerika,PER
+Südamerika,PRY
+Südamerika,SUR
+Südamerika,URY
+Südamerika,VEN
+Zentralasien,KAZ
+Zentralasien,KGZ
+Zentralasien,TJK
+Zentralasien,TKM
+Zentralasien,UZB
+Ostasien,CHN
+Ostasien,HKG
+Ostasien,JPN
+Ostasien,KOR
+Ostasien,MAC
+Ostasien,MNG
+Ostasien,PRK
+Ostasien,TWN
+Südostasien,BRN
+Südostasien,IDN
+Südostasien,KHM
+Südostasien,LAO
+Südostasien,MMR
+Südostasien,MYS
+Südostasien,PHL
+Südostasien,SGP
+Südostasien,THA
+Südostasien,TLS
+Südostasien,VNM
+Südasien,AFG
+Südasien,BGD
+Südasien,BTN
+Südasien,IND
+Südasien,IRN
+Südasien,LKA
+Südasien,MDV
+Südasien,NPL
+Südasien,PAK
+Westasien,ARE
+Westasien,ARM
+Westasien,AZE
+Westasien,BHR
+Westasien,GEO
+Westasien,IRQ
+Westasien,ISR
+Westasien,JOR
+Westasien,KWT
+Westasien,LBN
+Westasien,OMN
+Westasien,PSE
+Westasien,QAT
+Westasien,SAU
+Westasien,SYR
+Westasien,TUR
+Westasien,YEM
+Mitteleuropa,AUT
+Mitteleuropa,CZE
+Mitteleuropa,HUN
+Mitteleuropa,POL
+Mitteleuropa,SVK
+Mitteleuropa,SVN
+Osteuropa,BLR
+Osteuropa,MDA
+Osteuropa,RUS
+Osteuropa,UKR
+Nordeuropa,ALA
+Nordeuropa,DNK
+Nordeuropa,EST
+Nordeuropa,FIN
+Nordeuropa,FRO
+Nordeuropa,GBR
+Nordeuropa,GGY
+Nordeuropa,IMN
+Nordeuropa,IRL
+Nordeuropa,ISL
+Nordeuropa,JEY
+Nordeuropa,LTU
+Nordeuropa,LVA
+Nordeuropa,NOR
+Nordeuropa,SJM
+Nordeuropa,SWE
+Südosteuropa,ALB
+Südosteuropa,BGR
+Südosteuropa,BIH
+Südosteuropa,HRV
+Südosteuropa,MKD
+Südosteuropa,MNE
+Südosteuropa,ROU
+Südosteuropa,SRB
+Südeuropa,AND
+Südeuropa,CYP
+Südeuropa,ESP
+Südeuropa,GIB
+Südeuropa,GRC
+Südeuropa,ITA
+Südeuropa,MLT
+Südeuropa,PRT
+Südeuropa,SMR
+Südeuropa,VAT
+Westeuropa,BEL
+Westeuropa,CHE
+Westeuropa,DEU
+Westeuropa,FRA
+Westeuropa,LIE
+Westeuropa,LUX
+Westeuropa,MCO
+Westeuropa,NLD
+Australien und Neuseeland,AUS
+Australien und Neuseeland,CCK
+Australien und Neuseeland,CXR
+Australien und Neuseeland,NFK
+Australien und Neuseeland,NZL
+Melanesien,FJI
+Melanesien,NCL
+Melanesien,PNG
+Melanesien,SLB
+Melanesien,VUT
+Mikronesien,FSM
+Mikronesien,GUM
+Mikronesien,KIR
+Mikronesien,MHL
+Mikronesien,MNP
+Mikronesien,NRU
+Mikronesien,PLW
+Polynesien,ASM
+Polynesien,COK
+Polynesien,NIU
+Polynesien,PCN
+Polynesien,PYF
+Polynesien,TKL
+Polynesien,TON
+Polynesien,TUV
+Polynesien,WLF
+Polynesien,WSM
+EU,AUT
+EU,BEL
+EU,BGR
+EU,HRV
+EU,CYP
+EU,CZE
+EU,DNK
+EU,EST
+EU,FIN
+EU,FRA
+EU,DEU
+EU,GRC
+EU,HUN
+EU,IRL
+EU,ITA
+EU,LVA
+EU,LTU
+EU,LUX
+EU,MLT
+EU,NLD
+EU,POL
+EU,PRT
+EU,ROU
+EU,SVK
+EU,SVN
+EU,ESP
+EU,SWE
+Europäische Union,AUT
+Europäische Union,BEL
+Europäische Union,BGR
+Europäische Union,HRV
+Europäische Union,CYP
+Europäische Union,CZE
+Europäische Union,DNK
+Europäische Union,EST
+Europäische Union,FIN
+Europäische Union,FRA
+Europäische Union,DEU
+Europäische Union,GRC
+Europäische Union,HUN
+Europäische Union,IRL
+Europäische Union,ITA
+Europäische Union,LVA
+Europäische Union,LTU
+Europäische Union,LUX
+Europäische Union,MLT
+Europäische Union,NLD
+Europäische Union,POL
+Europäische Union,PRT
+Europäische Union,ROU
+Europäische Union,SVK
+Europäische Union,SVN
+Europäische Union,ESP
+Europäische Union,SWE
+G7,CAN
+G7,FRA
+G7,DEU
+G7,ITA
+G7,JPN
+G7,GBR
+G7,USA
+G20,ARG
+G20,AUS
+G20,BRA
+G20,CAN
+G20,CHN
+G20,FRA
+G20,DEU
+G20,IND
+G20,IDN
+G20,ITA
+G20,JPN
+G20,MEX
+G20,RUS
+G20,SAU
+G20,ZAF
+G20,KOR
+G20,TUR
+G20,GBR
+G20,USA
+OECD,AUS
+OECD,AUT
+OECD,BEL
+OECD,CAN
+OECD,CHL
+OECD,COL
+OECD,CRI
+OECD,CZE
+OECD,DNK
+OECD,EST
+OECD,FIN
+OECD,FRA
+OECD,DEU
+OECD,GRC
+OECD,HUN
+OECD,ISL
+OECD,IRL
+OECD,ISR
+OECD,ITA
+OECD,JPN
+OECD,KOR
+OECD,LVA
+OECD,LTU
+OECD,LUX
+OECD,MEX
+OECD,NLD
+OECD,NZL
+OECD,NOR
+OECD,POL
+OECD,PRT
+OECD,SVK
+OECD,SVN
+OECD,ESP
+OECD,SWE
+OECD,CHE
+OECD,TUR
+OECD,GBR
+OECD,USA
+NATO,ALB
+NATO,BEL
+NATO,BGR
+NATO,CAN
+NATO,HRV
+NATO,CZE
+NATO,DNK
+NATO,EST
+NATO,FIN
+NATO,FRA
+NATO,DEU
+NATO,GRC
+NATO,HUN
+NATO,ISL
+NATO,ITA
+NATO,LVA
+NATO,LTU
+NATO,LUX
+NATO,MNE
+NATO,NLD
+NATO,MKD
+NATO,NOR
+NATO,POL
+NATO,PRT
+NATO,ROU
+NATO,SVK
+NATO,SVN
+NATO,ESP
+NATO,SWE
+NATO,TUR
+NATO,GBR
+NATO,USA
+BRICS,BRA
+BRICS,RUS
+BRICS,IND
+BRICS,CHN
+BRICS,ZAF
+BRICS,EGY
+BRICS,ETH
+BRICS,IRN
+BRICS,ARE
+BRICS,IDN
+OPEC,DZA
+OPEC,COG
+OPEC,GNQ
+OPEC,GAB
+OPEC,IRN
+OPEC,IRQ
+OPEC,KWT
+OPEC,LBY
+OPEC,NGA
+OPEC,SAU
+OPEC,VEN
+Golfstaaten,BHR
+Golfstaaten,KWT
+Golfstaaten,OMN
+Golfstaaten,QAT
+Golfstaaten,SAU
+Golfstaaten,ARE
+Golfkooperationsrat,BHR
+Golfkooperationsrat,KWT
+Golfkooperationsrat,OMN
+Golfkooperationsrat,QAT
+Golfkooperationsrat,SAU
+Golfkooperationsrat,ARE
+GCC,BHR
+GCC,KWT
+GCC,OMN
+GCC,QAT
+GCC,SAU
+GCC,ARE
+Sahel,MRT
+Sahel,MLI
+Sahel,BFA
+Sahel,NER
+Sahel,TCD
+Sahelzone,MRT
+Sahelzone,MLI
+Sahelzone,BFA
+Sahelzone,NER
+Sahelzone,TCD
+ASEAN,BRN
+ASEAN,KHM
+ASEAN,IDN
+ASEAN,LAO
+ASEAN,MYS
+ASEAN,MMR
+ASEAN,PHL
+ASEAN,SGP
+ASEAN,THA
+ASEAN,VNM
+ASEAN,TLS
+Mercosur,ARG
+Mercosur,BRA
+Mercosur,PRY
+Mercosur,URY
+Mercosur,BOL
+Afrikanische Union,AGO
+Afrikanische Union,BDI
+Afrikanische Union,BEN
+Afrikanische Union,BFA
+Afrikanische Union,BWA
+Afrikanische Union,CAF
+Afrikanische Union,CIV
+Afrikanische Union,CMR
+Afrikanische Union,COD
+Afrikanische Union,COG
+Afrikanische Union,COM
+Afrikanische Union,CPV
+Afrikanische Union,DJI
+Afrikanische Union,DZA
+Afrikanische Union,EGY
+Afrikanische Union,ERI
+Afrikanische Union,ESH
+Afrikanische Union,ETH
+Afrikanische Union,GAB
+Afrikanische Union,GHA
+Afrikanische Union,GIN
+Afrikanische Union,GMB
+Afrikanische Union,GNB
+Afrikanische Union,GNQ
+Afrikanische Union,KEN
+Afrikanische Union,LBR
+Afrikanische Union,LBY
+Afrikanische Union,LSO
+Afrikanische Union,MAR
+Afrikanische Union,MDG
+Afrikanische Union,MLI
+Afrikanische Union,MOZ
+Afrikanische Union,MRT
+Afrikanische Union,MUS
+Afrikanische Union,MWI
+Afrikanische Union,NAM
+Afrikanische Union,NER
+Afrikanische Union,NGA
+Afrikanische Union,RWA
+Afrikanische Union,SDN
+Afrikanische Union,SEN
+Afrikanische Union,SLE
+Afrikanische Union,SOM
+Afrikanische Union,SSD
+Afrikanische Union,STP
+Afrikanische Union,SWZ
+Afrikanische Union,SYC
+Afrikanische Union,TCD
+Afrikanische Union,TGO
+Afrikanische Union,TUN
+Afrikanische Union,TZA
+Afrikanische Union,UGA
+Afrikanische Union,ZAF
+Afrikanische Union,ZMB
+Afrikanische Union,ZWE
+AU,AGO
+AU,BDI
+AU,BEN
+AU,BFA
+AU,BWA
+AU,CAF
+AU,CIV
+AU,CMR
+AU,COD
+AU,COG
+AU,COM
+AU,CPV
+AU,DJI
+AU,DZA
+AU,EGY
+AU,ERI
+AU,ESH
+AU,ETH
+AU,GAB
+AU,GHA
+AU,GIN
+AU,GMB
+AU,GNB
+AU,GNQ
+AU,KEN
+AU,LBR
+AU,LBY
+AU,LSO
+AU,MAR
+AU,MDG
+AU,MLI
+AU,MOZ
+AU,MRT
+AU,MUS
+AU,MWI
+AU,NAM
+AU,NER
+AU,NGA
+AU,RWA
+AU,SDN
+AU,SEN
+AU,SLE
+AU,SOM
+AU,SSD
+AU,STP
+AU,SWZ
+AU,SYC
+AU,TCD
+AU,TGO
+AU,TUN
+AU,TZA
+AU,UGA
+AU,ZAF
+AU,ZMB
+AU,ZWE
+Arabische Liga,DZA
+Arabische Liga,BHR
+Arabische Liga,COM
+Arabische Liga,DJI
+Arabische Liga,EGY
+Arabische Liga,IRQ
+Arabische Liga,JOR
+Arabische Liga,KWT
+Arabische Liga,LBN
+Arabische Liga,LBY
+Arabische Liga,MRT
+Arabische Liga,MAR
+Arabische Liga,OMN
+Arabische Liga,PSE
+Arabische Liga,QAT
+Arabische Liga,SAU
+Arabische Liga,SOM
+Arabische Liga,SDN
+Arabische Liga,SYR
+Arabische Liga,TUN
+Arabische Liga,ARE
+Arabische Liga,YEM
+Subsahara-Afrika,AGO
+Subsahara-Afrika,BDI
+Subsahara-Afrika,BEN
+Subsahara-Afrika,BFA
+Subsahara-Afrika,BWA
+Subsahara-Afrika,CAF
+Subsahara-Afrika,CIV
+Subsahara-Afrika,CMR
+Subsahara-Afrika,COD
+Subsahara-Afrika,COG
+Subsahara-Afrika,COM
+Subsahara-Afrika,CPV
+Subsahara-Afrika,DJI
+Subsahara-Afrika,ERI
+Subsahara-Afrika,ETH
+Subsahara-Afrika,GAB
+Subsahara-Afrika,GHA
+Subsahara-Afrika,GIN
+Subsahara-Afrika,GMB
+Subsahara-Afrika,GNB
+Subsahara-Afrika,GNQ
+Subsahara-Afrika,IOT
+Subsahara-Afrika,KEN
+Subsahara-Afrika,LBR
+Subsahara-Afrika,LSO
+Subsahara-Afrika,MDG
+Subsahara-Afrika,MLI
+Subsahara-Afrika,MOZ
+Subsahara-Afrika,MRT
+Subsahara-Afrika,MUS
+Subsahara-Afrika,MWI
+Subsahara-Afrika,MYT
+Subsahara-Afrika,NAM
+Subsahara-Afrika,NER
+Subsahara-Afrika,NGA
+Subsahara-Afrika,REU
+Subsahara-Afrika,RWA
+Subsahara-Afrika,SDN
+Subsahara-Afrika,SEN
+Subsahara-Afrika,SHN
+Subsahara-Afrika,SLE
+Subsahara-Afrika,SOM
+Subsahara-Afrika,SSD
+Subsahara-Afrika,STP
+Subsahara-Afrika,SWZ
+Subsahara-Afrika,SYC
+Subsahara-Afrika,TCD
+Subsahara-Afrika,TGO
+Subsahara-Afrika,TZA
+Subsahara-Afrika,UGA
+Subsahara-Afrika,ZAF
+Subsahara-Afrika,ZMB
+Subsahara-Afrika,ZWE
+Subsahara,AGO
+Subsahara,BDI
+Subsahara,BEN
+Subsahara,BFA
+Subsahara,BWA
+Subsahara,CAF
+Subsahara,CIV
+Subsahara,CMR
+Subsahara,COD
+Subsahara,COG
+Subsahara,COM
+Subsahara,CPV
+Subsahara,DJI
+Subsahara,ERI
+Subsahara,ETH
+Subsahara,GAB
+Subsahara,GHA
+Subsahara,GIN
+Subsahara,GMB
+Subsahara,GNB
+Subsahara,GNQ
+Subsahara,IOT
+Subsahara,KEN
+Subsahara,LBR
+Subsahara,LSO
+Subsahara,MDG
+Subsahara,MLI
+Subsahara,MOZ
+Subsahara,MRT
+Subsahara,MUS
+Subsahara,MWI
+Subsahara,MYT
+Subsahara,NAM
+Subsahara,NER
+Subsahara,NGA
+Subsahara,REU
+Subsahara,RWA
+Subsahara,SDN
+Subsahara,SEN
+Subsahara,SHN
+Subsahara,SLE
+Subsahara,SOM
+Subsahara,SSD
+Subsahara,STP
+Subsahara,SWZ
+Subsahara,SYC
+Subsahara,TCD
+Subsahara,TGO
+Subsahara,TZA
+Subsahara,UGA
+Subsahara,ZAF
+Subsahara,ZMB
+Subsahara,ZWE
+Gesamt-Lateinamerika,ARG
+Gesamt-Lateinamerika,BLZ
+Gesamt-Lateinamerika,BOL
+Gesamt-Lateinamerika,BRA
+Gesamt-Lateinamerika,CHL
+Gesamt-Lateinamerika,COL
+Gesamt-Lateinamerika,CRI
+Gesamt-Lateinamerika,CUB
+Gesamt-Lateinamerika,DOM
+Gesamt-Lateinamerika,ECU
+Gesamt-Lateinamerika,FLK
+Gesamt-Lateinamerika,GTM
+Gesamt-Lateinamerika,GUF
+Gesamt-Lateinamerika,GUY
+Gesamt-Lateinamerika,HND
+Gesamt-Lateinamerika,HTI
+Gesamt-Lateinamerika,MEX
+Gesamt-Lateinamerika,NIC
+Gesamt-Lateinamerika,PAN
+Gesamt-Lateinamerika,PER
+Gesamt-Lateinamerika,PRY
+Gesamt-Lateinamerika,SLV
+Gesamt-Lateinamerika,SUR
+Gesamt-Lateinamerika,URY
+Gesamt-Lateinamerika,VEN
+ganz Lateinamerika,ARG
+ganz Lateinamerika,BLZ
+ganz Lateinamerika,BOL
+ganz Lateinamerika,BRA
+ganz Lateinamerika,CHL
+ganz Lateinamerika,COL
+ganz Lateinamerika,CRI
+ganz Lateinamerika,CUB
+ganz Lateinamerika,DOM
+ganz Lateinamerika,ECU
+ganz Lateinamerika,FLK
+ganz Lateinamerika,GTM
+ganz Lateinamerika,GUF
+ganz Lateinamerika,GUY
+ganz Lateinamerika,HND
+ganz Lateinamerika,HTI
+ganz Lateinamerika,MEX
+ganz Lateinamerika,NIC
+ganz Lateinamerika,PAN
+ganz Lateinamerika,PER
+ganz Lateinamerika,PRY
+ganz Lateinamerika,SLV
+ganz Lateinamerika,SUR
+ganz Lateinamerika,URY
+ganz Lateinamerika,VEN
+Naher Osten,ARE
+Naher Osten,BHR
+Naher Osten,IRQ
+Naher Osten,ISR
+Naher Osten,JOR
+Naher Osten,KWT
+Naher Osten,LBN
+Naher Osten,OMN
+Naher Osten,PSE
+Naher Osten,QAT
+Naher Osten,SAU
+Naher Osten,SYR
+Naher Osten,TUR
+Naher Osten,YEM
+Mittlerer Osten,ARE
+Mittlerer Osten,BHR
+Mittlerer Osten,IRQ
+Mittlerer Osten,ISR
+Mittlerer Osten,JOR
+Mittlerer Osten,KWT
+Mittlerer Osten,LBN
+Mittlerer Osten,OMN
+Mittlerer Osten,PSE
+Mittlerer Osten,QAT
+Mittlerer Osten,SAU
+Mittlerer Osten,SYR
+Mittlerer Osten,TUR
+Mittlerer Osten,YEM
+Nahen Osten,ARE
+Nahen Osten,BHR
+Nahen Osten,IRQ
+Nahen Osten,ISR
+Nahen Osten,JOR
+Nahen Osten,KWT
+Nahen Osten,LBN
+Nahen Osten,OMN
+Nahen Osten,PSE
+Nahen Osten,QAT
+Nahen Osten,SAU
+Nahen Osten,SYR
+Nahen Osten,TUR
+Nahen Osten,YEM
+Mittleren Osten,ARE
+Mittleren Osten,BHR
+Mittleren Osten,IRQ
+Mittleren Osten,ISR
+Mittleren Osten,JOR
+Mittleren Osten,KWT
+Mittleren Osten,LBN
+Mittleren Osten,OMN
+Mittleren Osten,PSE
+Mittleren Osten,QAT
+Mittleren Osten,SAU
+Mittleren Osten,SYR
+Mittleren Osten,TUR
+Mittleren Osten,YEM
+Maghreb,DZA
+Maghreb,LBY
+Maghreb,MRT
+Maghreb,MAR
+Maghreb,TUN
+Kaukasus,ARM
+Kaukasus,AZE
+Kaukasus,GEO
+Baltikum,EST
+Baltikum,LVA
+Baltikum,LTU
+baltische Staaten,EST
+baltische Staaten,LVA
+baltische Staaten,LTU
+Skandinavien,DNK
+Skandinavien,NOR
+Skandinavien,SWE
+Balkan,ALB
+Balkan,BIH
+Balkan,BGR
+Balkan,HRV
+Balkan,MNE
+Balkan,MKD
+Balkan,ROU
+Balkan,SRB
+Balkan,SVN
+Balkan,GRC
+Balkanstaaten,ALB
+Balkanstaaten,BIH
+Balkanstaaten,BGR
+Balkanstaaten,HRV
+Balkanstaaten,MNE
+Balkanstaaten,MKD
+Balkanstaaten,ROU
+Balkanstaaten,SRB
+Balkanstaaten,SVN
+Balkanstaaten,GRC
+Balkanländer,ALB
+Balkanländer,BIH
+Balkanländer,BGR
+Balkanländer,HRV
+Balkanländer,MNE
+Balkanländer,MKD
+Balkanländer,ROU
+Balkanländer,SRB
+Balkanländer,SVN
+Balkanländer,GRC
+Benelux,BEL
+Benelux,NLD
+Benelux,LUX
+DACH,DEU
+DACH,AUT
+DACH,CHE
+Andenländer,BOL
+Andenländer,COL
+Andenländer,ECU
+Andenländer,PER
+Andenstaaten,BOL
+Andenstaaten,COL
+Andenstaaten,ECU
+Andenstaaten,PER
+Visegrád,POL
+Visegrád,CZE
+Visegrád,SVK
+Visegrád,HUN
+Visegrád-Staaten,POL
+Visegrád-Staaten,CZE
+Visegrád-Staaten,SVK
+Visegrád-Staaten,HUN
+Stans,KAZ
+Stans,KGZ
+Stans,TJK
+Stans,TKM
+Stans,UZB
+Lateinamerika,COL
+Lateinamerika,PER
+Lateinamerika,ARG
+Lateinamerika,BOL
+Lateinamerika,MEX
+Korea,PRK
+Korea,KOR
+Kongo,COG
+Kongo,COD

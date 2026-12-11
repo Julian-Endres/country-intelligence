@@ -1,0 +1,15 @@
+topic_id,schema_name,table_name,role,filter_note_de,limit_note_de
+T_HANDEL_CHINA_AFRIKA,trade,trade_partners,haupt,"partner_iso = 'CHN' und Melder aus region = 'Africa' (52 von 59 Ländern, 2000–2025)",ohne Produkt
+T_SELTENE_ERDEN,trade,trade_products,haupt,"hs4_code in ('2805','2846'), 2000–2025, 197 bzw. 187 Melder","ohne Partner; HS-Zuordnung aus Wissen, nicht aus der DB"
+T_GOLD,trade,trade_products,haupt,"hs4_code = '7108', 192 Melder, 2000–2025",ohne Partner
+T_GOLD,trade,trade_partners,nicht_gleich,"Gesamthandel je Partner, nicht Gold",ohne Produkt
+T_VERSTECKTE_INDUSTRIE,trade,trade_products,haupt,Wachstum von fob_value je hs4_code über die Jahre (1.266 Produkte),Handelsmaß; Auswertung nicht ausprobiert
+T_ZENTRALASIEN,history,ethnic_groups,haupt,iso_numeric der 5 Länder,"EPR, 1946–2023"
+T_ZENTRALASIEN,politics,coups,verwandt,iso_numeric der 5 Länder,1946–2021
+T_ZENTRALASIEN,politics,constitutional_events,verwandt,iso_numeric der 5 Länder,1789–2025
+T_ZENTRALASIEN,international,colonial_history,nicht_gleich,0 Zeilen für diese Länder,Ursache ungeklärt
+T_KRIMINALITAET,politics,conflicts_state,verwandt,"Konflikte je Land und Jahr, 113 Länder","UCDP, 1946–2025, Gewalt im Krieg, nicht Alltagskriminalität"
+T_HAFEN,trade,trade_partners,nicht_gleich,Handel je Land und Partner,keine Häfen
+T_DEMO_WOHLSTAND,politics,coups,verwandt,Putsche je Land und Jahr,1946–2021
+T_DEMO_WOHLSTAND,politics,constitutional_events,verwandt,Verfassungsereignisse je Land und Jahr,1789–2025
+T_AUFSTIEG,history,ethnic_groups,verwandt,politisch relevante Gruppen je Land und Zeitraum,"EPR, 1946–2023"

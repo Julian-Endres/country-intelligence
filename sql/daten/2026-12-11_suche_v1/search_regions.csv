@@ -1,0 +1,371 @@
+alias,kind,meaning,as_of,source_note,checked
+Afghanistan,land,Afghanistan,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Albanien,land,Albania,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Antarktis,land,Antarctica,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Antarctica,land,Antarktis (Variante),,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Algerien,land,Algeria,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Amerikanisch-Samoa,land,American Samoa,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Andorra,land,Andorra,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Angola,land,Angola,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Antigua und Barbuda,land,Antigua and Barbuda,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Antigua,land,Antigua und Barbuda (Variante),,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Aserbaidschan,land,Azerbaijan,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Argentinien,land,Argentina,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Australien,land,Australia,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Österreich,land,Austria,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Bahamas,land,Bahamas,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Bahrain,land,Bahrain,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Bangladesch,land,Bangladesh,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Bangladesh,land,Bangladesch (Variante),,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Armenien,land,Armenia,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Barbados,land,Barbados,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Belgien,land,Belgium,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Bermuda,land,Bermuda,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Bhutan,land,Bhutan,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Bolivien,land,Bolivia,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Bosnien und Herzegowina,land,Bosnia and Herzegovina,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Bosnien,land,Bosnien und Herzegowina (Variante),,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Botswana,land,Botswana,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Bouvetinsel,land,Bouvet Island,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Brasilien,land,Brazil,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Belize,land,Belize,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Britisches Territorium im Indischen Ozean,land,British Indian Ocean Territory,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Salomonen,land,Solomon Islands,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Salomonen-Inseln,land,Salomonen (Variante),,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Britische Jungferninseln,land,British Virgin Islands,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Brunei,land,Brunei,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Bulgarien,land,Bulgaria,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Myanmar,land,Myanmar,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Birma,land,Myanmar (Variante),,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Burundi,land,Burundi,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Belarus,land,Belarus,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Weißrussland,land,Belarus (Variante),,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Kambodscha,land,Cambodia,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Kamerun,land,Cameroon,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Kanada,land,Canada,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Kap Verde,land,Cape Verde,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Kapverden,land,Kap Verde (Variante),,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Kaimaninseln,land,Cayman Islands,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Zentralafrikanische Republik,land,Central African Republic,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Sri Lanka,land,Sri Lanka,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Tschad,land,Chad,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Chile,land,Chile,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+China,land,China,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Volksrepublik China,land,China (Variante),,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Taiwan,land,Taiwan,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Weihnachtsinsel,land,Christmas Island,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Kokosinseln,land,Cocos (Keeling) Islands,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Kolumbien,land,Colombia,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Komoren,land,Comoros,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Mayotte,land,Mayotte,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Republik Kongo,land,Republic of the Congo,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Kongo-Brazzaville,land,Republik Kongo (Variante),,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Demokratische Republik Kongo,land,DR Congo,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+DR Kongo,land,Demokratische Republik Kongo (Variante),,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Kongo-Kinshasa,land,Demokratische Republik Kongo (Variante),,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Cookinseln,land,Cook Islands,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Costa Rica,land,Costa Rica,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Kroatien,land,Croatia,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Kuba,land,Cuba,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Zypern,land,Cyprus,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Tschechien,land,Czechia,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Tschechische Republik,land,Tschechien (Variante),,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Benin,land,Benin,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Dänemark,land,Denmark,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Dominica,land,Dominica,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Dominikanische Republik,land,Dominican Republic,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Ecuador,land,Ecuador,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+El Salvador,land,El Salvador,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Äquatorialguinea,land,Equatorial Guinea,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Äthiopien,land,Ethiopia,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Eritrea,land,Eritrea,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Estland,land,Estonia,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Färöer,land,Faroe Islands,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Färöer-Inseln,land,Färöer (Variante),,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Falklandinseln,land,Falkland Islands,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Südgeorgien,land,South Georgia,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Fidschi,land,Fiji,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Finnland,land,Finland,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Åland,land,Åland Islands,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Alandinseln,land,Åland (Variante),,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Frankreich,land,France,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Französisch-Guayana,land,French Guiana,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Französisch-Polynesien,land,French Polynesia,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Französische Süd- und Antarktisgebiete,land,French Southern and Antarctic Lands,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Dschibuti,land,Djibouti,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Gabun,land,Gabon,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Georgien,land,Georgia,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Gambia,land,Gambia,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Palästina,land,Palestine,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Palästinensische Gebiete,land,Palästina (Variante),,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Deutschland,land,Germany,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Ghana,land,Ghana,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Gibraltar,land,Gibraltar,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Kiribati,land,Kiribati,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Griechenland,land,Greece,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Grönland,land,Greenland,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Grenada,land,Grenada,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Guadeloupe,land,Guadeloupe,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Guam,land,Guam,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Guatemala,land,Guatemala,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Guinea,land,Guinea,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Guyana,land,Guyana,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Haiti,land,Haiti,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Heard und McDonaldinseln,land,Heard Island and McDonald Islands,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Vatikanstadt,land,Vatican City,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Vatikan,land,Vatikanstadt (Variante),,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Honduras,land,Honduras,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Hongkong,land,Hong Kong,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Ungarn,land,Hungary,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Island,land,Iceland,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Indien,land,India,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Indonesien,land,Indonesia,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Iran,land,Iran,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Irak,land,Iraq,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Irland,land,Ireland,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Israel,land,Israel,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Italien,land,Italy,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Elfenbeinküste,land,Ivory Coast,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Côte d'Ivoire,land,Elfenbeinküste (Variante),,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Cote d'Ivoire,land,Elfenbeinküste (Variante),,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Jamaika,land,Jamaica,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Japan,land,Japan,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Kasachstan,land,Kazakhstan,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Jordanien,land,Jordan,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Kenia,land,Kenya,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Nordkorea,land,North Korea,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Südkorea,land,South Korea,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Kuwait,land,Kuwait,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Kirgisistan,land,Kyrgyzstan,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Kirgistan,land,Kirgisistan (Variante),,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Laos,land,Laos,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Libanon,land,Lebanon,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Lesotho,land,Lesotho,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Lettland,land,Latvia,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Liberia,land,Liberia,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Libyen,land,Libya,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Liechtenstein,land,Liechtenstein,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Litauen,land,Lithuania,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Luxemburg,land,Luxembourg,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Macau,land,Macau,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Madagaskar,land,Madagascar,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Malawi,land,Malawi,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Malaysia,land,Malaysia,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Malediven,land,Maldives,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Mali,land,Mali,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Malta,land,Malta,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Martinique,land,Martinique,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Mauretanien,land,Mauritania,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Mauritius,land,Mauritius,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Mexiko,land,Mexico,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Monaco,land,Monaco,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Mongolei,land,Mongolia,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Moldau,land,Moldova,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Moldawien,land,Moldau (Variante),,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Republik Moldau,land,Moldau (Variante),,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Montenegro,land,Montenegro,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Montserrat,land,Montserrat,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Marokko,land,Morocco,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Mosambik,land,Mozambique,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Oman,land,Oman,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Namibia,land,Namibia,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Nauru,land,Nauru,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Nepal,land,Nepal,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Niederlande,land,Netherlands,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Holland,land,Niederlande (Variante),,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Curaçao,land,Curaçao,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Curacao,land,Curaçao (Variante),,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Aruba,land,Aruba,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Sint Maarten,land,Sint Maarten,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Karibische Niederlande,land,Caribbean Netherlands,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Neukaledonien,land,New Caledonia,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Vanuatu,land,Vanuatu,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Neuseeland,land,New Zealand,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Nicaragua,land,Nicaragua,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Niger,land,Niger,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Nigeria,land,Nigeria,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Niue,land,Niue,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Norfolkinsel,land,Norfolk Island,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Norwegen,land,Norway,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Nördliche Marianen,land,Northern Mariana Islands,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Amerikanische Überseeinseln,land,United States Minor Outlying Islands,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Föderierte Staaten von Mikronesien,land,Micronesia,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Föderierte Staaten Mikronesiens,land,Föderierte Staaten von Mikronesien (Variante),,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Marshallinseln,land,Marshall Islands,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Palau,land,Palau,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Pakistan,land,Pakistan,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Panama,land,Panama,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Papua-Neuguinea,land,Papua New Guinea,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Papua Neuguinea,land,Papua-Neuguinea (Variante),,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Paraguay,land,Paraguay,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Peru,land,Peru,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Philippinen,land,Philippines,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Pitcairninseln,land,Pitcairn Islands,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Polen,land,Poland,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Portugal,land,Portugal,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Guinea-Bissau,land,Guinea-Bissau,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Osttimor,land,Timor-Leste,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Timor-Leste,land,Osttimor (Variante),,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Puerto Rico,land,Puerto Rico,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Katar,land,Qatar,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Réunion,land,Réunion,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Reunion,land,Réunion (Variante),,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Rumänien,land,Romania,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Russland,land,Russia,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Russische Föderation,land,Russland (Variante),,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Ruanda,land,Rwanda,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Saint-Barthélemy,land,Saint Barthélemy,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+St. Helena,land,"Saint Helena, Ascension and Tristan da Cunha",,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Sankt Helena,land,St. Helena (Variante),,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+St. Kitts und Nevis,land,Saint Kitts and Nevis,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Saint Kitts und Nevis,land,St. Kitts und Nevis (Variante),,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Anguilla,land,Anguilla,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+St. Lucia,land,Saint Lucia,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Saint Lucia,land,St. Lucia (Variante),,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Saint-Martin,land,Saint Martin,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Saint-Pierre und Miquelon,land,Saint Pierre and Miquelon,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+St. Vincent und die Grenadinen,land,Saint Vincent and the Grenadines,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Saint Vincent,land,St. Vincent und die Grenadinen (Variante),,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+San Marino,land,San Marino,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+São Tomé und Príncipe,land,São Tomé and Príncipe,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Sao Tome und Principe,land,São Tomé und Príncipe (Variante),,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Saudi-Arabien,land,Saudi Arabia,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Saudi Arabien,land,Saudi-Arabien (Variante),,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Senegal,land,Senegal,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Serbien,land,Serbia,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Seychellen,land,Seychelles,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Sierra Leone,land,Sierra Leone,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Singapur,land,Singapore,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Slowakei,land,Slovakia,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Vietnam,land,Vietnam,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Slowenien,land,Slovenia,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Somalia,land,Somalia,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Südafrika,land,South Africa,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Simbabwe,land,Zimbabwe,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Spanien,land,Spain,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Südsudan,land,South Sudan,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Sudan,land,Sudan,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Westsahara,land,Western Sahara,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Suriname,land,Suriname,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Spitzbergen,land,Svalbard and Jan Mayen,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Svalbard,land,Spitzbergen (Variante),,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Eswatini,land,Eswatini,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Swasiland,land,Eswatini (Variante),,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Schweden,land,Sweden,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Schweiz,land,Switzerland,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Syrien,land,Syria,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Tadschikistan,land,Tajikistan,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Thailand,land,Thailand,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Togo,land,Togo,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Tokelau,land,Tokelau,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Tonga,land,Tonga,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Trinidad und Tobago,land,Trinidad and Tobago,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Trinidad,land,Trinidad und Tobago (Variante),,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Vereinigte Arabische Emirate,land,United Arab Emirates,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Emirate,land,Vereinigte Arabische Emirate (Variante),,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+VAE,land,Vereinigte Arabische Emirate (Variante),,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Tunesien,land,Tunisia,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Türkei,land,Turkey,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Turkmenistan,land,Turkmenistan,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Turks- und Caicosinseln,land,Turks and Caicos Islands,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Tuvalu,land,Tuvalu,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Uganda,land,Uganda,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Ukraine,land,Ukraine,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Nordmazedonien,land,North Macedonia,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Mazedonien,land,Nordmazedonien (Variante),,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Ägypten,land,Egypt,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Vereinigtes Königreich,land,United Kingdom,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Großbritannien,land,Vereinigtes Königreich (Variante),,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+England,land,Vereinigtes Königreich (Variante),,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+UK,land,Vereinigtes Königreich (Variante),,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Tansania,land,Tanzania,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Guernsey,land,Guernsey,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Jersey,land,Jersey,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Isle of Man,land,Isle of Man,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Insel Man,land,Isle of Man (Variante),,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+USA,land,United States,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Vereinigte Staaten,land,USA (Variante),,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Vereinigte Staaten von Amerika,land,USA (Variante),,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Amerikanische Jungferninseln,land,United States Virgin Islands,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Burkina Faso,land,Burkina Faso,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Uruguay,land,Uruguay,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Usbekistan,land,Uzbekistan,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Venezuela,land,Venezuela,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Wallis und Futuna,land,Wallis and Futuna,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Samoa,land,Samoa,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Jemen,land,Yemen,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Sambia,land,Zambia,,"Stamm countries.csv (ISO3), deutscher Name von Claude",true
+Europa,gruppe,region = Europe,29.11.2026 (Stamm),"Stamm countries.csv, Spalte region",true
+Afrika,gruppe,region = Africa,29.11.2026 (Stamm),"Stamm countries.csv, Spalte region",true
+Asien,gruppe,region = Asia,29.11.2026 (Stamm),"Stamm countries.csv, Spalte region",true
+Ozeanien,gruppe,region = Oceania,29.11.2026 (Stamm),"Stamm countries.csv, Spalte region",true
+Amerika,gruppe,region = Americas,29.11.2026 (Stamm),"Stamm countries.csv, Spalte region",true
+Amerikas,gruppe,region = Americas,29.11.2026 (Stamm),"Stamm countries.csv, Spalte region",true
+Ostafrika,gruppe,subregion = Eastern Africa,29.11.2026 (Stamm),"Stamm countries.csv, Spalte subregion",true
+Zentralafrika,gruppe,subregion = Middle Africa,29.11.2026 (Stamm),"Stamm countries.csv, Spalte subregion",true
+Nordafrika,gruppe,subregion = Northern Africa,29.11.2026 (Stamm),"Stamm countries.csv, Spalte subregion",true
+Südliches Afrika,gruppe,subregion = Southern Africa,29.11.2026 (Stamm),"Stamm countries.csv, Spalte subregion",true
+Westafrika,gruppe,subregion = Western Africa,29.11.2026 (Stamm),"Stamm countries.csv, Spalte subregion",true
+Karibik,gruppe,subregion = Caribbean,29.11.2026 (Stamm),"Stamm countries.csv, Spalte subregion",true
+Mittelamerika,gruppe,subregion = Central America,29.11.2026 (Stamm),"Stamm countries.csv, Spalte subregion",true
+Nordamerika,gruppe,subregion = North America,29.11.2026 (Stamm),"Stamm countries.csv, Spalte subregion",true
+Südamerika,gruppe,subregion = South America,29.11.2026 (Stamm),"Stamm countries.csv, Spalte subregion",true
+Zentralasien,gruppe,subregion = Central Asia,29.11.2026 (Stamm),"Stamm countries.csv, Spalte subregion",true
+Ostasien,gruppe,subregion = Eastern Asia,29.11.2026 (Stamm),"Stamm countries.csv, Spalte subregion",true
+Südostasien,gruppe,subregion = South-Eastern Asia,29.11.2026 (Stamm),"Stamm countries.csv, Spalte subregion",true
+Südasien,gruppe,subregion = Southern Asia,29.11.2026 (Stamm),"Stamm countries.csv, Spalte subregion",true
+Westasien,gruppe,subregion = Western Asia,29.11.2026 (Stamm),"Stamm countries.csv, Spalte subregion",true
+Mitteleuropa,gruppe,subregion = Central Europe,29.11.2026 (Stamm),"Stamm countries.csv, Spalte subregion",true
+Osteuropa,gruppe,subregion = Eastern Europe,29.11.2026 (Stamm),"Stamm countries.csv, Spalte subregion",true
+Nordeuropa,gruppe,subregion = Northern Europe,29.11.2026 (Stamm),"Stamm countries.csv, Spalte subregion",true
+Südosteuropa,gruppe,subregion = Southeast Europe,29.11.2026 (Stamm),"Stamm countries.csv, Spalte subregion",true
+Südeuropa,gruppe,subregion = Southern Europe,29.11.2026 (Stamm),"Stamm countries.csv, Spalte subregion",true
+Westeuropa,gruppe,subregion = Western Europe,29.11.2026 (Stamm),"Stamm countries.csv, Spalte subregion",true
+Australien und Neuseeland,gruppe,subregion = Australia and New Zealand,29.11.2026 (Stamm),"Stamm countries.csv, Spalte subregion",true
+Melanesien,gruppe,subregion = Melanesia,29.11.2026 (Stamm),"Stamm countries.csv, Spalte subregion",true
+Mikronesien,gruppe,subregion = Micronesia,29.11.2026 (Stamm),"Stamm countries.csv, Spalte subregion",true
+Polynesien,gruppe,subregion = Polynesia,29.11.2026 (Stamm),"Stamm countries.csv, Spalte subregion",true
+EU,gruppe,Europäische Union,"2025, 27 Mitglieder","Mitgliederliste aus dem Wissen von Claude, nicht aus einer Datei",false
+Europäische Union,gruppe,Europäische Union,"2025, 27 Mitglieder","Mitgliederliste aus dem Wissen von Claude, nicht aus einer Datei",false
+G7,gruppe,Gruppe der Sieben,2025,"Mitgliederliste aus dem Wissen von Claude, nicht aus einer Datei",false
+G20,gruppe,"G20 (nur die 19 Länder, ohne EU und Afrikanische Union)",2025,"Mitgliederliste aus dem Wissen von Claude, nicht aus einer Datei",false
+OECD,gruppe,OECD,"2025, 38 Mitglieder","Mitgliederliste aus dem Wissen von Claude, nicht aus einer Datei",false
+NATO,gruppe,NATO,"2025, 32 Mitglieder","Mitgliederliste aus dem Wissen von Claude, nicht aus einer Datei",false
+BRICS,gruppe,BRICS Vollmitglieder ohne Saudi-Arabien (dessen Status ist in Quellen uneinheitlich); Stand Julian 06.12.2026: Stand 2025,"2025, 10 Mitglieder; Saudi-Arabien offen","Mitgliederliste aus dem Wissen von Claude, nicht aus einer Datei; Saudi-Arabien in Quellen 2026 uneinheitlich",false
+OPEC,gruppe,"OPEC ohne VAE (Austritt bestätigt, wirksam 01.05.2026)","Okt. 2026, 11 Mitglieder; VAE-Austritt offen","Websuche 06.12.2026, Quellen uneinheitlich",false
+Golfstaaten,gruppe,Golf-Kooperationsrat,"2025, 6 Mitglieder","Mitgliederliste aus dem Wissen von Claude, nicht aus einer Datei",false
+Golfkooperationsrat,gruppe,Golf-Kooperationsrat,"2025, 6 Mitglieder","Mitgliederliste aus dem Wissen von Claude, nicht aus einer Datei",false
+GCC,gruppe,Golf-Kooperationsrat,"2025, 6 Mitglieder","Mitgliederliste aus dem Wissen von Claude, nicht aus einer Datei",false
+Sahel,gruppe,"Sahelzone, Kernländer","2025, Kernländer; Abgrenzung unscharf","Mitgliederliste aus dem Wissen von Claude, nicht aus einer Datei",false
+Sahelzone,gruppe,"Sahelzone, Kernländer","2025, Kernländer; Abgrenzung unscharf","Mitgliederliste aus dem Wissen von Claude, nicht aus einer Datei",false
+ASEAN,gruppe,ASEAN mit Osttimor (11. Mitglied seit 26.10.2025),"Okt. 2025, 11 Mitglieder",Websuche 06.12.2026 (Beitritt Osttimor 26.10.2025),false
+Mercosur,gruppe,Mercosur Vollmitglieder (Venezuela suspendiert seit 2016),"2025, Bolivien seit Juli 2024",Websuche 06.12.2026,false
+Afrikanische Union,gruppe,"Afrikanische Union (alle Staaten Afrikas ohne Überseegebiete, mit Westsahara)","2025, 55 Mitglieder; suspendierte zählen mit","Mitgliederliste aus dem Wissen von Claude, nicht aus einer Datei",false
+AU,gruppe,"Afrikanische Union (alle Staaten Afrikas ohne Überseegebiete, mit Westsahara)","2025, 55 Mitglieder; suspendierte zählen mit","Mitgliederliste aus dem Wissen von Claude, nicht aus einer Datei",false
+Arabische Liga,gruppe,Arabische Liga,"2025, 22 Mitglieder","Mitgliederliste aus dem Wissen von Claude, nicht aus einer Datei",false
+Subsahara-Afrika,gruppe,Afrika ohne Nordafrika (Sudan zählt zu Subsahara),29.11.2026 (Stamm),"Stamm countries.csv, Spalte subregion, ohne DZA EGY LBY MAR TUN ESH",false
+Subsahara,gruppe,Afrika ohne Nordafrika (Sudan zählt zu Subsahara),29.11.2026 (Stamm),"Stamm countries.csv, Spalte subregion, ohne DZA EGY LBY MAR TUN ESH",false
+Gesamt-Lateinamerika,gruppe,"Mexiko, Mittelamerika, Südamerika, Kuba, Dominikanische Republik, Haiti",29.11.2026,"Mitgliederliste aus dem Wissen von Claude, nicht aus einer Datei",false
+ganz Lateinamerika,gruppe,"Mexiko, Mittelamerika, Südamerika, Kuba, Dominikanische Republik, Haiti",29.11.2026,"Mitgliederliste aus dem Wissen von Claude, nicht aus einer Datei",false
+Naher Osten,gruppe,Westasien ohne Kaukasus und Zypern,29.11.2026,"Stamm countries.csv, Spalte subregion Western Asia, ohne ARM AZE GEO CYP",false
+Mittlerer Osten,gruppe,Westasien ohne Kaukasus und Zypern,29.11.2026,"Stamm countries.csv, Spalte subregion Western Asia, ohne ARM AZE GEO CYP",false
+Nahen Osten,gruppe,Westasien ohne Kaukasus und Zypern,29.11.2026,"Stamm countries.csv, Spalte subregion Western Asia, ohne ARM AZE GEO CYP",false
+Mittleren Osten,gruppe,Westasien ohne Kaukasus und Zypern,29.11.2026,"Stamm countries.csv, Spalte subregion Western Asia, ohne ARM AZE GEO CYP",false
+Maghreb,gruppe,Maghreb,2025,"Mitgliederliste aus dem Wissen von Claude, nicht aus einer Datei",false
+Kaukasus,gruppe,Südkaukasus,2025,"Mitgliederliste aus dem Wissen von Claude, nicht aus einer Datei",false
+Baltikum,gruppe,Baltische Staaten,2025,"Mitgliederliste aus dem Wissen von Claude, nicht aus einer Datei",false
+baltische Staaten,gruppe,Baltische Staaten,2025,"Mitgliederliste aus dem Wissen von Claude, nicht aus einer Datei",false
+Skandinavien,gruppe,Skandinavien (ohne Finnland und Island),2025,"Mitgliederliste aus dem Wissen von Claude, nicht aus einer Datei",false
+Balkan,gruppe,Balkan,"2025, Abgrenzung unscharf","Mitgliederliste aus dem Wissen von Claude, nicht aus einer Datei",false
+Balkanstaaten,gruppe,Balkan,"2025, Abgrenzung unscharf","Mitgliederliste aus dem Wissen von Claude, nicht aus einer Datei",false
+Balkanländer,gruppe,Balkan,"2025, Abgrenzung unscharf","Mitgliederliste aus dem Wissen von Claude, nicht aus einer Datei",false
+Benelux,gruppe,Benelux,2025,"Mitgliederliste aus dem Wissen von Claude, nicht aus einer Datei",false
+DACH,gruppe,"Deutschland, Österreich, Schweiz",2025,"Mitgliederliste aus dem Wissen von Claude, nicht aus einer Datei",false
+Andenländer,gruppe,Andengemeinschaft,2025,"Mitgliederliste aus dem Wissen von Claude, nicht aus einer Datei",false
+Andenstaaten,gruppe,Andengemeinschaft,2025,"Mitgliederliste aus dem Wissen von Claude, nicht aus einer Datei",false
+Visegrád,gruppe,Visegrád-Gruppe,2025,"Mitgliederliste aus dem Wissen von Claude, nicht aus einer Datei",false
+Visegrád-Staaten,gruppe,Visegrád-Gruppe,2025,"Mitgliederliste aus dem Wissen von Claude, nicht aus einer Datei",false
+Stans,gruppe,Zentralasien (subregion Central Asia),29.11.2026,"Stamm countries.csv, Spalte subregion",true
+Lateinamerika,gruppe,"Lateinamerika-Auswahl (Entscheidung 29.11.): Kolumbien, Peru, Argentinien, Bolivien, Mexiko",29.11.2026 (Julian),docs/ENTSCHEIDUNGEN.md 29.11.,true
+Korea,mehrdeutig,Nordkorea oder Südkorea,11.12.2026,Regel S12 (Rückfrage statt Raten),true
+Kongo,mehrdeutig,Republik Kongo oder Demokratische Republik Kongo,11.12.2026,Regel S12 (Rückfrage statt Raten),true
