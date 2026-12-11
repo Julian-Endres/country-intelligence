@@ -1,6 +1,6 @@
 # Datenkarte: Population & Demographics
 
-**Erzeugt** 05.12.2026 13:52 von `scripts/datenkarte.py` aus der DB, nie von Hand ändern · Fingerabdruck `04b8a3bf5c7490f4` · Abdeckung Stand 2026-12-02 · Übersicht und Arbeitsablauf: `docs/DATENKARTE.md`
+**Erzeugt** 11.12.2026 12:39 von `scripts/datenkarte.py` aus der DB, nie von Hand ändern · Fingerabdruck `28ddf98267191e40` · Abdeckung Stand 2026-12-11 · Übersicht und Arbeitsablauf: `docs/DATENKARTE.md`
 
 **84 aktive Codes** aus 3 Quellen (WB 77, UNHCR 6, PWT 1); 82 mit allen 6 Fokusländern; 0 mit nicht behobenem known_issue.
 
@@ -10,95 +10,95 @@ Spalten: Richtung (↑ gut = höher ist besser, · = neutral), Fokus = Fokuslän
 
 | Code | Name | Einheit | Richtung | Länder | Zeitraum | Fokus | Issues | Begriff |
 |---|---|---|---|---:|---|---|---:|---|
-| `WB:SP.POP.0004.FE.5Y` | Population ages 00-04, female (% of female population) | % of female population | · | 215 | 1960–2025 | 6/6, ≥2025 |  |  |
-| `WB:SP.POP.0004.MA.5Y` | Population ages 00-04, male (% of male population) | % of male population | · | 215 | 1960–2025 | 6/6, ≥2025 |  |  |
-| `WB:SP.POP.0509.FE.5Y` | Population ages 05-09, female (% of female population) | % of female population | · | 215 | 1960–2025 | 6/6, ≥2025 |  |  |
-| `WB:SP.POP.0509.MA.5Y` | Population ages 05-09, male (% of male population) | % of male population | · | 215 | 1960–2025 | 6/6, ≥2025 |  |  |
-| `WB:SP.POP.1014.FE.5Y` | Population ages 10-14, female (% of female population) | % of female population | · | 215 | 1960–2025 | 6/6, ≥2025 |  |  |
-| `WB:SP.POP.1014.MA.5Y` | Population ages 10-14, male (% of male population) | % of male population | · | 215 | 1960–2025 | 6/6, ≥2025 |  |  |
-| `WB:SP.POP.1519.FE.5Y` | Population ages 15-19, female (% of female population) | % of female population | · | 215 | 1960–2025 | 6/6, ≥2025 |  |  |
-| `WB:SP.POP.1519.MA.5Y` | Population ages 15-19, male (% of male population) | % of male population | · | 215 | 1960–2025 | 6/6, ≥2025 |  |  |
-| `WB:SP.POP.2024.FE.5Y` | Population ages 20-24, female (% of female population) | percent of female population | · | 215 | 1960–2025 | 6/6, ≥2025 |  |  |
-| `WB:SP.POP.2024.MA.5Y` | Population ages 20-24, male (% of male population) | percent of male population | · | 215 | 1960–2025 | 6/6, ≥2025 |  |  |
-| `WB:SP.POP.2529.FE.5Y` | Population ages 25-29, female (% of female population) | percent of female population | · | 215 | 1960–2025 | 6/6, ≥2025 |  |  |
-| `WB:SP.POP.2529.MA.5Y` | Population ages 25-29, male (% of male population) | percent of male population | · | 215 | 1960–2025 | 6/6, ≥2025 |  |  |
-| `WB:SP.POP.3034.FE.5Y` | Population ages 30-34, female (% of female population) | percent of female population | · | 215 | 1960–2025 | 6/6, ≥2025 |  |  |
-| `WB:SP.POP.3034.MA.5Y` | Population ages 30-34, male (% of male population) | percent of male population | · | 215 | 1960–2025 | 6/6, ≥2025 |  |  |
-| `WB:SP.POP.3539.FE.5Y` | Population ages 35-39, female (% of female population) | percent of female population | · | 215 | 1960–2025 | 6/6, ≥2025 |  |  |
-| `WB:SP.POP.3539.MA.5Y` | Population ages 35-39, male (% of male population) | percent of male population | · | 215 | 1960–2025 | 6/6, ≥2025 |  |  |
-| `WB:SP.POP.4044.FE.5Y` | Population ages 40-44, female (% of female population) | percent of female population | · | 215 | 1960–2025 | 6/6, ≥2025 |  |  |
-| `WB:SP.POP.4044.MA.5Y` | Population ages 40-44, male (% of male population) | percent of male population | · | 215 | 1960–2025 | 6/6, ≥2025 |  |  |
-| `WB:SP.POP.4549.FE.5Y` | Population ages 45-49, female (% of female population) | percent of female population | · | 215 | 1960–2025 | 6/6, ≥2025 |  |  |
-| `WB:SP.POP.4549.MA.5Y` | Population ages 45-49, male (% of male population) | percent of male population | · | 215 | 1960–2025 | 6/6, ≥2025 |  |  |
-| `WB:SP.POP.5054.FE.5Y` | Population ages 50-54, female (% of female population) | percent of female population | · | 215 | 1960–2025 | 6/6, ≥2025 |  |  |
-| `WB:SP.POP.5054.MA.5Y` | Population ages 50-54, male (% of male population) | percent of male population | · | 215 | 1960–2025 | 6/6, ≥2025 |  |  |
-| `WB:SP.POP.5559.FE.5Y` | Population ages 55-59, female (% of female population) | percent of female population | · | 215 | 1960–2025 | 6/6, ≥2025 |  |  |
-| `WB:SP.POP.5559.MA.5Y` | Population ages 55-59, male (% of male population) | percent of male population | · | 215 | 1960–2025 | 6/6, ≥2025 |  |  |
-| `WB:SP.POP.6064.FE.5Y` | Population ages 60-64, female (% of female population) | percent of female population | · | 215 | 1960–2025 | 6/6, ≥2025 |  |  |
-| `WB:SP.POP.6064.MA.5Y` | Population ages 60-64, male (% of male population) | percent of male population | · | 215 | 1960–2025 | 6/6, ≥2025 |  |  |
-| `WB:SP.POP.6569.FE.5Y` | Population ages 65-69, female (% of female population) | percent of female population | · | 215 | 1960–2025 | 6/6, ≥2025 |  |  |
-| `WB:SP.POP.6569.MA.5Y` | Population ages 65-69, male (% of male population) | percent of male population | · | 215 | 1960–2025 | 6/6, ≥2025 |  |  |
-| `WB:SP.POP.7074.FE.5Y` | Population ages 70-74, female (% of female population) | percent of female population | · | 215 | 1960–2025 | 6/6, ≥2025 |  |  |
-| `WB:SP.POP.7074.MA.5Y` | Population ages 70-74, male (% of male population) | percent of male population | · | 215 | 1960–2025 | 6/6, ≥2025 |  |  |
-| `WB:SP.POP.7579.FE.5Y` | Population ages 75-79, female (% of female population) | percent of female population | · | 215 | 1960–2025 | 6/6, ≥2025 |  |  |
-| `WB:SP.POP.7579.MA.5Y` | Population ages 75-79, male (% of male population) | percent of male population | · | 215 | 1960–2025 | 6/6, ≥2025 |  |  |
-| `WB:SP.POP.80UP.FE.5Y` | Population ages 80 and above, female (% of female population) | percent of female population | · | 215 | 1960–2025 | 6/6, ≥2025 |  |  |
-| `WB:SP.POP.80UP.MA.5Y` | Population ages 80 and above, male (% of male population) | percent of male population | · | 215 | 1960–2025 | 6/6, ≥2025 |  |  |
-| `WB:SP.ADO.TFRT` | Adolescent fertility rate (births per 1,000 women ages 15-19) | births per 1,000 women | ↑ schlecht | 215 | 1960–2024 | 6/6, ≥2024 |  |  |
-| `WB:SP.DYN.CBRT.IN` | Birth rate, crude (per 1,000 people) | live births per 1,000 people | · | 215 | 1960–2024 | 6/6, ≥2024 |  |  |
-| `WB:SP.DYN.CDRT.IN` | Death rate, crude (per 1,000 people) | deaths per 1,000 people | · | 215 | 1960–2024 | 6/6, ≥2024 |  |  |
-| `WB:SP.DYN.TFRT.IN` | Fertility rate, total (births per woman) | births per woman | · | 215 | 1960–2024 | 6/6, ≥2024 |  |  |
-| `UNHCR:asylum_seekers` | Asylum seekers (pending cases) | persons | · | 182 | 2000–2024 | 6/6, ≥2024 |  |  |
-| `UNHCR:idps` | Internally displaced persons (IDPs) | persons | · | 55 | 2000–2024 | 2/6, ≥2024 (ohne DEU, ARG, BOL, PER) |  |  |
-| `UNHCR:refugees_asylum` | Refugees hosted by country of asylum | persons | · | 182 | 2000–2024 | 6/6, ≥2024 |  | Migration und Flüchtlinge (haupt) |
-| `UNHCR:refugees_origin` | Refugees by country of origin | persons | · | 205 | 2000–2024 | 6/6, ≥2024 |  | Migration und Flüchtlinge (haupt) |
-| `UNHCR:returned_refugees` | Returned refugees (during year) | persons | · | 118 | 2000–2024 | 6/6, ≥2003 |  | Migration und Flüchtlinge (variante) |
-| `UNHCR:stateless` | Stateless persons | persons | · | 106 | 2004–2024 | 5/6, ≥2024 (ohne BOL) |  |  |
+| `WB:SP.POP.0004.FE.5Y` | Population ages 00-04, female (% of female population) | % of female population | · | 215 | 1960–2025 | 6/6, ≥2025 |  | Altersstruktur (teil) |
+| `WB:SP.POP.0004.MA.5Y` | Population ages 00-04, male (% of male population) | % of male population | · | 215 | 1960–2025 | 6/6, ≥2025 |  | Altersstruktur (teil) |
+| `WB:SP.POP.0509.FE.5Y` | Population ages 05-09, female (% of female population) | % of female population | · | 215 | 1960–2025 | 6/6, ≥2025 |  | Altersstruktur (teil) |
+| `WB:SP.POP.0509.MA.5Y` | Population ages 05-09, male (% of male population) | % of male population | · | 215 | 1960–2025 | 6/6, ≥2025 |  | Altersstruktur (teil) |
+| `WB:SP.POP.1014.FE.5Y` | Population ages 10-14, female (% of female population) | % of female population | · | 215 | 1960–2025 | 6/6, ≥2025 |  | Altersstruktur (teil) |
+| `WB:SP.POP.1014.MA.5Y` | Population ages 10-14, male (% of male population) | % of male population | · | 215 | 1960–2025 | 6/6, ≥2025 |  | Altersstruktur (teil) |
+| `WB:SP.POP.1519.FE.5Y` | Population ages 15-19, female (% of female population) | % of female population | · | 215 | 1960–2025 | 6/6, ≥2025 |  | Altersstruktur (teil) |
+| `WB:SP.POP.1519.MA.5Y` | Population ages 15-19, male (% of male population) | % of male population | · | 215 | 1960–2025 | 6/6, ≥2025 |  | Altersstruktur (teil) |
+| `WB:SP.POP.2024.FE.5Y` | Population ages 20-24, female (% of female population) | percent of female population | · | 215 | 1960–2025 | 6/6, ≥2025 |  | Altersstruktur (teil) |
+| `WB:SP.POP.2024.MA.5Y` | Population ages 20-24, male (% of male population) | percent of male population | · | 215 | 1960–2025 | 6/6, ≥2025 |  | Altersstruktur (teil) |
+| `WB:SP.POP.2529.FE.5Y` | Population ages 25-29, female (% of female population) | percent of female population | · | 215 | 1960–2025 | 6/6, ≥2025 |  | Altersstruktur (teil) |
+| `WB:SP.POP.2529.MA.5Y` | Population ages 25-29, male (% of male population) | percent of male population | · | 215 | 1960–2025 | 6/6, ≥2025 |  | Altersstruktur (teil) |
+| `WB:SP.POP.3034.FE.5Y` | Population ages 30-34, female (% of female population) | percent of female population | · | 215 | 1960–2025 | 6/6, ≥2025 |  | Altersstruktur (teil) |
+| `WB:SP.POP.3034.MA.5Y` | Population ages 30-34, male (% of male population) | percent of male population | · | 215 | 1960–2025 | 6/6, ≥2025 |  | Altersstruktur (teil) |
+| `WB:SP.POP.3539.FE.5Y` | Population ages 35-39, female (% of female population) | percent of female population | · | 215 | 1960–2025 | 6/6, ≥2025 |  | Altersstruktur (teil) |
+| `WB:SP.POP.3539.MA.5Y` | Population ages 35-39, male (% of male population) | percent of male population | · | 215 | 1960–2025 | 6/6, ≥2025 |  | Altersstruktur (teil) |
+| `WB:SP.POP.4044.FE.5Y` | Population ages 40-44, female (% of female population) | percent of female population | · | 215 | 1960–2025 | 6/6, ≥2025 |  | Altersstruktur (teil) |
+| `WB:SP.POP.4044.MA.5Y` | Population ages 40-44, male (% of male population) | percent of male population | · | 215 | 1960–2025 | 6/6, ≥2025 |  | Altersstruktur (teil) |
+| `WB:SP.POP.4549.FE.5Y` | Population ages 45-49, female (% of female population) | percent of female population | · | 215 | 1960–2025 | 6/6, ≥2025 |  | Altersstruktur (teil) |
+| `WB:SP.POP.4549.MA.5Y` | Population ages 45-49, male (% of male population) | percent of male population | · | 215 | 1960–2025 | 6/6, ≥2025 |  | Altersstruktur (teil) |
+| `WB:SP.POP.5054.FE.5Y` | Population ages 50-54, female (% of female population) | percent of female population | · | 215 | 1960–2025 | 6/6, ≥2025 |  | Altersstruktur (teil) |
+| `WB:SP.POP.5054.MA.5Y` | Population ages 50-54, male (% of male population) | percent of male population | · | 215 | 1960–2025 | 6/6, ≥2025 |  | Altersstruktur (teil) |
+| `WB:SP.POP.5559.FE.5Y` | Population ages 55-59, female (% of female population) | percent of female population | · | 215 | 1960–2025 | 6/6, ≥2025 |  | Altersstruktur (teil) |
+| `WB:SP.POP.5559.MA.5Y` | Population ages 55-59, male (% of male population) | percent of male population | · | 215 | 1960–2025 | 6/6, ≥2025 |  | Altersstruktur (teil) |
+| `WB:SP.POP.6064.FE.5Y` | Population ages 60-64, female (% of female population) | percent of female population | · | 215 | 1960–2025 | 6/6, ≥2025 |  | Altersstruktur (teil) |
+| `WB:SP.POP.6064.MA.5Y` | Population ages 60-64, male (% of male population) | percent of male population | · | 215 | 1960–2025 | 6/6, ≥2025 |  | Altersstruktur (teil) |
+| `WB:SP.POP.6569.FE.5Y` | Population ages 65-69, female (% of female population) | percent of female population | · | 215 | 1960–2025 | 6/6, ≥2025 |  | Altersstruktur (teil) |
+| `WB:SP.POP.6569.MA.5Y` | Population ages 65-69, male (% of male population) | percent of male population | · | 215 | 1960–2025 | 6/6, ≥2025 |  | Altersstruktur (teil) |
+| `WB:SP.POP.7074.FE.5Y` | Population ages 70-74, female (% of female population) | percent of female population | · | 215 | 1960–2025 | 6/6, ≥2025 |  | Altersstruktur (teil) |
+| `WB:SP.POP.7074.MA.5Y` | Population ages 70-74, male (% of male population) | percent of male population | · | 215 | 1960–2025 | 6/6, ≥2025 |  | Altersstruktur (teil) |
+| `WB:SP.POP.7579.FE.5Y` | Population ages 75-79, female (% of female population) | percent of female population | · | 215 | 1960–2025 | 6/6, ≥2025 |  | Altersstruktur (teil) |
+| `WB:SP.POP.7579.MA.5Y` | Population ages 75-79, male (% of male population) | percent of male population | · | 215 | 1960–2025 | 6/6, ≥2025 |  | Altersstruktur (teil) |
+| `WB:SP.POP.80UP.FE.5Y` | Population ages 80 and above, female (% of female population) | percent of female population | · | 215 | 1960–2025 | 6/6, ≥2025 |  | Altersstruktur (teil) |
+| `WB:SP.POP.80UP.MA.5Y` | Population ages 80 and above, male (% of male population) | percent of male population | · | 215 | 1960–2025 | 6/6, ≥2025 |  | Altersstruktur (teil) |
+| `WB:SP.ADO.TFRT` | Adolescent fertility rate (births per 1,000 women ages 15-19) | births per 1,000 women | ↑ schlecht | 215 | 1960–2024 | 6/6, ≥2024 |  | Geburten und Kinderzahl (teil) |
+| `WB:SP.DYN.CBRT.IN` | Birth rate, crude (per 1,000 people) | live births per 1,000 people | · | 215 | 1960–2024 | 6/6, ≥2024 |  | Geburten und Kinderzahl (variante) |
+| `WB:SP.DYN.CDRT.IN` | Death rate, crude (per 1,000 people) | deaths per 1,000 people | · | 215 | 1960–2024 | 6/6, ≥2024 |  | Geburten und Kinderzahl (verwandt) |
+| `WB:SP.DYN.TFRT.IN` | Fertility rate, total (births per woman) | births per woman | · | 215 | 1960–2024 | 6/6, ≥2024 |  | Geburten und Kinderzahl (haupt) |
+| `UNHCR:asylum_seekers` | Asylum seekers (pending cases) | persons | · | 182 | 2000–2024 | 6/6, ≥2024 |  | Flüchtlinge im Land (teil) |
+| `UNHCR:idps` | Internally displaced persons (IDPs) | persons | · | 55 | 2000–2024 | 2/6, ≥2024 (ohne DEU, ARG, BOL, PER) |  | Migration und Flüchtlinge (teil) |
+| `UNHCR:refugees_asylum` | Refugees hosted by country of asylum | persons | · | 182 | 2000–2024 | 6/6, ≥2024 |  | Flüchtlinge im Land (haupt) |
+| `UNHCR:refugees_origin` | Refugees by country of origin | persons | · | 205 | 2000–2024 | 6/6, ≥2024 |  | Flucht aus dem Land (haupt) |
+| `UNHCR:returned_refugees` | Returned refugees (during year) | persons | · | 118 | 2000–2024 | 6/6, ≥2003 |  | Flucht aus dem Land (teil) |
+| `UNHCR:stateless` | Stateless persons | persons | · | 106 | 2004–2024 | 5/6, ≥2024 (ohne BOL) |  | Migration und Flüchtlinge (teil) |
 | `WB:SM.POP.NETM` | Net migration | people | · | 215 | 1960–2025 | 6/6, ≥2025 |  | Migration und Flüchtlinge (haupt) |
-| `WB:SM.POP.RHCR.EA` | Refugees under the mandate of the UNHCR by country or territory of as… | people | · | 189 | 1960–2025 | 6/6, ≥2025 |  |  |
-| `WB:SM.POP.RHCR.EO` | Refugees under the mandate of the UNHCR by country or territory of or… | people | · | 203 | 1960–2025 | 6/6, ≥2025 |  |  |
+| `WB:SM.POP.RHCR.EA` | Refugees under the mandate of the UNHCR by country or territory of as… | people | · | 189 | 1960–2025 | 6/6, ≥2025 |  | Flüchtlinge im Land (variante) |
+| `WB:SM.POP.RHCR.EO` | Refugees under the mandate of the UNHCR by country or territory of or… | people | · | 203 | 1960–2025 | 6/6, ≥2025 |  | Flucht aus dem Land (variante) |
 | `WB:SM.POP.TOTL` | International migrant stock, total | people | · | 214 | 1990–2024 | 6/6, ≥2024 |  | Migration und Flüchtlinge (variante) |
 | `WB:SM.POP.TOTL.ZS` | International migrant stock (% of population) | % of population | · | 215 | 1990–2024 | 6/6, ≥2024 |  | Migration und Flüchtlinge (haupt) |
-| `PWT:pop` | Population (in millions) | millions of persons | · | 185 | 1950–2023 | 6/6, ≥2023 |  |  |
-| `WB:SP.POP.0014.FE.IN` | Population ages 0-14, female | people | · | 215 | 1960–2025 | 6/6, ≥2025 |  |  |
-| `WB:SP.POP.0014.FE.ZS` | Population ages 0-14, female (% of female population) | % of female population | · | 215 | 1960–2025 | 6/6, ≥2025 |  |  |
-| `WB:SP.POP.0014.MA.IN` | Population ages 0-14, male | people | · | 215 | 1960–2025 | 6/6, ≥2025 |  |  |
-| `WB:SP.POP.0014.MA.ZS` | Population ages 0-14, male (% of male population) | % of male population | · | 215 | 1960–2025 | 6/6, ≥2025 |  |  |
-| `WB:SP.POP.0014.TO.ZS` | Population ages 0-14 (% of total population) | % of total population | · | 215 | 1960–2025 | 6/6, ≥2025 |  |  |
-| `WB:SP.POP.1564.FE.IN` | Population ages 15-64, female | people | · | 215 | 1960–2025 | 6/6, ≥2025 |  |  |
-| `WB:SP.POP.1564.FE.ZS` | Population ages 15-64, female (% of female population) | percent of female population | · | 215 | 1960–2025 | 6/6, ≥2025 |  |  |
-| `WB:SP.POP.1564.MA.IN` | Population ages 15-64, male | people | · | 215 | 1960–2025 | 6/6, ≥2025 |  |  |
-| `WB:SP.POP.1564.MA.ZS` | Population ages 15-64, male (% of male population) | percent of male population | · | 215 | 1960–2025 | 6/6, ≥2025 |  |  |
-| `WB:SP.POP.1564.TO.ZS` | Population ages 15-64 (% of total population) | percent of total population | · | 215 | 1960–2025 | 6/6, ≥2025 |  |  |
-| `WB:SP.POP.65UP.FE.IN` | Population ages 65 and above, female | people | · | 215 | 1960–2025 | 6/6, ≥2025 |  |  |
-| `WB:SP.POP.65UP.FE.ZS` | Population ages 65 and above, female (% of female population) | percent of female population | · | 215 | 1960–2025 | 6/6, ≥2025 |  |  |
-| `WB:SP.POP.65UP.MA.IN` | Population ages 65 and above, male | people | · | 215 | 1960–2025 | 6/6, ≥2025 |  |  |
-| `WB:SP.POP.65UP.MA.ZS` | Population ages 65 and above, male (% of male population) | percent of male population | · | 215 | 1960–2025 | 6/6, ≥2025 |  |  |
-| `WB:SP.POP.65UP.TO` | Population ages 65 and above, total | people | · | 215 | 1960–2025 | 6/6, ≥2025 |  |  |
-| `WB:SP.POP.65UP.TO.ZS` | Population ages 65 and above (% of total population) | percent of total population | · | 215 | 1960–2025 | 6/6, ≥2025 |  |  |
-| `WB:SP.POP.BRTH.MF` | Sex ratio at birth (male births per female births) | male births per female birth | · | 215 | 1960–2024 | 6/6, ≥2024 |  |  |
-| `WB:SP.POP.DPND` | Age dependency ratio (% of working-age population) | dependents per 100 working-… | · | 215 | 1960–2025 | 6/6, ≥2025 |  |  |
-| `WB:SP.POP.DPND.OL` | Age dependency ratio, old (% of working-age population) | dependents per 100 working-… | · | 215 | 1960–2025 | 6/6, ≥2025 |  |  |
-| `WB:SP.POP.DPND.YG` | Age dependency ratio, young (% of working-age population) | dependents per 100 working-… | · | 215 | 1960–2025 | 6/6, ≥2025 |  |  |
-| `WB:SP.POP.GROW` | Population growth (annual %) | percent per year | · | 215 | 1961–2025 | 6/6, ≥2025 |  |  |
-| `WB:SP.POP.TOTL` | Population, total | people | · | 215 | 1960–2025 | 6/6, ≥2025 |  |  |
-| `WB:SP.POP.TOTL.FE.IN` | Population, female | people | · | 215 | 1960–2025 | 6/6, ≥2025 |  |  |
-| `WB:SP.POP.TOTL.FE.ZS` | Population, female (% of total population) | percent of total population | · | 215 | 1960–2025 | 6/6, ≥2025 |  |  |
-| `WB:SP.POP.TOTL.MA.IN` | Population, male | people | · | 215 | 1960–2025 | 6/6, ≥2025 |  |  |
-| `WB:SP.POP.TOTL.MA.ZS` | Population, male (% of total population) | percent of total population | · | 215 | 1960–2025 | 6/6, ≥2025 |  |  |
+| `PWT:pop` | Population (in millions) | millions of persons | · | 185 | 1950–2023 | 6/6, ≥2023 |  | Bevölkerung (variante) |
+| `WB:SP.POP.0014.FE.IN` | Population ages 0-14, female | people | · | 215 | 1960–2025 | 6/6, ≥2025 |  | Altersstruktur (teil) |
+| `WB:SP.POP.0014.FE.ZS` | Population ages 0-14, female (% of female population) | % of female population | · | 215 | 1960–2025 | 6/6, ≥2025 |  | Altersstruktur (teil) |
+| `WB:SP.POP.0014.MA.IN` | Population ages 0-14, male | people | · | 215 | 1960–2025 | 6/6, ≥2025 |  | Altersstruktur (teil) |
+| `WB:SP.POP.0014.MA.ZS` | Population ages 0-14, male (% of male population) | % of male population | · | 215 | 1960–2025 | 6/6, ≥2025 |  | Altersstruktur (teil) |
+| `WB:SP.POP.0014.TO.ZS` | Population ages 0-14 (% of total population) | % of total population | · | 215 | 1960–2025 | 6/6, ≥2025 |  | Altersstruktur (haupt) |
+| `WB:SP.POP.1564.FE.IN` | Population ages 15-64, female | people | · | 215 | 1960–2025 | 6/6, ≥2025 |  | Altersstruktur (teil) |
+| `WB:SP.POP.1564.FE.ZS` | Population ages 15-64, female (% of female population) | percent of female population | · | 215 | 1960–2025 | 6/6, ≥2025 |  | Altersstruktur (teil) |
+| `WB:SP.POP.1564.MA.IN` | Population ages 15-64, male | people | · | 215 | 1960–2025 | 6/6, ≥2025 |  | Altersstruktur (teil) |
+| `WB:SP.POP.1564.MA.ZS` | Population ages 15-64, male (% of male population) | percent of male population | · | 215 | 1960–2025 | 6/6, ≥2025 |  | Altersstruktur (teil) |
+| `WB:SP.POP.1564.TO.ZS` | Population ages 15-64 (% of total population) | percent of total population | · | 215 | 1960–2025 | 6/6, ≥2025 |  | Altersstruktur (variante) |
+| `WB:SP.POP.65UP.FE.IN` | Population ages 65 and above, female | people | · | 215 | 1960–2025 | 6/6, ≥2025 |  | Altersstruktur (teil) |
+| `WB:SP.POP.65UP.FE.ZS` | Population ages 65 and above, female (% of female population) | percent of female population | · | 215 | 1960–2025 | 6/6, ≥2025 |  | Altersstruktur (teil) |
+| `WB:SP.POP.65UP.MA.IN` | Population ages 65 and above, male | people | · | 215 | 1960–2025 | 6/6, ≥2025 |  | Altersstruktur (teil) |
+| `WB:SP.POP.65UP.MA.ZS` | Population ages 65 and above, male (% of male population) | percent of male population | · | 215 | 1960–2025 | 6/6, ≥2025 |  | Altersstruktur (teil) |
+| `WB:SP.POP.65UP.TO` | Population ages 65 and above, total | people | · | 215 | 1960–2025 | 6/6, ≥2025 |  | Altersstruktur (teil) |
+| `WB:SP.POP.65UP.TO.ZS` | Population ages 65 and above (% of total population) | percent of total population | · | 215 | 1960–2025 | 6/6, ≥2025 |  | Altersstruktur (haupt) |
+| `WB:SP.POP.BRTH.MF` | Sex ratio at birth (male births per female births) | male births per female birth | · | 215 | 1960–2024 | 6/6, ≥2024 |  | Jungen und Mädchen bei der Geburt (haup… |
+| `WB:SP.POP.DPND` | Age dependency ratio (% of working-age population) | dependents per 100 working-… | · | 215 | 1960–2025 | 6/6, ≥2025 |  | Altersstruktur (variante) |
+| `WB:SP.POP.DPND.OL` | Age dependency ratio, old (% of working-age population) | dependents per 100 working-… | · | 215 | 1960–2025 | 6/6, ≥2025 |  | Altersstruktur (variante) |
+| `WB:SP.POP.DPND.YG` | Age dependency ratio, young (% of working-age population) | dependents per 100 working-… | · | 215 | 1960–2025 | 6/6, ≥2025 |  | Altersstruktur (variante) |
+| `WB:SP.POP.GROW` | Population growth (annual %) | percent per year | · | 215 | 1961–2025 | 6/6, ≥2025 |  | Bevölkerung (haupt) |
+| `WB:SP.POP.TOTL` | Population, total | people | · | 215 | 1960–2025 | 6/6, ≥2025 |  | Bevölkerung (haupt) |
+| `WB:SP.POP.TOTL.FE.IN` | Population, female | people | · | 215 | 1960–2025 | 6/6, ≥2025 |  | Bevölkerung (teil) |
+| `WB:SP.POP.TOTL.FE.ZS` | Population, female (% of total population) | percent of total population | · | 215 | 1960–2025 | 6/6, ≥2025 |  | Bevölkerung (teil) |
+| `WB:SP.POP.TOTL.MA.IN` | Population, male | people | · | 215 | 1960–2025 | 6/6, ≥2025 |  | Bevölkerung (teil) |
+| `WB:SP.POP.TOTL.MA.ZS` | Population, male (% of total population) | percent of total population | · | 215 | 1960–2025 | 6/6, ≥2025 |  | Bevölkerung (teil) |
 
 ## Urbanization
 
 | Code | Name | Einheit | Richtung | Länder | Zeitraum | Fokus | Issues | Begriff |
 |---|---|---|---|---:|---|---|---:|---|
-| `WB:EN.POP.DNST` | Population density (people per sq. km of land area) | people per sq. km of land a… | · | 215 | 1961–2024 | 6/6, ≥2024 |  |  |
-| `WB:EN.POP.SLUM.UR.ZS` | Population living in slums (% of urban population) | % of urban population | ↑ schlecht | 196 | 2000–2022 | 6/6, ≥2022 |  |  |
-| `WB:SP.RUR.TOTL` | Rural population | people | · | 215 | 1960–2025 | 6/6, ≥2025 |  |  |
-| `WB:SP.RUR.TOTL.ZG` | Rural population growth (annual %) | percent per year | · | 207 | 1961–2025 | 6/6, ≥2025 |  |  |
-| `WB:SP.RUR.TOTL.ZS` | Rural population (% of total population) | percent of total population | · | 215 | 1960–2025 | 6/6, ≥2025 |  |  |
-| `WB:SP.URB.GROW` | Urban population growth (annual %) | percent per year | · | 215 | 1961–2025 | 6/6, ≥2025 |  |  |
-| `WB:SP.URB.TOTL` | Urban population | people | · | 215 | 1960–2025 | 6/6, ≥2025 |  |  |
-| `WB:SP.URB.TOTL.IN.ZS` | Urban population (% of total population) | percent of total population | · | 215 | 1960–2025 | 6/6, ≥2025 |  |  |
+| `WB:EN.POP.DNST` | Population density (people per sq. km of land area) | people per sq. km of land a… | · | 215 | 1961–2024 | 6/6, ≥2024 |  | Bevölkerungsdichte (haupt); Stadt und L… |
+| `WB:EN.POP.SLUM.UR.ZS` | Population living in slums (% of urban population) | % of urban population | ↑ schlecht | 196 | 2000–2022 | 6/6, ≥2022 |  | Stadt und Land (teil) |
+| `WB:SP.RUR.TOTL` | Rural population | people | · | 215 | 1960–2025 | 6/6, ≥2025 |  | Stadt und Land (teil) |
+| `WB:SP.RUR.TOTL.ZG` | Rural population growth (annual %) | percent per year | · | 207 | 1961–2025 | 6/6, ≥2025 |  | Stadt und Land (teil) |
+| `WB:SP.RUR.TOTL.ZS` | Rural population (% of total population) | percent of total population | · | 215 | 1960–2025 | 6/6, ≥2025 |  | Stadt und Land (variante) |
+| `WB:SP.URB.GROW` | Urban population growth (annual %) | percent per year | · | 215 | 1961–2025 | 6/6, ≥2025 |  | Stadt und Land (teil) |
+| `WB:SP.URB.TOTL` | Urban population | people | · | 215 | 1960–2025 | 6/6, ≥2025 |  | Stadt und Land (teil) |
+| `WB:SP.URB.TOTL.IN.ZS` | Urban population (% of total population) | percent of total population | · | 215 | 1960–2025 | 6/6, ≥2025 |  | Stadt und Land (haupt) |
 
 ## Lesehinweise je Code
 
@@ -160,7 +160,7 @@ Aus `key_info` (Zeilen mit „Note:“), nicht behobenen known_issues und dem Be
 - `WB:SP.POP.65UP.MA.IN`: An absolute count; for comparisons between countries of different size use the share (SP.POP.65UP.MA.ZS).
 - `WB:SP.POP.65UP.MA.ZS`: The denominator is the male population, not the total population.
 - `WB:SP.POP.65UP.TO`: An absolute count; for comparisons between countries of different size use the share (SP.POP.65UP.TO.ZS).
-- `WB:SP.POP.65UP.TO.ZS`: A common summary measure of population ageing; it says nothing about health or income of older people.
+- `WB:SP.POP.65UP.TO.ZS`: A common summary measure of population ageing; it says nothing about health or income of older people. · nicht verwechseln: Absoluter Zahl (`SP.POP.65UP.TO`).
 - `WB:SP.POP.7074.FE.5Y`: The denominator is the female population, not the total population.
 - `WB:SP.POP.7074.MA.5Y`: The denominator is the male population, not the total population.
 - `WB:SP.POP.7579.FE.5Y`: The denominator is the female population, not the total population.
