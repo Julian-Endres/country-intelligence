@@ -21,6 +21,7 @@ Kürzel: `CI-123` und `#123` meinen denselben Backlog-Eintrag. Belege: Chat-Doku
   - *Vorschlag in CI-184:* In dieser Phase schreibt **Julian das SQL, Claude prüft**.
 - **29.11. Neuer Länderfokus:** **Deutschland ist der Bezugspunkt** (macht Projekte für andere nachvollziehbarer), die **Lateinamerika-Auswahl** Kolumbien, Peru, Argentinien, Bolivien und Mexiko ist die Vergleichsgruppe. Ersetzt Bolivien als alleinigen Analyseanker; Julian ist seit Monaten nicht mehr dort.
 - **02.12. DB v1.0 erreicht** (Julian: „technischer Stand für V1 durch“). Readiness-Check v6 mit allen 17 Pflichtprüfungen auf Soll (`reports/readiness/stand_20261202_2056.txt`: 5.274.806 Werte, known_issues 76 `accepted` / 9 `fixed` / 0 `to_fix`), Backlog ohne offenen Eintrag mit Meilenstein „DB v1.0“. Bewusst nach v1.0: NOBEL und RSF neu laden, FSI-Rest, Comtrade/BACI, Server. README, `PROJECT_CONTEXT.md` und `docs/SOURCES_AVAILABLE.md` auf diesem Stand (Commit `075e690`).
+- **11.12. Thema Gold wird der erste offizielle Output des Projekts**, an ihm wird getestet, was Datenbank und Suche hergeben (Julian: „Ich brauche nen ersten Output“). Davor die Fehler der Suche beheben.
 
 ## Arbeitsweise und Doku
 - **05.11. Repo-Ordner nur für Code und Repo-Doku**; private Dateien liegen außerhalb (Repo ist öffentlich).

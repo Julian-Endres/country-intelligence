@@ -1,6 +1,6 @@
 # Kontext-Kurzfassung – Country Intelligence
 
-<!-- ERZEUGT von scripts/kontext_kurz.py, nicht von Hand ändern. Quelle: docs/ENTSCHEIDUNGEN.md. Quellen-Fingerabdruck: a0b16b8024b3740e -->
+<!-- ERZEUGT von scripts/kontext_kurz.py, nicht von Hand ändern. Quelle: docs/ENTSCHEIDUNGEN.md. Quellen-Fingerabdruck: 2976d1c408a0f332 -->
 
 Pflichtlektüre neben `CLAUDE.md` (automatisch geladen). Hier steht je Entscheidung **Datum, Kernsatz und Backlog-Nummer**. Begründung und Zusammenhang stehen in `docs/ENTSCHEIDUNGEN.md`: bei Widerspruch oder Unklarheit dort nachschlagen (`grep -n` auf Datum oder Stichwort). Abgelöste Einträge fehlen hier. Neue Entscheidungen kommen nur in `docs/ENTSCHEIDUNGEN.md`, danach `python3 scripts/kontext_kurz.py`.
 
@@ -31,6 +31,7 @@ Aus `docs/ARBEITSREGELN.md` nur die genannten Abschnitte lesen (`grep -n '^## ' 
 - 25.11. Nach v1.0: Daten kennenlernen über Zusammenhänge (CI-184, CI-185) *[teilweise ersetzt: Bolivien als Faden ersetzt durch den Länderfokus vom 29.11.]*
 - 29.11. Neuer Länderfokus: Deutschland ist der Bezugspunkt (macht Projekte für andere nachvollziehbarer), die Lateinamerika-Auswahl Kolumbien, Peru, Argentinien, Bolivien und...
 - 02.12. DB v1.0 erreicht (Julian: „technischer Stand für V1 durch“)
+- 11.12. Thema Gold wird der erste offizielle Output des Projekts
 
 ## Arbeitsweise und Doku
 - 05.11. Repo-Ordner nur für Code und Repo-Doku; private Dateien liegen außerhalb (Repo ist öffentlich).
