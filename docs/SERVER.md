@@ -27,6 +27,8 @@ Adressen, IPs, Tailnet-Name, Benutzer und Zugänge stehen **nicht hier** (öffen
 | DevEnv Software | Python 3.14.4, git, Tailscale mit SSH, QEMU-Gastagent; Updates vom 03.12. | 02./03.12. |
 | Auf DevEnv fehlt | PostgreSQL/psql, docker, node, `claude`-Befehl | 28.11. |
 | Host-Speicher | `local` ~68 GiB (nimmt Sicherungen an, vor der ersten Sicherung 57 GiB frei), `local-lvm` ~141 GiB, USB-Stick 15 GiB (65 %, SMART nicht lesbar) | 03.12., `pvesm status` |
+| DevEnv Rohdatenplatte | zweite virtuelle Platte 60 GB (`scsi1`, `backup=0`), Label `ci-raw`, eingehängt auf `data/raw`; 6,5 GB belegt, 53 GB frei | 11.12., `df -h data/raw` |
+| Host-Speicher `local-lvm` | 141 GiB, 30 % belegt; virtuelle Platten zusammen 224 GiB (überbucht) | 11.12., `pvesm status`, Meldung von `qm set` |
 | Sicherung | VM 250 wöchentlich, Sonntag 03:00, auf `local`, die letzten 3 Stände; erste Sicherung 4,0 GB in 71 s, später gemessen 7,5 GB, `local` 27 % belegt | 03.–05.12., `vzdump`, `pvesm status` |
 
 ## Zugang
@@ -52,7 +54,10 @@ Adressen, IPs, Tailnet-Name, Benutzer und Zugänge stehen **nicht hier** (öffen
 - **USB-Stick** (SMART nicht lesbar, 65 % voll) taugt nicht als Backup-Ziel.
 - **PostgreSQL 18** ist auf Ubuntu 26.04 nicht geprüft (ein Dump von 18 geht nicht in eine ältere Version).
 - **Fehler müssen laut sein:** Ein Timer, der still scheitert, verletzt Grundsatz 7. Beim Abholer übernimmt das der Mac-Job (siehe Rollen). Jeder weitere Timer braucht eine Prüfung, die auf dem Mac auffällt.
-- **Sicherungsplatz (Schätzung):** Wachsen die Rohdaten auf etwa 10 GB, ist jede Sicherung etwa 14 GB; mit drei Ständen plus der neuen auf der Platte reicht `local` (rund 57 GB frei vor der ersten Sicherung) nicht mehr. Prüfung am 13.12., dann evtl. `keep-last` 2.
+- **Rohdaten stecken nicht in der VM-Sicherung (seit 11.12.).** Die Platte `scsi1` ist ausgeschlossen, die Rohdaten liegen zusätzlich auf dem Mac. Der leere Ordner unter dem Einhängepunkt ist gesperrt (`chattr +i`): Fehlt die Platte, scheitern die Dienste laut. Ein Neustart mit der neuen Platte ist noch nicht geprüft. `du` auf `data/raw` meldet `lost+found` und endet mit Fehler (harmlos).
+- **Wiederherstellen:** VM 250 nur unter einer neuen VM-ID einspielen, nicht über die bestehende VM; ob eine ausgeschlossene Platte dabei erhalten bleibt, ist nicht verlässlich belegt.
+- **Thin-Pool überbucht:** `local-lvm` darf nie volllaufen, sonst stehen alle VMs. Mit `pvesm status` im Blick behalten.
+- **Alter Rohdaten-Ordner:** `data/raw.alt` (6,5 GB) liegt noch auf der Systemplatte und damit in der Sicherung, bis Julian das Löschen bestätigt.
 - **Updates über Tailscale SSH:** Aktualisiert `apt` Tailscale, bricht die Verbindung ab, und `needrestart` bleibt im toten Terminal hängen (Anker 03.12.). Updates daher mit `NEEDRESTART_MODE=a` und in `tmux`.
 
 ## Offene Punkte (gehören ins Backlog)
