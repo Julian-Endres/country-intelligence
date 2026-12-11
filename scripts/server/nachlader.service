@@ -1,0 +1,17 @@
+# ENTWURF 11.12.2026 – Laufort: koelschensa, Ziel /etc/systemd/system/nachlader.service
+# Nachlader: prüft Quellen auf neue Ausgaben, legt nur Rohdaten ab (nichts in eine DB).
+# Exit 1 (mindestens eine Quelle fehlgeschlagen) macht den Dienst failed; das meldet der Mac-Abgleich.
+[Unit]
+Description=Nachlader (Country Intelligence)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=je
+WorkingDirectory=/home/je/country-intelligence
+# flock -n: nie zwei Läufe gleichzeitig; Nice und idle-IO: entspannt neben dem Comtrade-Abholer
+ExecStart=/usr/bin/flock -n /home/je/country-intelligence/data/state/nachlader.lock /home/je/country-intelligence/venv/bin/python3 -m ci.loader.nachlader
+Nice=10
+IOSchedulingClass=idle
+TimeoutStartSec=3h

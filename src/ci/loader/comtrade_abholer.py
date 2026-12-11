@@ -195,8 +195,13 @@ def erzeuge_abrufe(zeile, melder, heute, verfuegbar=None):
     for pb in pblocks:
         jahr = int(pb[0][:4])
         if zeile["melder"] == "ALLE":
+            # ohne_melder: Länder, die eine andere Zeile schon holt (sonst doppelte Calls unter anderem Schlüssel)
+            ohne = set(filter(None, (zeile.get("ohne_melder") or "").split(";")))
+            unbekannt = ohne - set(melder)
+            if unbekannt:
+                raise SystemExit(f"Unbekanntes Land in ohne_melder: {sorted(unbekannt)}")
             codes = sorted({code_fuer(melder, iso, jahr) for iso in melder
-                            if any(von <= jahr <= bis for _, von, bis in melder[iso])})
+                            if iso not in ohne and any(von <= jahr <= bis for _, von, bis in melder[iso])})
         else:
             codes = [code_fuer(melder, iso, jahr) for iso in zeile["melder"].split(";")]
         if verfuegbar is not None:

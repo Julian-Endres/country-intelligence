@@ -1,0 +1,13 @@
+# ENTWURF 11.12.2026 – Laufort: koelschensa, Ziel /etc/systemd/system/nachlader.timer
+# Täglich 04:30 UTC (eine Stunde nach dem Comtrade-Abholer). Welche Quelle wirklich geprüft wird,
+# steuert rhythmus_tage in der Auftragsliste; die meisten Tage endet der Lauf nach wenigen Sekunden.
+[Unit]
+Description=Nachlader täglich (Country Intelligence)
+
+[Timer]
+OnCalendar=*-*-* 04:30:00 UTC
+Persistent=true
+RandomizedDelaySec=10min
+
+[Install]
+WantedBy=timers.target

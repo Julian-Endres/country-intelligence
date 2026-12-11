@@ -1,0 +1,7 @@
+kuerzel,check,ziel,auswahl,rhythmus_tage,lizenz,beschreibung
+wb_wdi,head,https://databank.worldbank.org/data/download/WDI_CSV.zip,,7,"CC BY 4.0 laut Datenkatalog; einzelne Reihen mit eigener Lizenz (z. B. CC BY-NC 3.0 IGO), vor dem Laden je Reihe prüfen","World Development Indicators, Bulk-ZIP (282 MB, gemessen 11.12.)"
+wb_wgi,head,https://databank.worldbank.org/data/download/WGI_CSV.zip,,7,CC BY 4.0 (Datenkatalog),"Worldwide Governance Indicators, Bulk-ZIP (3,3 MB); jede Ausgabe rechnet die Historie neu"
+wb_class,inhalt,https://ddh-openapi.worldbank.org/resources/DR0095333/download,,7,CC BY 4.0 (Datenkatalog),"Einkommensgruppen aktuell (CLASS_JJJJ_MM_TT.xlsx, 75 KB); HEAD liefert 404, deshalb Inhalt vergleichen. Neue Ausgabe kann eine neue Ressourcen-ID bekommen (404 = laut)"
+wb_oghist,inhalt,https://ddh-openapi.worldbank.org/resources/DR0095334/download,,7,CC BY 4.0 (Datenkatalog),"Einkommensgruppen historisch (OGHIST_JJJJ_MM_TT.xlsx, 116 KB)"
+worldriskindex,hdx,worldriskindex,,7,CC BY (HDX license_id cc-by),"WorldRiskIndex, alle Ressourcen des HDX-Datensatzes (zusammen 72 MB laut HDX)"
+ghsl_ucdb,head,https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_UCDB_GLOBE_R2024A/GHS_UCDB_GLOBE_R2024A/V1-0/GHS_UCDB_GLOBE_R2024A_V1_0.zip,,30,CC BY 4.0 (copyright.txt des JRC),"GHSL Urban Centre Database R2024A (313 MB, gemessen 11.12.); neuere Version R2026A nicht geprüft"
