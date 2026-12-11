@@ -43,7 +43,8 @@ Adressen, IPs, Tailnet-Name, Benutzer und Zugänge stehen **nicht hier** (öffen
 ## Rollen
 1. **Seite im Tailnet (seit 03.12.):** Die einfache Projektseite liegt unter `~/web/ci-seite` und ist über `tailscale serve` per HTTPS **nur im Tailnet** erreichbar (Gegenprobe ohne Tailscale: nicht erreichbar). Das Paket stellt keine Anfragen nach außen, d3 und Schriften liegen lokal. Aktualisieren vom Mac: `scp -r reports/server/ci-seite je@koelschensa:~/web/`. Öffentlich (`tailscale funnel`) ist nicht vorgesehen.
 2. **Use Case 1: Comtrade-Abholer.** Ein systemd-Timer auf `koelschensa` holt die Rohdaten täglich, der Mac zieht sie per `rsync` über Tailscale nach `data/raw/` und lädt in `trade.trade_flows`. Die DB bleibt auf dem Mac. Läuft seit 03.12. (Dienst `comtrade-abholer.service`, Timer täglich 03:30 UTC, `flock`-Sperre, Exit 1 = `failed` = laut). Auf dem Mac läuft täglich 13:00 `scripts/comtrade_abgleich.sh` (launchd): `rsync` ohne `--delete`, Dienststatus, letzte Zusammenfassung, Alter des neuesten Ordners; ein Alarm erscheint als Mitteilung (Alarmtest 05.12. bestanden). Ist `offen=0`, werden Timer und Mac-Job abgeschaltet.
-3. **Mittel- bis kurzfristig:** DB und Projektordner ziehen ganz auf den Server, als Basis auch für die Plattform (CI-190). Weg offen; der Testballon (Entwurf 29.11.: DB-Kopie `ci_test`, nur lesend, Abnahme per Tabellenzählung) liefert die Belege dafür.
+3. **Nachlader (seit 11.12.):** `nachlader.service` mit Timer täglich 04:30 UTC holt neue Ausgaben von Datei-Quellen nach `src/ci/loader/nachlader_auftraege.csv` (Stufe 1: WDI, WGI, CLASS, OGHIST, WorldRiskIndex, GHSL UCDB), je Ausgabe ein eigener Ordner unter `data/raw/<kürzel>/`, nichts in eine DB. Erster Lauf 11.12.: 6 Quellen, 640 MB in 11 min, Speicherspitze 648 MB. Der Mac zieht täglich 13:20 mit `scripts/nachlader_abgleich.sh` (launchd) und meldet `failed`, fehlende Zusammenfassung oder Quellenfehler.
+4. **Mittel- bis kurzfristig:** DB und Projektordner ziehen ganz auf den Server, als Basis auch für die Plattform (CI-190). Weg offen; der Testballon (Entwurf 29.11.: DB-Kopie `ci_test`, nur lesend, Abnahme per Tabellenzählung) liefert die Belege dafür.
 
 ## Grenzen
 - **RAM:** Der Host ist fast voll (2,7 GiB frei, 01.12.). Mehr RAM für DevEnv geht nur auf Kosten der Windows-VM. Für den Abholer reicht DevEnv, für die DB und große Loader eher nicht (**Schätzung**). Für DB, Windows und Power BI gleichzeitig muss mehr RAM in den Host (ob der i5-8265U 32 GB nimmt, ist nicht nachgeschlagen).
@@ -55,7 +56,7 @@ Adressen, IPs, Tailnet-Name, Benutzer und Zugänge stehen **nicht hier** (öffen
 - **Updates über Tailscale SSH:** Aktualisiert `apt` Tailscale, bricht die Verbindung ab, und `needrestart` bleibt im toten Terminal hängen (Anker 03.12.). Updates daher mit `NEEDRESTART_MODE=a` und in `tmux`.
 
 ## Offene Punkte (gehören ins Backlog)
-1. Comtrade-Abholer abschalten, sobald `offen=0` (Timer und Mac-Job), voraussichtlich um den 12.12.
+1. ~~Comtrade-Abholer abschalten, sobald `offen=0`~~ Ersetzt 11.12.: Der Abholer läuft weiter mit der Zeile `6_monat_alle_melder` (2.986 fällige Abrufe laut `--plan` am 11.12., rund 6 Tage plus Teilungen). Plattenplatz und Sicherung prüfen (siehe Grenzen).
 2. CI-190: wo die DB künftig läuft; vorher RAM und Sicherungsziel außerhalb des Hosts.
 3. Herkunft der 5 fehlgeschlagenen root-Logins vom 28.11. klären; root-Login per Passwort am Host sperren (`PermitRootLogin prohibit-password`).
 4. Windows-VM: Autostart ja oder nein (heute nein).
