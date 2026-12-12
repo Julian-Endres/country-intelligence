@@ -34,8 +34,9 @@ Grundsätze:
 Belegt (Hilfeseiten OpenAlex, gelesen 12.12.): api_key als Parameter, 429 bei Limit, group_by mit
 meta.count, meta.groups_count, meta.next_cursor, bis 200 Gruppen je Seite, :include_unknown,
 group_by=authorships.countries. Pilot 12.12.: Länder-Schlüssel https://openalex.org/countries/XX, unbekannt
-= .../countries/UNKNOWN. Nicht belegt, im Pilot prüfen: Filter authorships.countries:<code>,
-group_by primary_topic.field.id.
+= .../countries/UNKNOWN. Gegenprobe 12.12.: Filter authorships.countries:ad für 1990 ergibt meta.count 2,
+gleich dem Wert für Andorra aus Teil 1 (Welt 1990: 2.014.416), der Filter wirkt. group_by primary_topic.field.id
+antwortet ohne Fehler.
 
 Aufruf (im venv, Repo-Wurzel):
     python3 -m ci.loader.openalex_abholer --plan                 # nur zählen, was fällig ist; kein Netz
