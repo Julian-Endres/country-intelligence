@@ -120,3 +120,44 @@ def test_auftragsliste_gueltig():
     zeilen = n.lese_auftraege()
     assert {z["check"] for z in zeilen} <= n.CHECK_TYPEN
     assert all(z["lizenz"] for z in zeilen)
+
+
+# ─── Check link (12.12.) ──────────────────────────────────────────────────────
+
+SEITE = "https://x.test/bulk"
+LINK_ZEILE = {**ZEILE, "kuerzel": "test_link", "check": "link", "ziel": SEITE,
+              "auswahl": r"/bdds/(?P<ausgabe>\d{6})/(SDG|OPRI)\.zip$"}
+HTML = (b'<a href="https://x.test/bdds/202602/SDG.zip">alt</a>'
+        b'<a href="/bdds/202611/SDG.zip">SDG</a> <a href="/bdds/202611/OPRI.zip">OPRI</a>'
+        b'<a href="/bdds/202611/Background.pdf">PDF</a>')
+
+
+def test_link_nimmt_nur_neueste_ausgabe():
+    c = client({("GET", SEITE): Antwort(content=HTML, url=SEITE)})
+    ausgabe, _, dateien = n.check_link(c, LINK_ZEILE)
+    assert [u for u, _ in dateien] == ["https://x.test/bdds/202611/OPRI.zip", "https://x.test/bdds/202611/SDG.zip"]
+    assert "202602" not in ausgabe
+
+
+def test_link_ohne_treffer_ist_fehler():
+    c = client({("GET", SEITE): Antwort(content=b"<html><div id='app'></div></html>", url=SEITE)})
+    with pytest.raises(n.QuellenFehler, match="kein Link passt"):
+        n.check_link(c, LINK_ZEILE)
+
+
+def test_link_ohne_muster_ist_fehler():
+    with pytest.raises(n.QuellenFehler, match="braucht ein Muster"):
+        n.check_link(client({}), {**LINK_ZEILE, "auswahl": ""})
+
+
+def test_link_neue_ausgabe_laedt_und_bleibt_dann_unveraendert(tmp_path, monkeypatch):
+    monkeypatch.setattr(n, "RESERVE_GB", 0)
+    sdg, opri = "https://x.test/bdds/202611/SDG.zip", "https://x.test/bdds/202611/OPRI.zip"
+    c = client({("GET", SEITE): Antwort(content=HTML, url=SEITE),
+                ("GET", sdg): Antwort(content=b"S", url=sdg, headers={"Content-Length": "1"}),
+                ("GET", opri): Antwort(content=b"O", url=opri, headers={"Content-Length": "1"})})
+    state = {"quellen": {}}
+    assert n.bearbeite(LINK_ZEILE, c, state, plan=False, roh=tmp_path) == "neu"
+    (ordner,) = (tmp_path / "test_link").iterdir()
+    assert {p.name for p in ordner.iterdir()} == {"SDG.zip", "OPRI.zip", "_abruf.json"}
+    assert n.bearbeite(LINK_ZEILE, c, state, plan=False, roh=tmp_path) == "unveraendert"

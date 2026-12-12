@@ -1,5 +1,5 @@
 """
-Nachlader (ENTWURF 11.12.2026, noch nicht freigegeben)
+Nachlader (ENTWURF 11.12.2026, noch nicht freigegeben; Check link 12.12.)
 =====================================================
 Prüft Quellen mit Datei-Downloads auf eine neue Ausgabe und legt jede neue Ausgabe **nur als
 Rohdaten** in einem eigenen Ordner ab. Schreibt nichts in die DB; das Laden ist ein eigener Schritt
@@ -15,6 +15,10 @@ Check-Typen (die einzige quellenspezifische Logik, Bauplan 06.12.):
   head    HEAD auf eine Datei, Ausgabe = ETag, sonst Last-Modified + Größe
   inhalt  kleine Datei immer holen, Ausgabe = SHA-256 des Inhalts (für Server ohne HEAD)
   hdx     HDX/CKAN package_show, Ausgabe = metadata_modified; holt alle Ressourcen (oder Regex in auswahl)
+  link    HTML-Seite lesen, alle Links (href) nach Regex in auswahl; Ausgabe = Liste der gefundenen URLs.
+          Hat das Muster eine Gruppe (?P<ausgabe>…), zählen nur die Links mit dem höchsten Wert dieser
+          Gruppe (z. B. UIS bdds/JJJJMM/). Für Quellen, deren Datei-URL je Ausgabe wechselt (12.12.).
+          Erkennt nur neue Links; ändert sich eine Datei unter derselben URL, sieht link das nicht.
 
 Grundsätze:
 - Eine Ausgabe wird nie überschrieben: neuer Ordner je Ausgabe, ein vorhandener Ordner = Abbruch.
@@ -44,6 +48,8 @@ import shutil
 import sys
 import time
 from email.utils import parsedate_to_datetime
+from html.parser import HTMLParser
+from urllib.parse import urljoin
 from pathlib import Path
 
 import requests
@@ -59,7 +65,7 @@ HDX_API = "https://data.humdata.org/api/3/action/package_show"
 USER_AGENT = "country-intelligence-nachlader/0.1 (+https://github.com/Julian-Endres/country-intelligence)"
 PAUSE = 3
 RESERVE_GB = 5
-CHECK_TYPEN = {"head", "inhalt", "hdx"}
+CHECK_TYPEN = {"head", "inhalt", "hdx", "link"}
 
 
 class QuellenFehler(Exception):
@@ -184,6 +190,43 @@ def check_hdx(client, zeile):
     return mm, mm[:10], dateien
 
 
+class _Links(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.hrefs = []
+
+    def handle_starttag(self, tag, attrs):
+        for name, wert in attrs:
+            if name == "href" and wert:
+                self.hrefs.append(wert)
+
+
+def check_link(client, zeile):
+    if not zeile["auswahl"]:
+        raise QuellenFehler(f"{zeile['kuerzel']}: Check link braucht ein Muster in auswahl")
+    muster = re.compile(zeile["auswahl"])
+    r = client.anfrage("GET", zeile["ziel"])
+    if not r.content:
+        raise QuellenFehler(f"{zeile['ziel']}: HTTP 200 mit leerem Körper")
+    p = _Links()
+    p.feed(r.content.decode(getattr(r, "encoding", None) or "utf-8", errors="replace"))
+    treffer = {}
+    for href in p.hrefs:
+        url = urljoin(r.url or zeile["ziel"], href.strip())
+        m = muster.search(url)
+        if m:
+            treffer[url] = m.groupdict().get("ausgabe") or ""
+    if not treffer:
+        raise QuellenFehler(f"{zeile['ziel']}: kein Link passt auf {zeile['auswahl']!r} "
+                            f"({len(p.hrefs)} Links auf der Seite; Seite geändert oder nur per JavaScript?)")
+    neueste = max(treffer.values())
+    urls = sorted(u for u, a in treffer.items() if a == neueste)
+    verworfen = len(treffer) - len(urls)
+    if verworfen:
+        log.info(f"  {zeile['kuerzel']}: {verworfen} Link(s) älterer Ausgaben verworfen (neueste: {neueste})")
+    return "|".join(urls), dt.date.today().isoformat(), [(u, None) for u in urls]
+
+
 # ─── Ablage ─────────────────────────────────────────────────────────────────
 
 def ausgabe_ordner(kuerzel, datum, ausgabe, roh=ROHDATEN):
@@ -237,6 +280,8 @@ def bearbeite(zeile, client, state, plan, roh=ROHDATEN):
         ausgabe, datum, dateien = check_head(client, zeile)
     elif zeile["check"] == "inhalt":
         ausgabe, datum, dateien, vorab = check_inhalt(client, zeile)
+    elif zeile["check"] == "link":
+        ausgabe, datum, dateien = check_link(client, zeile)
     else:
         ausgabe, datum, dateien = check_hdx(client, zeile)
 
