@@ -1,6 +1,6 @@
 # Kontext-Kurzfassung – Country Intelligence
 
-<!-- ERZEUGT von scripts/kontext_kurz.py, nicht von Hand ändern. Quelle: docs/ENTSCHEIDUNGEN.md. Quellen-Fingerabdruck: f0cead865704f511 -->
+<!-- ERZEUGT von scripts/kontext_kurz.py, nicht von Hand ändern. Quelle: docs/ENTSCHEIDUNGEN.md. Quellen-Fingerabdruck: 97f3036a3e78c5e3 -->
 
 Pflichtlektüre neben `CLAUDE.md` (automatisch geladen). Hier steht je Entscheidung **Datum, Kernsatz und Backlog-Nummer**. Begründung und Zusammenhang stehen in `docs/ENTSCHEIDUNGEN.md`: bei Widerspruch oder Unklarheit dort nachschlagen (`grep -n` auf Datum oder Stichwort). Abgelöste Einträge fehlen hier. Neue Entscheidungen kommen nur in `docs/ENTSCHEIDUNGEN.md`, danach `python3 scripts/kontext_kurz.py`.
 
@@ -107,6 +107,7 @@ Aus `docs/ARBEITSREGELN.md` nur die genannten Abschnitte lesen (`grep -n '^## ' 
 - 06.12. Hintergrund-Tabelle als Pilot (S11, Julian: „ja“).
 - 06.12. 13 neue Unterkonzepte aus Codes, die bisher nur verwandt waren (CI-26)
 - 11.12. Gesundheitscodes nach Geschlecht stehen in der Begriffsebene immer als teil im Konzept ihres Gesamtcodes (CI-26)
+- 12.12. Nach Geschlecht getrennt laden, domainübergreifend, wo die Größe Menschen misst und die Quelle es liefert (CI-267)
 - 11.12. Die Pilot-Suche meldet Orte, die sie nicht sicher zuordnen kann, statt zu raten (S12, CI-26). (CI-26)
 - 11.12. Die Suchstruktur V1 zieht in die Datenbank, danach liegt die Wahrheit dort (CI-26)
 - 11.12. „Amerika“ meint in der Suche den Doppelkontinent, nie nur die USA (CI-26)
