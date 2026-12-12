@@ -7,7 +7,7 @@
 | Datei | Zweck |
 |---|---|
 | `zuordnung.py` | Rohwert einer Quelle (+ Jahr) → `iso_numeric`. Alle Loader nutzen nur diese Klasse. |
-| `listen/<QUELLE>.csv` | Je Quelle die Entscheidungen, die vom exakten Treffer abweichen (heute 10: FH, FSI, GHI, GITOC, HENLEY, HOFSTEDE, KOF, POLITY5, TI, WHR). |
+| `listen/<QUELLE>.csv` | Je Quelle die Entscheidungen, die vom exakten Treffer abweichen (Stand 12.12.: 16, FAOSTAT, FH, FSI, GHI, GITOC, HENLEY, HOFSTEDE, IGO, KOF, POLITY5, TI, UNGAIP, WB, WHO, WHR, WVS; Zahl mit `ls listen/*.csv | wc -l` prüfen). |
 | `stamm/countries.csv` | Die Tabelle `countries` als feste Datei (249 Länder). Wahrheit für die Tabelle. |
 | `countries.py` | Baut bzw. prüft die Tabelle `countries` aus `stamm/countries.csv`. |
 | `werkzeuge/fuzzy_audit.py` | Prüfwerkzeug CI-172: wohin die alten Fuzzy-Wege der gesperrten Loader Namen schicken. Nur lesend. |
@@ -48,5 +48,6 @@ Liste einer Quelle gegen die DB prüfen (Shell, Repo-Wurzel, venv aktiv; liest n
 - `region`: aus `subregion` abgeleitet (`sql/02_seed/03_update_regions.sql`, entfernt 29.11.2026); ohne `subregion` → `Antarctic`.
 - `cow_code`: COW-Liste über das Kürzel `StateAbb` (`populate_cow_codes.py`, entfernt 29.11.2026).
 - `gw_code`: Gleditsch-Ward über `country_converter` plus 3 Ausnahmen (`map_gw_codes.py`, entfernt 29.11.2026).
+- **Gebietskonvention der Codes (12.12.):** `cow_code` und `gw_code` tragen die Kontinuitätsannahme ihres Systems. COW setzt Deutschland ab 1990 mit 255 fort, Gleditsch-Ward mit 260; Jemen COW 679, GW 678; Serbien COW 345, GW ab 2006 340. Wer über einen der Codes zuordnet, übernimmt die Annahme dieses Systems. Geprüft gegen GW-Liste v7.0: CZE `gw_code` 315 (= Tschechoslowakei) und SRB 345 (= Jugoslawien) sind falsch, richtig 316 und 340 (Korrektur offen, CI-105).
 
 Änderungen an Ländern nur in dieser Datei, dann `python -m ci.gemeinsam.laender.countries` (Trockenlauf, zeigt alt → neu) und mit `--schreiben` übernehmen. Ein Land, das in der Datei fehlt, wird nie gelöscht, nur gemeldet.

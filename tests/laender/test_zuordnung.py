@@ -220,3 +220,12 @@ def test_echte_listen_ohne_formfehler(quelle, art):
     """Jede Liste im Repo lädt ohne Formfehler (ISO3 gegen countries prüft erst der Loader an der DB)."""
     from ci.gemeinsam.laender.zuordnung import lade_liste
     assert lade_liste(quelle, art)
+
+
+def test_historische_einheit_ohne_alpha_codes_ueber_cow(tmp_path):
+    """G1/G2 (12.12.2026): BRD hat Zeile in countries ohne Alpha-Codes und wird über den COW-Code gefunden."""
+    laender = LAENDER + [
+        {"iso_numeric": "280", "iso_code_3": None, "iso_code_2": None, "name": "West Germany", "cow_code": 260, "gw_code": None},
+    ]
+    z = Zuordnung("T", "cow", laender, ordner=tmp_path)
+    assert z.iso_numeric(260, 1975) == "280"

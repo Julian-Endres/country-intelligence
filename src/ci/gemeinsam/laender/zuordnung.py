@@ -170,7 +170,7 @@ class Zuordnung:
             raise LaenderFehler(f"art {art!r} unbekannt (erlaubt: {sorted(ARTEN)})")
         self.quelle, self.art = quelle, art
         self.liste = lade_liste(quelle, art, ordner)
-        self._iso3 = {l["iso_code_3"].strip().upper(): l["iso_numeric"] for l in laender}
+        self._iso3 = {l["iso_code_3"].strip().upper(): l["iso_numeric"] for l in laender if l.get("iso_code_3")}   # historische Einheiten ohne Alpha-Code
         self._name_von_iso = {l["iso_numeric"]: l["name"] for l in laender}
         self._index = self._baue_index(laender, art)
         # Liste gegen countries prüfen

@@ -1,6 +1,6 @@
 # Kontext-Kurzfassung – Country Intelligence
 
-<!-- ERZEUGT von scripts/kontext_kurz.py, nicht von Hand ändern. Quelle: docs/ENTSCHEIDUNGEN.md. Quellen-Fingerabdruck: 271db5198f681e85 -->
+<!-- ERZEUGT von scripts/kontext_kurz.py, nicht von Hand ändern. Quelle: docs/ENTSCHEIDUNGEN.md. Quellen-Fingerabdruck: 9efa1dac2a3c12d4 -->
 
 Pflichtlektüre neben `CLAUDE.md` (automatisch geladen). Hier steht je Entscheidung **Datum, Kernsatz und Backlog-Nummer**. Begründung und Zusammenhang stehen in `docs/ENTSCHEIDUNGEN.md`: bei Widerspruch oder Unklarheit dort nachschlagen (`grep -n` auf Datum oder Stichwort). Abgelöste Einträge fehlen hier. Neue Entscheidungen kommen nur in `docs/ENTSCHEIDUNGEN.md`, danach `python3 scripts/kontext_kurz.py`.
 
@@ -119,13 +119,15 @@ Aus `docs/ARBEITSREGELN.md` nur die genannten Abschnitte lesen (`grep -n '^## ' 
 - 14.11. V-Dem: DEU 1945–48/BRD und „nur Punktschätzer“ sind accepted (CI-105)
 - 15.11. Länderzuordnung allumfassend, mit klaren Regeln für historische Staaten.
 - 15.11. Historische Staaten für v1.0 verwerfen, dokumentieren und später als eigene Einheiten nachladen (Weg A, #105) (CI-105)
-- 15.11. „Die Quelle bestimmt die Einheit“: Ein Code, der einen heutigen Staat bezeichnet, kommt mit seiner ganzen Reihe (POLITY5: Deutschland mit Preußen und Reich)
+- 15.11. „Die Quelle bestimmt die Einheit“: Ein Code, der einen heutigen Staat bezeichnet, kommt mit seiner ganzen Reihe (POLITY5: Deutschland mit Preußen und Reich) *[teilweise ersetzt: Für Akteur-Daten ersetzt durch 12.12. „Historische Staaten: Weg A in sieben Schritten“ (G3]*
 - 24.11. Länderlisten als CSV je Quelle im Repo, mit Spalten von/bis (1B)
 - 24.11. Weg für v1.0 (2B): Quarantäne, Sperre der 17 Loader, Modul-Pilot an FH und HENLEY, danach TI (aus der TI-Datei) und WHR neu
 - 24.11. EPR wird nach v1.0 neu aufgebaut (3B), alle drei EPR-Codes bis dahin in Quarantäne
 - 25.11. „umsetzen“: Modul scripts/pipeline/lib/laender.py, Listen und neue Loader für FH, HENLEY, TI, WHR, GITOC, FSI, KOF liegen im Repo
 - 25.11. Die Löschmigration CI-163 bleibt ENTWURF_, bis Julian die Listen geprüft hat (CI-163)
 - 01.12. CI-163 löschen (Julian: „CI-163 löschen“), beide Teile: (CI-163, CI-180)
+- 12.12. Historische Staaten: Weg A wird in sieben Schritten umgesetzt, die Gebietskonvention jeder Quelle wird benannt (CI-105, CI-181)
+- 12.12. Präfix DDR heißt Diplometrics (Diplomatic Representation), nicht Deutsche Demokratische Republik.
 
 ## Loader, Pipeline-Standard und Nachladen
 - 14.11. ILO: DB auf den ILO-Stand bringen, zurückgezogene Werte löschen (sie bleiben im Backup).

@@ -22,8 +22,10 @@ Regeln
 - Die Datei ist die Wahrheit. Ein Land in der DB, das in der Datei fehlt, wird NICHT gelöscht,
   sondern gemeldet (an iso_numeric hängen alle Werte).
 - iso_numeric bleibt unveränderlich. Ändert sich ein anderes Feld, zeigt der Trockenlauf alt → neu.
-- Kopfzeile, Pflichtfelder (iso_numeric, name, iso_code_3, iso_code_2) und Eindeutigkeit von
-  iso_numeric, iso_code_3, iso_code_2 werden geprüft, sonst Abbruch.
+- Kopfzeile, Pflichtfelder (iso_numeric, name, kind; bei kind=current auch iso_code_3, iso_code_2;
+  bei kind=historical valid_from, valid_to) und Eindeutigkeit von iso_numeric, iso_code_3, iso_code_2
+  (leere Werte zählen nicht) werden geprüft, sonst Abbruch. Historische Einheiten: Nachfolger-Tabelle
+  country_successors (Migration), Sicht countries_heute (nur kind=current).
 - Leeres Feld = NULL.
 """
 
@@ -45,11 +47,13 @@ log = logging.getLogger("countries")
 
 STAMM = Path(__file__).resolve().parent / "stamm" / "countries.csv"
 SPALTEN = ["iso_numeric", "name", "iso_code_3", "iso_code_2", "region", "subregion", "capital",
-           "latitude", "longitude", "area_km2", "is_landlocked", "is_island", "flag_url", "cow_code", "gw_code"]
-PFLICHT = ["iso_numeric", "name", "iso_code_3", "iso_code_2"]
+           "latitude", "longitude", "area_km2", "is_landlocked", "is_island", "flag_url", "cow_code", "gw_code",
+           "kind", "valid_from", "valid_to"]
+PFLICHT = ["iso_numeric", "name", "kind"]   # iso_code_3/2 zusätzlich Pflicht bei kind=current
 EINDEUTIG = ["iso_numeric", "iso_code_3", "iso_code_2"]
 ZAHL = {"latitude", "longitude", "area_km2"}
-GANZ = {"cow_code", "gw_code"}
+GANZ = {"cow_code", "gw_code", "valid_from", "valid_to"}
+ARTEN = {"current", "historical"}   # G1/G2 (12.12.2026, CI-105): historische Einheiten ohne Alpha-Codes erlaubt
 WAHR = {"is_landlocked", "is_island"}
 
 
@@ -98,12 +102,19 @@ def lies_stamm(pfad: Path = STAMM) -> dict[str, dict]:
             fehler.append(f"Z. {nr}: {e}")
             continue
         leer = [s for s in PFLICHT if d[s] is None]
+        if d["kind"] not in ARTEN:
+            fehler.append(f"Z. {nr}: kind {d['kind']!r} nicht in {sorted(ARTEN)}")
+            continue
+        if d["kind"] == "current":
+            leer += [s for s in ("iso_code_3", "iso_code_2") if d[s] is None]
+        elif d["valid_from"] is None or d["valid_to"] is None:
+            leer += [s for s in ("valid_from", "valid_to") if d[s] is None]
         if leer:
             fehler.append(f"Z. {nr}: Pflichtfeld leer {leer}")
             continue
         out[d["iso_numeric"]] = d
     for s in EINDEUTIG:
-        doppelt = [k for k, n in Counter(d[s] for d in out.values()).items() if n > 1]
+        doppelt = [k for k, n in Counter(d[s] for d in out.values() if d[s] is not None).items() if n > 1]
         if doppelt:
             fehler.append(f"{s} doppelt: {doppelt}")
     if len(out) != len(zeilen) and not fehler:
