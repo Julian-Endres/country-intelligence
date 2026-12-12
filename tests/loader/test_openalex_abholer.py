@@ -58,7 +58,7 @@ def test_blaettert_bis_kein_cursor(tmp_path):
 def test_ablage_ohne_schluessel_und_laenderliste(tmp_path):
     state = o.lade_state(tmp_path / "s.json")
     c = client([Antwort(body=seite([g("https://openalex.org/countries/DE"), g("https://openalex.org/countries/BO"),
-                                    g("unknown")]))], state=state, tmp_path=tmp_path)
+                                    g("https://openalex.org/countries/UNKNOWN")]))], state=state, tmp_path=tmp_path)
     zaehler = {"ok": 0, "leer": 0, "fehler": 0, "gruppen": 0}
     o.hole(ABRUF, c, state, zaehler, roh_dir=tmp_path / "roh")
     assert zaehler["ok"] == 1 and zaehler["gruppen"] == 3
@@ -121,6 +121,7 @@ def test_land_jahr_wartet_auf_laenderliste():
 
 def test_land_code_unerwartetes_format():
     assert o.land_code("https://openalex.org/countries/DE") == "DE"
+    assert o.land_code("https://openalex.org/countries/UNKNOWN") is None
     with pytest.raises(o.AbrufFehler):
         o.land_code("https://openalex.org/countries/Deutschland")
 
@@ -162,3 +163,21 @@ def test_lauf_mit_runden(tmp_path, monkeypatch):
     assert {k for k, v in state["abrufe"].items() if v["status"] == "ok"} == \
         {"1_land_jahr|2020|", "2_feld|2020|DE", "2_feld|2020|PE"}
     assert len(list((tmp_path / "roh").rglob("*.json.gz"))) == 3
+
+
+def test_fehler_bei_laenderschluessel_legt_nichts_ab(tmp_path):
+    state = o.lade_state(tmp_path / "s.json")
+    c = client([Antwort(body=seite([g("https://openalex.org/countries/Deutschland")]))], state=state, tmp_path=tmp_path)
+    zaehler = {"ok": 0, "leer": 0, "fehler": 0, "gruppen": 0}
+    o.hole(ABRUF, c, state, zaehler, roh_dir=tmp_path / "roh")
+    assert zaehler == {"ok": 0, "leer": 0, "fehler": 1, "gruppen": 0}
+    assert not (tmp_path / "roh").exists()
+
+
+def test_zweiter_abruf_am_selben_tag_ueberschreibt_nicht(tmp_path):
+    seiten = [seite([g("https://openalex.org/countries/DE")])]
+    r1, _ = o.lege_ab(ABRUF, seiten, "2026-12-12T15:55:31+00:00", tmp_path)
+    r2, _ = o.lege_ab(ABRUF, seiten, "2026-12-12T16:10:02+00:00", tmp_path)
+    assert r1 != r2 and r2.endswith("2020_161002.json.gz")
+    with pytest.raises(o.AbrufFehler, match="existiert schon"):
+        o.lege_ab(ABRUF, seiten, "2026-12-12T16:10:02+00:00", tmp_path)

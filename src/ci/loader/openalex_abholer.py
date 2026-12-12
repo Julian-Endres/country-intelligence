@@ -33,8 +33,9 @@ Grundsätze:
 
 Belegt (Hilfeseiten OpenAlex, gelesen 12.12.): api_key als Parameter, 429 bei Limit, group_by mit
 meta.count, meta.groups_count, meta.next_cursor, bis 200 Gruppen je Seite, :include_unknown,
-group_by=authorships.countries. Nicht belegt, im Pilot prüfen: Filter authorships.countries:<code>,
-group_by primary_topic.field.id, Format der Länder-Schlüssel (key).
+group_by=authorships.countries. Pilot 12.12.: Länder-Schlüssel https://openalex.org/countries/XX, unbekannt
+= .../countries/UNKNOWN. Nicht belegt, im Pilot prüfen: Filter authorships.countries:<code>,
+group_by primary_topic.field.id.
 
 Aufruf (im venv, Repo-Wurzel):
     python3 -m ci.loader.openalex_abholer --plan                 # nur zählen, was fällig ist; kein Netz
@@ -145,8 +146,11 @@ def speichere_state(state, pfad=STATE_FILE):
 
 
 def land_code(key):
-    """Länder-Schlüssel der Antwort -> Code für den Filter (letzter Pfadteil, z. B. .../countries/DE -> DE)."""
+    """Länder-Schlüssel der Antwort -> Code für den Filter (letzter Pfadteil, z. B. .../countries/DE -> DE).
+    Unbekanntes Land (.../countries/UNKNOWN, Pilot 12.12.) -> None; es bleibt in den Rohdaten."""
     code = str(key).rstrip("/").rsplit("/", 1)[-1]
+    if code.lower() == "unknown":
+        return None
     if not re.fullmatch(r"[A-Za-z]{2}", code):
         raise AbrufFehler(f"Länder-Schlüssel {key!r} hat kein erwartetes Format (zwei Buchstaben)")
     return code
@@ -260,8 +264,10 @@ def hole_alle_seiten(abruf, client):
 def lege_ab(abruf, seiten, abgerufen, roh_dir=ROH_DIR):
     """Antwort roh speichern (ohne Schlüssel). Gibt (pfad relativ zum Repo, sha256) zurück."""
     ziel = roh_dir / abgerufen[:10] / abruf.teil / f"{abruf.datei_id()}.json.gz"
-    if ziel.exists():
-        raise AbrufFehler(f"{ziel} existiert schon, wird nicht überschrieben")
+    if ziel.exists():  # zweiter Abruf am selben Tag (z. B. nach Fehler): nie überschreiben, Uhrzeit anhängen
+        ziel = ziel.with_name(f"{abruf.datei_id()}_{abgerufen[11:19].replace(':', '')}.json.gz")
+        if ziel.exists():
+            raise AbrufFehler(f"{ziel} existiert schon, wird nicht überschrieben")
     ziel.parent.mkdir(parents=True, exist_ok=True)
     inhalt = {"meta": {"schluessel": abruf.schluessel(), "filter": abruf.filter, "group_by": abruf.group_by,
                        "per_page": PER_PAGE, "seiten": len(seiten), "abgerufen_utc": abgerufen,
@@ -283,6 +289,9 @@ def hole(abruf, client, state, zaehler, roh_dir=ROH_DIR):
     abgerufen = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
     try:
         seiten, gruppen, count = hole_alle_seiten(abruf, client)
+        codes = None
+        if abruf.group_by.split(":")[0] == "authorships.countries" and not abruf.land:
+            codes = sorted({c for c in (land_code(g["key"]) for g in gruppen) if c})  # vor dem Ablegen prüfen
         rel, sha = lege_ab(abruf, seiten, abgerufen, roh_dir)
     except AbrufFehler as e:
         zaehler["fehler"] += 1
@@ -296,14 +305,7 @@ def hole(abruf, client, state, zaehler, roh_dir=ROH_DIR):
     zaehler["gruppen"] += len(gruppen)
     state["abrufe"][abruf.schluessel()] = {"status": status, "abgerufen": abgerufen, "datei": rel, "sha256": sha,
                                            "count": count, "gruppen": len(gruppen), "seiten": len(seiten)}
-    if abruf.group_by.split(":")[0] == "authorships.countries" and not abruf.land:
-        try:
-            codes = sorted({land_code(g["key"]) for g in gruppen if str(g.get("key")) != "unknown"})
-        except AbrufFehler as e:
-            zaehler["fehler"] += 1
-            log.error(f"FEHLER {abruf.schluessel()}: {e}")
-            state["abrufe"][abruf.schluessel()]["status"] = "fehler"
-            return
+    if codes is not None:
         state["laender"][f"{abruf.teil}|{abruf.jahr}"] = codes
 
 
