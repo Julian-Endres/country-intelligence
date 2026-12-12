@@ -57,7 +57,7 @@ Adressen, IPs, Tailnet-Name, Benutzer und Zugänge stehen **nicht hier** (öffen
 - **Rohdaten stecken nicht in der VM-Sicherung (seit 11.12.).** Die Platte `scsi1` ist ausgeschlossen, die Rohdaten liegen zusätzlich auf dem Mac. Der leere Ordner unter dem Einhängepunkt ist gesperrt (`chattr +i`): Fehlt die Platte, scheitern die Dienste laut. Ein Neustart mit der neuen Platte ist noch nicht geprüft. `du` auf `data/raw` meldet `lost+found` und endet mit Fehler (harmlos).
 - **Wiederherstellen:** VM 250 nur unter einer neuen VM-ID einspielen, nicht über die bestehende VM; ob eine ausgeschlossene Platte dabei erhalten bleibt, ist nicht verlässlich belegt.
 - **Thin-Pool überbucht:** `local-lvm` darf nie volllaufen, sonst stehen alle VMs. Mit `pvesm status` im Blick behalten.
-- **Alter Rohdaten-Ordner:** `data/raw.alt` (6,5 GB) liegt noch auf der Systemplatte und damit in der Sicherung, bis Julian das Löschen bestätigt.
+- **Alter Rohdaten-Ordner gelöscht (12.12.):** `data/raw.alt` (6,5 GB) wurde nach dem Abgleich vom 12.12. gelöscht. Vorher geprüft: Comtrade- und Nachlader-Abgleich OK, alle 8 Quellordner auf der neuen Platte `/dev/sdb` und auf dem Mac. Systemplatte danach 9,4 statt 16 GB belegt (17 % statt 28 %), `fstrim -v /` gab 12 GiB frei (CI-249). Ob der Thin-Pool `local-lvm` auf dem Host geschrumpft ist, ist mit `pvesm status` noch nicht geprüft.
 - **Updates über Tailscale SSH:** Aktualisiert `apt` Tailscale, bricht die Verbindung ab, und `needrestart` bleibt im toten Terminal hängen (Anker 03.12.). Updates daher mit `NEEDRESTART_MODE=a` und in `tmux`.
 
 ## Offene Punkte (gehören ins Backlog)
