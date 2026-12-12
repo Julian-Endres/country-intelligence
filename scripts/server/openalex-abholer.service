@@ -1,0 +1,17 @@
+# ENTWURF 12.12.2026 – Laufort: koelschensa, Ziel /etc/systemd/system/openalex-abholer.service
+# OpenAlex-Abholer: holt Zählungen nach src/ci/loader/openalex_auftraege.csv, legt nur Rohdaten ab.
+# Exit 1 (mindestens ein Abruf fehlgeschlagen) macht den Dienst failed; das meldet der Mac-Abgleich.
+[Unit]
+Description=OpenAlex-Abholer (Country Intelligence)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=je
+WorkingDirectory=/home/je/country-intelligence
+# flock -n: nie zwei Läufe gleichzeitig; Nice und idle-IO: entspannt neben Comtrade und Nachlader
+ExecStart=/usr/bin/flock -n /home/je/country-intelligence/data/state/openalex_abholer.lock /home/je/country-intelligence/venv/bin/python3 -m ci.loader.openalex_abholer
+Nice=10
+IOSchedulingClass=idle
+TimeoutStartSec=6h

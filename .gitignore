@@ -27,6 +27,8 @@ Thumbs.db
 !sql/daten/*/*.csv
 !src/ci/gemeinsam/rohdaten_umzug.csv
 !src/ci/loader/comtrade_auftraege.csv
+!src/ci/loader/nachlader_auftraege.csv
+!src/ci/loader/openalex_auftraege.csv
 *.html
 
 # Backups (bis Stufe E noch im Repo-Ordner), Lauf-Ausgaben, Belege, Logs

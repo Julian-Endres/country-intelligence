@@ -1,0 +1,4 @@
+teil,ebene,filter,group_by,quelle_teil,von,bis,rhythmus_tage,beschreibung
+1_land_jahr,jahr,publication_year:{jahr},authorships.countries:include_unknown,,1990,2025,90,"Werke je Land und Jahr (volle Zählung: ein Werk zählt für jedes beteiligte Land); liefert die Länderliste für die Teile 2 und 3"
+2_land_jahr_feld,land_jahr,"publication_year:{jahr},authorships.countries:{land}",primary_topic.field.id:include_unknown,1_land_jahr,1990,2025,180,"Werke je Land, Jahr und Fachgebiet (primary_topic.field, 26 Felder)"
+3_kooperation,land_jahr,"publication_year:{jahr},authorships.countries:{land}",authorships.countries,1_land_jahr,1990,2025,180,"Ko-Autorschaft: Werke eines Landes je Partnerland und Jahr (enthält das Land selbst)"

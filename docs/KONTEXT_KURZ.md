@@ -1,6 +1,6 @@
 # Kontext-Kurzfassung – Country Intelligence
 
-<!-- ERZEUGT von scripts/kontext_kurz.py, nicht von Hand ändern. Quelle: docs/ENTSCHEIDUNGEN.md. Quellen-Fingerabdruck: 3cd764a222ea8161 -->
+<!-- ERZEUGT von scripts/kontext_kurz.py, nicht von Hand ändern. Quelle: docs/ENTSCHEIDUNGEN.md. Quellen-Fingerabdruck: 2342c46eec47f020 -->
 
 Pflichtlektüre neben `CLAUDE.md` (automatisch geladen). Hier steht je Entscheidung **Datum, Kernsatz und Backlog-Nummer**. Begründung und Zusammenhang stehen in `docs/ENTSCHEIDUNGEN.md`: bei Widerspruch oder Unklarheit dort nachschlagen (`grep -n` auf Datum oder Stichwort). Abgelöste Einträge fehlen hier. Neue Entscheidungen kommen nur in `docs/ENTSCHEIDUNGEN.md`, danach `python3 scripts/kontext_kurz.py`.
 
@@ -207,6 +207,7 @@ Aus `docs/ARBEITSREGELN.md` nur die genannten Abschnitte lesen (`grep -n '^## ' 
 - 11.12. Comtrade-Abholer weiterlaufen lassen und ausweiten statt abschalten
 - 11.12. Nachlader für Datei-Quellen, Stufe 1 (Julian: „1-2 anfangen“)
 - 12.12. Nachlader sammelt auch Bildungsquellen: neuer Check-Typ link, dazu UIS, GII 2026 und HLO
+- 12.12. OpenAlex-Abholer auf dem Server: Zählungen je Land, Jahr, Fachgebiet und Partnerland, nur Rohdaten
 - 11.12. Rohdaten auf dem Server liegen auf einer eigenen Platte ohne VM-Sicherung
 - 03.12. Sicherung der VM wöchentlich, Sonntag 03:00, letzte 3 Stände auf local.
 - 28.11. Archiv kontext/ (lokal) mit dem Projektwissen aus claude.ai, nur zum Nachschlagen per grep

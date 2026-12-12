@@ -1,0 +1,13 @@
+# ENTWURF 12.12.2026 – Laufort: koelschensa, Ziel /etc/systemd/system/openalex-abholer.timer
+# Täglich 05:30 UTC (nach Comtrade 03:30 und Nachlader 04:30). Das freie Tageskontingent von OpenAlex
+# beginnt um 00:00 UTC neu; der Lauf endet beim Tageslimit (DAILY_LIMIT) oder wenn nichts fällig ist.
+[Unit]
+Description=OpenAlex-Abholer täglich (Country Intelligence)
+
+[Timer]
+OnCalendar=*-*-* 05:30:00 UTC
+Persistent=true
+RandomizedDelaySec=10min
+
+[Install]
+WantedBy=timers.target
