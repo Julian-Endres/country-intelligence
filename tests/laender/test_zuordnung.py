@@ -185,7 +185,8 @@ def test_neue_loader_ohne_unscharfe_wege():
                 "ti.py", "whr.py",
                 "gitoc.py", "fsi.py", "fao_land.py", "fao_food.py",
                 "kof.py", "wvs.py",
-                "ghi.py", "polity5.py", "hofstede.py"]:   # Stufe C, 29.11.2026
+                "ghi.py", "polity5.py", "hofstede.py",
+                "ungaip.py"]:   # Stufe C, 29.11.2026; ungaip 11.12.
         assert (loader / rel).exists(), f"{rel} fehlt – Pfad in diesem Test nachziehen"
         text = (loader / rel).read_text(encoding="utf-8")
         if 'raise SystemExit("CI-172: Loader gesperrt' in text:

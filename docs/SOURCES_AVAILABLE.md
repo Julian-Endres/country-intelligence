@@ -143,6 +143,7 @@ Relational tables:
 | Code | Source | Codes | Values | Countries | Period | Also in | Status | Loader |
 |---|---|---|---|---|---|---|---|---|
 | `UNVOTE` | UN General Assembly Voting Data | 16 | 151,205 | 193 | 1946–2025 | – | ✅ | `unvote.py` |
+| `UNGAIP` | UN General Assembly Ideal Points (Bailey, Strezhnev, Voeten) | 4 | 45,868 | 194 | 1946–2025 | – | ✅ historical states (FRG, GDR, CSK, YAR, YMD) not loaded | `ungaip.py` |
 | `KOF` | KOF Swiss Economic Institute – Globalisation Index | 9 | 88,164 | 202 | 1970–2023 | – | ✅ | `kof.py` |
 | `ATOP` | Alliance Treaty Obligations and Provisions (ATOP) | 6 | 66,474 | 187 | 1815–2018 | – | ✅ ends 2018 | `atop.py` |
 | `IGO` | COW IGO Membership Data v3.0 | 3 | 43,899 | 194 | 1816–2014 | – | ✅ ends 2014 | `igo.py` |

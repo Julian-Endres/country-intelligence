@@ -30,6 +30,7 @@ pwt,PWT,11.0,04,pwt.py,Penn World Table 11.0
 ti,TI,2025,07,ti.py,Corruption Perceptions Index 2025
 ucdp,UCDP,26.1,07,ucdp/*.py,UCDP-Datensätze v26.1
 undp,UNDP,unbekannt,02,undp.py,Human Development Report Daten
+ungaip,UNGAIP,2026-07-30,10,ungaip.py,"UN General Assembly Ideal Points (Bailey, Strezhnev, Voeten), Dataverse doi:10.7910/DVN/LEJUQZ Version 39"
 unvote,UNVOTE,2026-02-06,10,unvote.py,UN General Assembly Voting
 vdem,VDEM,v16,07,vdem.py,V-Dem Country-Year Full+Others v16
 whr,WHR,2026,08,whr.py,World Happiness Report 2026 Figure 2.1

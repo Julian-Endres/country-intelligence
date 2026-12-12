@@ -1,6 +1,6 @@
 # Kontext-Kurzfassung – Country Intelligence
 
-<!-- ERZEUGT von scripts/kontext_kurz.py, nicht von Hand ändern. Quelle: docs/ENTSCHEIDUNGEN.md. Quellen-Fingerabdruck: 2976d1c408a0f332 -->
+<!-- ERZEUGT von scripts/kontext_kurz.py, nicht von Hand ändern. Quelle: docs/ENTSCHEIDUNGEN.md. Quellen-Fingerabdruck: f0cead865704f511 -->
 
 Pflichtlektüre neben `CLAUDE.md` (automatisch geladen). Hier steht je Entscheidung **Datum, Kernsatz und Backlog-Nummer**. Begründung und Zusammenhang stehen in `docs/ENTSCHEIDUNGEN.md`: bei Widerspruch oder Unklarheit dort nachschlagen (`grep -n` auf Datum oder Stichwort). Abgelöste Einträge fehlen hier. Neue Entscheidungen kommen nur in `docs/ENTSCHEIDUNGEN.md`, danach `python3 scripts/kontext_kurz.py`.
 
@@ -112,6 +112,7 @@ Aus `docs/ARBEITSREGELN.md` nur die genannten Abschnitte lesen (`grep -n '^## ' 
 - 11.12. „Amerika“ meint in der Suche den Doppelkontinent, nie nur die USA (CI-26)
 - 11.12. Einwohnerbezeichnungen und „arme/reiche Länder“ gehören in die Suche (CI-256)
 - 11.12. Die Pilot-Suche liest die Tabellen search_*, die CSVs sind nur noch Arbeitskopie zum Simulieren (CI-26)
+- 12.12. UNGAIP-Codes ohne %: UNGAIP:Q5FP und UNGAIP:Q95FP statt der Spaltennamen Q5%FP und Q95%FP
 
 ## Länderzuordnung (CI-105, CI-172, CI-177)
 - 14.11. V-Dem: DEU 1945–48/BRD und „nur Punktschätzer“ sind accepted (CI-105)
@@ -186,6 +187,7 @@ Aus `docs/ARBEITSREGELN.md` nur die genannten Abschnitte lesen (`grep -n '^## ' 
 - 30.11. Quellenverzeichnis als Tabelle zum Suchen, der Leitfaden ist darin ein klickbarer Punkt; erzeugt wird es per Skript (src/ci/agent/verzeichnis.py)
 - 02.12. Kasten-Standard, E2–E9 (Julian auf die Empfehlungen im Konzept, Abschnitt 5): E2 Form: vorerst die Excel-Tabelle, weiter Informationen eintragen (CI-120, CI-135, CI-157, CI-169)
 - 02.12. Juni-Inhalte der Datensatz-Seiten entfernt (Julian: „ja“): FSI, GHI, PWT, MADDISON, SIPRI, IMDB, COW, EI, EMBER, EIA, IGO, OPENMETEO; UNODC schon am 01.12. Die alten L...
+- 12.12. Neue Quelle UNGAIP (UN General Assembly Ideal Points, Bailey/Strezhnev/Voeten) als eigenes Präfix neben UNVOTE
 
 ## Umzug auf Claude Code
 - 05.11. Claude Code im Berechtigungsmodus Manual (ob dauerhaft gesetzt, prüft #101). (CI-101)
@@ -232,3 +234,5 @@ Aus `docs/ARBEITSREGELN.md` nur die genannten Abschnitte lesen (`grep -n '^## ' 
 - 02.12. IGO lädt aus der Länder-Jahr-Datei (CI-186) state_year_formatv3.csv (Codebook 3.0b), nicht aus der Dyaden-Datei, die nur gemeinsame volle Mitgliedschaften kennt (CI-186)
 - 02.12. SAMAYO:coastline_km ist für v1.0 deprecated
 - 02.12. NOBEL und RSF für v1.0 als known_issue (accepted) (CI-168, CI-173)
+- 12.12. Peru-Seite: Bezug ist die Weltmitte, nicht Deutschland
+- 12.12. Gestaltung der Analyseseiten steht in docs/DESIGN_ANALYSESEITEN.md
