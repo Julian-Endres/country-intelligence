@@ -49,6 +49,16 @@ Adressen, IPs, Tailnet-Name, Benutzer und Zugänge stehen **nicht hier** (öffen
 4. **OpenAlex-Abholer (ab 12.12., Entwurf):** `openalex-abholer.service` mit Timer täglich 05:30 UTC holt Zählungen aus der OpenAlex-API nach `src/ci/loader/openalex_auftraege.csv` nach `data/raw/openalex/<abrufdatum>/<teil>/`, Tageslimit 8.000 Calls, Schlüssel `OPENALEX_KEY` in der `.env`. Der Mac zieht täglich 13:40 mit `scripts/openalex_abgleich.sh` (launchd) und meldet `failed`, `fehler > 0`, fehlende Zusammenfassung oder einen zu alten Ordner.
 5. **Mittel- bis kurzfristig:** DB und Projektordner ziehen ganz auf den Server, als Basis auch für die Plattform (CI-190). Weg offen; der Testballon (Entwurf 29.11.: DB-Kopie `ci_test`, nur lesend, Abnahme per Tabellenzählung) liefert die Belege dafür.
 
+## Fahrplan Autodownloads (Stand 12.12., Berliner Zeit, MEZ = UTC+1)
+
+| Zeit | Dienst | Mac-Abgleich | Status |
+|---|---|---|---|
+| 04:30 | Comtrade-Abholer, höchstens 490 Abrufe am Tag | 13:00 | läuft seit 03.12.; 12.12.: 2.772 offen, 0 Fehler, 6,7 GB und 3.744 Dateien auf dem Mac; Rest etwa 6 Tage (Schätzung) |
+| 05:30 | Nachlader (WDI, WGI, CLASS, OGHIST, WorldRiskIndex, GHSL, UIS, GII 2026, HLO) | 13:20 | 6 Quellen belegt geholt (rund 640 MB); UIS, GII, HLO seit 12.12. im Repo, Lauf nicht belegt |
+| 06:30 | OpenAlex-Abholer, höchstens 8.000 Abrufe am Tag | 13:40 | Pilot 12.12. belegt; Timer-Lauf und Mac-Log nicht belegt; Dauer 2–3 Tage (Schätzung) |
+
+Offen: Die Lizenz für Comtrade und OpenAlex steht in keiner Auftragsliste (Lizenzspalte ergänzen, Julian prüft). Alle Abholer schreiben nur Rohdaten; geladen wird erst mit der nächsten DB-Version auf Julians Freigabe. Übersichtsseite: `reports/analysen/ENTWURF_2026-12-12_autodownloads_server.html`.
+
 ## Grenzen
 - **RAM:** Der Host ist fast voll (2,7 GiB frei, 01.12.). Mehr RAM für DevEnv geht nur auf Kosten der Windows-VM. Für den Abholer reicht DevEnv, für die DB und große Loader eher nicht (**Schätzung**). Für DB, Windows und Power BI gleichzeitig muss mehr RAM in den Host (ob der i5-8265U 32 GB nimmt, ist nicht nachgeschlagen).
 - **Sicherung nur auf derselben Platte:** `local` liegt auf der NVMe des Hosts. Das schützt vor einer kaputten VM, nicht vor einer kaputten Platte. Deshalb hält der Server nie die einzige Kopie von irgendetwas; ein Ziel außerhalb des Hosts braucht es spätestens mit dem DB-Umzug.
