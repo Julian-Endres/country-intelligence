@@ -1,6 +1,6 @@
 # Kontext-Kurzfassung – Country Intelligence
 
-<!-- ERZEUGT von scripts/kontext_kurz.py, nicht von Hand ändern. Quelle: docs/ENTSCHEIDUNGEN.md. Quellen-Fingerabdruck: 2342c46eec47f020 -->
+<!-- ERZEUGT von scripts/kontext_kurz.py, nicht von Hand ändern. Quelle: docs/ENTSCHEIDUNGEN.md. Quellen-Fingerabdruck: 271db5198f681e85 -->
 
 Pflichtlektüre neben `CLAUDE.md` (automatisch geladen). Hier steht je Entscheidung **Datum, Kernsatz und Backlog-Nummer**. Begründung und Zusammenhang stehen in `docs/ENTSCHEIDUNGEN.md`: bei Widerspruch oder Unklarheit dort nachschlagen (`grep -n` auf Datum oder Stichwort). Abgelöste Einträge fehlen hier. Neue Entscheidungen kommen nur in `docs/ENTSCHEIDUNGEN.md`, danach `python3 scripts/kontext_kurz.py`.
 
@@ -142,6 +142,7 @@ Aus `docs/ARBEITSREGELN.md` nur die genannten Abschnitte lesen (`grep -n '^## ' 
 - 30.11. WID (CI-149): Negative Werte und Gini über 1 sind Quellwerte (Vergleich Rohdatei gegen DB: 274.558 Werte, keine Abweichung) und als known_issue accepted geführt (CI-149, CI-207, CI-208)
 - 02.12. WVS: D006 und D019 sind für v1.0 deprecated (CI-160). (CI-160)
 - 02.12. R1.6 (Mediansprünge) geprüft, kein Reparaturfall (CI-226, CI-227)
+- 12.12. Übersichtsseite der Autodownloads trennt belegt von unbelegt
 
 ## Rohdaten und Backup
 - 26.05. data/raw/ gehört nicht ins Repo (.gitignore) *[teilweise ersetzt: für die Rohdaten ersetzt durch die Zielstruktur vom 14.11.]*
@@ -208,6 +209,8 @@ Aus `docs/ARBEITSREGELN.md` nur die genannten Abschnitte lesen (`grep -n '^## ' 
 - 11.12. Nachlader für Datei-Quellen, Stufe 1 (Julian: „1-2 anfangen“)
 - 12.12. Nachlader sammelt auch Bildungsquellen: neuer Check-Typ link, dazu UIS, GII 2026 und HLO
 - 12.12. OpenAlex-Abholer auf dem Server: Zählungen je Land, Jahr, Fachgebiet und Partnerland, nur Rohdaten
+- 12.12. Bildungsreihen aus dem WDI tragen das Präfix UIS:, der Bezugsweg WDI steht in loader_script und reference (CI-106, CI-267)
+- 12.12. Bildungs-Pilot mit 28 Codes und PISA 2025 von Hand (CI-190)
 - 11.12. Rohdaten auf dem Server liegen auf einer eigenen Platte ohne VM-Sicherung
 - 03.12. Sicherung der VM wöchentlich, Sonntag 03:00, letzte 3 Stände auf local.
 - 28.11. Archiv kontext/ (lokal) mit dem Projektwissen aus claude.ai, nur zum Nachschlagen per grep
