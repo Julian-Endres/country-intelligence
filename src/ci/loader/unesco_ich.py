@@ -99,7 +99,7 @@ def main():
         print(f"{len(elements)} Elemente geladen.")
 
         # Ländercodes laden
-        cur.execute("SELECT iso_numeric, iso_code_2 FROM countries")
+        cur.execute("SELECT iso_numeric, iso_code_2 FROM countries WHERE iso_code_2 IS NOT NULL")
         country_map = {row[1].upper(): row[0] for row in cur.fetchall()}
 
         counts = defaultdict(lambda: defaultdict(lambda: defaultdict(int)))

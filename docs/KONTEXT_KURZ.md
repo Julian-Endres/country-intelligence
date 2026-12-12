@@ -1,6 +1,6 @@
 # Kontext-Kurzfassung – Country Intelligence
 
-<!-- ERZEUGT von scripts/kontext_kurz.py, nicht von Hand ändern. Quelle: docs/ENTSCHEIDUNGEN.md. Quellen-Fingerabdruck: 9efa1dac2a3c12d4 -->
+<!-- ERZEUGT von scripts/kontext_kurz.py, nicht von Hand ändern. Quelle: docs/ENTSCHEIDUNGEN.md. Quellen-Fingerabdruck: 70a684be1823658a -->
 
 Pflichtlektüre neben `CLAUDE.md` (automatisch geladen). Hier steht je Entscheidung **Datum, Kernsatz und Backlog-Nummer**. Begründung und Zusammenhang stehen in `docs/ENTSCHEIDUNGEN.md`: bei Widerspruch oder Unklarheit dort nachschlagen (`grep -n` auf Datum oder Stichwort). Abgelöste Einträge fehlen hier. Neue Entscheidungen kommen nur in `docs/ENTSCHEIDUNGEN.md`, danach `python3 scripts/kontext_kurz.py`.
 
@@ -128,6 +128,7 @@ Aus `docs/ARBEITSREGELN.md` nur die genannten Abschnitte lesen (`grep -n '^## ' 
 - 01.12. CI-163 löschen (Julian: „CI-163 löschen“), beide Teile: (CI-163, CI-180)
 - 12.12. Historische Staaten: Weg A wird in sieben Schritten umgesetzt, die Gebietskonvention jeder Quelle wird benannt (CI-105, CI-181)
 - 12.12. Präfix DDR heißt Diplometrics (Diplomatic Representation), nicht Deutsche Demokratische Republik.
+- 12.12. Pilot BRD/DDR über UNGAIP abgeschlossen, Datenmodell steht (CI-105)
 
 ## Loader, Pipeline-Standard und Nachladen
 - 14.11. ILO: DB auf den ILO-Stand bringen, zurückgezogene Werte löschen (sie bleiben im Backup).

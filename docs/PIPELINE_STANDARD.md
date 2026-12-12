@@ -48,6 +48,7 @@ ILO-Loader bewährt.
   **Seit 29.11.2026 gilt das Länder-Modul:** Regeln, Listenformat und Benutzung stehen nur noch in `src/ci/gemeinsam/laender/README.md`; die zwei Absätze hier bleiben als Herleitung mit ihren Anker-Fällen.
   **Keine unscharfe Suche** (`pycountry.search_fuzzy` o. Ä.): nur exakter, normalisierter Name (Akzente, `&`, Apostroph) oder eine ausdrückliche Liste Name → ISO3. Fehlt ein Land, Abbruch mit Namensliste. (CAF „Columbia“ → Kanada, GHI)
   **Codes der Quelle nur über eine vollständige, ausdrückliche Liste** (Quell-Code → ISO3 oder → verwerfen mit Grund), keine Kette aus Paket + Ersatztabelle. Ein Code, der in keiner Liste steht → Abbruch. **Die Quelle bestimmt die Einheit:** Führt sie einen Staat nach Teilung/Vereinigung unter neuem Code, ist das eine eigene Einheit und wird nicht auf das heutige Land gelegt (bis CL-105 historische Einheiten kennt: verwerfen, dokumentieren). (POLITY5, 5.3)
+  **Historische Staaten (12.12.2026, CI-105, Pilot BRD/DDR):** Jede Quelle trägt eine **Gebietskonvention** in `sources.territory_convention` (`present_territory`, `political_unit`, `continuator`, `not_applicable`; Pflichtangabe beim Anlegen). Vorgänger- und Nachfolgerstaaten stehen als Zeilen in `countries` (`kind = historical`, `valid_from`, `valid_to`) und in `country_successors`; in der Liste der Quelle bekommen sie `zuordnen` mit `von`/`bis`. `verwerfen` bleibt nur für Nicht-Länder, Aggregate und Einheiten, die noch keine Zeile haben (mit `known_issue`). **Kein Loader legt einen Vorgänger auf einen Nachfolger oder umgekehrt;** BRD und DDR werden nie summiert oder gemittelt. Abfragen über „alle Länder“ nutzen `countries_heute`. Feste Prüfung: `sql/checks/2026-12-12_historische_einheiten_check.sql`. Entscheidung: `docs/ENTSCHEIDUNGEN.md` (12.12.).
 - P10 Nicht numerische Werte und nicht jährliche Zeitangaben → Fehler mit Beispiel, kein `except: pass`. (ILO; Freedom House, Comtrade)
 
 **Schreiben**
@@ -72,6 +73,7 @@ Bewährt in `sql/migrations/2026-11-14_ilo_bereinigung.sql`:
 5. **Kontrollzahlen nachher** im zweiten `DO`-Block, sonst Abbruch.
 6. `REFRESH MATERIALIZED VIEW indicator_coverage` im selben Skript.
 7. Danach den Trockenlauf des Loaders wiederholen: überall nur „gleich“.
+8. **Neue Tabellen und Sichten** bekommen im selben Skript `GRANT SELECT … TO ci_agent_readonly`, geprüft mit `has_table_privilege` im Nachher-Block. *Anker 12.12.:* `country_successors` und `countries_heute` ohne Recht, die Prüfung scheiterte mit „permission denied“, weil die Migration als `postgres` getestet wurde.
 
 ## 4. Vorgehen bei kaputter Quelle
 
