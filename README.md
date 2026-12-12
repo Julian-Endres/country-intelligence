@@ -1,264 +1,80 @@
-# Country Intelligence Layer
+# Country Intelligence
 
-A PostgreSQL database that brings country-level data from **59 registered international sources** into one system: **5.3 million indicator values** and **11.1 million rows of relational data** (trade flows, diplomatic relations, conflicts, elections), about **16.4 million data points** in total. Built to answer questions about countries, not just show numbers.
+**One place to compare countries, with honest notes on every number.**
 
-> "Where is child mortality high?" · "Where does a country export its raw materials?" · "How has press freedom changed over the last decade?"
+Country Intelligence brings together data on the world's countries from **60 international sources** (World Bank, WHO, the UN, research projects on democracy, conflict and trade, and many more) and makes them comparable. In total it holds about **16.6 million data points**: 5.6 million values such as life expectancy or GDP per person, and 11.1 million records on how countries relate to each other, such as trade flows, diplomatic ties, UN votes and armed conflicts.
 
-Started in Cochabamba, Bolivia, during a sabbatical in 2026. Analyses now use Germany as the reference point, compared with a Latin American selection: Colombia, Peru, Argentina, Bolivia and Mexico.
+The goal is to answer questions about countries, not just to show numbers:
 
-**Milestone DB v1.0 reached on 2 Dec 2026:** every known data error in the loaded values is either fixed or documented in the table `known_issues`, and all 17 mandatory checks of the readiness check pass (`sql/checks/2026-11-15_readiness_check.sql`).
+> "Where is child mortality high?" · "Where does a country export its raw materials?" · "How has press freedom changed over the last decade?" · "Is Peru moving closer to China economically and to the US politically?"
 
-*All figures in this README: exact counts from the live database on 2 Dec 2026 (`sql/checks/2026-11-14_readme_kennzahlen.sql`).*
+The project started in Cochabamba, Bolivia, during a sabbatical in 2026. Analyses use **Germany as the reference point**, compared with a Latin American selection: **Colombia, Peru, Argentina, Bolivia and Mexico**.
 
----
-
-## Direction (since November 2026, updated at v1.0)
-
-The project runs on three tracks:
-
-| Track | What | Role |
-|---|---|---|
-| **1 Database** | PostgreSQL with all sources, metadata and checks | The foundation, built to last. **v1.0 reached on 2 Dec 2026** after the clean-up (errors found and fixed or documented, standards set, indicators described and reviewed) |
-| **2 Platform** | Dashboard, world map, country profiles, later a search layer ("ask the data") | The main goal, built continuously without a deadline |
-| **3 Short projects** | One question, 5–10 hours, one presentable result | Results and learning on real data |
-
-**After v1.0:** getting to know the data through relationships between concepts (pilot: democracy × prosperity, with Germany and the Latin American selection as the thread). Deliberately left for after v1.0: rebuilding the locked loaders (Nobel Prize, DASID, EPR), loading RSF directly from the publisher, the rest of the Fragile States Index series and an extension of the trade data.
+*Figures: exact counts from the database on 12 Dec 2026.*
 
 ---
 
-## Conceptual Framework
+## Why this is different
 
-The data is organized by the **Societal Intelligence Framework (SIF v2)**: 10 domains that cover a society from measurable structure to lived experience. Every indicator sits in a **4-level hierarchy**: `Domain → Category → Dimension → Indicator`.
+Every number here is public somewhere. What takes days is putting them together: each source uses its own country codes, formats and definitions, and each has traps that you usually only notice after a mistake (for example, re-exports in trade data or a change of scale in an index). Country Intelligence does that work once and **writes down what it found**.
 
-| # | Domain | Indicators |
-|---|--------|-----------:|
-| 01 | Population & Demographics | 84 |
-| 02 | Health & Survival | 121 |
-| 03 | Education, Science & Innovation | 10 |
-| 04 | Economy, Wealth & Labor | 145 |
-| 05 | Infrastructure & Technology | 17 |
-| 06 | Environment, Climate & Resources | 77 |
-| 07 | Politics, Governance & Law | 124 |
-| 08 | Culture, Society & Beliefs | 99 |
-| 09 | History & Collective Memory | 10 |
-| 10 | International Relations & Global Integration | 38 |
-| | **Total** | **725** |
+- **Many fields side by side.** Economy and health next to democracy, conflict, UN voting, alliances, colonial history and trade partners, on one common country-year grid.
+- **Checked, not just collected.** Every value is linked to its source. When a source has a known weakness, it is recorded as a "known issue" (85 so far), so an analysis can say where a number misleads.
+- **Original definitions kept.** Every indicator keeps the code and definition of the organisation that publishes it, so any value can be traced back.
 
-Domains 03, 05 and 09 are thin and need new sources. The full category/dimension breakdown is in `docs/SIF_DOMAIN_STRUCTURE.md`.
+**An example of what checking means.** Bolivia's trade figures looked incomplete, and a plausible explanation was at hand: Bolivia reports late to the UN trade database. Before accepting it, the same check was run on Japan, a country known to report completely. Japan had missing data too, so the problem was not Bolivia but an error in loading the data. The loader was fixed, and comparing against such control countries is now part of every check.
+
+Another case: in a widely used dataset on cultural values (Hofstede), countries had been matched by a loose rule instead of an exact list, which put Denmark's values on Germany, among others. Checked one by one, 71 of 293 values sat on the wrong country and 78 had no basis at all. Since then countries are matched only by exact lists per source, and an unknown name stops the load.
 
 ---
 
-## Data Sources
+## What's inside
 
-Each source has one home domain, even when its data feeds several. This mirrors `docs/SOURCES_AVAILABLE.md`, which lists every source with its codes, values, coverage, status and loader. The mix of standard aggregators (World Bank, WHO, UNDP) **and** specialist sources that most portfolios don't touch (ATOP alliances, UN General Assembly voting, COLDAT colonial history, MARPOR party manifestos) is deliberate.
+The data is organised into 10 areas of life, from measurable structure to lived experience:
 
-| # | Domain | Sources |
-|---|--------|---------|
-| 01 | Population & Demographics | UNHCR |
-| 02 | Health & Survival | WHO, UNDP, FAOSTAT Food Balance Sheets (incl. Food Groups), Global Hunger Index |
-| 03 | Education, Science & Innovation | Nobel Prize |
-| 04 | Economy, Wealth & Labor | World Bank (WDI + WGI), WID.world, Penn World Table 11.0, ILOSTAT, UN Comtrade* |
-| 05 | Infrastructure & Technology | U.S. EIA |
-| 06 | Environment, Climate & Resources | OWID CO₂, FAOSTAT Land Use, Energy Institute, Ember, Open-Meteo ERA5, GBIF* |
-| 07 | Politics, Governance & Law | V-Dem, Polity5, Freedom House, ACLED, UCDP*, UNODC, SIPRI, GI-TOC, Transparency International, Fragile States Index, RSF Press Freedom, WEF Global Gender Gap, MARPOR*, Comparative Constitutions Project*, Cline Center coups* |
-| 08 | Culture, Society & Beliefs | World Values Survey, Hofstede, World Happiness Report, Pew Research, Edelman Trust Barometer, CAF World Giving Index, UNESCO (World Heritage + Intangible Heritage), Glottolog, IMDb, samayo/country-json* |
-| 09 | History & Collective Memory | Maddison Project, Correlates of War, EPR Ethnic Power Relations*, COLDAT* |
-| 10 | International Relations & Global Integration | UNGA voting, KOF Globalisation Index, ATOP, COW IGO membership, Henley Passport Index, DASID*, DDR* |
-| – | Base data | RestCountries (country master data) |
+| Area | Indicators | Examples of sources |
+|---|---:|---|
+| Population & Demographics | 84 | UN Refugee Agency (UNHCR) |
+| Health & Survival | 149 | WHO, UNDP, FAO food balance sheets, Global Hunger Index |
+| Education, Science & Innovation | 10 | Nobel Prize |
+| Economy, Wealth & Labor | 145 | World Bank, World Inequality Database, Penn World Table, ILO, UN Comtrade |
+| Infrastructure & Technology | 17 | U.S. Energy Information Administration |
+| Environment, Climate & Resources | 77 | Our World in Data (CO₂), Energy Institute, Ember, FAO land use |
+| Politics, Governance & Law | 124 | V-Dem, Freedom House, ACLED, Uppsala Conflict Data Program, Transparency International |
+| Culture, Society & Beliefs | 99 | World Values Survey, World Happiness Report, Pew Research, UNESCO World Heritage |
+| History & Collective Memory | 10 | Maddison Project, Correlates of War, colonial history (COLDAT) |
+| International Relations | 42 | UN General Assembly votes, KOF Globalisation Index, alliances (ATOP), passport index |
+| **Total** | **757** | |
 
-*\* also or only as relational tables.*
-
-Sources not yet loaded, by domain: `docs/SOURCES_CANDIDATES.md`.
+Education, infrastructure and history are still thin and need more sources. The full list of sources: `docs/SOURCES_AVAILABLE.md`.
 
 ---
 
-## Architecture
+## What comes out of it
 
-The database has a core in the `public` schema and six schemas with relational tables. Everything hangs on the country key `iso_numeric` in `countries`.
-
-```mermaid
-flowchart TD
-    countries["countries<br/>249 countries · key iso_numeric"]
-    sources["sources<br/>59 sources · origin, licence"]
-    meta["indicator_metadata<br/>725 codes · definition, unit, SIF level"]
-    ind["indicators<br/>5,274,806 values<br/>country × code × source × period"]
-    ki["known_issues<br/>85 documented data facts"]
-    rel["18 relational tables<br/>6 schemas · 11,079,699 rows"]
-    rtm["relational_table_metadata<br/>describes all 18, with source"]
-    cov["indicator_coverage<br/>materialized view"]
-
-    countries --> ind
-    meta --> ind
-    sources --> meta
-    sources --> ind
-    sources --> ki
-    meta --> ki
-    countries --> rel
-    rtm -.-> rel
-    ind --> cov
-```
-
-*Arrow: builds on. Dashed: describes, without a foreign key.*
-
-### Core tables (`public`)
-
-| Table | Rows | Content |
-|-------|-----:|---------|
-| `countries` | 249 | ISO codes, coordinates, region. PK `iso_numeric` (ISO 3166-1) |
-| `sources` | 59 | Publisher, licence, citation, loaded version, update frequency |
-| `indicator_metadata` | 725 | One row per indicator: name, unit, SIF level, definition, direction, scale, data origin, key facts (format v3) |
-| `indicators` | 5,274,806 | Values in long format (country × indicator × source × period), SDMX-inspired |
-| `known_issues` | 85 | Data facts that were checked and documented (76 accepted, 9 fixed, none open) |
-| `relational_table_metadata` | 18 | Source, grain, join keys and loader of every relational table |
-| `indicator_coverage` | view | Countries, periods and values per indicator. Refresh after every load: `REFRESH MATERIALIZED VIEW indicator_coverage;` |
-
-### Relational schemas
-
-| Schema | Tables | Rows | Content |
-|--------|--------|-----:|---------|
-| `trade` | `trade_products`, `trade_partners` | 9,443,845 | UN Comtrade, HS-4 product flows and bilateral partners, 2000–2025 (fully reloaded Nov 2026) |
-| `international` | `diplomatic_relations`, `diplomatic_representation`, `colonial_history` | 1,598,700 | DASID, DDR, COLDAT |
-| `politics` | 9 tables (UCDP conflicts, `conflict_context`, MARPOR elections and parties, constitutional events, coups) | 23,428 | UCDP, MARPOR, CCP, Cline Center |
-| `history` | `ethnic_groups` | 10,763 | EPR ethnic power relations 1946–2023 |
-| `biodiversity` | `species_occurrences` | 2,490 | GBIF (experimental) |
-| `culture` | `country_facts`, `national_dishes` | 473 | Curated reference data |
-
-### Indicator code convention
-
-```
-SOURCE:ORIGINAL_CODE
-Examples: WB:NY.GDP.PCAP.CD · VDEM:v2x_polyarchy · UNDP:hdi · UNVOTE:agree_usa
-```
-
-Original source codes are always preserved, never invented.
+- **Analysis pages** in the style of a newspaper data story: the headline is the finding, every comparison is against the world and the region, and every page says where the data are weak. The first one, on Peru, is in draft. The first official topic will be **gold**.
+- **Search in everyday language** (in progress, German and English): a question like "Wie korrupt ist Peru?" should lead to the right indicators without knowing any technical codes.
+- **A platform** with a world map and country profiles is the long-term goal.
 
 ---
 
-## Metadata and the Secretary Agent
+## Status (December 2026)
 
-Each indicator is meant to carry a reviewed description, not just a name. An AI agent (the **"secretary"**, built on the Claude Agent SDK) reads source documentation and codebooks and **proposes** metadata with evidence for each claim. It never writes to the database.
+- ✅ **Milestone "database v1.0" reached on 2 Dec 2026:** every known data error is either fixed or documented.
+- ✅ Every active indicator has a plain-English description, almost all of them reviewed by a person.
+- ✅ The search structure is in the database (11 Dec 2026).
+- ✅ A home server collects new trade data and new releases of sources every day.
+- ⏳ First analysis pages: Peru (draft), gold (next).
 
-```mermaid
-flowchart LR
-    loader["Loaders<br/>src/ci/loader"]
-    db[("country_intelligence<br/>values, metadata,<br/>relational tables")]
-    sec["Secretary agent<br/>read-only role<br/>ci_agent_readonly"]
-    check["Automatic check<br/>rules, evidence"]
-    review["review.py<br/>human approves<br/>yes / no / known issue"]
-    apply["apply.py<br/>backup, one transaction,<br/>before/after control"]
-    api["API (FastAPI)<br/>reads for the platform"]
+## Limitations
 
-    loader --> db
-    db --> sec
-    sec -.->|proposals| check
-    check --> review
-    review --> apply
-    apply --> db
-    db --> api
-```
-
-*Only two paths write to the database: the loaders and `apply.py`, started by a human after review.*
-
-**Status (2 Dec 2026):** 702 of 704 active indicators are fully described and reviewed (725 codes in total, 21 of them no longer active). 42 sources are complete; the two open codes belong to the World Bank and SIPRI. Details: `src/ci/agent/README.md`.
+- Some sources end early or cover few countries; this is documented per indicator, not hidden.
+- Historical states (East Germany, the Soviet Union) and Kosovo are not yet included as separate units.
+- The project is maintained by one person, so data are as current as the last update.
+- A correlation between two indicators is not a cause. Prosperity, for example, often explains both.
 
 ---
 
-## Known Limitations
+## For developers
 
-Open work is tracked in a private backlog; checked data facts are documented in the table `known_issues`. v1.0 means every known error is fixed **or documented**, not that every source is complete. The most important limitations:
-
-- Every value in `indicators` has a `source_id` (enforced with `NOT NULL` since 15 Nov 2026). Values from loaders with fuzzy country matching were quarantined or withdrawn on 24 Nov 2026; the reworked loaders use the central country mapping, the others stay locked until they are rebuilt after v1.0.
-- Some series are documented rather than fixed, for example the World Bank governance indicators (state of May 2026), RSF press freedom (2013–2021 in the old scale), the Nobel Prize counts and the country codes in DASID. Each case is a row in `known_issues`.
-- Historical states (e.g. GDR, USSR, Kosovo) are dropped for v1.0 and documented; they are to be loaded later as units of their own.
-- Several loaders still expect raw files in old locations (`docs/RAW_INVENTUR_2026-11.md`). New and reworked loaders follow `docs/PIPELINE_STANDARD.md`.
-
----
-
-## Tech Stack
-
-- **PostgreSQL 18** (Homebrew, macOS on Apple Silicon)
-- **Python 3.14**: data pipeline, agent, API
-- **FastAPI**: REST API · **Streamlit**: indicator explorer (early stage)
-- **Claude Agent SDK**: secretary agent
-- **psycopg2 · pandas · requests · pygbif · openpyxl · pycountry**
-- **DBeaver**, **VS Code**
-- **Backup:** weekly `pg_dump` and raw data to Google Drive via `launchd` (`scripts/backup_drive.sh`)
-
----
-
-## Project Structure
-
-```
-country-intelligence/
-├── src/ci/                # Python package "ci"
-│   ├── loader/            # Data loaders (wb/wdi.py: all active World Bank codes)
-│   ├── agent/             # Secretary agent: secretary.py, review.py, apply.py, status.py
-│   ├── api/               # FastAPI app and routes
-│   └── gemeinsam/         # Shared code: DB connection (db.py), paths and raw-data lookup (pfade.py, quellen.csv)
-│       └── laender/       # Country module: mapping, per-source lists, countries master file (README.md there)
-├── tests/                 # Tests for the country module, paths and loaders
-├── scripts/
-│   ├── launchd/           # Schedule for the weekly backup
-│   ├── backup_drive.sh    # Backup: pg_dump to ../country-intelligence-backups/ and Google Drive
-│   ├── db_lesen.sh        # Read-only DB access for Claude Code (ci_agent_readonly)
-│   ├── check_sources.py   # Checks the source lists against the database
-│   ├── gen_sources_available.py  # Generates docs/SOURCES_AVAILABLE.md
-│   ├── rohdaten_index.py  # Generates data/raw/INDEX.md and data/nach_thema/
-│   └── rohdaten_umzug.py  # One-off: raw-data move of 29 Nov 2026 by list
-├── sql/
-│   ├── schema.sql         # Current schema (pg_dump --schema-only)
-│   ├── checks/            # Recurring checks (readiness, source inventory, key figures)
-│   ├── queries/           # Dated one-off checks (evidence)
-│   └── migrations/        # Dated schema changes, each with before/after checks
-├── docs/                  # SIF structure, source lists, pipeline standard, raw data inventory
-├── data/                  # Not in git
-│   ├── raw/<source>/<version>/   # Raw files, flat by source (index: data/raw/INDEX.md); _ungenutzt/ for unused
-│   ├── reference/         # Evidence files for the secretary agent
-│   ├── nach_thema/        # Topic view: links to data/raw/<source> (generated)
-│   └── state/             # Loader state (Comtrade)
-├── runs/                  # One folder per secretary-agent run (not in git)
-├── reports/               # Evidence: key figures, checks, migrations/, readiness/ (not in git)
-├── logs/                  # Run logs only (.log, not in git)
-├── PROJECT_CONTEXT.md
-└── README.md
-```
-
----
-
-## Setup
-
-```bash
-# 1. Clone & install
-git clone https://github.com/Julian-Endres/country-intelligence
-cd country-intelligence
-python3 -m venv venv && source venv/bin/activate
-pip install -r requirements.txt
-pip install -e ".[dev]"   # installs the "ci" package (python3 -m ci.…)
-
-# 2. Database (schema as of the last dump)
-createdb country_intelligence
-psql -d country_intelligence -X -v ON_ERROR_STOP=1 -f sql/schema.sql
-
-# 3. Configure
-cp .env.example .env  # DB credentials + API keys
-
-# 4. Load base data (countries from the fixed master file; dry run first)
-python3 -m ci.gemeinsam.laender.countries --schreiben
-```
-
-Backups live next to the repo in `../country-intelligence-backups/` (not in git). A full rebuild of the data from the repo alone is not yet possible: raw files are not in git, but the World Bank data now loads from the repo via `src/ci/loader/wb/wdi.py`. The working database is restored from backup.
-
----
-
-## Status
-
-- ✅ **DB v1.0 reached (2 Dec 2026):** readiness check with all 17 mandatory checks passing, 85 known issues documented, none open
-- ✅ 59 sources, 725 indicators across all 10 SIF domains, ~16.4M data points (16,354,505 rows)
-- ✅ Comtrade fully reloaded (Nov 2026): 2000–2023 with 165–180 reporting countries per year
-- ✅ Metadata format v3 and review workflow; 702 of 704 active indicators described and reviewed
-- ✅ All 18 relational tables described in `relational_table_metadata` and linked to their source
-- ✅ Central country mapping; reworked loaders follow the pipeline standard
-- ✅ Weekly automatic backup
-- ✅ Three domains documented in depth (Population, Economy, Politics), Bolivia vs. South America
-- ⏳ After v1.0: rebuild locked loaders, new loading routes for documented gaps, getting to know the data through relationships
-- ⏳ Platform: API routes to blueprint level, dashboard, world map
+PostgreSQL database with a Python pipeline, an AI agent that proposes metadata for human review, and a FastAPI layer. Architecture, tables, rules, code structure and setup: **[`PROJECT_CONTEXT.md`](PROJECT_CONTEXT.md)**.
