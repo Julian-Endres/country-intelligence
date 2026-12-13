@@ -1,6 +1,6 @@
 # Kontext-Kurzfassung – Country Intelligence
 
-<!-- ERZEUGT von scripts/kontext_kurz.py, nicht von Hand ändern. Quelle: docs/ENTSCHEIDUNGEN.md. Quellen-Fingerabdruck: 710d9f69de2851dd -->
+<!-- ERZEUGT von scripts/kontext_kurz.py, nicht von Hand ändern. Quelle: docs/ENTSCHEIDUNGEN.md. Quellen-Fingerabdruck: 1c9fd144cf27b5d2 -->
 
 Pflichtlektüre neben `CLAUDE.md` (automatisch geladen). Hier steht je Entscheidung **Datum, Kernsatz und Backlog-Nummer**. Begründung und Zusammenhang stehen in `docs/ENTSCHEIDUNGEN.md`: bei Widerspruch oder Unklarheit dort nachschlagen (`grep -n` auf Datum oder Stichwort). Abgelöste Einträge fehlen hier. Neue Entscheidungen kommen nur in `docs/ENTSCHEIDUNGEN.md`, danach `python3 scripts/kontext_kurz.py`.
 
@@ -74,7 +74,6 @@ Aus `docs/ARBEITSREGELN.md` nur die genannten Abschnitte lesen (`grep -n '^## ' 
 - 14.11. data_origin Regel B (#124, niedrige Priorität): Prüffrage „Beruht der Wert auf einer eigenen Beobachtung genau dieses Land-Jahres?“ Ja → Art der Beobachtung, nein →... (CI-124)
 - 14.11. Sicherheitsstufe eines Vorschlags = schwächstes Feld, data_origin zählt nicht mit (#125). (CI-125)
 - 14.11. static nur für Eigenschaften ohne Zeitbezug.
-- 14.11. indicator_catalog ist nur noch ein Suchverzeichnis (CI-143)
 - 15.11. indicators.source_id ist NOT NULL.
 - 15.11. Readiness R4.2 folgt Metadaten v3: Codes ohne unit zählen nur, wenn scale_type nicht index, ordinal, binary oder categorical ist.
 - 15.11. Hofstede: Code HOFSTEDE:lto bleibt.
@@ -147,10 +146,18 @@ Aus `docs/ARBEITSREGELN.md` nur die genannten Abschnitte lesen (`grep -n '^## ' 
 - 02.12. WVS: D006 und D019 sind für v1.0 deprecated (CI-160). (CI-160)
 - 02.12. R1.6 (Mediansprünge) geprüft, kein Reparaturfall (CI-226, CI-227)
 - 12.12. Übersichtsseite der Autodownloads trennt belegt von unbelegt
+- 12.12. Bildungsreihen aus dem WDI tragen das Präfix UIS:, der Bezugsweg WDI steht in loader_script und reference (CI-106, CI-267)
+- 12.12. Bildungs-Pilot mit 28 Codes und PISA 2025 von Hand (CI-190)
+- 29.11. Loader über einen Bezugsweg liegen nach Bezugsweg (E5):
+- 01.12. FAOSTAT ist eine Sammelquelle (Julian): zwei Datensätze (Land Use RL, Food Balances FBS), drei Präfixe (FAO_LAND, FAO_FOOD, FAO_FOOD_GRP)
+- 01.12. FAO-Loader filtern Food Balances über den Item Code, nie über den Namen
+- 02.12. Metadaten einer neu geladenen Quelle: Freigabevermerk per Migration zurücksetzen.
+- 02.12. IGO lädt aus der Länder-Jahr-Datei (CI-186) state_year_formatv3.csv (Codebook 3.0b), nicht aus der Dyaden-Datei, die nur gemeinsame volle Mitgliedschaften kennt (CI-186)
+- 02.12. SAMAYO:coastline_km ist für v1.0 deprecated
+- 02.12. NOBEL und RSF für v1.0 als known_issue (accepted) (CI-168, CI-173)
 
 ## Rohdaten und Backup
 - 26.05. data/raw/ gehört nicht ins Repo (.gitignore) *[teilweise ersetzt: für die Rohdaten ersetzt durch die Zielstruktur vom 14.11.]*
-- 11.07. Erstes vollständiges Backup (DB-Dump und data/raw als tar.gz) nach Google Drive CountryIntelligence/backups/.
 - 14.11. Backup über Drive für Desktop, wöchentlich Sonntag 20:00 per launchd (scripts/backup_drive.sh, scripts/launchd/de.julian.ci-backup.plist), das Skript löscht nichts... (CI-138)
 - 08.12. launchd-Jobs halten den Mac wach (Julian)
 - 14.11. Zielstruktur Rohdaten (#135, noch nicht umgesetzt): Ablage flach nach Quelle data/raw/<kürzel>/<version oder datum>/, Belege in data/reference/<kürzel>/, Ungenutzt... (CI-135)
@@ -181,11 +188,9 @@ Aus `docs/ARBEITSREGELN.md` nur die genannten Abschnitte lesen (`grep -n '^## ' 
 - 05.12. Gesamtgrenze einer Sekretär-Serie nur über ci.agent.serie, nie mit awk oder printf (CI-205)
 
 ## Notion
-- 29./30.05. Encyclopedia in Notion (Domain-, Category-, Dimension-Seiten, Bolivien als Anker mit SAM-Vergleich) *[teilweise ersetzt: Seitenformat für Quellen ersetzt am 23.11.]*
 - 23.11. Datensatz-Seiten im neuen Format: Der Leitfaden ist die Hauptseite
 - 24.11. Alte Hauptseiten in den Papierkorb, sobald die neue Seite steht (jeweils nach Bestätigung)
 - 24.11. UNESCO bekommt zwei Seiten (WHC, ICH)
-- 28.11. Der Encyclopedia-Blueprint (Juni) ist durch dieses Format abgelöst
 - 01.12. Energie: je Urheber eine Datensatz-Seite (EI, EMBER, EIA), OWID Energy ist der Bezugsweg
 
 ## Quellenverzeichnis
@@ -195,12 +200,26 @@ Aus `docs/ARBEITSREGELN.md` nur die genannten Abschnitte lesen (`grep -n '^## ' 
 - 02.12. Juni-Inhalte der Datensatz-Seiten entfernt (Julian: „ja“): FSI, GHI, PWT, MADDISON, SIPRI, IMDB, COW, EI, EMBER, EIA, IGO, OPENMETEO; UNODC schon am 01.12. Die alten L...
 - 12.12. Neue Quelle UNGAIP (UN General Assembly Ideal Points, Bailey/Strezhnev/Voeten) als eigenes Präfix neben UNVOTE
 
-## Umzug auf Claude Code
+## Claude Code und Zusammenarbeit
 - 05.11. Claude Code im Berechtigungsmodus Manual (ob dauerhaft gesetzt, prüft #101). (CI-101)
 - 27.11. Tarif Pro, kein Max; Standardmodell Sonnet (.claude/settings.json).
 - 28.11. Verbrauchsziel: Arbeit innerhalb des Pro-Kontingents, ohne Zusatznutzung.
 - 01.12. Token-Verbrauch wird je Arbeitsschritt gemessen, ohne Rückfrage
 - 27.11. Private Inhalte nicht ins öffentliche Repo: Claude outputs/, CLAUDE.local.md und kontext/ stehen in .gitignore.
+- 28.11. Archiv kontext/ (lokal) mit dem Projektwissen aus claude.ai, nur zum Nachschlagen per grep
+- 28.11. Rechte von Claude Code (Entscheidung B): DB-Zugang für Claude nur über das Lese-Skript scripts/db_lesen.sh (fester Benutzer ci_agent_readonly), kein freigegebenes... (CI-27)
+- 29.11. Ausgaben nach Art getrennt: runs/ (ein Ordner je Agenten-Lauf), reports/ (Belege), logs/ (nur .log), kontext/ (Archiv, Privates)
+- 29.11. „Entfernen“ heißt aus dem Repo löschen (Git-Historie bleibt), kein archive/ (CI-14, CI-71, CI-106)
+- 29.11. Doku nach dem Umbau: RAW_INVENTUR_2026-11.md bleibt auf dem Stand vom 14.11., mit einem Hinweissatz oben und einer Namenstabelle alt → neu am Ende
+- 29.11. Serien-Skripte des Sekretärs heißen künftig scripts/serie_<datum>.sh (Vorlage in src/ci/agent/README.md)
+- 29.11. Länder-Modul fertig (CI-188, Stufe C). (CI-188)
+- 29.11. Rohdaten flach nach Quelle (CI-135, Stufe D). (CI-135)
+- 29.11. Backups außerhalb des Repos (Stufe E): ~/Projekte/country-intelligence-backups/ (pfade.BACKUPS, änderbar über CI_BACKUPS)
+- 29.11. Sessionstart und Sessionende als Skills /sessionstart und /sessionende (.claude/skills/)
+- 29.11. Auto Memory von Claude Code aus ("autoMemoryEnabled": false in .claude/settings.json)
+- 02.12. ENTWURF_-Migrationen nach dem Lauf umbenennen: Noch nicht versionierte Dateien mit mv, nicht mit git mv.
+
+## Server und Abholer
 - 28.11. Proxmox-Server (Ubuntu, Claude Code) wird erst nach Abschluss des Umzugs ins Projekt integriert.
 - 01.12. Der Heimserver ist dauerhafter Teil des Projekts. (CI-190)
 - 03.12. Code nur vom Mac auf den Server.
@@ -213,36 +232,9 @@ Aus `docs/ARBEITSREGELN.md` nur die genannten Abschnitte lesen (`grep -n '^## ' 
 - 11.12. Nachlader für Datei-Quellen, Stufe 1 (Julian: „1-2 anfangen“)
 - 12.12. Nachlader sammelt auch Bildungsquellen: neuer Check-Typ link, dazu UIS, GII 2026 und HLO
 - 12.12. OpenAlex-Abholer auf dem Server: Zählungen je Land, Jahr, Fachgebiet und Partnerland, nur Rohdaten
-- 12.12. Bildungsreihen aus dem WDI tragen das Präfix UIS:, der Bezugsweg WDI steht in loader_script und reference (CI-106, CI-267)
-- 12.12. Bildungs-Pilot mit 28 Codes und PISA 2025 von Hand (CI-190)
 - 11.12. Rohdaten auf dem Server liegen auf einer eigenen Platte ohne VM-Sicherung
 - 03.12. Sicherung der VM wöchentlich, Sonntag 03:00, letzte 3 Stände auf local.
-- 28.11. Archiv kontext/ (lokal) mit dem Projektwissen aus claude.ai, nur zum Nachschlagen per grep
-- 28.11. Rechte von Claude Code (Entscheidung B): DB-Zugang für Claude nur über das Lese-Skript scripts/db_lesen.sh (fester Benutzer ci_agent_readonly), kein freigegebenes... (CI-27)
-- 29.11. Ordner- und Paketaufbau (CI-188). (CI-188)
-- 29.11. Ausgaben nach Art getrennt: runs/ (ein Ordner je Agenten-Lauf), reports/ (Belege), logs/ (nur .log), kontext/ (Archiv, Privates)
-- 29.11. „Entfernen“ heißt aus dem Repo löschen (Git-Historie bleibt), kein archive/ (CI-14, CI-71, CI-106)
-- 29.11. Paket und Schutz beim Import (CI-188, Stufe B). (CI-172, CI-174, CI-188)
-- 29.11. Länder-Teil schon in B3, als reines Verschieben (F1).
-- 29.11. Repo-Pfad zentral, nie aus der Ordnertiefe (F2).
-- 29.11. Verbote für apply.py und review.py ziehen mit um (F3). (CI-198)
-- 29.11. Loader über einen Bezugsweg liegen nach Bezugsweg (E5):
-- 29.11. Plan im Repo, offene Arbeit im Backlog (E7). (CI-188)
-- 29.11. Seed- und Kategorie-Dateien vom Mai entfernt (sql/02_seed/ ohne 03_update_regions.sql, sql/04_categories/), nach einer DB-Stichprobe von Julian: Die Dateien nenn...
-- 29.11. Doku nach dem Umbau: RAW_INVENTUR_2026-11.md bleibt auf dem Stand vom 14.11., mit einem Hinweissatz oben und einer Namenstabelle alt → neu am Ende
-- 29.11. Serien-Skripte des Sekretärs heißen künftig scripts/serie_<datum>.sh (Vorlage in src/ci/agent/README.md)
-- 29.11. CI-71: Metadaten-Migration ohne Test-DB ausgeführt, nach Probelauf und Backup (Entscheidung Julian, Ausnahme von der Regel „erst an einer Test-DB“) (CI-71, CI-188)
-- 29.11. Länder-Modul fertig (CI-188, Stufe C). (CI-188)
-- 29.11. Rohdaten flach nach Quelle (CI-135, Stufe D). (CI-135)
-- 29.11. Backups außerhalb des Repos (Stufe E): ~/Projekte/country-intelligence-backups/ (pfade.BACKUPS, änderbar über CI_BACKUPS)
-- 29.11. Sessionstart und Sessionende als Skills /sessionstart und /sessionende (.claude/skills/)
-- 29.11. Auto Memory von Claude Code aus ("autoMemoryEnabled": false in .claude/settings.json)
-- 01.12. FAOSTAT ist eine Sammelquelle (Julian): zwei Datensätze (Land Use RL, Food Balances FBS), drei Präfixe (FAO_LAND, FAO_FOOD, FAO_FOOD_GRP)
-- 01.12. FAO-Loader filtern Food Balances über den Item Code, nie über den Namen
-- 02.12. Metadaten einer neu geladenen Quelle: Freigabevermerk per Migration zurücksetzen.
-- 02.12. ENTWURF_-Migrationen nach dem Lauf umbenennen: Noch nicht versionierte Dateien mit mv, nicht mit git mv.
-- 02.12. IGO lädt aus der Länder-Jahr-Datei (CI-186) state_year_formatv3.csv (Codebook 3.0b), nicht aus der Dyaden-Datei, die nur gemeinsame volle Mitgliedschaften kennt (CI-186)
-- 02.12. SAMAYO:coastline_km ist für v1.0 deprecated
-- 02.12. NOBEL und RSF für v1.0 als known_issue (accepted) (CI-168, CI-173)
+
+## Analysen und Ausgaben
 - 12.12. Peru-Seite: Bezug ist die Weltmitte, nicht Deutschland
 - 12.12. Gestaltung der Analyseseiten steht in docs/DESIGN_ANALYSESEITEN.md
