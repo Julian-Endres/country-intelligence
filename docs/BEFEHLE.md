@@ -18,6 +18,7 @@
 - `psql -d country_intelligence -X -c "SELECT count(*) FROM indicators;"` – Shell: eine Abfrage ohne interaktive Sitzung. `-X` lässt `~/.psqlrc` weg (wichtig in Skripten und Dateiausgaben).
 - `psql -d country_intelligence -X -f <datei>.sql > reports/<bereich>/<name>.txt 2>&1` – Shell: SQL-Datei ausführen, Ausgabe **und Fehler** (`2>&1`) in eine Datei.
 - `scripts/db_lesen.sh "SELECT …"` oder `scripts/db_lesen.sh -f <datei>.sql` – Shell: nur lesender Zugang als `ci_agent_readonly` (für Claude Code, CI-23). Lehnt Backslash-Befehle ab. Stand 28.11.: Ablehnungen mit Attrappe statt `psql` geprüft; Abfrage gegen die DB von Julian ausgeführt (`current_user` = `ci_agent_readonly`).
+- **DBeaver** (eigene SELECT-Abfragen, Entscheidung 13.12.): Neue Verbindung → PostgreSQL; Host, Port und Datenbank wie in `.env` (`DB_HOST`, `DB_PORT`, `DB_NAME`), Benutzer `ci_agent_readonly`, Passwort = `DB_AGENT_PASSWORD` aus `.env`. Unter „Verbindungseinstellungen → Allgemein“ **„Schreibgeschützte Verbindung“** (Read-only connection) anhaken; unter „Treibereigenschaften“ `options` = `-c default_transaction_read_only=on -c statement_timeout=60000` (wie `db_lesen.sh`). Prüfen: `SELECT current_user, current_setting('transaction_read_only');` muss `ci_agent_readonly | on` zeigen. Abfrage ausführen mit `Cmd+Enter`. Migrationen nie in DBeaver.
 - In psql: `\dt politics.*` (Tabellen eines Schemas), `\d indicators` (Spalten einer Tabelle), `\x` (breite Zeilen untereinander), `\pset pager off` (Pager aus; steht schon in `~/.psqlrc`).
 - `REFRESH MATERIALIZED VIEW indicator_coverage;` – psql: Abdeckungs-Übersicht nach jedem Laden neu berechnen.
 - **Readiness-Check v5** (nur lesend, Sitzung read only) – Shell:
@@ -39,6 +40,7 @@ Muster seit 24.11.: Die Datei setzt `ON_ERROR_STOP`, öffnet `BEGIN` selbst und 
 
       M=sql/migrations/2026-11-24_ci171_kleinpunkte.sql; L="reports/migrations/$(basename "$M" .sql)_lauf_$(date +%Y%m%d_%H%M)"; test -f "$M" && echo "$M → $L"
 
+- **Vorher lesen und vorhersagen** (`docs/ARBEITSREGELN.md` §14): die Datei in VS Code öffnen, die Lesekarte oben lesen und die erwarteten Kontrollzahlen (vorher, nachher, Differenz) notieren. Nach dem Lauf stehen erwartet, Probe und nachher in der Commit-Nachricht. *Neu 13.12., Pilot an M1–M3 von DB 1.5.*
 - **Probelauf** (zeigt alle Kontrollzahlen, speichert nichts) – Shell: `psql -d country_intelligence -X -f "$M" > "${L}_probe.txt" 2>&1`
 - **Ausführen** (COMMIT) – Shell, erst nach Backup und gelesenem Probelauf: `psql -d country_intelligence -X -v ausfuehren=1 -f "$M" > "$L.txt" 2>&1`
 - Danach: Log lesen, die mitgelieferte Kontrollabfrage laufen lassen, `REFRESH MATERIALIZED VIEW indicator_coverage;`, Readiness-Check.
@@ -95,6 +97,7 @@ Ablauf: **Lauf → Auto-Prüfung → `review.py` (Julian) → `apply.py` (Julian
 - **Standard-Abzug** je Indikator (Grundlage für Karte, PDF-Karten, Übersichtsseite) – Shell: `scripts/db_lesen.sh -f sql/queries/standard_abzug_indikatoren.sql`.
 
 ## 7. Git (öffentliches Repo)
+- **Standardweg ist VS Code, Source Control** (`Ctrl+Shift+G`, Ablauf `docs/ARBEITSREGELN.md` §14): je Datei den Diff ansehen, einzeln mit dem „+“ an der Datei stagen (nur Zeilen: markieren → Rechtsklick „Ausgewählte Bereiche stagen“), Nachricht selbst schreiben, Commit, dann Push. **Nie** das „+“ an der Gruppe „Änderungen“ (= alles stagen) und **nie** „Änderungen verwerfen“ (löscht neue Dateien endgültig). Die Befehle unten bleiben für das Terminal.
 - `git status` – was geändert oder neu ist. **Vor jedem Commit.**
 - `git --no-pager diff <datei>` – Änderungen ansehen, ohne Pager (in `less` würde eingefügter Text Befehle starten; Beenden dort mit `q`).
 - `git --no-pager log --oneline -10` – letzte Commits.
