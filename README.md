@@ -70,6 +70,38 @@ Education, infrastructure and history are still thin and need more sources. The 
 
 ---
 
+## How the pieces fit together
+
+```mermaid
+flowchart LR
+    src["60+ international sources"] --> col["Nightly collectors<br/>trade · releases · research"]
+    cod["Codex<br/>source research"] -.->|candidate briefs| rev
+    col -->|raw files only| rev{"Human check<br/>licence · schema · scope"}
+    rev -->|approved| load["Loaders with checks"]
+    load --> db[("PostgreSQL<br/>values + metadata<br/>+ known issues")]
+    db --> srch["Search in<br/>everyday language"]
+    db --> pages["Analysis pages<br/>Peru · gold"]
+    db --> plat["Platform<br/>map + profiles (later)"]
+```
+
+---
+
+## Always on: automated data collection
+
+A home server runs **three collectors every night**, so the raw data keeps growing without manual work. They only fetch and store raw files with a record of URL, size and checksum; nothing enters the database until it has been checked and approved.
+
+| Collector | Runs | What it fetches | Status (13 Dec 2026) |
+|---|---|---|---|
+| **Trade** (UN Comtrade) | daily 04:30 | Bilateral trade flows, all reporting countries, up to 490 calls a day | running since 3 Dec; 2,536 calls still open (2,772 the day before), 0 errors |
+| **Releases** (file sources) | daily 05:30 | New editions of sources such as World Bank WDI and WGI, country classifications, WorldRiskIndex, GHSL; education sources added on 12 Dec | 6 sources fetched by 12 Dec; on 13 Dec the three education and innovation sources (UIS, GII, HLO) were fetched for the first time |
+| **Research** (OpenAlex) | daily 06:30 | Scientific output per country, year, field and partner country, up to 8,000 calls a day | first scheduled run succeeded on 13 Dec, 0 errors, 8,250 calls still open |
+
+**A second AI does source research.** Alongside Claude, OpenAI's Codex runs on a schedule (weekdays, hourly from 06:00 to 20:00, released for production on 13 Dec 2026, first run on 14 Dec). It reads the source register and writes briefs for candidate sources that are not loaded yet; 52 briefs exist so far. Guard rails: it writes only to its own status, usage and report folders, each run times out after 4 hours, a job gets at most 3 model starts per day, and a blockage triggers a notification. Isolation was checked on 25 paths. A person decides what becomes a source.
+
+Every morning the Mac checks each collector and raises an alarm when a run fails or stalls. The pipeline is built so that collecting and loading stay separate steps: a person decides on licence, schema and scope before anything is loaded.
+
+---
+
 ## Status (December 2026)
 
 - ✅ **Milestone "database v1.0" reached on 2 Dec 2026:** every known data error is either fixed or documented.
@@ -84,6 +116,19 @@ Two goals, each with its own measurable check, both due on **30 Dec 2026**:
 
 - **Database 1.5:** a stricter readiness check (version 7) passes, every error that could silently distort an analysis is fixed or documented as a known issue with a warning, the metadata gaps are closed, and the state is backed up and tagged `db-v1.5`.
 - **Search beta:** the everyday-language search gets its own readiness check against a frozen test set. The aim is "nothing gets worse" and "no unchecked statement is shown", not a high hit rate.
+
+```mermaid
+gantt
+    dateFormat YYYY-MM-DD
+    axisFormat %d.%m.
+    section Database
+    v1.0 reached        :done, 2026-12-02, 1d
+    v1.5 work           :active, 2026-12-14, 2026-12-30
+    section Search
+    Beta work           :active, 2026-12-14, 2026-12-30
+    section Next
+    Gold analysis page  :2027-01-04, 14d
+```
 
 Not part of this plan: new sources, rebuilding the locked loaders, the platform and the API. Those come after the turn of the year.
 
