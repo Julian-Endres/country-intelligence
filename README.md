@@ -72,17 +72,7 @@ Education, infrastructure and history are still thin and need more sources. The 
 
 ## How the pieces fit together
 
-```mermaid
-flowchart LR
-    src["60+ international sources"] --> col["Nightly collectors<br/>trade · releases · research"]
-    cod["Codex<br/>source research"] -.->|candidate briefs| rev
-    col -->|raw files only| rev{"Human check<br/>licence · schema · scope"}
-    rev -->|approved| load["Loaders with checks"]
-    load --> db[("PostgreSQL<br/>values + metadata<br/>+ known issues")]
-    db --> srch["Search in<br/>everyday language"]
-    db --> pages["Analysis pages<br/>Peru · gold"]
-    db --> plat["Platform<br/>map + profiles (later)"]
-```
+![How the pieces fit together](docs/img/ablauf.svg)
 
 ---
 
@@ -116,19 +106,6 @@ Two goals, each with its own measurable check, both due on **30 Dec 2026**:
 
 - **Database 1.5:** a stricter readiness check (version 7) passes, every error that could silently distort an analysis is fixed or documented as a known issue with a warning, the metadata gaps are closed, and the state is backed up and tagged `db-v1.5`.
 - **Search beta:** the everyday-language search gets its own readiness check against a frozen test set. The aim is "nothing gets worse" and "no unchecked statement is shown", not a high hit rate.
-
-```mermaid
-gantt
-    dateFormat YYYY-MM-DD
-    axisFormat %d.%m.
-    section Database
-    v1.0 reached        :done, 2026-12-02, 1d
-    v1.5 work           :active, 2026-12-14, 2026-12-30
-    section Search
-    Beta work           :active, 2026-12-14, 2026-12-30
-    section Next
-    Gold analysis page  :2027-01-04, 14d
-```
 
 Not part of this plan: new sources, rebuilding the locked loaders, the platform and the API. Those come after the turn of the year.
 
