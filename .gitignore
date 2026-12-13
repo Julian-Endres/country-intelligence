@@ -43,4 +43,5 @@ logs/
 
 # Claude: Arbeitsdateien und private Ergänzung
 CLAUDE.local.md
+.claude/settings.local.json
 kontext/
