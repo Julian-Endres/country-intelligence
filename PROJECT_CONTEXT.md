@@ -302,7 +302,7 @@ Runs on the Claude Agent SDK with Sonnet as the default model. Reads the databas
 | 3 Review | Julian | `review.py <run>` | yes / no / known issue, saved in `review.json` |
 | 4 Transfer | Julian | `apply.py <run>` | Backup, one transaction, exactly one row per UPDATE, before/after control, undo SQL |
 
-Further tools: `status.py` (overview and next command per run), `beschreibung.py` (rewrite only the descriptions of a run). Besides metadata, the secretary writes **source guides** (12 sections) and the **box** for each dataset page in Notion. Several runs can be chained in a series script (`scripts/serie_<date>.sh`, template in `src/ci/agent/README.md`), never two in parallel. Commands: `docs/BEFEHLE.md`.
+Further tools: `status.py` (overview and next command per run), `beschreibung.py` (rewrite only the descriptions of a run). Besides metadata, the secretary writes **source guides** (12 sections) and the **box** for each dataset page in Notion. Several runs can be chained in a series script (`scripts/serien/serie_<date>.sh`, template in `src/ci/agent/README.md`), never two in parallel. Commands: `docs/BEFEHLE.md`.
 
 ---
 

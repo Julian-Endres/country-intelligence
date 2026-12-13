@@ -122,7 +122,7 @@ Die Übertragung auf die Notion-Seite der Quelle erledigt Claude im Chat, ruft d
 
 ## Serien (Vorlage)
 
-Mehrere Läufe nacheinander, nie zwei Serien parallel. Bis 29.11.2026 gab es dafür je Serie ein eigenes Skript `serie_<datum>.sh` (sechs Stück, entfernt, in der Git-Historie unter `scripts/agent/`). Alle teilten sich dieselben Bausteine; hier steht die Vorlage aus der letzten Serie (26.11.2026, Leitfäden und Kästen). Eine neue Serie legt Julian als `scripts/serie_<datum>.sh` an (Start: `caffeinate -i bash scripts/serie_<datum>.sh`), mit diesen Bausteinen, einem Kopfkommentar (was läuft, wann Stopp) und den Aufrufen am Ende. Die Variable `G` ist der gemeinsame Auftragstext für Leitfäden und gehört vor die Aufrufe.
+Mehrere Läufe nacheinander, nie zwei Serien parallel. Bis 29.11.2026 gab es dafür je Serie ein eigenes Skript `serie_<datum>.sh` (sechs Stück, entfernt, in der Git-Historie unter `scripts/agent/`). Alle teilten sich dieselben Bausteine; hier steht die Vorlage aus der letzten Serie (26.11.2026, Leitfäden und Kästen). Eine neue Serie legt Julian als `scripts/serien/serie_<datum>.sh` an (Start: `caffeinate -i bash scripts/serien/serie_<datum>.sh`), mit diesen Bausteinen, einem Kopfkommentar (was läuft, wann Stopp) und den Aufrufen am Ende. Die Variable `G` ist der gemeinsame Auftragstext für Leitfäden und gehört vor die Aufrufe.
 
 ```bash
 # Ablage: scripts/serien/serie_<datum>.sh (zwei Ebenen unter der Repo-Wurzel)

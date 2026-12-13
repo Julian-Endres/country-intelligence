@@ -1,6 +1,6 @@
 # Kontext-Kurzfassung – Country Intelligence
 
-<!-- ERZEUGT von scripts/kontext_kurz.py, nicht von Hand ändern. Quelle: docs/ENTSCHEIDUNGEN.md. Quellen-Fingerabdruck: 842e30c0c3d74cf6 -->
+<!-- ERZEUGT von scripts/kontext_kurz.py, nicht von Hand ändern. Quelle: docs/ENTSCHEIDUNGEN.md. Quellen-Fingerabdruck: acce1f66c9258864 -->
 
 Pflichtlektüre neben `CLAUDE.md` (automatisch geladen). Hier steht je Entscheidung **Datum, Kernsatz und Backlog-Nummer**. Begründung und Zusammenhang stehen in `docs/ENTSCHEIDUNGEN.md`: bei Widerspruch oder Unklarheit dort nachschlagen (`grep -n` auf Datum oder Stichwort). Abgelöste Einträge fehlen hier. Neue Entscheidungen kommen nur in `docs/ENTSCHEIDUNGEN.md`, danach `python3 scripts/kontext_kurz.py`.
 
@@ -211,7 +211,7 @@ Aus `docs/ARBEITSREGELN.md` nur die genannten Abschnitte lesen (`grep -n '^## ' 
 - 29.11. Ausgaben nach Art getrennt: runs/ (ein Ordner je Agenten-Lauf), reports/ (Belege), logs/ (nur .log), kontext/ (Archiv, Privates)
 - 29.11. „Entfernen“ heißt aus dem Repo löschen (Git-Historie bleibt), kein archive/ (CI-14, CI-71, CI-106)
 - 29.11. Doku nach dem Umbau: RAW_INVENTUR_2026-11.md bleibt auf dem Stand vom 14.11., mit einem Hinweissatz oben und einer Namenstabelle alt → neu am Ende
-- 29.11. Serien-Skripte des Sekretärs heißen künftig scripts/serie_<datum>.sh (Vorlage in src/ci/agent/README.md)
+- 29.11. Serien-Skripte des Sekretärs heißen künftig scripts/serie_<datum>.sh (Vorlage in src/ci/agent/README.md) *[teilweise ersetzt: Pfad ersetzt am 13.12. durch `scripts/serien/serie_<datum>.sh`.]*
 - 29.11. Länder-Modul fertig (CI-188, Stufe C). (CI-188)
 - 29.11. Rohdaten flach nach Quelle (CI-135, Stufe D). (CI-135)
 - 29.11. Backups außerhalb des Repos (Stufe E): ~/Projekte/country-intelligence-backups/ (pfade.BACKUPS, änderbar über CI_BACKUPS)
