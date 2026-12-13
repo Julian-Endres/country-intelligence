@@ -1,6 +1,6 @@
 # Arbeitsregeln – Country Intelligence
 
-**Stand:** 29.11.2026 · freigegeben von Julian am 29.11.2026.
+**Stand:** gilt, was committet ist (`git log docs/ARBEITSREGELN.md`). Erste Fassung 29.11.2026.
 
 Die Kurzfassung der Regeln steht in `CLAUDE.md` und wird bei jedem Start geladen. Hier steht das **Warum**: jede Regel mit ihrem **Anker-Fall** (Datum, Backlog-Nummer). Nachschlagen, wenn eine Regel unklar ist oder ein ähnlicher Fall auftritt. Alte Nummern aus dem Kommunikationsprotokoll (R1–R12, Fall 1–11) stehen in Klammern, damit Verweise in alten Chat-Dokus auffindbar bleiben. Quelle: `kontext/dokumente/KOMMUNIKATIONSPROTOKOLL_Claude_Julian.md` und die Chat-Dokus in `kontext/chats/`.
 
@@ -29,6 +29,7 @@ Die Kurzfassung der Regeln steht in `CLAUDE.md` und wird bei jedem Start geladen
 - **Plausible Erklärungen gegen einen Kontrollfall prüfen.** *Anker 10.11.: „Bolivien meldet verzögert an Comtrade“ klang schlüssig; erst Japan als bekannt vollständiger Melder zeigte den Ladefehler (#88).*
 - **Kritisch nachfragen statt übernehmen** (1.4): fehlende Daten → Quellenlücke oder eigener Filter? Extreme Werte → Kontext recherchieren. Attraktive Narrative → gegen den SAM-Vergleich prüfen. *Anker Juni/Juli: UNODC-Gefängnisdaten „fehlten“ wegen eines Jahresfilters; Brasiliens ACLED-Tote waren überwiegend Polizeigewalt; „Bolivien als Kokain-Sonderfall“ hielt dem Vergleich nicht stand.*
 - **Der Kontrollfall trennt Ladefehler von Quellenunterschied.** *Anker 11.11.: USA und DEU stimmen gegen die Weltbank, also liegt die Bolivien-Abweichung an den Quellen.*
+- **Feste Kontrollländer bei jeder Prüfung: BOL, DEU, USA, JPN, NGA**, jeweils gegen die Originaldatei. **Dazu drei Randfälle für dünne Datenlage: IRQ** (Konflikt, Lücken in Erhebungen), **MDV** (Inselstaat, mittlere Lage) und **TUV** (Kleinstinselstaat, sehr dünn). Die fünf Kontrollländer sind bekannt vollständige Melder und trennen Ladefehler von Quellenunterschied; die Randfälle zeigen, ob eine Prüfung oder ein Loader bei fehlenden Werten laut meldet statt still durchzulaufen (Regel §7). Fehlt ein Randfall in der Quelle, steht das im Befund, es ist kein Erfolg. *Anker 10./11.11. (zwei Punkte oben): JPN, USA und DEU trennten Ladefehler von Quellenunterschied. Als feste Liste bisher nur in `CLAUDE.md` (29.11.), am 13.12. hierher übernommen.*
 - **Vor dem Einstufen die Originaldatei fragen.** *Anker 14.11.: Die Hälfte der V-Dem-Befunde war mit zwei Zeilen Python an der CSV geklärt. 15.11.: CAF „Columbia“ und GHI Kongo wären ohne Blick in die Rohdatei falsch gelöst worden.*
 - **„Kein Loader im Repo“ erst nach einer Suche nach dem Rohdatei-Namen.** *Anker 14.11.: SIPRI hatte einen Loader unter anderem Namen.*
 - **Eine installierte App ist noch kein Sync-Client; „nicht in /Applications“ heißt nicht „nicht installiert“.** Erst den Ort prüfen. *Anker 14.11.: Drive lief nur als Chrome-Web-App. 25.10.: VS Code lag dreimal im Download-Ordner.*
@@ -62,6 +63,7 @@ Die Kurzfassung der Regeln steht in `CLAUDE.md` und wird bei jedem Start geladen
 - **Test-DB aus dem echten Dump, Erfolgs- und Abbruchfall.** *Anker 15.11.: Hofstede-Test traf die Zahlen des echten Laufs genau.*
 - **Kontrollfall für jede neue Prüfung:** Testkopie mit absichtlich falscher Zahl. *Anker 24.11.: Kasten-Prüfung meldete 9.999 statt 1.591 korrekt.*
 - **Prüfregeln und Schreibregeln nutzen dieselbe Definition.** *Anker 15.11.: R4.2 zählte jeden Code ohne Einheit als Fehler, obwohl Metadaten v3 bei Indizes keine verlangt.*
+- **Standard erst nach zwei Fällen mit Prüfung.** Eine Regel wird erst Standard (Pflicht, Checkliste, Vorlage), wenn sie quellenübergreifend gilt (zweiter echter Fall oder sicher bei jeder neuen Quelle) und prüfbar ist (Readiness-Prüfung, Abbruch im Code oder Test). Sonst bleibt sie Notiz im Abschlussdokument. *Anker 13.12.: DB-1.5-Plan, „Standard-Ernte“ (Julian: „Idee gut“).*
 
 ## 7. Nichts still schlucken
 - **Ein leeres Ergebnis ist ein Befund.** *Anker 14.11.: WB-Abgleich, DB 0 gegen API 721 (#144).*
@@ -71,6 +73,8 @@ Die Kurzfassung der Regeln steht in `CLAUDE.md` und wird bei jedem Start geladen
 - **Gefilterte Zeilen ins Log.** *Anker 11.11.: „World“ still gefiltert, richtig, aber unsichtbar.*
 - **Kein stilles `continue`, kein `except: pass`, kein `2>/dev/null`.** *Anker 15.11.: GITOC verlor beide Koreas seit Mai durch `continue`; 14.11.: `2>/dev/null` verschluckte, warum launchd nichts fand; 25.11.: FH 1982–1989 still übersprungen.*
 - **Ein Abbruch durch das Limit sieht aus wie ein fertiger Lauf.** *Anker 14.11.: GITOC-Lauf blieb auf „neu“ (#141).*
+- **Ein Loader, der nicht startet, ist ein Prüfbefund,** nicht „nicht betroffen“. *Anker Fall TI: Das Audit scheiterte am `KeyError`, genau dort lag der Kosovo-Fehler. Bisher nur in `CLAUDE.md` (29.11.).*
+- **Ein grüner Readiness-Check heißt nicht fertig.** Er sieht viele echte Datenfehler nicht, die stehen nur im Backlog. Umgekehrt: ohne Check-Lauf keine Fortschrittsaussage. *Bisher nur in `CLAUDE.md` (29.11.).*
 
 ## 8. Datenarbeit
 - **Neue Quelle: erst verstehen, dann laden** (1.5). Rohdaten-Struktur, Feldbedeutung, Methodik zu Ausgaben und Revisionen, Zielschema (Tabelle oder Zeitreihe) gemeinsam, dann Loader. *Anker 15.11.: GHI mischte 5 Berichtsausgaben.*
@@ -87,6 +91,7 @@ Die Kurzfassung der Regeln steht in `CLAUDE.md` und wird bei jedem Start geladen
 - **Ein doppelter Ladelauf ohne Aufräumen ergänzt, statt zu korrigieren.** *Anker 25.11.: coups und Verfassungsereignisse doppelt (CI-163).*
 - **Upsert-Zähler sind kein Zuwachs** (P13). *Anker 13./14.11.: „8,07 Mio. geschriebene Zeilen“ im Comtrade-Log, echter Zuwachs laut Zählung `trade_products` +2,47 Mio.*
 - **Spaltennamen nie raten.** *Anker 14.11.: `sources.source_id` statt `id`, die ganze lesende Transaktion brach ab.*
+- **Lesende Transaktionen erlauben kein `CREATE TEMP VIEW`,** dann je Abfrage ein CTE. *Bisher nur in `CLAUDE.md` (29.11.).*
 - **`concat_ws` statt `||`**, wenn ein Teil NULL sein kann. *Anker 23.11.: `reference || …` hätte bei NULL den Text gelöscht.*
 - **Zusammenhänge:** Skalenrichtung klären, Wohlstand als verdeckter Dritter, Land-Jahre nicht unabhängig. *Anker 25.11.: FH 1 = am besten, unbesehen ergibt das ein falsches Vorzeichen.*
 
@@ -157,3 +162,11 @@ Die Kurzfassung der Regeln steht in `CLAUDE.md` und wird bei jedem Start geladen
 **Nicht übernommen** (galt nur für frühere Arbeitswege): WSL2-Eigenheiten (`^M`, `dos2unix`, manueller Postgres-Start), Projektwissen-Suche für CSVs (R2-Zusatz), Übertragen per `device_commit_files` mit Prüfsumme, DB-Stand aus dem Dump lesen. In Claude Code arbeitet Claude direkt im Repo.
 
 Herkunft: `kontext/dokumente/KOMMUNIKATIONSPROTOKOLL_Claude_Julian.md` (Stand 10.07., Nachträge 10.11. und 15.11.), Abschnitte „Muster“ und „Korrekturen“ aller Chat-Dokus 15.05.–26.11. in `kontext/chats/`, claude.ai-Chats 26./27.11. ohne Doku.
+
+## 14. Eigene Schritte prüfen und lernen
+- **Julian sieht jede Änderung vor dem Commit als Diff** (VS Code, Source Control). Claude ändert nur Dateien und meldet je Änderung drei Zeilen: was, warum, woran man einen Fehler erkennt. Julian stagt einzeln, schreibt die Commit-Nachricht selbst und pusht. *Anker 13.12.: „Im Endeffekt copy paste ich Befehle mit ner Scheinkontrolle.“*
+- **Nie „Alle stagen“ und nie „Änderungen verwerfen“.** Alles stagen entspricht `git add .` im öffentlichen Repo; Verwerfen löscht eine neue Datei endgültig.
+- **Jede Migration beginnt mit einer Lesekarte** (Was, Warum, Betrifft, Kontrolle, Abbruch, Fehlerbild, Baustein). Zahlen darin stammen aus einer Abfrage, sonst steht dort Schätzung.
+- **Vorhersage vor dem Probelauf.** Julian notiert die erwartete Kontrollzahl, der Probelauf bestätigt sie oder ist ein Befund. Erwartet, Probe und nachher stehen in der Commit-Nachricht.
+- **Probeläufe und Prüfdateien mit psql-Befehlen startet Julian**, weil `db_lesen.sh` Backslashes ablehnt und nur lesend verbindet. *Anker 13.12., DB-1.5-Plan P0.*
+- **Eine Lernkarte je Woche** zu einem Git- oder SQL-Baustein, der in der Woche wirklich vorkam, mit einer kleinen Übung ohne Risiko.
