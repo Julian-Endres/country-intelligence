@@ -24,5 +24,15 @@
     ],
     "disableBypassPermissionsMode": "disable"
   },
-  "autoMemoryEnabled": false
+  "autoMemoryEnabled": false,
+    "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          { "type": "command", "command": "python3 \"${CLAUDE_PROJECT_DIR}/.claude/hooks/befehlswache.py\"", "timeout": 10 }
+        ]
+      }
+    ]
+  }
 }
