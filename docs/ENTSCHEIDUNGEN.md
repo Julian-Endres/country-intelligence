@@ -1,6 +1,6 @@
 # Entscheidungen – Country Intelligence
 
-**Stand:** 29.11.2026 · freigegeben von Julian am 29.11.2026, alle Blöcke 15.05.–29.11. Aus Mai–Okt. stehen nur Entscheidungen, die heute noch gelten oder auf die spätere verweisen.
+**Stand:** gilt, was committet ist (`git log docs/ENTSCHEIDUNGEN.md`); erste Fassung 29.11.2026, Blöcke 15.05.–29.11., seither laufend ergänzt. Aus Mai–Okt. stehen nur Entscheidungen, die heute noch gelten oder auf die spätere verweisen.
 
 Hier steht, **was Julian entschieden hat**, mit Datum und Backlog-Bezug. Nicht hier: offene Arbeit (Notion-Backlog), Arbeitsregeln (`CLAUDE.md`, `docs/ARBEITSREGELN.md`), Loader-Pflichten (`docs/PIPELINE_STANDARD.md`), Zahlen zum Stand (DB). Je Thema in zeitlicher Reihenfolge. Eine abgelöste Entscheidung bleibt stehen und bekommt **„ersetzt durch …“**, damit alte Chat-Dokus lesbar bleiben. *Kursiv* = Vorschlag oder von Claude umgesetzt, nicht ausdrücklich entschieden.
 
