@@ -1,6 +1,6 @@
 # Kontext-Kurzfassung – Country Intelligence
 
-<!-- ERZEUGT von scripts/kontext_kurz.py, nicht von Hand ändern. Quelle: docs/ENTSCHEIDUNGEN.md. Quellen-Fingerabdruck: e28350b07682b662 -->
+<!-- ERZEUGT von scripts/kontext_kurz.py, nicht von Hand ändern. Quelle: docs/ENTSCHEIDUNGEN.md. Quellen-Fingerabdruck: 62da595d9f2f9ea8 -->
 
 Pflichtlektüre neben `CLAUDE.md` (automatisch geladen). Hier steht je Entscheidung **Datum, Kernsatz und Backlog-Nummer**. Begründung und Zusammenhang stehen in `docs/ENTSCHEIDUNGEN.md`: bei Widerspruch oder Unklarheit dort nachschlagen (`grep -n` auf Datum oder Stichwort). Abgelöste Einträge fehlen hier. Neue Entscheidungen kommen nur in `docs/ENTSCHEIDUNGEN.md`, danach `python3 scripts/kontext_kurz.py`.
 
@@ -225,6 +225,7 @@ Aus `docs/ARBEITSREGELN.md` nur die genannten Abschnitte lesen (`grep -n '^## ' 
 - 13.12. Hooks in zwei Stufen eingerichtet: H1 Befehlswache in .claude/settings.json (gilt überall), S Sessionstart und E Sessionende nur lokal in .claude/settings.local.jso...
 - 13.12. Codex-Rechercheautomation per launchd plus codex exec (Option A, Julian),
 - 13.12. Es gilt, was committet ist; jede ENTWURF_-Datei trägt eine Statuszeile, gilt setzt nur Julian
+- 13.12. Projekt-Memory (Claude-App) bleibt vorerst aus, neue Entscheidung nach DB 1.5
 
 ## Server und Abholer
 - 28.11. Proxmox-Server (Ubuntu, Claude Code) wird erst nach Abschluss des Umzugs ins Projekt integriert.

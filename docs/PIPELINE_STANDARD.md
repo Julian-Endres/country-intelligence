@@ -1,6 +1,6 @@
-# Pipeline-Standard (Entwurf)
+# Pipeline-Standard
 
-**Stand:** 15.11.2026 (spätabends) · **Status:** Entwurf, wächst an echten Fällen · Offene Arbeit: Notion-Backlog #110
+**Stand:** gilt, was committet ist (`git log docs/PIPELINE_STANDARD.md`); erste Fassung 15.11.2026 · **Status:** gilt, wächst an echten Fällen, neue Pflichten erst nach zwei Fällen mit Prüfung (`ARBEITSREGELN.md` §6) · Offene Arbeit: Notion-Backlog #110
 
 Dieses Dokument ist der eine Ort für den Loader-Standard. Hier steht, was jeder Loader in
 `src/ci/loader/` können muss und warum. Jede Pflicht hat einen Beleg: einen Fall, in dem
