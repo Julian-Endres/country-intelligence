@@ -11,13 +11,13 @@
 # Schreibt nichts in die DB, kein apply, kein review. Der Agent liest nur als ci_agent_readonly, Ergebnisse nur in runs/.
 # Der FAO_LAND-Kasten vom 01.12. 11:41 (runs/..._fao_land_kasten) beruht auf dem Stand VOR dem Neuladen und ist veraltet.
 #
-# Start (Shell, Repo-Wurzel):   TROCKEN=1 bash scripts/serie_2026-12-01_faostat.sh      (nur Vorprüfung, startet nichts)
-#                               caffeinate -is bash scripts/serie_2026-12-01_faostat.sh 2>&1 | tee -a logs/sekretaer_serie_2026-12-01_faostat_konsole.log
+# Start (Shell, Repo-Wurzel):   TROCKEN=1 bash scripts/serien/serie_2026-12-01_faostat.sh      (nur Vorprüfung, startet nichts)
+#                               caffeinate -is bash scripts/serien/serie_2026-12-01_faostat.sh 2>&1 | tee -a logs/sekretaer_serie_2026-12-01_faostat_konsole.log
 # Wiederanlauf am Nutzungslimit: Lauf verwerfen, 40 min warten, höchstens 3 Versuche. Gesamtgrenze: GRENZE_USD (Standard 4.0,
 # rechnerisch, aus den Protokollen der Läufe dieser Serie); danach startet kein weiterer Lauf. Erwartet rund 2,3 USD (Schätzung).
 # NICHT parallel zu einer anderen Serie starten (die Vorprüfung bricht ab, wenn ein Sekretär-Lauf läuft).
 export LC_ALL=C
-cd "$(dirname "$0")/.." || exit 1
+cd "$(dirname "$0")/../.." || exit 1
 LOG="logs/sekretaer_serie_2026-12-01_faostat.log"
 [ -n "$TROCKEN" ] && LOG=/dev/null
 OUT="runs"

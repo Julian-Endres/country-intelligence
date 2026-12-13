@@ -6,11 +6,11 @@
 # Die Vorprüfung bricht ab, wenn n_observer noch überall 0 ist oder die drei known_issues fehlen.
 # Schreibt nichts in die DB, kein review, kein apply. Der Agent liest nur als ci_agent_readonly, Ergebnisse nur in runs/.
 #
-# Start (Shell, Repo-Wurzel):   TROCKEN=1 bash scripts/serie_2026-12-02_igo.sh
-#                               caffeinate -is bash scripts/serie_2026-12-02_igo.sh 2>&1 | tee -a logs/sekretaer_serie_2026-12-02_igo_konsole.log
+# Start (Shell, Repo-Wurzel):   TROCKEN=1 bash scripts/serien/serie_2026-12-02_igo.sh
+#                               caffeinate -is bash scripts/serien/serie_2026-12-02_igo.sh 2>&1 | tee -a logs/sekretaer_serie_2026-12-02_igo_konsole.log
 # Erwartet rund 0,8 USD (Schätzung: IGO-Kasten 01.12. und Metadaten 25.11. je rund 0,4 USD). Gesamtgrenze GRENZE_USD (Standard 2.0).
 export LC_ALL=C
-cd "$(dirname "$0")/.." || exit 1
+cd "$(dirname "$0")/../.." || exit 1
 LOG="logs/sekretaer_serie_2026-12-02_igo.log"
 [ -n "$TROCKEN" ] && LOG=/dev/null
 OUT="runs"

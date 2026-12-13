@@ -30,13 +30,13 @@
 #   COMTRADE 0,96 USD. Schätzung DDR: 0,5–1,0 USD. Budget 1,0 USD, Gesamtgrenze GRENZE_USD (Standard 1.5, inkl. Wiederanlauf).
 #
 # Start (Shell, Repo-Wurzel):
-#   TROCKEN=1 bash scripts/serie_2026-11-30_ddr.sh   → nur Vorprüfung, startet nichts
-#   caffeinate -i bash scripts/serie_2026-11-30_ddr.sh | tee -a logs/sekretaer_serie_2026-11-30_ddr_konsole.log
+#   TROCKEN=1 bash scripts/serien/serie_2026-11-30_ddr.sh   → nur Vorprüfung, startet nichts
+#   caffeinate -i bash scripts/serien/serie_2026-11-30_ddr.sh | tee -a logs/sekretaer_serie_2026-11-30_ddr_konsole.log
 # Wiederanlauf am Nutzungslimit: Lauf verwerfen, 40 min warten, höchstens 3 Versuche.
 # LC_ALL=C: Zahlen mit Punkt als Dezimalzeichen (Nachtserie 30.11.). Die Kostensumme rechnet Python aus kosten.json.
 # NICHT parallel zu einer anderen Serie starten.
 export LC_ALL=C
-cd "$(dirname "$0")/.." || exit 1
+cd "$(dirname "$0")/../.." || exit 1
 LOG="logs/sekretaer_serie_2026-11-30_ddr.log"
 OUT="runs"
 WARTE_MIN=40

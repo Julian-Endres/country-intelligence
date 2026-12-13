@@ -10,8 +10,8 @@
 # erneut (höchstens 3 Versuche je Schritt). Andere Fehler: kein neuer Versuch, laut in der Zusammenfassung.
 # Wiederholbar: Fertige Leitfäden werden nicht neu geschrieben; batch.py plant nur noch offene Codes ein.
 # NICHT parallel zu einer anderen Serie starten.
-# Start (Shell, Repo-Wurzel, venv aktiv):  caffeinate -i bash scripts/serie_2026-11-29.sh
-cd "$(dirname "$0")/.." || exit 1
+# Start (Shell, Repo-Wurzel, venv aktiv):  caffeinate -i bash scripts/serien/serie_2026-11-29.sh
+cd "$(dirname "$0")/../.." || exit 1
 LOG="logs/sekretaer_serie_2026-11-29.log"
 OUT="runs"
 WARTE_MIN=40

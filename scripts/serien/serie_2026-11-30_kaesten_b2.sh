@@ -17,12 +17,12 @@
 # (rechnerisch, Obergrenze; Erfahrung 28.11.: 17 Kästen in 7 Minuten, Kosten damals nicht protokolliert).
 #
 # Start (Shell, Repo-Wurzel, venv aktiv):
-#   TROCKEN=1 bash scripts/serie_2026-11-30_kaesten_b2.sh   → nur Vorprüfung, startet nichts
-#   caffeinate -i bash scripts/serie_2026-11-30_kaesten_b2.sh 2>&1 | tee -a logs/sekretaer_serie_2026-11-30_kaesten_b2_konsole.log
+#   TROCKEN=1 bash scripts/serien/serie_2026-11-30_kaesten_b2.sh   → nur Vorprüfung, startet nichts
+#   caffeinate -i bash scripts/serien/serie_2026-11-30_kaesten_b2.sh 2>&1 | tee -a logs/sekretaer_serie_2026-11-30_kaesten_b2_konsole.log
 # Wiederholbar: saubere Kästen werden nicht neu geschrieben. Am Nutzungslimit: Lauf verwerfen, 40 min warten, höchstens 3 Versuche.
 # NICHT parallel zu einer anderen Serie starten.
 export LC_ALL=C
-cd "$(dirname "$0")/.." || exit 1
+cd "$(dirname "$0")/../.." || exit 1
 LOG="logs/sekretaer_serie_2026-11-30_kaesten_b2.log"
 [ -n "$TROCKEN" ] && LOG=/dev/null   # Trockenlauf schreibt nichts ins Serien-Log (Fall 30.11.: Log enthielt nur den Trockenlauf)
 OUT="runs"

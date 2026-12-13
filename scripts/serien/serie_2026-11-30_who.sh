@@ -8,13 +8,13 @@
 # Vorab (Julian, Shell, Repo-Wurzel):  python3 -m ci.agent.batch WHO --vorschau
 #   Laut Readiness fehlen 28 WHO-Beschreibungen, der Loader kennt 23 Codes (+1 ausgesetzt). Die Vorschau zeigt, welche
 #   Codes dran wären; Codes, die who.py NICHT lädt, bitte vor dem Start nennen (dann wird der Auftrag angepasst).
-# Start:  caffeinate -i bash scripts/serie_2026-11-30_who.sh | tee -a logs/sekretaer_serie_2026-11-30_who_konsole.log
-#   TROCKEN=1 bash scripts/serie_2026-11-30_who.sh   → nur Vorprüfung, startet nichts.
+# Start:  caffeinate -i bash scripts/serien/serie_2026-11-30_who.sh | tee -a logs/sekretaer_serie_2026-11-30_who_konsole.log
+#   TROCKEN=1 bash scripts/serien/serie_2026-11-30_who.sh   → nur Vorprüfung, startet nichts.
 # Wiederanlauf am Nutzungslimit: Lauf verwerfen, 40 min warten, höchstens 3 Versuche. Gesamtgrenze GRENZE_USD (Standard 2.5).
 # Die Kostensumme rechnet Python aus kosten.json (nicht awk): Die Nachtserie 30.11. meldete „0,00 USD“ bei rechnerisch
 # 1,19 USD, weil awk unter deutschem Zahlenformat „0.43“ als 0 las – die Grenze griff dort nicht.
 # NICHT parallel zu einer anderen Serie starten.
-cd "$(dirname "$0")/.." || exit 1
+cd "$(dirname "$0")/../.." || exit 1
 LOG="logs/sekretaer_serie_2026-11-30_who.log"
 OUT="runs"
 WARTE_MIN=40

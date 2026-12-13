@@ -8,13 +8,13 @@
 # Metadaten nur nach einem Leitfaden mit success).
 # Schreibt nichts in die DB, kein apply, kein review. Der Agent liest nur als ci_agent_readonly, Ergebnisse nur in runs/.
 #
-# Start (Shell, Repo-Wurzel):   TROCKEN=1 bash scripts/serie_2026-11-30_fsi.sh      (nur Vorprüfung, startet nichts)
-#                               caffeinate -is bash scripts/serie_2026-11-30_fsi.sh | tee -a logs/sekretaer_serie_2026-11-30_fsi_konsole.log
+# Start (Shell, Repo-Wurzel):   TROCKEN=1 bash scripts/serien/serie_2026-11-30_fsi.sh      (nur Vorprüfung, startet nichts)
+#                               caffeinate -is bash scripts/serien/serie_2026-11-30_fsi.sh | tee -a logs/sekretaer_serie_2026-11-30_fsi_konsole.log
 # Startet sofort (kein Warten). Mac am Netzteil, Deckel offen.
 # Wiederanlauf am Nutzungslimit: Lauf verwerfen, 40 min warten, höchstens 3 Versuche. Gesamtgrenze: GRENZE_USD (Standard 2.0,
 # rechnerisch, aus den Protokollen der Läufe dieser Serie); danach startet kein weiterer Lauf.
 # NICHT parallel zu einer anderen Serie starten.
-cd "$(dirname "$0")/.." || exit 1
+cd "$(dirname "$0")/../.." || exit 1
 LOG="logs/sekretaer_serie_2026-11-30_fsi.log"
 OUT="runs"
 WARTE_MIN=40

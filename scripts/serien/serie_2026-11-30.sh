@@ -6,13 +6,13 @@
 # Länderzuordnung: Die Loader COLDAT und MARPOR sind seit CI-172 gesperrt (Fuzzy-Zuordnung). Die Leitfäden dokumentieren
 # deshalb den Ist-Stand, keine Entscheidung. Metadaten (Indikator-Beschreibungen) gibt es für diese Tabellen-Quellen nicht.
 #
-# Start (Shell, Repo-Wurzel):   TROCKEN=1 bash scripts/serie_2026-11-30.sh     (nur Wartezeit und Vorprüfung, startet nichts)
-#                               caffeinate -is bash scripts/serie_2026-11-30.sh | tee -a logs/sekretaer_serie_2026-11-30_konsole.log
+# Start (Shell, Repo-Wurzel):   TROCKEN=1 bash scripts/serien/serie_2026-11-30.sh     (nur Wartezeit und Vorprüfung, startet nichts)
+#                               caffeinate -is bash scripts/serien/serie_2026-11-30.sh | tee -a logs/sekretaer_serie_2026-11-30_konsole.log
 # Das Skript wartet selbst bis START_UM (Standard 01:30; anderes: START_UM=02:15 ...). Mac am Netzteil, Deckel offen.
 # Wiederanlauf am Nutzungslimit: Lauf verwerfen, 40 min warten, höchstens 3 Versuche. Gesamtgrenze: GRENZE_USD (Standard 2.5,
 # rechnerisch, aus den Protokollen der Läufe dieser Serie); danach startet kein weiterer Lauf.
 # NICHT parallel zu einer anderen Serie starten.
-cd "$(dirname "$0")/.." || exit 1
+cd "$(dirname "$0")/../.." || exit 1
 LOG="logs/sekretaer_serie_2026-11-30.log"
 OUT="runs"
 WARTE_MIN=40

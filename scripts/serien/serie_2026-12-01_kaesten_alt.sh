@@ -7,10 +7,10 @@
 # Schreibt nichts in die DB, kein review/apply. Budget je Kasten 0,5 USD, Summe höchstens 3,0 USD (Erfahrung: 0,11–0,15 je Kasten).
 #
 # Start (Shell, Repo-Wurzel, venv aktiv):
-#   TROCKEN=1 bash scripts/serie_2026-12-01_kaesten_alt.sh   → nur Vorprüfung, startet nichts
-#   caffeinate -i bash scripts/serie_2026-12-01_kaesten_alt.sh 2>&1 | tee -a logs/sekretaer_serie_2026-12-01_kaesten_alt_konsole.log
+#   TROCKEN=1 bash scripts/serien/serie_2026-12-01_kaesten_alt.sh   → nur Vorprüfung, startet nichts
+#   caffeinate -i bash scripts/serien/serie_2026-12-01_kaesten_alt.sh 2>&1 | tee -a logs/sekretaer_serie_2026-12-01_kaesten_alt_konsole.log
 export LC_ALL=C
-cd "$(dirname "$0")/.." || exit 1
+cd "$(dirname "$0")/../.." || exit 1
 LOG="logs/sekretaer_serie_2026-12-01_kaesten_alt.log"
 [ -n "$TROCKEN" ] && LOG=/dev/null   # Trockenlauf schreibt nichts ins Serien-Log (Fall 30.11.: Log enthielt nur den Trockenlauf)
 OUT="runs"

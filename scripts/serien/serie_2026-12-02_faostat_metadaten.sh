@@ -8,12 +8,12 @@
 # keine offenen Codes. Die Vorprüfung unten bricht ab, wenn FAO_FOOD und FAO_FOOD_GRP 0 offene Codes zeigen.
 # Schreibt nichts in die DB, kein review, kein apply. Der Agent liest nur als ci_agent_readonly, Ergebnisse nur in runs/.
 #
-# Start (Shell, Repo-Wurzel):   TROCKEN=1 bash scripts/serie_2026-12-02_faostat_metadaten.sh
-#                               caffeinate -is bash scripts/serie_2026-12-02_faostat_metadaten.sh 2>&1 | tee -a logs/sekretaer_serie_2026-12-02_faostat_metadaten_konsole.log
+# Start (Shell, Repo-Wurzel):   TROCKEN=1 bash scripts/serien/serie_2026-12-02_faostat_metadaten.sh
+#                               caffeinate -is bash scripts/serien/serie_2026-12-02_faostat_metadaten.sh 2>&1 | tee -a logs/sekretaer_serie_2026-12-02_faostat_metadaten_konsole.log
 # Erwartet rund 1,2 USD (Schätzung; Land-Paket mit 13 Codes kostete 0,48 USD am 01.12.). Gesamtgrenze GRENZE_USD (Standard 3.0).
 # NICHT parallel zu einer anderen Serie starten.
 export LC_ALL=C
-cd "$(dirname "$0")/.." || exit 1
+cd "$(dirname "$0")/../.." || exit 1
 LOG="logs/sekretaer_serie_2026-12-02_faostat_metadaten.log"
 [ -n "$TROCKEN" ] && LOG=/dev/null
 OUT="runs"

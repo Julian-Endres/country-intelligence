@@ -13,8 +13,8 @@
 #          relational_table_metadata für beide Tabellen vorhanden (CI-81, 30.11.).
 #
 # Start (Shell, Repo-Wurzel):
-#   TROCKEN=1 bash scripts/serie_2026-11-30_unodc_comtrade.sh   → nur Vorprüfung, startet nichts
-#   caffeinate -i bash scripts/serie_2026-11-30_unodc_comtrade.sh | tee -a logs/sekretaer_serie_2026-11-30_unodc_comtrade_konsole.log
+#   TROCKEN=1 bash scripts/serien/serie_2026-11-30_unodc_comtrade.sh   → nur Vorprüfung, startet nichts
+#   caffeinate -i bash scripts/serien/serie_2026-11-30_unodc_comtrade.sh | tee -a logs/sekretaer_serie_2026-11-30_unodc_comtrade_konsole.log
 #   Nur eine Quelle: NUR=UNODC oder NUR=COMTRADE davorsetzen.
 # Wiederanlauf am Nutzungslimit: Lauf verwerfen, 40 min warten, höchstens 3 Versuche. Gesamtgrenze GRENZE_USD (Standard 2.5,
 # rechnerisch, Summe aus kosten.json aller Läufe dieser Serie, verworfene eingeschlossen); danach startet kein Lauf mehr.
@@ -24,7 +24,7 @@
 # mit fester Code-Liste; die Vorprüfung bricht ab, wenn die Liste nicht genau den offenen, aktiven Codes entspricht.
 # NICHT parallel zu einer anderen Serie starten.
 export LC_ALL=C
-cd "$(dirname "$0")/.." || exit 1
+cd "$(dirname "$0")/../.." || exit 1
 LOG="logs/sekretaer_serie_2026-11-30_unodc_comtrade.log"
 OUT="runs"
 WARTE_MIN=40
