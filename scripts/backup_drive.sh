@@ -8,6 +8,13 @@
 
 set -euo pipefail
 
+# Wach bleiben (08.12.): Am 6.12. schlief der Mac 2 Minuten nach dem Kopieren wieder ein, Drive für Desktop
+# brach den Upload ab ("UNAVAILABLE_WHILE_OFFLINE"), online blieb eine Datei mit 0 Bytes.
+# caffeinate -i hält den Mac wach, solange das Skript läuft, einschließlich der Upload-Wartezeit unten.
+if [ -z "${CI_WACH:-}" ]; then
+  CI_WACH=1 exec /usr/bin/caffeinate -i /bin/bash "$0" "$@"
+fi
+
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 DB="country_intelligence"
 LOG="$REPO/logs/backup.log"
@@ -74,4 +81,10 @@ echo "Kopie: $KOPIE"
 
 # Kein Auflisten des Drive-Ordners: macOS verweigert es Hintergrundprozessen (launchd), Kopieren per Pfad geht.
 # Ob die Datei online angekommen ist, zeigt Drive selbst (Ordner CountryIntelligence/backups).
+# Drive lädt nach dem cp im Hintergrund hoch. Das Skript wartet wach, damit der Upload fertig werden kann
+# (216 MB brauchen über langsames Netz mehrere Minuten). Wartezeit in Sekunden über CI_UPLOAD_WACH, 0 = nicht warten.
+UPLOAD_WACH="${CI_UPLOAD_WACH:-1800}"
+echo "Warte $UPLOAD_WACH s wach auf den Drive-Upload ($(date '+%H:%M:%S'))"
+sleep "$UPLOAD_WACH"
+echo "Ob die Datei online vollständig ist, zeigt nur Drive selbst: Größe von $(basename "$DATEI") prüfen ($GROESSE Bytes)."
 echo "=== fertig"

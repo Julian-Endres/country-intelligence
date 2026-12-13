@@ -8,11 +8,20 @@
 # Aufruf von Hand: bash scripts/comtrade_abgleich.sh   (Exit 1 = es gab mindestens einen ALARM)
 
 set -u
+
+# Wach bleiben (08.12.): launchd startet den Job oft in einem kurzen DarkWake, danach schlief der Mac
+# wieder ein und rsync riss nach einer Stunde ab (6./7.12.). caffeinate -i hält den Mac wach, solange
+# das Skript läuft. Grenze: Bei zugeklapptem Deckel im Akkubetrieb schläft der Mac trotzdem.
+if [ -z "${CI_WACH:-}" ]; then
+  CI_WACH=1 exec /usr/bin/caffeinate -i /bin/bash "$0" "$@"
+fi
 REPO="$HOME/Projekte/country-intelligence"
 SERVER="${SERVER:-je@koelschensa}"   # nur für den Alarmtest überschreibbar
 ZIEL="$REPO/data/raw/comtrade_api"
 LOG="$REPO/logs/comtrade_abgleich.log"
-SSH_OPT="-o BatchMode=yes -o ConnectTimeout=20"
+# ServerAlive: eine tote Verbindung fällt nach ca. 60 s auf statt nach einer Stunde (08.12.)
+SSH_OPT="-o BatchMode=yes -o ConnectTimeout=20 -o ServerAliveInterval=15 -o ServerAliveCountMax=4"
+HOST="${SERVER#*@}"
 FEHLER=0
 
 mkdir -p "$ZIEL" "$REPO/logs"
@@ -27,8 +36,20 @@ alarm() {
 
 log "Start"
 
+# 0 Auf das Netz warten (08.12.: Job lief beim Aufklappen los, bevor WLAN/Tailscale standen)
+VERSUCH=0
+until nc -z -G 10 "$HOST" 22 >> "$LOG" 2>&1; do
+  VERSUCH=$((VERSUCH + 1))
+  if [ "$VERSUCH" -ge 10 ]; then
+    log "Server $HOST nach $VERSUCH Versuchen (ca. 5 min) nicht erreichbar"
+    break
+  fi
+  log "Server $HOST nicht erreichbar, Versuch $VERSUCH, neuer Versuch in 30 s"
+  sleep 30
+done
+
 # 1 Rohdaten holen (ohne --delete)
-rsync -a --partial -e "ssh $SSH_OPT" "$SERVER:country-intelligence/data/raw/comtrade_api/" "$ZIEL/" >> "$LOG" 2>&1
+rsync -a --partial --timeout=120 -e "ssh $SSH_OPT" "$SERVER:country-intelligence/data/raw/comtrade_api/" "$ZIEL/" >> "$LOG" 2>&1
 rc=$?
 if [ $rc -ne 0 ]; then
   alarm "rsync fehlgeschlagen, Exit $rc"
