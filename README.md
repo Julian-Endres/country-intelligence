@@ -1,5 +1,7 @@
 # Country Intelligence
 
+![Database](https://img.shields.io/badge/database-v1.0-2ea44f) ![Next](https://img.shields.io/badge/next-v1.5%20·%2030%20Dec%202026-orange) ![Sources](https://img.shields.io/badge/sources-60-blue) ![Data points](https://img.shields.io/badge/data%20points-16.6M-blue) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-18-336791)
+
 **One place to compare countries, with honest notes on every number.**
 
 Country Intelligence brings together data on the world's countries from **60 international sources** (World Bank, WHO, the UN, research projects on democracy, conflict and trade, and many more) and makes them comparable. In total it holds about **16.6 million data points**: 5.6 million values such as life expectancy or GDP per person, and 11.1 million records on how countries relate to each other, such as trade flows, diplomatic ties, UN votes and armed conflicts.
@@ -11,6 +13,16 @@ The goal is to answer questions about countries, not just to show numbers:
 The project started in Cochabamba, Bolivia, during a sabbatical in 2026. Analyses use **Germany as the reference point**, compared with a Latin American selection: **Colombia, Peru, Argentina, Bolivia and Mexico**.
 
 *Figures: exact counts from the database on 12 Dec 2026.*
+
+> ### 🚧 Now building: **Database 1.5** and **Search Beta** · due 30 Dec 2026
+>
+> | | Release | Focus | Status |
+> |---|---|---|---|
+> | ✅ | **v1.0** · 2 Dec 2026 | Every known data error fixed or documented | released |
+> | 🔨 | **v1.5** · 30 Dec 2026 | Stricter readiness check (v7), silent errors fixed or flagged, metadata gaps closed, backup and tag `db-v1.5` | in progress |
+> | 🔨 | **Search Beta** · 30 Dec 2026 | Ask in everyday language, with its own readiness check and a frozen test set | in progress |
+> | 🔜 | **Gold** · January 2027 | First official analysis page, after the Peru draft | planned |
+> | 🔜 | **Platform** | World map and country profiles | later |
 
 ---
 
@@ -66,6 +78,15 @@ Education, infrastructure and history are still thin and need more sources. The 
 - ✅ A home server collects new trade data and new releases of sources every day.
 - ⏳ First analysis pages: Peru (draft), gold (next).
 
+### Plan until 30 Dec 2026
+
+Two goals, each with its own measurable check, both due on **30 Dec 2026**:
+
+- **Database 1.5:** a stricter readiness check (version 7) passes, every error that could silently distort an analysis is fixed or documented as a known issue with a warning, the metadata gaps are closed, and the state is backed up and tagged `db-v1.5`.
+- **Search beta:** the everyday-language search gets its own readiness check against a frozen test set. The aim is "nothing gets worse" and "no unchecked statement is shown", not a high hit rate.
+
+Not part of this plan: new sources, rebuilding the locked loaders, the platform and the API. Those come after the turn of the year.
+
 ## Limitations
 
 - Some sources end early or cover few countries; this is documented per indicator, not hidden.
@@ -78,3 +99,5 @@ Education, infrastructure and history are still thin and need more sources. The 
 ## For developers
 
 PostgreSQL database with a Python pipeline, an AI agent that proposes metadata for human review, and a FastAPI layer. Architecture, tables, rules, code structure and setup: **[`PROJECT_CONTEXT.md`](PROJECT_CONTEXT.md)**.
+
+Working rules for AI assistants are in `CLAUDE.md` (short, loaded automatically); decisions are dated in `docs/ENTSCHEIDUNGEN.md`, with a generated summary in `docs/KONTEXT_KURZ.md`. Only what is committed counts as valid. These working documents are in German.

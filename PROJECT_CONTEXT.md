@@ -1,6 +1,6 @@
 # Project Context — Country Intelligence Layer
 
-**Last updated:** 2026-12-12 · Structure and status. **All exact figures sit in one block, "Key figures", and come from `sql/checks/2026-11-14_readme_kennzahlen.sql`.** To refresh them, run that query; the rest of this file is kept free of counts so it does not go stale.
+**Last updated:** 2026-12-13 · Structure and status. **All exact figures sit in one block, "Key figures", and come from `sql/checks/2026-11-14_readme_kennzahlen.sql`.** To refresh them, run that query; the rest of this file is kept free of counts so it does not go stale.
 
 ---
 
@@ -18,7 +18,7 @@ The project started in Bolivia, during a sabbatical. Analyses now use Germany as
 
 ---
 
-## Direction (10 Nov 2026, DB v1.0 reached 2 Dec 2026, updated 12 Dec 2026)
+## Direction (10 Nov 2026, DB v1.0 reached 2 Dec 2026, updated 13 Dec 2026)
 
 | Track | What | Role | Rhythm |
 |---|---|---|---|
@@ -41,6 +41,13 @@ The project started in Bolivia, during a sabbatical. Analyses now use Germany as
 - **Home server:** daily Comtrade collector (since 3 Dec 2026, extended to all reporters on 11 Dec 2026) and a re-downloader for file sources (stage 1: WDI, WGI, World Bank classifications, WorldRiskIndex, GHSL). Both store raw data only; loading them into the database is a later step.
 - **Context for Claude:** a generated data map (`docs/DATENKARTE.md`) and a short decision summary (`docs/KONTEXT_KURZ.md`) keep sessions small.
 
+**Plan until 30 Dec 2026 (decided 13 Dec 2026, consolidation contract 13–31 Dec, motto "standardise and professionalise what already exists"):**
+- **DB 1.5:** the readiness check moves to version 7 and must pass; every class-A error (a value or unit that is wrong and silently distorts an analysis) is fixed or recorded in `known_issues` with a warning; gaps in `loader_script` and `obs_status` are closed; docs are regenerated; backup, push and tag `db-v1.5`. Three migrations (DASID correction, metadata, known-issue bundle). Not included: new sources, loader rebuilds, schema changes, search.
+- **Search beta:** its own readiness check (script with seven checkpoints) against a frozen test set (the existing sets plus new "why" and gold questions). Target: nothing worse than the baseline, no unchecked statement visible, gold as the first real use case. One migration, run after the metadata migration of DB 1.5.
+- **Rule against growth:** a new finding joins DB 1.5 only if it is an error in values already loaded and class A; for the search only if it is a pattern (at least two questions). Everything else goes to a parking list for January.
+- **Working rules (reworked 13 Dec 2026, pilot for two weeks):** a slimmer `CLAUDE.md`, a rule that every document is named with full path, place and status, a status line on every `ENTWURF_` file (only Julian sets "valid"), and "project files are a workbench, not the truth". Three hooks guard Claude Code on the Mac: H1 blocks forbidden commands, S and E run at session start and end (time account). H1 is tested with 8 cases in a container, S and E still need a test on the Mac. `docs/FANGNETZ_2026-12-13.md` lists symptom → cause → check → way back for every change of that day. Series scripts of the secretary now live in `scripts/serien/`.
+- **Research automation:** a scheduled Codex run (`launchd` plus `codex exec`) collects source research on weekdays from 14 Dec 2026. It writes only into its own control folder; its use of quota is not yet measured.
+
 This replaces the July plan ("Sprint 2: visualization layer" and the v1.0 definition of done). Domain write-ups for the Notion encyclopedia are no longer a goal of their own; knowledge now grows in source guides (written by the secretary) and short projects.
 
 ---
@@ -50,10 +57,11 @@ This replaces the July plan ("Sprint 2: visualization layer" and the v1.0 defini
 | What | Where |
 |---|---|
 | Data and metadata | The database |
-| Open work | Notion backlog (private). **This file keeps no list of open items.** |
+| Open work | Backlog in a private Obsidian vault (local, not in git); Notion is read-only since 13 Dec 2026. **This file keeps no list of open items.** |
 | Checked and accepted data facts | Table `known_issues` |
 | Decisions, dated | `docs/ENTSCHEIDUNGEN.md` (German) |
-| Working rules | `CLAUDE.md` (short, loaded by Claude Code at every start), details in `docs/ARBEITSREGELN.md` (German) |
+| Working rules | `CLAUDE.md` (short, loaded by Claude Code at every start), details in `docs/ARBEITSREGELN.md` (German); hooks and permissions: `.claude/README.md` |
+| Safety net for the rule changes of 13 Dec 2026 | `docs/FANGNETZ_2026-12-13.md` (German) |
 | Commands, checked against the code | `docs/BEFEHLE.md` (German) |
 | Loader rules | `docs/PIPELINE_STANDARD.md` |
 | Sources loaded / not loaded | `docs/SOURCES_AVAILABLE.md` / `docs/SOURCES_CANDIDATES.md` |
@@ -369,7 +377,9 @@ country-intelligence/
 │   └── gemeinsam/         # Shared code: DB connection (db.py), paths and raw-data lookup (pfade.py, quellen.csv), standard extract (abzug.py)
 │       └── laender/       # Country module: mapping, per-source lists, countries master file (README.md there)
 ├── tests/                 # Tests for the country module, paths and loaders
+├── .claude/               # Claude Code control: permissions, hooks (H1 in git, S and E local only), skills; see .claude/README.md
 ├── scripts/
+│   ├── serien/            # Series scripts of the secretary agent (one per series)
 │   ├── launchd/           # Schedules on the Mac: weekly backup, daily checks of the server collectors
 │   ├── server/            # systemd units for the home server
 │   ├── backup_drive.sh    # Backup: pg_dump to ../country-intelligence-backups/ and Google Drive
