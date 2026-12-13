@@ -1,6 +1,6 @@
 # Kontext-Kurzfassung – Country Intelligence
 
-<!-- ERZEUGT von scripts/kontext_kurz.py, nicht von Hand ändern. Quelle: docs/ENTSCHEIDUNGEN.md. Quellen-Fingerabdruck: 1c9fd144cf27b5d2 -->
+<!-- ERZEUGT von scripts/kontext_kurz.py, nicht von Hand ändern. Quelle: docs/ENTSCHEIDUNGEN.md. Quellen-Fingerabdruck: cf517780bfc9abba -->
 
 Pflichtlektüre neben `CLAUDE.md` (automatisch geladen). Hier steht je Entscheidung **Datum, Kernsatz und Backlog-Nummer**. Begründung und Zusammenhang stehen in `docs/ENTSCHEIDUNGEN.md`: bei Widerspruch oder Unklarheit dort nachschlagen (`grep -n` auf Datum oder Stichwort). Abgelöste Einträge fehlen hier. Neue Entscheidungen kommen nur in `docs/ENTSCHEIDUNGEN.md`, danach `python3 scripts/kontext_kurz.py`.
 
@@ -218,6 +218,12 @@ Aus `docs/ARBEITSREGELN.md` nur die genannten Abschnitte lesen (`grep -n '^## ' 
 - 29.11. Sessionstart und Sessionende als Skills /sessionstart und /sessionende (.claude/skills/)
 - 29.11. Auto Memory von Claude Code aus ("autoMemoryEnabled": false in .claude/settings.json)
 - 02.12. ENTWURF_-Migrationen nach dem Lauf umbenennen: Noch nicht versionierte Dateien mit mv, nicht mit git mv.
+- 13.12. Regelwerk-Umbau als Paket, Pilot für zwei Wochen:
+- 13.12. Pflichtlektüre neu: CLAUDE.md (lädt automatisch) und docs/KONTEXT_KURZ.md, der Rest nur gezielt;
+- 13.12. Julian prüft jede Änderung als Diff und committet selbst;
+- 13.12. Feste Kontrollländer BOL, DEU, USA, JPN, NGA, dazu Randfälle IRQ, MDV, TUV, CHN
+- 13.12. Hooks in zwei Stufen eingerichtet: H1 Befehlswache in .claude/settings.json (gilt überall), S Sessionstart und E Sessionende nur lokal in .claude/settings.local.jso...
+- 13.12. Codex-Rechercheautomation per launchd plus codex exec (Option A, Julian),
 
 ## Server und Abholer
 - 28.11. Proxmox-Server (Ubuntu, Claude Code) wird erst nach Abschluss des Umzugs ins Projekt integriert.
