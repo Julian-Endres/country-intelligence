@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- ENTWURF (Claude, 15.12.2026): schreibt täglich 13:55 die JSON für das Download-Dashboard,
+     nach den Abgleichen 13:00/13:20/13:40 und vor dem Tagesabgleich in der Cloud um 14:00.
+     Setzt voraus, dass scripts/ENTWURF_download_uebersicht.py zu scripts/download_uebersicht.py umbenannt ist. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>de.julian.ci-download-uebersicht</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/julianendres/Projekte/country-intelligence/venv/bin/python3</string>
+    <string>/Users/julianendres/Projekte/country-intelligence/scripts/download_uebersicht.py</string>
+    <string>--json</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PYTHONPATH</key>
+    <string>/Users/julianendres/Projekte/country-intelligence/src</string>
+  </dict>
+  <key>WorkingDirectory</key>
+  <string>/Users/julianendres/Projekte/country-intelligence</string>
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key>
+    <integer>13</integer>
+    <key>Minute</key>
+    <integer>55</integer>
+  </dict>
+  <key>StandardOutPath</key>
+  <string>/Users/julianendres/Projekte/country-intelligence/logs/download_uebersicht_launchd.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/julianendres/Projekte/country-intelligence/logs/download_uebersicht_launchd.log</string>
+</dict>
+</plist>
