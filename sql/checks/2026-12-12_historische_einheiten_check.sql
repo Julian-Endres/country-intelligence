@@ -1,6 +1,15 @@
 -- ENTWURF (Claude, 12.12.2026) – Readiness-Prüfung zu historischen Einheiten (CI-105, CI-181). NUR LESEND.
--- Aufruf (Shell, Repo-Wurzel): scripts/db_lesen.sh -f sql/checks/ENTWURF_2026-12-12_historische_einheiten_check.sql > reports/laender/2026-12-12_historische_einheiten_check.txt 2>&1
+-- Aufruf (Shell, Repo-Wurzel): siehe docs/BEFEHLE.md, Abschnitt Readiness (psql, weil die Datei Backslash-Befehle nutzt).
 -- Jede Prüfung soll 0 Zeilen liefern, Prüfung 1 ist eine Übersicht (so sieht man, welche Quellen historische Einheiten tragen).
+-- 15.12.: Sitzung read only und Kopfzeile wie im Readiness-Check.
+
+SET default_transaction_read_only = on;
+\if :{?commit}
+\else
+\set commit 'unbekannt'
+\endif
+SELECT current_database() AS datenbank, :'commit' AS git_commit, now() AS geprueft_am,
+       current_setting('transaction_read_only') AS read_only;
 
 SELECT '== 1. Übersicht: Werte historischer Einheiten je Quelle (kein Fehler, nur Sicht; heute nur UNGAIP erwartet)' AS pruefung;
 SELECT s.short_code, c.iso_numeric, c.name, count(*) AS werte, min(i.time_period) AS von, max(i.time_period) AS bis

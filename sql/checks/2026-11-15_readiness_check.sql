@@ -53,8 +53,18 @@
 SET default_transaction_read_only = on;
 SET statement_timeout = '10min';
 
+-- Kopfzeile (15.12.): Git-Stand kommt von außen, Aufruf mit -v commit="$(git rev-parse --short HEAD)".
+-- Fehlt die Variable, steht 'unbekannt' im Bericht (das ist ein Befund, kein Abbruch).
+\if :{?commit}
+\else
+\set commit 'unbekannt'
+\endif
+
 \echo '=== R00 Zeitpunkt und Grundzahlen'
-SELECT now()                                    AS geprueft_am,
+SELECT 'v6 (02.12.2026)'                        AS check_version,
+       current_database()                       AS datenbank,
+       :'commit'                                AS git_commit,
+       now()                                    AS geprueft_am,
        (SELECT count(*) FROM indicators)        AS werte,
        (SELECT count(*) FROM indicator_metadata) AS codes_metadaten,
        (SELECT count(*) FROM sources)           AS quellen,
