@@ -21,9 +21,13 @@
 - **DBeaver** (eigene SELECT-Abfragen, Entscheidung 13.12.): Neue Verbindung → PostgreSQL; Host, Port und Datenbank wie in `.env` (`DB_HOST`, `DB_PORT`, `DB_NAME`), Benutzer `ci_agent_readonly`, Passwort = `DB_AGENT_PASSWORD` aus `.env`. Unter „Verbindungseinstellungen → Allgemein“ **„Schreibgeschützte Verbindung“** (Read-only connection) anhaken; unter „Treibereigenschaften“ `options` = `-c default_transaction_read_only=on -c statement_timeout=60000` (wie `db_lesen.sh`). Prüfen: `SELECT current_user, current_setting('transaction_read_only');` muss `ci_agent_readonly | on` zeigen. Abfrage ausführen mit `Cmd+Enter`. Migrationen nie in DBeaver.
 - In psql: `\dt politics.*` (Tabellen eines Schemas), `\d indicators` (Spalten einer Tabelle), `\x` (breite Zeilen untereinander), `\pset pager off` (Pager aus; steht schon in `~/.psqlrc`).
 - `REFRESH MATERIALIZED VIEW indicator_coverage;` – psql: Abdeckungs-Übersicht nach jedem Laden neu berechnen.
-- **Readiness-Check v5** (nur lesend, Sitzung read only) – Shell:
+- **Readiness-Check v6 und historische Einheiten** (nur lesend, Sitzung read only) – Shell, Repo-Wurzel. Erste Zeile **einzeln** laufen lassen: Nur bei „accepting connections“ weiter (sonst z. B. alte `postmaster.pid` nach Neustart). Danach beide Läufe mit Git-Stand im Bericht. Letzte Zeile: zählt `ERROR` je Bericht, Soll **0** (der Readiness-Check läuft bei einem Fehler bewusst weiter, der Fehler steht dann nur in der Datei):
 
-      psql -d country_intelligence -X -f sql/checks/2026-11-15_readiness_check.sql > reports/readiness/stand_$(date +%Y%m%d_%H%M).txt 2>&1
+      pg_isready -d country_intelligence
+      T=$(date +%Y%m%d_%H%M); C=$(git rev-parse --short HEAD)
+      psql -d country_intelligence -X -v commit="$C" -f sql/checks/2026-11-15_readiness_check.sql > reports/readiness/stand_$T.txt 2>&1; echo "Exit stand: $?"
+      psql -d country_intelligence -X -v commit="$C" -v ON_ERROR_STOP=1 -f sql/checks/2026-12-12_historische_einheiten_check.sql > reports/readiness/hist_$T.txt 2>&1; echo "Exit hist: $?"
+      grep -c ERROR reports/readiness/stand_$T.txt reports/readiness/hist_$T.txt
 
 ## 2. Backup (vor jeder Migration und jedem schreibenden Loader)
 - Voll-Backup – Shell. Die erste Zeile setzt das Thema, `test ! -e` verhindert, dass ein vorhandenes Backup überschrieben wird:
