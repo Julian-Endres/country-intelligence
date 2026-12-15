@@ -75,6 +75,26 @@ Bewährt in `sql/migrations/2026-11-14_ilo_bereinigung.sql`:
 7. Danach den Trockenlauf des Loaders wiederholen: überall nur „gleich“.
 8. **Neue Tabellen und Sichten** bekommen im selben Skript `GRANT SELECT … TO ci_agent_readonly`, geprüft mit `has_table_privilege` im Nachher-Block. *Anker 12.12.:* `country_successors` und `countries_heute` ohne Recht, die Prüfung scheiterte mit „permission denied“, weil die Migration als `postgres` getestet wurde.
 
+9. **Lesekarte am Dateianfang** (Muster unten, Regel `docs/ARBEITSREGELN.md` §14, Pilot an M1–M3 von DB 1.5). Julian liest sie in VS Code, **sagt die Kontrollzahl vor dem Probelauf vorher** und schreibt erwartet, Probe und nachher in die Commit-Nachricht. Zahlen in der Karte stammen aus einer Abfrage, sonst steht dort **Schätzung**. *Standard wird das Muster erst nach M3 (zwei Fälle mit Prüfung), vorher gilt es als Pilot.*
+
+**Lesekarte (Muster, SQL-Kommentar vor dem `\set ON_ERROR_STOP on`):**
+
+```sql
+-- =====================================================================
+-- LESEKARTE
+-- WAS:        <ein Satz: was ändert sich, in welcher Tabelle>
+-- WARUM:      <Backlog-Nummer und Beleg, z. B. Rohdatei-Zeile oder Abfrage>
+-- BETRIFFT:   <Tabelle(n), erwartet N Zeilen geändert, M neu, K gelöscht>
+-- KONTROLLE:  vorher A / nachher B (Abfragen in den Abschnitten „Vorher“ und „Nachher“)
+-- ABBRUCH:    <Bindung an den Altwert: wann bricht die Datei ab, bevor etwas geändert ist>
+-- FEHLERBILD: <woran man einen Fehler erkennt: Differenz ≠ N, ERROR im Log, …>
+-- BAUSTEIN:   <neues SQL-Element in dieser Datei, z. B. UPDATE … FROM, DO-Block mit RAISE EXCEPTION>
+-- Aufruf: docs/BEFEHLE.md §2 (Backup) und §3 (Probelauf, Ausführen).
+-- =====================================================================
+```
+
+Die Herkunftszeilen (Auftrag, Rohdatei, Lizenz) stehen wie bisher darunter.
+
 ## 4. Vorgehen bei kaputter Quelle
 
 - Erst den **Antwort-Kopf** ansehen (`curl -sS -D kopf.txt`), nie `curl -s` ohne Statuscode und Größe.
