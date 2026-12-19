@@ -1,6 +1,6 @@
 # Kontext-Kurzfassung – Country Intelligence
 
-<!-- ERZEUGT von scripts/kontext_kurz.py, nicht von Hand ändern. Quelle: docs/ENTSCHEIDUNGEN.md. Quellen-Fingerabdruck: bd1755edcc0148a8 -->
+<!-- ERZEUGT von scripts/kontext_kurz.py, nicht von Hand ändern. Quelle: docs/ENTSCHEIDUNGEN.md. Quellen-Fingerabdruck: 013c70515a25fe8a -->
 
 Pflichtlektüre neben `CLAUDE.md` (automatisch geladen). Hier steht je Entscheidung **Datum, Kernsatz und Backlog-Nummer**. Begründung und Zusammenhang stehen in `docs/ENTSCHEIDUNGEN.md`: bei Widerspruch oder Unklarheit dort nachschlagen (`grep -n` auf Datum oder Stichwort). Abgelöste Einträge fehlen hier. Neue Entscheidungen kommen nur in `docs/ENTSCHEIDUNGEN.md`, danach `python3 scripts/kontext_kurz.py`.
 
@@ -34,6 +34,8 @@ Aus `docs/ARBEITSREGELN.md` nur die genannten Abschnitte lesen (`grep -n '^## ' 
 - 11.12. Thema Gold wird der erste offizielle Output des Projekts
 - 13.12. DB 1.5 bis 30.12.: Readiness-Check v7 auf Soll, jeder A-Fehler behoben oder mit Warnung als known_issue dokumentiert, Abschluss mit Tag db-v1.5 (CI-103, CI-110, CI-166, CI-206, CI-243)
 - 15.12. Basislinie DB 1.5 gilt ab dem Lauf vom 15.12. (CI-103, CI-110, CI-166, CI-206, CI-243)
+- 19.12. Gegen Wachstum bis 31.01.2027: DB 1.5 fertig machen, nur gezielt hinzufügen und stabilisieren
+- 19.12. DB 1.5 schließt nach Weihnachten, P3 (Loader-Kleinkorrekturen UNESCO_ICH, HENLEY, MADDISON) geht in den Januar; nach dem 22.12. bleibt die DB bis 28.12. unverändert (CI-175, CI-176, CI-183)
 
 ## Arbeitsweise und Doku
 - 05.11. Repo-Ordner nur für Code und Repo-Doku; private Dateien liegen außerhalb (Repo ist öffentlich).
@@ -225,7 +227,7 @@ Aus `docs/ARBEITSREGELN.md` nur die genannten Abschnitte lesen (`grep -n '^## ' 
 - 13.12. Eigene SELECT-Abfragen schreibt Julian in DBeaver, verbunden als ci_agent_readonly und schreibgeschützt (CI-184)
 - 13.12. Feste Kontrollländer BOL, DEU, USA, JPN, NGA, dazu Randfälle IRQ, MDV, TUV, CHN
 - 13.12. Hooks in zwei Stufen eingerichtet: H1 Befehlswache in .claude/settings.json (gilt überall), S Sessionstart und E Sessionende nur lokal in .claude/settings.local.jso...
-- 13.12. Codex-Rechercheautomation per launchd plus codex exec (Option A, Julian),
+- 13.12. Codex-Rechercheautomation per launchd plus codex exec (Option A, Julian), *[teilweise ersetzt: Teilweise ersetzt am 19.12.: Läufe gestoppt, danach Quellenauslese und höchstens 1–2 gezie]*
 - 13.12. Es gilt, was committet ist; jede ENTWURF_-Datei trägt eine Statuszeile, gilt setzt nur Julian
 - 13.12. Projekt-Memory (Claude-App) bleibt vorerst aus, neue Entscheidung nach DB 1.5
 - 13.12. Verzeichnis INDEX.md je Ort, erzeugt per Skript, Pilot an reports/, docs/ und .claude/
@@ -243,12 +245,14 @@ Aus `docs/ARBEITSREGELN.md` nur die genannten Abschnitte lesen (`grep -n '^## ' 
 - 05.12. Comtrade-Abholer: große Melder (DEU, USA, CHN, NLD) mit einer Periode je Call
 - 05.12. Der spätere Comtrade-Loader liest nur Abrufe mit Status ok aus data/state/comtrade_abholer.json,
 - 03.12. Dienste auf dem Server nur im Tailnet.
-- 11.12. Comtrade-Abholer weiterlaufen lassen und ausweiten statt abschalten
+- 11.12. Comtrade-Abholer weiterlaufen lassen und ausweiten statt abschalten *[teilweise ersetzt: Teilweise ersetzt am 19.12.: nicht mehr ausweiten, Pause nach Abschluss von Comtrade.]*
 - 11.12. Nachlader für Datei-Quellen, Stufe 1 (Julian: „1-2 anfangen“)
 - 12.12. Nachlader sammelt auch Bildungsquellen: neuer Check-Typ link, dazu UIS, GII 2026 und HLO
 - 12.12. OpenAlex-Abholer auf dem Server: Zählungen je Land, Jahr, Fachgebiet und Partnerland, nur Rohdaten
 - 11.12. Rohdaten auf dem Server liegen auf einer eigenen Platte ohne VM-Sicherung
 - 03.12. Sicherung der VM wöchentlich, Sonntag 03:00, letzte 3 Stände auf local.
+- 19.12. Codex-Rechercheautomation gestoppt; als Nächstes eine Quellenauslese, danach höchstens 1–2 gezielte Läufe; tägliche ChatGPT-Abgleiche pausiert
+- 19.12. Server-Abholer pausieren, sobald Comtrade fertig ist
 
 ## Analysen und Ausgaben
 - 12.12. Peru-Seite: Bezug ist die Weltmitte, nicht Deutschland
