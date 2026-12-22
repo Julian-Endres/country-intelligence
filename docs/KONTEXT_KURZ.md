@@ -1,6 +1,6 @@
 # Kontext-Kurzfassung – Country Intelligence
 
-<!-- ERZEUGT von scripts/kontext_kurz.py, nicht von Hand ändern. Quelle: docs/ENTSCHEIDUNGEN.md. Quellen-Fingerabdruck: 013c70515a25fe8a -->
+<!-- ERZEUGT von scripts/kontext_kurz.py, nicht von Hand ändern. Quelle: docs/ENTSCHEIDUNGEN.md. Quellen-Fingerabdruck: cc6039ee62cd2f41 -->
 
 Pflichtlektüre neben `CLAUDE.md` (automatisch geladen). Hier steht je Entscheidung **Datum, Kernsatz und Backlog-Nummer**. Begründung und Zusammenhang stehen in `docs/ENTSCHEIDUNGEN.md`: bei Widerspruch oder Unklarheit dort nachschlagen (`grep -n` auf Datum oder Stichwort). Abgelöste Einträge fehlen hier. Neue Entscheidungen kommen nur in `docs/ENTSCHEIDUNGEN.md`, danach `python3 scripts/kontext_kurz.py`.
 
@@ -20,9 +20,8 @@ Aus `docs/ARBEITSREGELN.md` nur die genannten Abschnitte lesen (`grep -n '^## ' 
 | Zusammenarbeit, Schreibstil, Antworten | §1 Zusammenarbeit und Rollen, §12 Schreiben | - |
 
 ## Meilenstein und Ausrichtung
-- 10.07. Das Projekt ist eine Plattform, aus der Kurzprojekte wachsen
 - 10.07. International Relations als Encyclopedia-Domain bewusst zurückgestellt;
-- 10.11. Neuausrichtung: Die Datenbank ist das Fundament („etwas fürs Leben“), aktueller Fokus Aufräumen
+- 10.11. Neuausrichtung: Die Datenbank ist das Fundament („etwas fürs Leben“), aktueller Fokus Aufräumen *[teilweise ersetzt: Teilweise ersetzt durch 22.12.: Die Plattform ist nicht mehr das Hauptziel.]*
 - 10.11. Karriere- und Weiterbildungsthemen stehen nicht im Backlog, sondern in Julians Aufgaben-App.
 - 15.11. Meilenstein „DB v1.0“ mit 6 Prüfpunkten (Ladefehler, Zuordnung, Struktur, Metadaten, dokumentierte Grenzen, Sicherung)
 - 15.11. Regel gegen das Nachwachsen: Neue Befunde kommen nur in v1.0, wenn sie Datenfehler in bereits geladenen Werten sind.
@@ -31,11 +30,15 @@ Aus `docs/ARBEITSREGELN.md` nur die genannten Abschnitte lesen (`grep -n '^## ' 
 - 25.11. Nach v1.0: Daten kennenlernen über Zusammenhänge (CI-184, CI-185) *[teilweise ersetzt: Bolivien als Faden ersetzt durch den Länderfokus vom 29.11.]*
 - 29.11. Neuer Länderfokus: Deutschland ist der Bezugspunkt (macht Projekte für andere nachvollziehbarer), die Lateinamerika-Auswahl Kolumbien, Peru, Argentinien, Bolivien und...
 - 02.12. DB v1.0 erreicht (Julian: „technischer Stand für V1 durch“)
-- 11.12. Thema Gold wird der erste offizielle Output des Projekts
+- 11.12. Thema Gold wird der erste offizielle Output des Projekts *[teilweise ersetzt: Teilweise ersetzt durch 22.12.: Peru erscheint zuerst.]*
 - 13.12. DB 1.5 bis 30.12.: Readiness-Check v7 auf Soll, jeder A-Fehler behoben oder mit Warnung als known_issue dokumentiert, Abschluss mit Tag db-v1.5 (CI-103, CI-110, CI-166, CI-206, CI-243)
 - 15.12. Basislinie DB 1.5 gilt ab dem Lauf vom 15.12. (CI-103, CI-110, CI-166, CI-206, CI-243)
 - 19.12. Gegen Wachstum bis 31.01.2027: DB 1.5 fertig machen, nur gezielt hinzufügen und stabilisieren
 - 19.12. DB 1.5 schließt nach Weihnachten, P3 (Loader-Kleinkorrekturen UNESCO_ICH, HENLEY, MADDISON) geht in den Januar; nach dem 22.12. bleibt die DB bis 28.12. unverändert (CI-175, CI-176, CI-183)
+- 22.12. Country Intelligence ist ein subjektives Projekt auf geprüften Fakten, keine Plattform für alle
+- 22.12. Auswahl und Meinung kommen von Julian: Er sagt zuerst, was er denkt, Claude reagiert darauf
+- 22.12. Die Suche-Beta zum 30.12. ist gestrichen, stattdessen werden die Verknüpfungen gepflegt (CI-252, CI-254, CI-256)
+- 22.12. Die erste Veröffentlichung ist die Peru-Seite, Gold folgt danach (CI-263)
 
 ## Arbeitsweise und Doku
 - 05.11. Repo-Ordner nur für Code und Repo-Doku; private Dateien liegen außerhalb (Repo ist öffentlich).
@@ -158,6 +161,7 @@ Aus `docs/ARBEITSREGELN.md` nur die genannten Abschnitte lesen (`grep -n '^## ' 
 - 02.12. IGO lädt aus der Länder-Jahr-Datei (CI-186) state_year_formatv3.csv (Codebook 3.0b), nicht aus der Dyaden-Datei, die nur gemeinsame volle Mitgliedschaften kennt (CI-186)
 - 02.12. SAMAYO:coastline_km ist für v1.0 deprecated
 - 02.12. NOBEL und RSF für v1.0 als known_issue (accepted) (CI-168, CI-173)
+- 22.12. WGI bekommt im Januar als erste Quelle einen neuen eigenen Loader (CI-110, CI-118)
 
 ## Rohdaten und Backup
 - 26.05. data/raw/ gehört nicht ins Repo (.gitignore) *[teilweise ersetzt: für die Rohdaten ersetzt durch die Zielstruktur vom 14.11.]*

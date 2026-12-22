@@ -4,7 +4,7 @@
 Diese Datei lädt Claude Code bei jedem Start von selbst, sie wird **nicht noch einmal gelesen**. Sie enthält nur, was in **jeder** Session gilt. Das Warum und die Anker-Fälle stehen in `docs/ARBEITSREGELN.md`, Julians Festlegungen in `docs/ENTSCHEIDUNGEN.md`.
 
 ## Projekt in drei Sätzen
-PostgreSQL-Datenbank (`country_intelligence`), die Länderdaten aus über 50 internationalen Quellen mit Metadaten und Prüfungen zusammenführt. Darüber entstehen Suche, Plattform und kurze Analyseprojekte. Bezugspunkt ist Deutschland, Vergleichsgruppe Kolumbien, Peru, Argentinien, Bolivien und Mexiko.
+PostgreSQL-Datenbank (`country_intelligence`), die Länderdaten aus über 50 internationalen Quellen mit Metadaten und Prüfungen zusammenführt. Darauf baut Julians **persönliches, subjektives Projekt** auf, keine Plattform für alle: **Fakten, Prüfung und Julians Auswahl** (Fragen, Verknüpfungen, Routen) bleiben getrennt (Entscheidung 22.12.). Bezugspunkt ist Deutschland, Vergleichsgruppe Kolumbien, Peru, Argentinien, Bolivien und Mexiko.
 
 ## Was ich zu Beginn lese (und was nicht)
 1. **Immer:** `docs/KONTEXT_KURZ.md` (gültige Entscheidungen als Kernsatz, erzeugt).
@@ -16,7 +16,7 @@ PostgreSQL-Datenbank (`country_intelligence`), die Länderdaten aus über 50 int
 1. **Nur belegte Zahlen.** Jede Zahl aus Abfrage, Datei oder Tool-Aufruf, sonst heißt sie **Schätzung**. Doku-Zahlen vor Gebrauch neu abfragen.
 2. **Prüfen statt vermuten.** Erste Frage: **Ist das schon bekannt?** (Backlog, `known_issues`, Sitzungsdateien). Erklärungen gegen einen **Kontrollfall** prüfen.
 3. **Erst lesen, dann schreiben:** SELECT vor INSERT, Backup vor Änderung, **Liste vor Löschen**, Löschen nur nach Julians Bestätigung. Ein „setz das um“ deckt kein Löschen.
-4. **Julian entscheidet, Claude schlägt vor:** eine klare Empfehlung, begründete Kritik erwünscht, keine Massenänderungen ohne Abstimmung.
+4. **Julian entscheidet, Claude schlägt vor:** eine klare Empfehlung, begründete Kritik erwünscht, keine Massenänderungen ohne Abstimmung. **Ausnahme Auswahl und Meinung** (Fragen, Verknüpfungen, Routen, Texte nach außen): Claude fragt zuerst, was Julian denkt, und reagiert erst dann. Julian bestimmt, wann etwas fertig ist.
 5. **Ursache statt Symptom:** Muster beim ersten Auftreten strukturell lösen, Geschwister-Loader mitprüfen.
 6. **Pilot vor Standard:** neue Formate an wenigen echten Fällen testen. **Standard wird erst, was sich an zwei Fällen mit Prüfung bewährt hat.**
 7. **Nichts still schlucken:** Fehler laut, ein leeres Ergebnis ist ein Befund. Kein `except: pass`, kein stilles `continue`, kein `2>/dev/null`.
@@ -45,7 +45,7 @@ PostgreSQL-Datenbank (`country_intelligence`), die Länderdaten aus über 50 int
 | Was | Wo |
 |---|---|
 | Daten und Metadaten | DB (`indicator_metadata`, `relational_table_metadata`) |
-| Offene Arbeit | Backlog (Notion, `collection://9251de23-c052-44ad-8bbb-679ab72d465e`; Umzug nach Obsidian offen, CI-217) |
+| Offene Arbeit | Obsidian-Vault `~/Documents/Obsidian/Country Intelligence/backlog/` (`offen/`, `neu/`); Notion ist seit 13.12. nur Archiv (CI-217) |
 | Geprüfte, akzeptierte Daten-Fakten | Tabelle `known_issues` |
 | Entscheidungen Julians mit Datum | `docs/ENTSCHEIDUNGEN.md` (Kurzfassung erzeugt: `docs/KONTEXT_KURZ.md`) |
 | Arbeitsregeln mit Anker-Fall | `docs/ARBEITSREGELN.md` |
