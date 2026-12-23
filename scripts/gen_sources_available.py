@@ -71,7 +71,7 @@ A = {
  "WVS": ("08", "", "✅", "wvs.py"),
  "PEW_REL": ("08", "", "✅", "pew_rel.py"),
  "WHR": ("08", "", "✅", "whr.py"),
- "HOFSTEDE": ("08", "", "❌ values assigned to wrong countries (#102)", "hofstede.py"),
+ "HOFSTEDE": ("08", "", "✅ reloaded 15 Nov 2026 (#102 fixed)", "hofstede.py"),
  "CAF_WGI": ("08", "", "✅", "caf_wgi.py"),
  "UNESCO_WHC": ("08", "", "✅", "unesco_whc.py"),
  "IMDB": ("08", "", "✅", "imdb.py"),

@@ -113,7 +113,7 @@ Relational tables:
 | `UNESCO_ICH` | UNESCO Intangible Cultural Heritage | 3 | 1,717 | 157 | 2008–2025 | – | ✅ | `unesco_ich.py` |
 | `SAMAYO` | samayo/country-json | 5 | 956 | 236 | static | 02, 06, 09 | ✅ static (#87), unofficial source | `samayo/fakten.py`, `samayo/gerichte.py` |
 | `GLOTTOLOG` | Glottolog 5.3 | 3 | 732 | 244 | static | – | ✅ static (#87) | `glottolog.py` |
-| `HOFSTEDE` | Hofstede Cultural Dimensions | 6 | 461 | 101 | 2015–2015 | – | ❌ values assigned to wrong countries (#102) | `hofstede.py` |
+| `HOFSTEDE` | Hofstede Cultural Dimensions | 6 | 461 | 101 | 2015–2015 | – | ✅ reloaded 15 Nov 2026 (#102 fixed) | `hofstede.py` |
 | `UNESCO_WHC` | UNESCO World Heritage Centre | 4 | 461 | 170 | 2024–2024 | – | ✅ | `unesco_whc.py` |
 | `OLYMPICS` | Olympic Games – OWID | 0 | 0 | 0 | – | – | ❌ data lost (#9) | `olympics.py` |
 
