@@ -22,6 +22,19 @@ BACKUPS="${CI_BACKUPS:-$(dirname "$REPO")/country-intelligence-backups}"
 mkdir -p "$REPO/logs"
 exec > >(tee -a "$LOG") 2>&1
 
+# Laut scheitern (23.12.): Am 20.12. lief PostgreSQL nicht, der Fehler stand nur im Log, übrig blieb ein Dump mit 0 Bytes.
+# Jeder Abbruch zeigt jetzt eine Mac-Mitteilung (wie comtrade_abgleich.sh). Ausschalten des Macs fängt das nicht ab.
+melde_abbruch() {
+  rc=$?
+  if [ "$rc" -ne 0 ]; then
+    echo "=== ABBRUCH, Exit $rc ($(date '+%Y-%m-%d %H:%M:%S'))"
+    osascript -e "display notification \"DB-Backup gescheitert (Exit $rc), siehe logs/backup.log\" with title \"DB-Backup\"" \
+      || echo "Hinweis: Mitteilung konnte nicht angezeigt werden"
+  fi
+}
+trap melde_abbruch EXIT
+trap 'exit 143' TERM HUP INT
+
 echo "=== Backup $(date '+%Y-%m-%d %H:%M:%S')"
 if [ ! -d "$BACKUPS" ]; then
   echo "FEHLER: Backup-Ordner fehlt: $BACKUPS (wird nicht still angelegt)" >&2
@@ -58,21 +71,32 @@ mkdir -p "$ZIEL"
 PG_DUMP="$(command -v pg_dump)" || { echo "FEHLER: pg_dump nicht im PATH" >&2; exit 1; }
 echo "pg_dump: $PG_DUMP ($("$PG_DUMP" --version))"
 
+# Läuft PostgreSQL? Nach einem Neustart kann eine alte postmaster.pid den Start verhindern (19./20.12.).
+if ! pg_isready -d "$DB"; then
+  echo "FEHLER: PostgreSQL nimmt keine Verbindung an. Prüfen: brew services list" >&2
+  exit 1
+fi
+
 DATEI="$BACKUPS/db_backup_$(date +%Y%m%d).dump"
 if [ -e "$DATEI" ]; then
   DATEI="$BACKUPS/db_backup_$(date +%Y%m%d_%H%M).dump"
 fi
 
-"$PG_DUMP" -Fc -d "$DB" -f "$DATEI"
+# Erst unter .unfertig schreiben: Ein Dump mit dem Namen *.dump ist damit immer vollständig und geprüft.
+UNFERTIG="$DATEI.unfertig"
+"$PG_DUMP" -Fc -d "$DB" -f "$UNFERTIG"
 
 # Kontrolle: Datei lesbar und nicht verdächtig klein (letzte Dumps ca. 150 MB).
-GROESSE=$(stat -f %z "$DATEI")
-EINTRAEGE=$(pg_restore -l "$DATEI" | grep -c " TABLE DATA ")
-echo "Dump: $DATEI, $GROESSE Bytes, $EINTRAEGE Tabellen mit Daten"
+GROESSE=$(stat -f %z "$UNFERTIG")
+EINTRAEGE=$(pg_restore -l "$UNFERTIG" | grep -c " TABLE DATA ")
+echo "Dump: $UNFERTIG, $GROESSE Bytes, $EINTRAEGE Tabellen mit Daten"
 if [ "$GROESSE" -lt 100000000 ]; then
   echo "FEHLER: Dump kleiner als 100 MB – nicht nach Drive kopiert, bitte ansehen." >&2
   exit 1
 fi
+mv -n "$UNFERTIG" "$DATEI"
+[ ! -e "$UNFERTIG" ] || { echo "FEHLER: $DATEI gibt es schon, Dump bleibt unter $UNFERTIG" >&2; exit 1; }
+echo "Geprüft und umbenannt: $DATEI"
 
 cp "$DATEI" "$ZIEL/"
 KOPIE="$ZIEL/$(basename "$DATEI")"
@@ -85,6 +109,6 @@ echo "Kopie: $KOPIE"
 # (216 MB brauchen über langsames Netz mehrere Minuten). Wartezeit in Sekunden über CI_UPLOAD_WACH, 0 = nicht warten.
 UPLOAD_WACH="${CI_UPLOAD_WACH:-1800}"
 echo "Warte $UPLOAD_WACH s wach auf den Drive-Upload ($(date '+%H:%M:%S'))"
-sleep "$UPLOAD_WACH"
+sleep "$UPLOAD_WACH" & wait $!   # wait statt sleep im Vordergrund: Ein Abbruch wird sofort gemeldet
 echo "Ob die Datei online vollständig ist, zeigt nur Drive selbst: Größe von $(basename "$DATEI") prüfen ($GROESSE Bytes)."
 echo "=== fertig"
