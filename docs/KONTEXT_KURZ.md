@@ -1,6 +1,6 @@
 # Kontext-Kurzfassung – Country Intelligence
 
-<!-- ERZEUGT von scripts/kontext_kurz.py, nicht von Hand ändern. Quelle: docs/ENTSCHEIDUNGEN.md. Quellen-Fingerabdruck: e63f38e25dd8d1df -->
+<!-- ERZEUGT von scripts/kontext_kurz.py, nicht von Hand ändern. Quelle: docs/ENTSCHEIDUNGEN.md. Quellen-Fingerabdruck: cb63ed90811f534e -->
 
 Pflichtlektüre neben `CLAUDE.md` (automatisch geladen). Hier steht je Entscheidung **Datum, Kernsatz und Backlog-Nummer**. Begründung und Zusammenhang stehen in `docs/ENTSCHEIDUNGEN.md`: bei Widerspruch oder Unklarheit dort nachschlagen (`grep -n` auf Datum oder Stichwort). Abgelöste Einträge fehlen hier. Neue Entscheidungen kommen nur in `docs/ENTSCHEIDUNGEN.md`, danach `python3 scripts/kontext_kurz.py`.
 
@@ -213,6 +213,7 @@ Aus `docs/ARBEITSREGELN.md` nur die genannten Abschnitte lesen (`grep -n '^## ' 
 - 02.12. Kasten-Standard, E2–E9 (Julian auf die Empfehlungen im Konzept, Abschnitt 5): E2 Form: vorerst die Excel-Tabelle, weiter Informationen eintragen (CI-120, CI-135, CI-157, CI-169)
 - 02.12. Juni-Inhalte der Datensatz-Seiten entfernt (Julian: „ja“): FSI, GHI, PWT, MADDISON, SIPRI, IMDB, COW, EI, EMBER, EIA, IGO, OPENMETEO; UNODC schon am 01.12. Die alten L...
 - 12.12. Neue Quelle UNGAIP (UN General Assembly Ideal Points, Bailey/Strezhnev/Voeten) als eigenes Präfix neben UNVOTE
+- 23.12. Quellenkatalog 2.0 in docs/SOURCES_CANDIDATES.md, offiziell ab DB 1.5: neue Quelle nur mit Grund, eine nach der anderen
 
 ## Claude Code und Zusammenarbeit
 - 05.11. Claude Code im Berechtigungsmodus Manual (ob dauerhaft gesetzt, prüft #101). (CI-101)
