@@ -4,12 +4,12 @@
 
 ## Summary
 
-126 Quellen: 80 bereit, 26 mit einem offenen Haken, 20 abgeschlossen. Dazu 71 in der Reserve. Offizielle Liste ab Datenbank-Version 1.5.
+132 Quellen: 83 bereit, 29 mit einem offenen Haken, 20 abgeschlossen. Dazu 74 in der Reserve. Offizielle Liste ab Datenbank-Version 1.5.
 
 **Die Regel: Gibt es einen Grund, kommt eine neue Quelle dazu, eine nach der anderen.**
 
 1. Zuerst steht die Frage. Ohne benannte Frage keine neue Quelle.
-2. Nachsehen, ob die Antwort schon da ist: in der Datenbank (`SOURCES_AVAILABLE.md`) oder bei den Rohdateien. Als Rohdatei sammelt der Server schon: WGI, WorldRiskIndex, UNESCO UIS, Harmonized Learning Outcomes, Global Innovation Index 2026, GHSL (Städte), OpenAlex.
+2. Nachsehen, ob die Antwort schon da ist: in der Datenbank (`SOURCES_AVAILABLE.md`) oder bei den Rohdateien. Als Rohdatei sammelt der Server schon: WGI, WorldRiskIndex, UNESCO UIS, Harmonized Learning Outcomes, Global Innovation Index 2026, GHSL (Städte), OpenAlex, Einkommensgruppen der Weltbank. Auf dem Mac liegt noch ungeladen: ATOP je Länderpaar (Bündnisse bis 2018).
 3. Im passenden Thema eine Quelle nehmen, die „Bereit“ ist. Passt keine, dann eine aus „Erst prüfen“, und dort zuerst den Haken klären.
 4. Diese eine Quelle laden und prüfen (`PIPELINE_STANDARD.md`), bis sie in der Datenbank steht. Erst danach kommt die nächste.
 5. Die Zeile hier streichen, die Quelle steht dann in `SOURCES_AVAILABLE.md`.
@@ -18,18 +18,18 @@ Eine neue Entdeckung bekommt eine Zeile in der Reserve, ohne Recherche.
 
 | Thema | Bereit | Erst prüfen | Abgeschlossen | Davon Kleber |
 |---|---|---|---|---|
-| Geld und Handel | 16 | 2 | 1 | 9 |
+| Geld und Handel | 17 | 3 | 1 | 10 |
 | Investment | 5 | 12 | 0 | 17 |
-| Macht und Staat | 16 | 6 | 1 | 11 |
-| Natur und Rohstoffe | 11 | 5 | 0 | 8 |
-| Menschen und Gesellschaft | 7 | 0 | 4 | 2 |
+| Macht und Staat | 16 | 7 | 1 | 11 |
+| Natur und Rohstoffe | 12 | 5 | 0 | 8 |
+| Menschen und Gesellschaft | 8 | 0 | 4 | 2 |
 | Frauen und Rechte | 10 | 0 | 2 | 0 |
 | Kultur und Werte | 4 | 1 | 4 | 1 |
 | Technik und Wissen | 6 | 0 | 1 | 4 |
 | Bildung | 4 | 0 | 1 | 0 |
-| Gesundheit | 1 | 0 | 1 | 0 |
+| Gesundheit | 1 | 1 | 1 | 0 |
 | Geschichte | 0 | 0 | 5 | 3 |
-| Zusammen | 80 | 26 | 20 | 55 |
+| Zusammen | 83 | 29 | 20 | 56 |
 
 **So liest man die Tabellen**
 
@@ -53,6 +53,7 @@ Schon in der Datenbank: Weltbank, WID, Penn World Table, Comtrade, ILO, Maddison
 | [**Weltbank-Aufträge**](https://financesone.worldbank.org/contract-awards-in-investment-project-financing-since-fy-2020/DS00005) | Kleber: Kreditland, Firma, Firmenland | Okt. 2026 | mind. 2/6 (PER, BOL gesehen) | [Frei](https://financesone.worldbank.org) | Bereit | Zählt das Land, in dem die Firma registriert ist. | – |
 | [**Global Findex, Zugang zu Konten** (Weltbank)](https://datacatalog.worldbank.org/search/dataset/0039935) | Konto, Kredit, Handy-Geld | 2024, etwa alle 3 Jahre | mind. 5/6 (COL, PER, ARG, BOL, MEX; DEU nicht nachgesehen) | [Frei](https://datacatalog.worldbank.org/search/dataset/0039935) | Bereit | – | [Abruf](https://www.worldbank.org/en/publication/globalfindex/download-data) |
 | [**Kosten von Überweisungen** (Weltbank)](https://datacatalog.worldbank.org/search/dataset/0037898/remittance-prices-worldwide) | Gebühr je Empfängerland in Prozent | 2025, halbjährlich | 4/6 (COL, PER, BOL, MEX) | [Frei](https://datacatalog.worldbank.org/search/dataset/0037898/remittance-prices-worldwide) | Bereit | – | [Abruf](https://unstats.un.org/SDGAPI/v1/sdg/Series/Data?seriesCode=SI_RMT_COST&pageSize=5000) |
+| [**Staatsfinanzen** (IWF, World Economic Outlook)](https://data.imf.org/en/datasets/IMF.RES:WEO) | Schulden, Einnahmen und Ausgaben des Staates in Prozent des BIP | Okt. 2026, halbjährlich | 6/6 | [Ohne Gewinnzweck](https://www.imf.org/en/about/copyright-and-terms/index.md) | Bereit | Gesamtstaat, auch Argentinien. Jahre ab 2026 sind Prognosen. Massenabruf nur mit Erlaubnis des IWF. | [Abruf](https://api.imf.org/external/sdmx/2.1/data/IMF.RES,WEO/BOL.GGXWDG_NGDP.A?startPeriod=2005) |
 | [**Staatspleiten** (Bank of Canada)](https://www.bankofcanada.ca/2025/10/staff-analytical-note-2025-24/) | Zahlungsausfälle je Land | 2024, jährlich | 5/6 (ohne DEU) | [Frei](https://www.bankofcanada.ca/terms/) | Bereit | Passt zu den Schulden nach Gläubigerland. | [Abruf](https://www.bankofcanada.ca/valet/observations/group/DEBT_2025/csv) |
 | [**Stundenlohn nach Beruf und Geschlecht** (ILO)](https://unstats.un.org/sdgs/metadata/files/Metadata-08-05-01.pdf) | Lohn je Land | bis 2025 | 6/6 | [Frei](https://www.ilo.org/rights-and-permissions) | Bereit | – | [Abruf](https://unstats.un.org/SDGAPI/v1/sdg/Series/Data?seriesCode=SL_EMP_EARN&pageSize=10000) |
 | [**Suchmaschinen-Marktanteil** (StatCounter)](https://gs.statcounter.com/search-engine-market-share) | Anteil von Google und anderen je Land | Nov. 2026, monatlich | mind. 2/6 (DEU, BOL gesehen) | [Frei](https://gs.statcounter.com/faq) | Bereit | Gemessen an Seitenaufrufen, nicht an Umsatz. CC BY-SA 3.0. | – |
@@ -60,6 +61,7 @@ Schon in der Datenbank: Weltbank, WID, Penn World Table, Comtrade, ILO, Maddison
 | [**Umverteilung durch Steuern** (CEQ)](https://unstats.un.org/sdgs/metadata/files/Metadata-10-04-02.pdf) | Gini vorher und nachher | bis 2025 | 6/6 | [Frei](https://www.sdg6data.org/en/about/terms-of-use) | Bereit | Rechte gelten nur über die SDG-Schnittstelle der UN. | [Abruf](https://unstats.un.org/SDGAPI/v1/sdg/Series/Data?seriesCode=SI_DST_FISP&pageSize=50000) |
 | [**WTO-Mitglieder und Beitrittsjahr**](https://www.wto.org/english/thewto_e/whatis_e/tif_e/org6_e.htm) | Wer dabei ist und seit wann | bis 2024 | 6/6 | [Ohne Gewinnzweck](https://www.wto.org/english/info_e/copyrights_permissions_e.htm) | Bereit | WTO bei Veröffentlichung informieren. | [Abruf](https://www.wto.org/library/news/news_vars_e.js) |
 | [**Zollfreie Einfuhren** (ITC)](https://unstats.un.org/sdgs/metadata/files/Metadata-10-0a-01.pdf) | Anteil der Zolllinien ohne Zoll für ärmere Länder | 2024, jährlich | 6/6 | [Frei](https://www.sdg6data.org/en/about/terms-of-use) | Bereit | Rechte gelten nur über die SDG-Schnittstelle der UN. | [Abruf](https://unstats.un.org/SDGAPI/v1/sdg/Series/Data?seriesCode=TM_TRF_ZERO&pageSize=10000) |
+| [**Schiffsverbindungen je Länderpaar** (UNCTAD)](https://unctadstat.unctad.org/insights/theme/56) | Kleber: Land, Land | 1. Quartal 2026, vierteljährlich | offen | [Frei](https://unctadstat.unctad.org/EN/About.html) | Erst prüfen | Haken: Werte für die Fokusländer noch nicht gelesen. Misst, wie gut zwei Länder per Containerschiff verbunden sind. | – |
 | [**WTO-Streitfälle**](https://dsdb.wto.org/Home.aspx) | Kleber: Kläger, Beklagter | laufend | offen | [Ohne Gewinnzweck](https://www.wto.org/english/info_e/copyrights_permissions_e.htm) | Erst prüfen | Haken: Download noch nicht geöffnet. | – |
 | [**Überweisungen je Länderpaar** (CGD)](https://www.cgdev.org/node/3136422) | Kleber: Sendeland, Empfängerland | für 2024, Fassung Okt. 2026 | 6/6 | [Nur eigene Auswertung](https://www.cgdev.org/node/3136422) | Erst prüfen | Haken: Unklar, ob die Tabelle fortgeführt wird. Modell, keine Messung: nie gegen Migration rechnen. | – |
 | [**Macrohistory** (reiche Länder)](https://www.macrohistory.net/database/) | Wirtschaft seit 1870 | 1870–2020 | 1/6 (DEU) | [Ohne Gewinnzweck](https://www.macrohistory.net/database/) | Abgeschlossen | 18 reiche Länder. | [Abruf](https://www.macrohistory.net/app/download/9834512569/JSTdatasetR6.xlsx?t=1763503850) |
@@ -116,6 +118,7 @@ Schon in der Datenbank: V-Dem, Polity5, Freedom House, ACLED, UCDP, UNODC (Morde
 | [**Getötete Journalisten** (CPJ)](https://cpj.org/data/killed/) | Person, Land, Täter | laufend, seit 1992 | offen | [Nur eigene Auswertung](https://cpj.org/data/killed/index/) | Erst prüfen | Haken: Download noch nicht getestet. | – |
 | [**Reden vor der UN-Vollversammlung**](https://doi.org/10.7910/DVN/0TJX8Y) | Land, Redetext | 1946–2025, Fassung 14 | offen | [Frei](https://dataverse.harvard.edu/api/datasets/:persistentId/?persistentId=doi:10.7910/DVN/0TJX8Y) | Erst prüfen | Haken: Download verlangt einen Eintrag ins Gästebuch. Passt zu den UN-Stimmen in der DB. | [Abruf](https://dataverse.harvard.edu/api/datasets/:persistentId/?persistentId=doi:10.7910/DVN/0TJX8Y) |
 | [**Staatschefs und ihre Amtszeiten** (Archigos)](https://rochester.edu/college/faculty/hgoemans/data.htm) | Person, Amtszeit | 1875–2025, Fassung 5.0 | 6/6 | [Nur eigene Auswertung](https://rochester.edu/college/faculty/hgoemans/data.htm) | Erst prüfen | Haken: Laden ließ sich nur die alte Fassung bis 2004. | [Abruf](https://rochester.edu/college/faculty/hgoemans/Archigos_2.9-Public.dta) |
+| [**Wahlergebnisse nach Wahlkreis** (CLEA)](https://electiondataarchive.org/?p=344) | Stimmen und Sitze je Partei und Wahlkreis | Okt. 2025, Wahlen bis 2024 | 6/6 | [Ohne Gewinnzweck](https://electiondataarchive.org/about/licensing/) | Erst prüfen | Haken: COL endet 2014, ARG 2019, PER und BOL 2020. Bei BOL 2020 standen im Senat früher Zahlen von 2019. Müsste je Land summiert werden. Weitergabe unter gleicher Lizenz. | [Abruf](https://electiondataarchive.org/data-and-documentation/clea-lower-chamber-elections-archive/countries-and-elections/) |
 | [**Demokratie ja/nein** (Boix u. a.)](https://sites.google.com/site/mkmtwo/data) | Demokratie oder nicht, je Jahr | 1800–2020 | 6/6 | [Offen](https://raw.githubusercontent.com/xmarquez/democracyData/master/DESCRIPTION) | Abgeschlossen | V-Dem und Polity sind schon da. | – |
 
 ## Natur und Rohstoffe
@@ -128,6 +131,7 @@ Schon in der Datenbank: OWID CO₂, FAO (Landnutzung), Energy Institute, EIA, Em
 | [**Landkäufe weltweit** (Land Matrix)](https://landmatrix.org/) | Kleber: Zielland, Firma, Investorland | Dez. 2026 | 6/6 (DEU nur als Investor) | [Frei](https://landmatrix.org/data-policy/) | Bereit | – | – |
 | [**Rohstoffzahlungen an Staaten** (EITI)](https://eiti-database.eiti.org/) | Kleber: Rohstofffirma, Behörde, Zahlung | Nov. 2026 | mind. 1/6 (DEU gesehen; PER und BOL fehlten in der Kopie) | [Frei](https://eiti.org/open-data) | Bereit | Gelesen ist nur eine Kopie bis 2020. Neue Jahre von Hand im Browser exportieren. | – |
 | [**Erneuerbare Leistung je Kopf** (IRENA)](https://unstats.un.org/sdgs/metadata/files/Metadata-07-0b-01.pdf) | Watt je Kopf | 2024, jährlich | 6/6 | [Frei](https://www.sdg6data.org/en/about/terms-of-use) | Bereit | Rechte gelten nur über die SDG-Schnittstelle der UN. | [Abruf](https://unstats.un.org/SDGAPI/v1/sdg/Series/Data?seriesCode=EG_EGY_RNEW&pageSize=20000) |
+| [**Fördermengen von Rohstoffen** (USGS)](https://www.usgs.gov/data/mineral-commodity-summaries-2026-data-release) | Fördermenge je Rohstoff und Land, über 90 Rohstoffe | 2025, jährlich | mind. 4/6 (PER, BOL, ARG, MEX gesehen) | [Frei](https://www.usgs.gov/data/mineral-commodity-summaries-2026-data-release) | Bereit | Gegenstück zum Handel in der DB. Nennt je Rohstoff nur die größten Förderländer. Jede Ausgabe hat zwei Jahre, das letzte ist geschätzt. | [Abruf](https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-gold.pdf) |
 | [**Geschützte Süßwassergebiete** (KBA)](https://unstats.un.org/sdgs/metadata/files/Metadata-15-01-02.pdf) | Geschützter Anteil wichtiger Süßwassergebiete | 2025, jährlich | 6/6 | [Frei](https://www.sdg6data.org/en/about/terms-of-use) | Bereit | Rechte gelten nur über die SDG-Schnittstelle der UN. | [Abruf](https://unstats.un.org/SDGAPI/v1/sdg/Series/Data?seriesCode=ER_PTD_FRHWTR&pageSize=50000) |
 | [**Viehbestand** (FAOSTAT)](https://data.fao.org/catalog/iso/d24a448b-3b62-4c09-8c1d-4a39bb599876) | Tiere je Land | 2024, jährlich | mind. 3/6 (DEU, ARG, BOL gesehen) | [Frei](https://data.fao.org/catalog/iso/d24a448b-3b62-4c09-8c1d-4a39bb599876) | Bereit | – | [Abruf](https://ourworldindata.org/grapher/cattle-livestock-count-heads) |
 | [**Waldverlust** (Global Forest Watch)](https://datahub.io/core/tree-cover-loss) | Hektar je Land und Jahr | 2025, jährlich | mind. 2/6 (COL, BOL gesehen) | [Frei](https://datahub.io/core/tree-cover-loss) | Bereit | CC BY 4.0 steht bei DataHub, beim Anbieter nicht bestätigt. | – |
@@ -152,6 +156,7 @@ Schon in der Datenbank: UNHCR (Wert je Land), Weltbank, Henley.
 | [**Geburtsregistrierung** (UNICEF)](https://data.unicef.org/resources/dataset/percentage-children-age-5-whose-births-registered-sex-place-residence-household-wealth-quintile/) | Anteil registrierter Kinder | bis 2025 | 6/6 | [Frei](https://data.unicef.org/resources/dataset/percentage-children-age-5-whose-births-registered-sex-place-residence-household-wealth-quintile/) | Bereit | – | [Abruf](https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,PT,1.0/.PT_CHLD_Y0T4_REG?format=csv) |
 | [**Gewalt in der Erziehung** (UNICEF)](https://data.unicef.org/resources/dataset/violent-discipline/) | Kinder, die in der Erziehung Gewalt erleben, Anteil | bis 2025 | 3/6 (ARG, BOL, MEX) | [Frei](https://data.unicef.org/resources/dataset/violent-discipline/) | Bereit | – | [Abruf](https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,PT,1.0/.PT_CHLD_1-14_PS-PSY-V_CGVR?format=csv) |
 | [**Kinder mit Behinderung** (UNICEF)](https://data.unicef.org/resources/dataset/child-functioning/) | Kinder mit Einschränkungen, Anteil | bis 2024 | 2/6 (ARG, MEX) | [Frei](https://data.unicef.org/resources/dataset/child-functioning/) | Bereit | – | [Abruf](https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,FUNCTIONAL_DIFF,1.0/all?format=csv) |
+| [**Soziale Absicherung** (ILO)](https://unstats.un.org/sdgs/metadata/files/Metadata-01-03-01a.pdf) | Anteil der Menschen mit mindestens einer Sozialleistung | 2015 bis 2025, unregelmäßig | 6/6 | [Frei](https://www.sdg6data.org/en/about/terms-of-use) | Bereit | Rechte gelten nur über die SDG-Schnittstelle der UN. Je Land nur einzelne Jahre. | [Abruf](https://unstats.un.org/SDGAPI/v1/sdg/Series/Data?seriesCode=SI_COV_BENFTS&pageSize=10000) |
 | [**Unbezahlte Hausarbeit** (UN)](https://unstats.un.org/sdgs/metadata/files/Metadata-05-04-01.pdf) | Zeit je Geschlecht | bis 2026 | 6/6 | [Frei](https://www.sdg6data.org/en/about/terms-of-use) | Bereit | Rechte gelten nur über die SDG-Schnittstelle der UN. | [Abruf](https://unstats.un.org/SDGAPI/v1/sdg/Series/Data?seriesCode=SL_DOM_TSPD&pageSize=50000) |
 | [**Zensus in den letzten zehn Jahren** (UN)](https://unstats.un.org/sdgs/metadata/files/Metadata-17-19-02a.pdf) | Wer hat gezählt, wer nicht | bis 2024 | 6/6 | [Frei](https://www.sdg6data.org/en/about/terms-of-use) | Bereit | Rechte gelten nur über die SDG-Schnittstelle der UN. | [Abruf](https://unstats.un.org/SDGAPI/v1/sdg/Series/Data?seriesCode=SG_REG_CENSUSN&pageSize=50000) |
 | [**Zensus Bolivien 2024, indigene Zugehörigkeit**](https://www.ine.gob.bo/index.php/estadisticas-sociales/autoidentificacion/) | nur Bolivien | 2024 | 1/6 (BOL) | [Ohne Gewinnzweck](https://cpv2024.ine.gob.bo/index.php/aviso-legal-y-terminos-de-uso/) | Abgeschlossen | – | [Abruf](https://nimbus.ine.gob.bo/index.php/s/jPdGBH8J9eDkngi/download) |
@@ -227,6 +232,7 @@ Schon in der Datenbank: WHO, Weltbank, UNDP, FAO (Ernährung), Welthungerindex.
 | Quelle | Inhalt | Stand | Fokus | Rechte | Status | Haken und Hinweis | Daten |
 |---|---|---|---|---|---|---|---|
 | [**Geburten mit Fachpersonal** (UNICEF, WHO)](https://data.unicef.org/resources/dataset/delivery-care/) | Geburten mit Hebamme oder Arzt, Anteil | bis 2025 | 6/6 | [Frei](https://data.unicef.org/resources/dataset/delivery-care/) | Bereit | – | [Abruf](https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,MNCH,1.0/.MNCH_SAB?format=csv) |
+| [**Drogenkonsum, auch Cannabis** (UNODC)](https://data.unodc.org/datareport/druguse) | Anteil der 15- bis 64-Jährigen, die im letzten Jahr konsumiert haben | Juni 2026, jährlich | offen | Offen | Erst prüfen | Haken: Länderwerte und Nutzungsrechte noch nicht gelesen. Umfragen aus verschiedenen Jahren, Länder nur grob vergleichbar. | – |
 | [**Bluthochdruck** (NCD-RisC)](https://www.ncdrisc.org/blood-pressure-raised-map.html) | Menschen mit Bluthochdruck, Anteil | 1975–2015 | 6/6 | [Offen](https://www.ncdrisc.org/blood-pressure-raised-map.html) | Abgeschlossen | – | [Abruf](https://www.ncdrisc.org/json/bp-az/mini-country-raisedbp-prevalence.json) |
 
 ## Geschichte
@@ -249,12 +255,14 @@ Brauchbar, aber gerade nicht gebraucht.
 |---|---|---|
 | Geld und Handel | **Atlas of Economic Complexity** | Aus Comtrade berechnet. Hilft, falls Lücken bei Comtrade bleiben. |
 | Geld und Handel | **Bankenkonzentration** (Weltbank GFDD) | Marktanteil der größten Banken, endet 2021. |
+| Geld und Handel | **Mindestlohn** (ILO) | Gesetzlicher Mindestlohn je Monat. Länder und letztes Jahr noch nicht nachgesehen. |
 | Geld und Handel | **OECD Produktmarktregulierung** (PMR) | Wie stark Staaten Wettbewerb bremsen, 1998 bis 2024, rund 47 Länder, CC BY 4.0. Mexiko und Argentinien ja, Kolumbien und Peru nicht in der Liste. |
 | Geld und Handel | **SEDLAC** | Haushaltsdaten Lateinamerika, Tiefe zur Weltbank-Armut. |
 | Geld und Handel | **UN Tourism** (Ankünfte, Beschäftigte) | Bis 2024 frei ladbar, aber Herkunft nur nach Weltregion. Peru und Bolivien enden 2022. |
 | Geld und Handel | **Weltbank B-READY, Marktwettbewerb** | Kolumbien, Peru und Mexiko seit 2024, Deutschland, Argentinien und Bolivien erst mit Ausgabe 2026. Dann neu ansehen. |
 | Geld und Handel | **WIID Ungleichheit** | Dritte Quelle neben WID und SWIID. |
 | Macht und Staat | **BTI Bertelsmann** | Überschneidet sich mit V-Dem und WGI. Gut als zweite Meinung. |
+| Macht und Staat | **Database of Political Institutions** (IDB) | Sitze und Stimmen der größten Parteien je Land, 1975 bis 2023. Einfacher als Wahlkreisdaten, aber ohne kleine Parteien. |
 | Macht und Staat | **GDELT** | Riesige Datenmenge, hoher Aufwand. |
 | Macht und Staat | **Global Terrorism Database** | Endet 2019. Besser als der Index, weil Einzelereignisse. |
 | Macht und Staat | **Global Terrorism Index** | UCDP und ACLED decken Gewalt ab. |
@@ -266,6 +274,7 @@ Brauchbar, aber gerade nicht gebraucht.
 | Macht und Staat | **UNODC Koka Bolivien** | Ein Land, Methodenbruch 2024. Stark für eine Bolivien-Geschichte. |
 | Macht und Staat | **V-Party** | Endet 2019. Gut für Populismus. |
 | Macht und Staat | **Wahrheitskommissionen** | Rund 50 Fälle, von Hand. Gut für Geschichte. |
+| Macht und Staat | **WhoGov** (Regierungsmitglieder) | Minister je Land und Jahr seit 1966, 177 Länder. Keine Wahlergebnisse, Lizenz nicht gefunden. |
 | Macht und Staat | **World Prison Brief** | Haftzahlen kommen schon von UNODC. Nur für Lücken. |
 | Natur und Rohstoffe | **DesInventar** | Lateinamerika, regional. Einzelne Katastrophen. |
 | Natur und Rohstoffe | **ERA5 / Copernicus** | Rasterkarte, Open-Meteo und das Weltbank-Klimaportal nutzen sie schon. |
@@ -331,17 +340,18 @@ Brauchbar, aber gerade nicht gebraucht.
 
 ## Abgehakt, nicht erneut suchen
 
-- Schon in der Datenbank oder gleichwertig ersetzt: WHO GISAH und GHED, JMP Wasser und Sanitär, Kindersterblichkeit (UNIGME), Impfquoten (WUENIC), Übergewicht und Diabetes (NCD-RisC), Logistics Performance Index, die Weltbank-Sammlungen HNP, HCI und ESG, Schienendaten der Weltbank, COW-Allianzen und COW-Bürgerkriege, Handel je Länderpaar beim IWF (DOTS), Inglehart-Welzel-Karte.
-- Schon an anderer Stelle in Arbeit: OECD PISA, Weltbank Gender Statistics und EdStats (eigene Recherche), Olympische Spiele (Reparatur im Backlog), UNESCO UIS, GHSL und OpenAlex (sammelt der Server).
-- Portale und Werkzeuge, keine einzelne Quelle: Schnittstellen von IWF, OECD, Eurostat, BIS und UN-SDG, DBnomics, Data Commons, HDX, Gapminder, CEPALSTAT, Wikidata, OpenStreetMap, GeoNames, Natural Earth, geoBoundaries, Catalogue of Life, GDACS, ReliefWeb, Google Trends, Europeana, Fahrplandatenbanken, Stadtportale, datos.gob.bo.
+- Schon in der Datenbank oder gleichwertig ersetzt: WHO GISAH und GHED, JMP Wasser und Sanitär, Kindersterblichkeit (UNIGME), Impfquoten (WUENIC), Übergewicht und Diabetes (NCD-RisC), Logistics Performance Index, die Weltbank-Sammlungen HNP, HCI und ESG, Schienendaten der Weltbank, COW-Allianzen, Hafenanbindung je Land (Weltbank, bis 2021), Handel je Länderpaar beim IWF (DOTS), Inglehart-Welzel-Karte.
+- Schon an anderer Stelle in Arbeit: OECD PISA, Weltbank Gender Statistics und EdStats (eigene Recherche), UNESCO UIS, GHSL, OpenAlex und die Einkommensgruppen der Weltbank (sammelt der Server).
+- Verworfen: Olympische Spiele (Entscheidung vom 13.12.), ND-GAIN Klimarisiko (ähnlich dem WorldRiskIndex, den der Server sammelt).
+- Portale und Werkzeuge, keine einzelne Quelle: Quality of Government (Sammelwerk, immer beim Urheber laden), Schnittstellen von IWF, OECD, Eurostat, BIS und UN-SDG, DBnomics, Data Commons, HDX, Gapminder, CEPALSTAT, Wikidata, OpenStreetMap, GeoNames, Natural Earth, geoBoundaries, Catalogue of Life, GDACS, ReliefWeb, Google Trends, Europeana, Fahrplandatenbanken, Stadtportale, datos.gob.bo.
 - Kostenpflichtig oder nur mit Hochschulzugang: Gallup World Poll, Ethnologue, eHRAF, OpenCorporates, Similarweb, data.ai, WAN-IFRA, ProQuest, UITP, UIC.
 - Nutzung untersagt: EM-DAT (abgeleitete Datenbanken verboten, die Lücke bei Katastrophen bleibt), Pariser Abkommen in der UN Treaty Collection, FCPA Clearinghouse.
-- Eingefroren: ICIJ Offshore Leaks (ab 2017 kaum neu), IWF-Auflagen (endet 2019), Konfuzius-Institute bei AidData (endet 2021), TRADHIST (endet 2014).
+- Eingefroren: ICIJ Offshore Leaks (ab 2017 kaum neu), IWF-Auflagen (endet 2019), Konfuzius-Institute bei AidData (endet 2021), TRADHIST (endet 2014), COW-Kriege einzeln (enden 2007, Bürgerkriege 2014; Konflikte ab 1946 kommen von UCDP).
 - Kein Vergleich zwischen Ländern: Trase Soja, DICL, Bahnportale einzelner Länder, Google Open Buildings, eBird und iNaturalist, Gutendex, Open Library, HathiTrust, Smithsonian Folkways, Endangered Languages Project, AILLA, IWGIA, Open Food Facts, USDA FoodData, Slow Food, TasteAtlas, DataReportal, Oxford Internet Institute, Joshua Project, Box Office.
 
 ## Provenance and rules
 
-- Zusammengeführt am 23.12.2026 aus drei Listen: der alten Fassung dieser Datei (Stand 10.11.), 82 Quellen-Steckbriefen aus der ChatGPT-Recherche und der Recherche nach Verbindungsquellen vom 23.12.
+- Zusammengeführt am 23.12.2026 aus drei Listen: der alten Fassung dieser Datei (Stand 10.11.), 82 Quellen-Steckbriefen aus der ChatGPT-Recherche und der Recherche nach Verbindungsquellen vom 23.12. Am selben Abend kamen die Quellenwünsche aus dem Backlog dazu (sechs Quellen, drei in der Reserve).
 - Die alte Fassung enthielt auch Portale, Hinweise zu Schnittstellen, Python-Pakete und Bahnfakten zu Bolivien. Das alles steht weiter in der Git-Historie dieser Datei.
 - „Echte Werte gelesen“ heißt: Claude oder ChatGPT hat mindestens einen Wert in der Datei, in der Schnittstelle oder auf der Seite des Anbieters gesehen. Vor dem Laden gelten trotzdem alle Prüfungen aus `PIPELINE_STANDARD.md`.
 - Geladene Quellen stehen hier nicht. `python3 scripts/check_sources.py` prüft Aufbau, Eindeutigkeit und diese Trennung.
