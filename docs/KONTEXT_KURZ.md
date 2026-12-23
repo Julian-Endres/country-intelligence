@@ -1,6 +1,6 @@
 # Kontext-Kurzfassung – Country Intelligence
 
-<!-- ERZEUGT von scripts/kontext_kurz.py, nicht von Hand ändern. Quelle: docs/ENTSCHEIDUNGEN.md. Quellen-Fingerabdruck: cc6039ee62cd2f41 -->
+<!-- ERZEUGT von scripts/kontext_kurz.py, nicht von Hand ändern. Quelle: docs/ENTSCHEIDUNGEN.md. Quellen-Fingerabdruck: e63f38e25dd8d1df -->
 
 Pflichtlektüre neben `CLAUDE.md` (automatisch geladen). Hier steht je Entscheidung **Datum, Kernsatz und Backlog-Nummer**. Begründung und Zusammenhang stehen in `docs/ENTSCHEIDUNGEN.md`: bei Widerspruch oder Unklarheit dort nachschlagen (`grep -n` auf Datum oder Stichwort). Abgelöste Einträge fehlen hier. Neue Entscheidungen kommen nur in `docs/ENTSCHEIDUNGEN.md`, danach `python3 scripts/kontext_kurz.py`.
 
@@ -39,10 +39,11 @@ Aus `docs/ARBEITSREGELN.md` nur die genannten Abschnitte lesen (`grep -n '^## ' 
 - 22.12. Auswahl und Meinung kommen von Julian: Er sagt zuerst, was er denkt, Claude reagiert darauf
 - 22.12. Die Suche-Beta zum 30.12. ist gestrichen, stattdessen werden die Verknüpfungen gepflegt (CI-252, CI-254, CI-256)
 - 22.12. Die erste Veröffentlichung ist die Peru-Seite, Gold folgt danach (CI-263)
+- 23.12. Relationale Daten sind das Verbindungsstück des Projekts, gleichrangig neben den Kennzahlen, und der Bereich darf wachsen
 
 ## Arbeitsweise und Doku
 - 05.11. Repo-Ordner nur für Code und Repo-Doku; private Dateien liegen außerhalb (Repo ist öffentlich).
-- 09.11. Der Notion-Backlog ist die einzige Liste offener Arbeit.
+- 09.11. Der Notion-Backlog ist die einzige Liste offener Arbeit. *[teilweise ersetzt: Teilweise ersetzt durch 13.12.: Der Backlog liegt jetzt in Obsidian.]*
 - 10.11. Chat-Dokus bleiben, aber kurz: Entscheidungen, Korrekturen, Muster
 - 10.11. Arbeitsgrundsätze (10 Punkte + Arbeitsrahmen) sind die Projekt-Anweisung
 - 10.11. Backlog-Bereiche: Daten, Agenten, Infrastruktur, Encyclopedia, Doku & Organisation, Plattform, Datenprojekte.
@@ -60,6 +61,7 @@ Aus `docs/ARBEITSREGELN.md` nur die genannten Abschnitte lesen (`grep -n '^## ' 
 - 05.12. Ergebnisse von Analysen und Metaanalysen nach reports/analysen/JJJJ-MM-TT_thema.md
 - 05.12. Abnahme der Datenkarte über Julians Testfragen, mit und ohne Karte
 - 05.12. SQL-Rezepte in docs/DATENKARTE.md bleiben, als Ausnahme von 10.07. und 28.11.
+- 13.12. Der Backlog liegt in Obsidian und ist dort die einzige Liste offener Arbeit, Notion ist nur noch Archiv (CI-217)
 
 ## Datenmodell und Struktur
 - 15.05. Code-Konvention QUELLE:ORIGINALCODE (z
@@ -120,6 +122,8 @@ Aus `docs/ARBEITSREGELN.md` nur die genannten Abschnitte lesen (`grep -n '^## ' 
 - 11.12. Einwohnerbezeichnungen und „arme/reiche Länder“ gehören in die Suche (CI-256)
 - 11.12. Die Pilot-Suche liest die Tabellen search_*, die CSVs sind nur noch Arbeitskopie zum Simulieren (CI-26)
 - 12.12. UNGAIP-Codes ohne %: UNGAIP:Q5FP und UNGAIP:Q95FP statt der Spaltennamen Q5%FP und Q95%FP
+- 23.12. Die Datenherkunft (data_origin) bleibt vorerst liegen, Julian geht sie gesondert an
+- 23.12. Namen, Einheiten und Beschreibungen aus Codex-Lauf 14 werden im Januar per Metadaten-Migration korrigiert
 
 ## Länderzuordnung (CI-105, CI-172, CI-177)
 - 14.11. V-Dem: DEU 1945–48/BRD und „nur Punktschätzer“ sind accepted (CI-105)
@@ -162,6 +166,9 @@ Aus `docs/ARBEITSREGELN.md` nur die genannten Abschnitte lesen (`grep -n '^## ' 
 - 02.12. SAMAYO:coastline_km ist für v1.0 deprecated
 - 02.12. NOBEL und RSF für v1.0 als known_issue (accepted) (CI-168, CI-173)
 - 22.12. WGI bekommt im Januar als erste Quelle einen neuen eigenen Loader (CI-110, CI-118)
+- 23.12. Elf alte Loader sind bis zum Umbau auf den Standard gesperrt (CI-110, CI-155)
+- 23.12. 442 falsche Nullen werden gelöscht (Julian, Entscheidungskarte: „Ja, diese 442 löschen“) (CI-155)
+- 23.12. Jeder Eintrag der Fehlerliste (known_issues) nennt Herkunft und Prüfung, als Standard spätestens zu DB 2.0
 
 ## Rohdaten und Backup
 - 26.05. data/raw/ gehört nicht ins Repo (.gitignore) *[teilweise ersetzt: für die Rohdaten ersetzt durch die Zielstruktur vom 14.11.]*
@@ -242,7 +249,7 @@ Aus `docs/ARBEITSREGELN.md` nur die genannten Abschnitte lesen (`grep -n '^## ' 
 
 ## Server und Abholer
 - 28.11. Proxmox-Server (Ubuntu, Claude Code) wird erst nach Abschluss des Umzugs ins Projekt integriert.
-- 01.12. Der Heimserver ist dauerhafter Teil des Projekts. (CI-190)
+- 01.12. Der Heimserver ist dauerhafter Teil des Projekts. (CI-190) *[teilweise ersetzt: Teilweise ersetzt durch 22.12.: Der Server pausiert bis zu einem neuen Standort. Der Umzug]*
 - 03.12. Code nur vom Mac auf den Server.
 - 03.12. Comtrade-Abholer als systemd-Dienst mit Timer auf dem Server.
 - 08.12. Comtrade-Abgleich wartet aufs Netz und bricht tote Verbindungen schnell ab
@@ -257,7 +264,10 @@ Aus `docs/ARBEITSREGELN.md` nur die genannten Abschnitte lesen (`grep -n '^## ' 
 - 03.12. Sicherung der VM wöchentlich, Sonntag 03:00, letzte 3 Stände auf local.
 - 19.12. Codex-Rechercheautomation gestoppt; als Nächstes eine Quellenauslese, danach höchstens 1–2 gezielte Läufe; tägliche ChatGPT-Abgleiche pausiert
 - 19.12. Server-Abholer pausieren, sobald Comtrade fertig ist
+- 03.12. Comtrade-Ausbau: BACI ist der Grundbestand für bilateralen Handel, die Comtrade-API ergänzt nur, was dort fehlt (CI-238)
+- 22.12. Der Heimserver läuft, bis Comtrade fertig ist, danach wird er abgewickelt und pausiert bis zu einem neuen Standort (CI-249)
 
 ## Analysen und Ausgaben
 - 12.12. Peru-Seite: Bezug ist die Weltmitte, nicht Deutschland
 - 12.12. Gestaltung der Analyseseiten steht in docs/DESIGN_ANALYSESEITEN.md
+- 23.12. Comtrade wird wegen der Lizenz angefragt, aber erst, wenn die Daten in der Datenbank sind (CI-213, CI-237)

@@ -21,7 +21,7 @@
 - **DBeaver** (eigene SELECT-Abfragen, Entscheidung 13.12.): Neue Verbindung → PostgreSQL; Host, Port und Datenbank wie in `.env` (`DB_HOST`, `DB_PORT`, `DB_NAME`), Benutzer `ci_agent_readonly`, Passwort = `DB_AGENT_PASSWORD` aus `.env`. Unter „Verbindungseinstellungen → Allgemein“ **„Schreibgeschützte Verbindung“** (Read-only connection) anhaken; unter „Treibereigenschaften“ `options` = `-c default_transaction_read_only=on -c statement_timeout=60000` (wie `db_lesen.sh`). Prüfen: `SELECT current_user, current_setting('transaction_read_only');` muss `ci_agent_readonly | on` zeigen. Abfrage ausführen mit `Cmd+Enter`. Migrationen nie in DBeaver.
 - In psql: `\dt politics.*` (Tabellen eines Schemas), `\d indicators` (Spalten einer Tabelle), `\x` (breite Zeilen untereinander), `\pset pager off` (Pager aus; steht schon in `~/.psqlrc`).
 - `REFRESH MATERIALIZED VIEW indicator_coverage;` – psql: Abdeckungs-Übersicht nach jedem Laden neu berechnen.
-- **Readiness-Check v6 und historische Einheiten** (nur lesend, Sitzung read only) – Shell, Repo-Wurzel. Erste Zeile **einzeln** laufen lassen: Nur bei „accepting connections“ weiter (sonst z. B. alte `postmaster.pid` nach Neustart). Danach beide Läufe mit Git-Stand im Bericht. Letzte Zeile: zählt `ERROR` je Bericht, Soll **0** (der Readiness-Check läuft bei einem Fehler bewusst weiter, der Fehler steht dann nur in der Datei):
+- **Readiness-Check v7 und historische Einheiten** (nur lesend, Sitzung read only) – Shell, Repo-Wurzel. Erste Zeile **einzeln** laufen lassen: Nur bei „accepting connections“ weiter (sonst z. B. alte `postmaster.pid` nach Neustart). Danach beide Läufe mit Git-Stand im Bericht. Letzte Zeile: zählt `ERROR` je Bericht, Soll **0** (der Readiness-Check läuft bei einem Fehler bewusst weiter, der Fehler steht dann nur in der Datei):
 
       pg_isready -d country_intelligence
       T=$(date +%Y%m%d_%H%M); C=$(git rev-parse --short HEAD)
@@ -36,7 +36,14 @@
 
 - `bash scripts/backup_drive.sh` – Shell: Wochen-Backup von Hand anstoßen (Dump in den Drive-Ordner; löscht nichts).
 - Zeitplan: launchd, **sonntags 20:00** (`scripts/launchd/de.julian.ci-backup.plist`). `launchctl start de.julian.ci-backup` testet ihn sofort (so laufen Hintergrundprozesse mit ihren echten Rechten); `launchctl load` / `unload ~/Library/LaunchAgents/de.julian.ci-backup.plist` schaltet ihn ein oder aus. Log: `logs/backup.log`.
-- Wiederherstellen: nur nach Absprache, Ablauf in Notion „Backup & Restore“ (25.10. mit `pg_restore -j 4 --no-owner`, laut Chat-Doku).
+- **Wiederherstellen** – Shell auf dem Mac, immer zuerst in eine **Test-DB**, nie über `country_intelligence`. Die Rolle `ci_agent_readonly` muss es vorher geben, sonst fehlen die Leserechte (108 übergangene Fehler, Probelauf 23.12.). Auf dem Mac gibt es sie schon, auf einem neuen Rechner einmal in psql: `CREATE ROLE ci_agent_readonly LOGIN;` (Passwort danach mit `\password ci_agent_readonly`).
+
+      F=../country-intelligence-backups/<dump>; ls -l "$F"
+      createdb ci_restore_test
+      pg_restore -j 4 --no-owner --exit-on-error -d ci_restore_test "$F"; echo "Exit $?"
+      psql -X -P pager=off -d ci_restore_test -c "SELECT (SELECT count(*) FROM indicators) AS werte, (SELECT count(*) FROM indicator_metadata) AS codes, (SELECT count(*) FROM trade.trade_products) + (SELECT count(*) FROM trade.trade_partners) AS handelszeilen"
+
+  Soll: `Exit 0` und dieselben drei Zahlen wie in der DB zum Zeitpunkt des Dumps. Dump vom 22.12.: 5.566.772 Werte, 757 Codes, 9.443.845 Handelszeilen. Die Test-DB danach mit `dropdb ci_restore_test` entfernen (Name genau lesen). Die echte DB aus einem Dump ersetzen: nur nach Absprache.
 
 ## 3. Migrationen (`sql/migrations/`)
 Muster seit 24.11.: Die Datei setzt `ON_ERROR_STOP`, öffnet `BEGIN` selbst und macht ohne Variable **ROLLBACK**. Neue Dateien heißen `ENTWURF_…`, bis Julian sie geprüft hat.
