@@ -66,6 +66,8 @@ def setup_source_and_metadata(cur):
 
 # ── Main ─────────────────────────────────────────────────────────────────────
 def main():
+    # 23.12.2026 (Entscheidung Julian): gesperrt bis zum Umbau auf docs/PIPELINE_STANDARD.md. Freigabe nur mit Julian.
+    raise SystemExit("Loader gesperrt: verwirft Korrekturen der Quelle (DO NOTHING), mischt zwei Ausgaben, legt 2 leere Codes an. Freigabe erst nach Umbau auf docs/PIPELINE_STANDARD.md.")
     conn = get_db_connection()
     cur = conn.cursor()
 

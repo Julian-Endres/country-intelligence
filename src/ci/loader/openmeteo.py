@@ -101,6 +101,8 @@ def fetch_climate_data(lat, lon, year):
 
 # ── Main ─────────────────────────────────────────────────────────────────────
 def main():
+    # 23.12.2026 (Entscheidung Julian): gesperrt bis zum Umbau auf docs/PIPELINE_STANDARD.md. Freigabe nur mit Julian.
+    raise SystemExit("Loader gesperrt: überspringt gescheiterte Abrufe still, dadurch Länder und Jahre lückenhaft (CI-193). Freigabe erst nach Umbau auf docs/PIPELINE_STANDARD.md.")
     conn = get_db_connection()
     cur = conn.cursor()
 

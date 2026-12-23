@@ -256,6 +256,8 @@ def ensure_percentile_metadata(conn):
 # ─── Main ─────────────────────────────────────────────────────────────────────
 
 def main():
+    # 23.12.2026 (Entscheidung Julian): gesperrt bis zum Umbau auf docs/PIPELINE_STANDARD.md. Freigabe nur mit Julian.
+    raise SystemExit("Loader gesperrt: legt 20 leere Codes an und bricht dann ohne source_id ab (CI-155). Freigabe erst nach Umbau auf docs/PIPELINE_STANDARD.md.")
     log.info("=== WID.world Loader ===")
     conn = get_conn()
     ensure_source(conn)

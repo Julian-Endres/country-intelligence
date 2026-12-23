@@ -17,6 +17,8 @@ def get_db_connection():
     )
 
 def main():
+    # 23.12.2026 (Entscheidung Julian): gesperrt bis zum Umbau auf docs/PIPELINE_STANDARD.md. Freigabe nur mit Julian.
+    raise SystemExit("Loader gesperrt: schreibt alte Kategorie und Dimension zurück, auch wenn der Abruf scheitert. Freigabe erst nach Umbau auf docs/PIPELINE_STANDARD.md.")
     conn = get_db_connection()
     cur = conn.cursor()
 

@@ -18,6 +18,8 @@ load_dotenv()
 
 
 def main():
+    # 23.12.2026 (Entscheidung Julian): gesperrt bis zum Umbau auf docs/PIPELINE_STANDARD.md. Freigabe nur mit Julian.
+    raise SystemExit("Loader gesperrt: legt eine zweite Tabelle in public an, politics bleibt alt. Freigabe erst nach Umbau auf docs/PIPELINE_STANDARD.md.")
     conn = psycopg2.connect(
         host=os.getenv("DB_HOST"), database=os.getenv("DB_NAME"),
         user=os.getenv("DB_USER"), password=os.getenv("DB_PASSWORD"),

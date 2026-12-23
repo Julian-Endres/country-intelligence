@@ -85,6 +85,8 @@ def fetch_all_sites():
     return all_records
 
 def main():
+    # 23.12.2026 (Entscheidung Julian): gesperrt bis zum Umbau auf docs/PIPELINE_STANDARD.md. Freigabe nur mit Julian.
+    raise SystemExit("Loader gesperrt: behandelt abgebrochene Abrufe als vollständig, schreibt den heutigen Stand unter 2024. Freigabe erst nach Umbau auf docs/PIPELINE_STANDARD.md.")
     conn = get_db_connection()
     cur = conn.cursor()
 

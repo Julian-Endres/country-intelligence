@@ -77,6 +77,8 @@ def setup_source_and_metadata(cur):
 
 # ── Main ─────────────────────────────────────────────────────────────────────
 def main():
+    # 23.12.2026 (Entscheidung Julian): gesperrt bis zum Umbau auf docs/PIPELINE_STANDARD.md. Freigabe nur mit Julian.
+    raise SystemExit("Loader gesperrt: legt 4 leere Codes mit altem Präfix OLY: an (CI-201). Freigabe erst nach Umbau auf docs/PIPELINE_STANDARD.md.")
     conn = get_db_connection()
     cur = conn.cursor()
 
