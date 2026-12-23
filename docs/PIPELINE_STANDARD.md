@@ -39,6 +39,12 @@ ILO-Loader bewährt.
 - P3 HTTP-Abruf mit User-Agent, Zeitlimit und bis zu 3 Versuchen bei Verbindungsfehlern. (ILO)
 - P4 Kein fester Pfad im Loader; Pfad über eine Zuordnungsdatei im Modul (Kürzel → Ordner, Version, Loader). (Inventur #134)
 
+**Wichtig vor jedem Neuladen: Gilt die Schnittstelle der Quelle noch?** (CI-66, 23.12.2026)
+Fünf Anbieter hatten Umstellungen mit Fristen zwischen Ende 2025 und Mai 2026 angekündigt, alle sind vorbei. Vor dem ersten Abruf die Doku der Quelle ansehen und einen einzelnen Abruf testen; bei Fehlern weiter mit Teil 4.
+- **WHO (GHO):** `who/who.py`, `who/quickwins.py` und `who/dims_check.py` rufen `ghoapi.azureedge.net` auf. Die Adresse antwortete am 14.11. noch. Laut [WHO](https://www.who.int/data/gho/legacy) sollte sie gegen Ende 2025 durch eine neue OData-Fassung mit anderen Feldnamen ersetzt werden, die [API-Seite](https://www.who.int/data/gho/info/gho-odata-api) nennt sie am 23.12.2026 aber weiter.
+- **ACLED:** Skripte melden sich mit myACLED-Konto per OAuth an, Basisadresse `https://acleddata.com/api/` ([Anleitung](https://acleddata.com/api-documentation/getting-started), gelesen 23.12.2026). Unser Loader liest bisher gespeicherte Excel-Dateien.
+- **UCDP** (Zugangstoken), **WDPA** (Version 4) und **IUCN** (Ende von Version 3): Umstellung laut Backlog, nicht nachgeprüft. UCDP lädt bei uns aus Dateien, für WDPA und IUCN gibt es keinen Loader.
+
 **Prüfen vor dem Schreiben**
 - P5 **Zwei Stufen:** `--trocken` lädt, speichert, prüft und vergleicht mit der DB, schreibt nichts. Geschrieben wird nur aus gespeicherten, geprüften Rohdaten (`--rohdaten DATUM`). (ILO)
 - P6 **Vergleich mit der DB je Indikator:** neu / Wert geändert / nur Status geändert / gleich / nur in DB. (ILO)

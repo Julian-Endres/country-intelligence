@@ -1,6 +1,6 @@
 # Kontext-Kurzfassung – Country Intelligence
 
-<!-- ERZEUGT von scripts/kontext_kurz.py, nicht von Hand ändern. Quelle: docs/ENTSCHEIDUNGEN.md. Quellen-Fingerabdruck: cb63ed90811f534e -->
+<!-- ERZEUGT von scripts/kontext_kurz.py, nicht von Hand ändern. Quelle: docs/ENTSCHEIDUNGEN.md. Quellen-Fingerabdruck: ad36fd766ed5d431 -->
 
 Pflichtlektüre neben `CLAUDE.md` (automatisch geladen). Hier steht je Entscheidung **Datum, Kernsatz und Backlog-Nummer**. Begründung und Zusammenhang stehen in `docs/ENTSCHEIDUNGEN.md`: bei Widerspruch oder Unklarheit dort nachschlagen (`grep -n` auf Datum oder Stichwort). Abgelöste Einträge fehlen hier. Neue Entscheidungen kommen nur in `docs/ENTSCHEIDUNGEN.md`, danach `python3 scripts/kontext_kurz.py`.
 
@@ -168,6 +168,8 @@ Aus `docs/ARBEITSREGELN.md` nur die genannten Abschnitte lesen (`grep -n '^## ' 
 - 22.12. WGI bekommt im Januar als erste Quelle einen neuen eigenen Loader (CI-110, CI-118)
 - 23.12. Elf alte Loader sind bis zum Umbau auf den Standard gesperrt (CI-110, CI-155)
 - 23.12. 442 falsche Nullen werden gelöscht (Julian, Entscheidungskarte: „Ja, diese 442 löschen“) (CI-155)
+- 24.12. Alle 212 Werte von SAMAYO:coastline_km werden gelöscht (CI-191)
+- 24.12. Alle 2.652 Werte von Open-Meteo werden gelöscht, auch Regen und Sonne (CI-193)
 - 23.12. Jeder Eintrag der Fehlerliste (known_issues) nennt Herkunft und Prüfung, als Standard spätestens zu DB 2.0
 
 ## Rohdaten und Backup
