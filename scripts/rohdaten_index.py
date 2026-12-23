@@ -2,7 +2,8 @@
 
 Aufruf (Shell, Repo-Wurzel, venv aktiv):  python3 scripts/rohdaten_index.py
 Schreibt nur INDEX.md und Verknüpfungen in data/nach_thema/<NN_thema>/<kürzel> → ../../raw/<kürzel>.
-Bricht ab, wenn ein Ordner aus quellen.csv fehlt. Vorhandene Verknüpfungen werden neu gesetzt,
+Bricht ab, wenn ein Ordner aus quellen.csv fehlt. Ordner in data/raw ohne Zeile in quellen.csv
+listet INDEX.md unter „Ohne Zuordnung“ auf (Revision 23.12.2026: 15 Ordner waren unsichtbar). Vorhandene Verknüpfungen werden neu gesetzt,
 andere Dateien in data/nach_thema/ fasst das Skript nicht an.
 """
 import os
@@ -30,6 +31,15 @@ for k, z in sorted(q.items()):
     zeilen.append(f"| `{k}` | {z['name']} | {z['themen']} | `{z['version']}` | {n} | `{z['loader']}` |")
 ungenutzt = sorted(p.name for p in (ROHDATEN / "_ungenutzt").iterdir() if p.is_dir()) if (ROHDATEN / "_ungenutzt").is_dir() else []
 zeilen += ["", f"Ungenutzt ({len(ungenutzt)} Quellen): " + ", ".join(f"`{u}`" for u in ungenutzt), ""]
+ohne = sorted(p for p in ROHDATEN.iterdir() if p.is_dir() and p.name not in q and not p.name.startswith(("_", ".")))
+zeilen += [f"## Ohne Zuordnung ({len(ohne)} Ordner)", "",
+           "Liegen in `data/raw/`, stehen aber nicht in `quellen.csv`: Abholer, eigene Ablage des Loaders oder noch nicht geladen.", "",
+           "| Ordner | Stände | Dateien | MB |", "|---|---|---|---|"]
+for p in ohne:
+    dateien = [f for f in p.rglob("*") if f.is_file() and f.name != ".DS_Store"]
+    staende = sum(1 for d in p.iterdir() if d.is_dir())
+    zeilen.append(f"| `{p.name}` | {staende or '–'} | {len(dateien)} | {sum(f.stat().st_size for f in dateien) / 1e6:.1f} |")
+zeilen.append("")
 (ROHDATEN / "INDEX.md").write_text("\n".join(zeilen), encoding="utf-8")
 
 ansicht = REPO_ROOT / "data" / "nach_thema"
@@ -47,4 +57,4 @@ for k, z in q.items():
             sys.exit(f"{link} ist keine Verknüpfung, nichts überschrieben")
         os.symlink(os.path.relpath(ROHDATEN / k, ordner), link)
         n_links += 1
-print(f"INDEX.md: {len(q)} Quellen · Themen-Ansicht: {n_links} Verknüpfungen in {ansicht.relative_to(REPO_ROOT)}")
+print(f"INDEX.md: {len(q)} Quellen · {len(ohne)} Ordner ohne Zuordnung · Themen-Ansicht: {n_links} Verknüpfungen in {ansicht.relative_to(REPO_ROOT)}")
