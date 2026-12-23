@@ -39,7 +39,7 @@ DOM = [
 A = {
  "UNHCR": ("01", "", "✅", "unhcr.py"),
  "WHO": ("02", "06", "⚠️ 2 codes without data (#63), zero values in adolescent birth rate (#92)", "who/who.py, who/quickwins.py"),
- "FAO_FOOD_GRP": ("02", "", "✅", "fao_food_grp.py"),
+ "FAO_FOOD_GRP": ("02", "", "✅", "fao_food.py"),
  "FAO_FOOD": ("02", "", "✅", "fao_food.py"),
  "GHI": ("02", "", "✅", "ghi.py"),
  "UNDP": ("02", "03, 04, 08", "⚠️ NaN values in MPI (#85)", "undp.py"),
