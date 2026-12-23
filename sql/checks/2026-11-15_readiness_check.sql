@@ -1,9 +1,18 @@
 -- =============================================================================
--- Readiness-Check DB v1.0 (v6, 02.12.2026)
+-- Readiness-Check DB 1.5 (v7, ENTWURF 22.12.2026)
 -- Misst die sechs Prüfpunkte des Meilensteins "DB v1.0". Liest nur, ändert nichts
 -- (die Sitzung wird auf read only gesetzt).
 --
---
+-- Änderungen v7 (22.12., Entscheidung 13.12. zu DB 1.5, CI-181): vier neue Pflichtprüfungen, damit 21 statt 17.
+--         R2.8 Verwechslungspaare und R2.9 Länder-Lücken: von Info auf Pflicht. Gezählt wird nur, was nicht in
+--         der Liste "erklaert" steht (eine Stelle für Teil 1 und 2, mit Beleg je Fall). Teil 2 zeigt zuerst die
+--         unerklärten Fälle, danach alle mit Grund. Neu sichtbar: der zweite Teil von R2.8 (Werte gleich).
+--         R2.10 historische Einheiten: Summe der fünf Prüfungen 2-6 aus 2026-12-12_historische_einheiten_check.sql.
+--         R4.9 aktive Codes ohne loader_script.
+--         R2.11 (Info) zählt die erklärten Fälle, die trotzdem echte Lücken sind, damit ein OK sie nicht verdeckt.
+--         Neue Info-Zahlen: R4.10 obs_status je Quelle, R4.11 Quellen ohne territory_convention.
+--         R2.8/R2.9 zählen nur heutige Länder (Sicht countries_heute).
+--         Kontrollfall: sql/checks/ENTWURF_2026-12-22_readiness_v7_kontrollfall.sql (nur Test-DB).
 -- Änderungen v6 (02.12.): R1.6 ohne den toten Filter scale_type = 'latent' (Wert gibt es seit Metadaten v3
 --         vom 10.11. nicht mehr). Neu: Codes mit negativen Werten fallen heraus (Skalen um 0, Verhältnis
 --         sinnlos), und ein Jahrespaar zählt nur, wenn beide Mediane mindestens 1 % des 90. Perzentils des
@@ -61,7 +70,7 @@ SET statement_timeout = '10min';
 \endif
 
 \echo '=== R00 Zeitpunkt und Grundzahlen'
-SELECT 'v6 (02.12.2026)'                        AS check_version,
+SELECT 'v7 (ENTWURF 22.12.2026)'                AS check_version,
        current_database()                       AS datenbank,
        :'commit'                                AS git_commit,
        now()                                    AS geprueft_am,
@@ -70,6 +79,96 @@ SELECT 'v6 (02.12.2026)'                        AS check_version,
        (SELECT count(*) FROM sources)           AS quellen,
        (SELECT max(refreshed_at) FROM indicator_coverage) AS coverage_stand;
 
+
+-- Erklärte Fälle für R2.8 und R2.9. EINE Liste, eingesetzt über die psql-Variable :erklaert.
+-- short_code, fehlendes Land (iso3) ODER bei gleichen Werten der Paar-Hinweis, Grund mit Beleg.
+-- Neuer Eintrag nur nach Blick in die Rohdatei oder mit known_issue. Ein erklärter Fall ist kein behobener Fall.
+SELECT $liste$
+    ('ATOP','BTN','Rohdatei geprüft 22.12.: keine Zeile für Bhutan (cow 760)'),
+    ('CAF_WGI','CPV','Rohdatei geprüft 22.12.: Land kommt nicht vor'),
+    ('CAF_WGI','CUB','Rohdatei geprüft 22.12.: Land kommt nicht vor'),
+    ('CAF_WGI','GNB','Rohdatei geprüft 22.12.: Land kommt nicht vor'),
+    ('CAF_WGI','SYC','Rohdatei geprüft 22.12.: Land kommt nicht vor'),
+    ('CAF_WGI','COD','ECHTE LÜCKE, known_issue 42: Datei enthält DR Kongo, Loader ordnet nicht zu; Neuladen nach v1.0'),
+    ('FAO_FOOD','BDI','known_issue 111: nicht im FAOSTAT-Release'),
+    ('FAO_FOOD','CAF','known_issue 111: nicht im FAOSTAT-Release'),
+    ('FAO_FOOD','SGP','known_issue 111: nicht im FAOSTAT-Release'),
+    ('FAO_FOOD_GRP','BDI','known_issue 112: nicht im FAOSTAT-Release'),
+    ('FAO_FOOD_GRP','CAF','known_issue 112: nicht im FAOSTAT-Release'),
+    ('FAO_FOOD_GRP','SGP','known_issue 112: nicht im FAOSTAT-Release'),
+    ('GHI','CAN','Rohdatei geprüft 22.12.: Index führt das Land nicht (Korea nur als DPR)'),
+    ('GHI','CYP','Rohdatei geprüft 22.12.: Index führt das Land nicht (Korea nur als DPR)'),
+    ('GHI','KOR','Rohdatei geprüft 22.12.: Index führt das Land nicht (Korea nur als DPR)'),
+    ('GHI','SVN','Rohdatei geprüft 22.12.: Index führt das Land nicht (Korea nur als DPR)'),
+    ('HOFSTEDE','MNG','Rohdatei geprüft 22.12.: Land kommt nicht vor'),
+    ('HOFSTEDE','NER','Rohdatei geprüft 22.12.: Land kommt nicht vor'),
+    ('MADDISON','BLZ','Rohdatei geprüft 22.12.: Land kommt nicht vor'),
+    ('MADDISON','BTN','Rohdatei geprüft 22.12.: Land kommt nicht vor'),
+    ('MADDISON','GUY','Rohdatei geprüft 22.12.: Land kommt nicht vor'),
+    ('MADDISON','SUR','Rohdatei geprüft 22.12.: Land kommt nicht vor'),
+    ('POLITY5','BLZ','Rohdatei geprüft 22.12.: Land kommt nicht vor'),
+    ('POLITY5','ISL','Rohdatei geprüft 22.12.: Land kommt nicht vor'),
+    ('POLITY5','MLT','Rohdatei geprüft 22.12.: Land kommt nicht vor'),
+    ('POLITY5','SYC','Rohdatei geprüft 22.12.: Land kommt nicht vor'),
+    ('PWT','AFG','Rohdatei geprüft 22.12.: Land kommt nicht vor'),
+    ('PWT','CUB','Rohdatei geprüft 22.12.: Land kommt nicht vor'),
+    ('PWT','LBY','Rohdatei geprüft 22.12.: Land kommt nicht vor'),
+    ('SAMAYO','COD','ECHTE LÜCKE, known_issue 40: Datei enthält DR Kongo, Loader ordnet nicht zu; Neuladen nach v1.0'),
+    ('SIPRI','BTN','Rohdatei geprüft 22.12.: Land kommt nicht vor'),
+    ('SIPRI','COM','Rohdatei geprüft 22.12.: Land kommt nicht vor'),
+    ('SIPRI','SUR','Rohdatei geprüft 22.12.: Land kommt nicht vor'),
+    ('UCDP','MNE','Rohdatei geprüft 22.12.: Montenegro nur als Nebenpartei, kein Ereignis im Land'),
+    ('UNESCO_ICH','AUS','UNESCO-Liste ich001 vom 22.12.: kein Eintrag, inhaltlich Null; Loader schreibt keine 0'),
+    ('UNESCO_ICH','CAN','UNESCO-Liste ich001 vom 22.12.: kein Eintrag, inhaltlich Null; Loader schreibt keine 0'),
+    ('UNESCO_ICH','GBR','UNESCO-Liste ich001 vom 22.12.: kein Eintrag, inhaltlich Null; Loader schreibt keine 0'),
+    ('UNESCO_ICH','GNB','UNESCO-Liste ich001 vom 22.12.: kein Eintrag, inhaltlich Null; Loader schreibt keine 0'),
+    ('UNESCO_ICH','GUY','UNESCO-Liste ich001 vom 22.12.: kein Eintrag, inhaltlich Null; Loader schreibt keine 0'),
+    ('UNESCO_ICH','ISR','UNESCO-Liste ich001 vom 22.12.: kein Eintrag, inhaltlich Null; Loader schreibt keine 0'),
+    ('UNESCO_ICH','LBR','UNESCO-Liste ich001 vom 22.12.: kein Eintrag, inhaltlich Null; Loader schreibt keine 0'),
+    ('UNESCO_ICH','NPL','UNESCO-Liste ich001 vom 22.12.: kein Eintrag, inhaltlich Null; Loader schreibt keine 0'),
+    ('UNESCO_ICH','NZL','UNESCO-Liste ich001 vom 22.12.: kein Eintrag, inhaltlich Null; Loader schreibt keine 0'),
+    ('UNESCO_ICH','SLE','UNESCO-Liste ich001 vom 22.12.: kein Eintrag, inhaltlich Null; Loader schreibt keine 0'),
+    ('UNESCO_ICH','SUR','UNESCO-Liste ich001 vom 22.12.: kein Eintrag, inhaltlich Null; Loader schreibt keine 0'),
+    ('UNESCO_ICH','TTO','UNESCO-Liste ich001 vom 22.12.: kein Eintrag, inhaltlich Null; Loader schreibt keine 0'),
+    ('UNESCO_ICH','USA','UNESCO-Liste ich001 vom 22.12.: kein Eintrag, inhaltlich Null; Loader schreibt keine 0'),
+    ('UNESCO_ICH','ZAF','UNESCO-Liste ich001 vom 22.12.: kein Eintrag, inhaltlich Null; Loader schreibt keine 0'),
+    ('UNESCO_ICH','LSO','UNESCO-Liste ich001 vom 22.12.: erster Eintrag erst 2026, DB-Stand 2025'),
+    ('UNESCO_ICH','SWZ','UNESCO-Liste ich001 vom 22.12.: erster Eintrag erst 2026, DB-Stand 2025'),
+    ('UNESCO_ICH','TZA','UNESCO-Liste ich001 vom 22.12.: erster Eintrag erst 2026, DB-Stand 2025'),
+    ('UNESCO_WHC','BDI','UNESCO-Liste whc001 vom 22.12.: keine Stätte, inhaltlich Null; Loader schreibt keine 0'),
+    ('UNESCO_WHC','BTN','UNESCO-Liste whc001 vom 22.12.: keine Stätte, inhaltlich Null; Loader schreibt keine 0'),
+    ('UNESCO_WHC','DJI','UNESCO-Liste whc001 vom 22.12.: keine Stätte, inhaltlich Null; Loader schreibt keine 0'),
+    ('UNESCO_WHC','GUY','UNESCO-Liste whc001 vom 22.12.: keine Stätte, inhaltlich Null; Loader schreibt keine 0'),
+    ('UNESCO_WHC','KWT','UNESCO-Liste whc001 vom 22.12.: keine Stätte, inhaltlich Null; Loader schreibt keine 0'),
+    ('UNESCO_WHC','LBR','UNESCO-Liste whc001 vom 22.12.: keine Stätte, inhaltlich Null; Loader schreibt keine 0'),
+    ('UNESCO_WHC','SWZ','UNESCO-Liste whc001 vom 22.12.: keine Stätte, inhaltlich Null; Loader schreibt keine 0'),
+    ('UNESCO_WHC','TTO','UNESCO-Liste whc001 vom 22.12.: keine Stätte, inhaltlich Null; Loader schreibt keine 0'),
+    ('UNESCO_WHC','COM','UNESCO-Liste whc001 vom 22.12.: erste Stätte erst 2026, DB-Stand 2024'),
+    ('VDEM','BLZ','Rohdatei geprüft 22.12.: Belize kommt nicht vor'),
+    ('WEF_GGGI','CAF','QoG-Querschnitt Jan26 geprüft 22.12.: alle fünf gggi-Spalten leer'),
+    ('WEF_GGGI','COG','QoG-Querschnitt Jan26 geprüft 22.12.: alle fünf gggi-Spalten leer'),
+    ('WEF_GGGI','DJI','QoG-Querschnitt Jan26 geprüft 22.12.: alle fünf gggi-Spalten leer'),
+    ('WEF_GGGI','GAB','QoG-Querschnitt Jan26 geprüft 22.12.: alle fünf gggi-Spalten leer'),
+    ('WEF_GGGI','GNB','QoG-Querschnitt Jan26 geprüft 22.12.: alle fünf gggi-Spalten leer'),
+    ('WEF_GGGI','HTI','QoG-Querschnitt Jan26 geprüft 22.12.: alle fünf gggi-Spalten leer'),
+    ('WEF_GGGI','LBY','QoG-Querschnitt Jan26 geprüft 22.12.: alle fünf gggi-Spalten leer'),
+    ('WEF_GGGI','SYC','QoG-Querschnitt Jan26 geprüft 22.12.: alle fünf gggi-Spalten leer'),
+    ('WEF_GGGI','TKM','QoG-Querschnitt Jan26 geprüft 22.12.: alle fünf gggi-Spalten leer'),
+    ('WHR','CPV','Rohdatei geprüft 22.12.: Land kommt nicht vor'),
+    ('WHR','GNB','Rohdatei geprüft 22.12.: Land kommt nicht vor'),
+    ('WHR','SYC','Rohdatei geprüft 22.12.: Land kommt nicht vor'),
+    ('WHR','DMA','nicht in WHR26 Fig. 2.1 (geprüft 25.11., aus v6 übernommen)'),
+    ('WHR','GNQ','nicht in WHR26 Fig. 2.1 (geprüft 25.11., aus v6 übernommen)'),
+    ('WHR','PRK','nicht in WHR26 Fig. 2.1 (geprüft 25.11., aus v6 übernommen)'),
+    ('WVS','AUT','Rohdatei geprüft 22.12.: in keiner Welle; NER nicht unter den 108 Ländern'),
+    ('WVS','NER','Rohdatei geprüft 22.12.: in keiner Welle; NER nicht unter den 108 Ländern'),
+    ('ATOP','Dominica / Dominik. Rep.','Rohdatei geprüft 22.12.: beide 1979-2018 in denselben Bündnisarten, nur die Anzahl unterscheidet sich'),
+    ('EI','Dominica / Dominik. Rep.','OWID-Energiedatei geprüft 22.12.: beide fördern nichts, alle Werte 0'),
+    ('EI','Guinea / Guinea-Bissau','OWID-Energiedatei geprüft 22.12.: beide fördern nichts, alle Werte 0'),
+    ('EI','Mali / Somalia (Somaliland)','OWID-Energiedatei geprüft 22.12.: beide fördern nichts, alle Werte 0'),
+    ('FH','Österreich / Australien','Rohdatei geprüft 22.12.: beide in allen 52 Ausgaben 1/1/F'),
+    ('UNESCO_ICH','Nord-/Südkorea','UNESCO-Liste ich001 vom 22.12.: beide je 1 Eintrag 2014, 2015, 2018, 2022, 2024')
+$liste$ AS erklaert \gset
 
 -- =============================================================================
 -- TEIL 1: ÜBERSICHT
@@ -127,16 +226,12 @@ paare (a, b, hinweis) AS (VALUES      -- R2.8: Paare, die Fehlzuordnungen typisc
     ('CHN','TWN','China / Taiwan'), ('MLI','SOM','Mali / Somalia (Somaliland)'), ('SRB','MNE','Serbien / Montenegro'),
     ('CYP','TUR','Zypern / Türkei (Nordzypern)'), ('NIC','NER','Nicaragua / Niger')
 ),
-ql AS (SELECT DISTINCT i.source_id, c.iso_code_3 FROM indicators i JOIN countries c USING (iso_numeric)),
+ql AS (SELECT DISTINCT i.source_id, c.iso_code_3 FROM indicators i JOIN countries_heute c USING (iso_numeric)),
 umfang AS (SELECT source_id, count(*) AS n FROM ql GROUP BY 1),
 gross AS (SELECT source_id FROM umfang WHERE n >= 150),
 verbreitung AS (SELECT q.iso_code_3, count(*)::numeric / (SELECT count(*) FROM gross) AS anteil
                 FROM ql q JOIN gross USING (source_id) GROUP BY 1),
-erklaert (short_code, iso_code_3, grund) AS (VALUES   -- am Rohmaterial geprüft (25.11.)
-    ('WHR','CPV','nicht in WHR26 Fig. 2.1'), ('WHR','SYC','nicht in WHR26 Fig. 2.1'),
-    ('WHR','PRK','nicht in WHR26 Fig. 2.1'), ('WHR','GNB','nicht in WHR26 Fig. 2.1'),
-    ('WHR','GNQ','nicht in WHR26 Fig. 2.1'), ('WHR','DMA','nicht in WHR26 Fig. 2.1')
-),
+erklaert (short_code, fall, grund) AS (VALUES :erklaert),
 r28_a AS (     -- nur ein Partner da; der fehlende steht in >= 90 % der großen Quellen
     SELECT u.source_id, p.hinweis, CASE WHEN qa.source_id IS NULL THEN p.a ELSE p.b END AS fehlt
     FROM umfang u CROSS JOIN paare p
@@ -159,6 +254,24 @@ r29 AS (       -- weit verbreitetes Land fehlt in einer großen Quelle
     SELECT g.source_id, v.iso_code_3
     FROM gross g JOIN verbreitung v ON v.anteil >= 0.9
     WHERE NOT EXISTS (SELECT 1 FROM ql WHERE ql.source_id = g.source_id AND ql.iso_code_3 = v.iso_code_3)
+),
+hist (teil, befunde) AS (  -- R2.10: Prüfungen 2-6 aus 2026-12-12_historische_einheiten_check.sql
+    SELECT '2 Werte außerhalb valid_from..valid_to', count(*) FROM indicators i JOIN countries c USING (iso_numeric)
+     WHERE c.kind = 'historical' AND i.time_period ~ '^[0-9]{4}$'
+       AND (i.time_period::int < c.valid_from OR i.time_period::int > c.valid_to)
+    UNION ALL
+    SELECT '3 Quellen mit historischen Einheiten ohne Gebietskonvention', count(DISTINCT s.id)
+      FROM indicators i JOIN countries c USING (iso_numeric) JOIN sources s ON s.id = i.source_id
+     WHERE c.kind = 'historical' AND s.territory_convention IS NULL
+    UNION ALL
+    SELECT '4 historische Einheit ohne Nachfolger-Eintrag', count(*) FROM countries c
+     WHERE c.kind = 'historical' AND NOT EXISTS (SELECT 1 FROM country_successors n WHERE n.predecessor_iso = c.iso_numeric)
+    UNION ALL
+    SELECT '5 gw_code oder cow_code doppelt',
+           (SELECT count(*) FROM (SELECT 1 FROM countries WHERE gw_code IS NOT NULL GROUP BY gw_code HAVING count(*) > 1) g)
+         + (SELECT count(*) FROM (SELECT 1 FROM countries WHERE cow_code IS NOT NULL GROUP BY cow_code HAVING count(*) > 1) k)
+    UNION ALL
+    SELECT '6 countries_heute enthält Einheiten mit kind <> current', count(*) FROM countries_heute WHERE kind <> 'current'
 ),
 pruefungen (punkt, id, pruefung, ist, soll, art) AS (
     -- ---------- Prüfpunkt 1: keine bekannten Ladefehler (messbare Symptome) ----------
@@ -241,17 +354,26 @@ pruefungen (punkt, id, pruefung, ist, soll, art) AS (
                AND NOT EXISTS (SELECT 1 FROM relational_table_metadata r WHERE r.source_id = s.id)),
            NULL, 'Info'
     UNION ALL
-    SELECT 2, 'R2.8', 'Verwechslungspaare: ein Partner fehlt (sonst verbreitet) oder Werte ≥ 90 % gleich',
+    SELECT 2, 'R2.8', 'Verwechslungspaare ohne Erklärung: ein Partner fehlt (sonst verbreitet) oder Werte ≥ 90 % gleich',
            (SELECT count(*) FROM r28_a a JOIN verbreitung v ON v.iso_code_3 = a.fehlt AND v.anteil >= 0.9
               JOIN sources s ON s.id = a.source_id
-             WHERE NOT EXISTS (SELECT 1 FROM erklaert e WHERE e.short_code = s.short_code AND e.iso_code_3 = a.fehlt))
-         + (SELECT count(*) FROM r28_b),
-           NULL, 'Info'
+             WHERE NOT EXISTS (SELECT 1 FROM erklaert e WHERE e.short_code = s.short_code AND e.fall = a.fehlt))
+         + (SELECT count(*) FROM r28_b b JOIN sources s ON s.id = b.source_id
+             WHERE NOT EXISTS (SELECT 1 FROM erklaert e WHERE e.short_code = s.short_code AND e.fall = b.hinweis)),
+           0, 'Pflicht'
     UNION ALL
-    SELECT 2, 'R2.9', 'Länder-Lücken: weit verbreitetes Land fehlt in einer großen Quelle (≥ 150 Länder)',
+    SELECT 2, 'R2.9', 'Länder-Lücken ohne Erklärung: weit verbreitetes Land fehlt in einer großen Quelle (≥ 150 Länder)',
            (SELECT count(*) FROM r29 r JOIN sources s ON s.id = r.source_id
-             WHERE NOT EXISTS (SELECT 1 FROM erklaert e WHERE e.short_code = s.short_code AND e.iso_code_3 = r.iso_code_3)),
-           NULL, 'Info'
+             WHERE NOT EXISTS (SELECT 1 FROM erklaert e WHERE e.short_code = s.short_code AND e.fall = r.iso_code_3)),
+           0, 'Pflicht'
+    UNION ALL
+    SELECT 2, 'R2.10', 'Historische Einheiten: Befunde der fünf Prüfungen 2-6 (Zeitraum, Konvention, Nachfolger, Codes, Sicht)',
+           (SELECT sum(befunde)::bigint FROM hist), 0, 'Pflicht'
+    UNION ALL
+    SELECT 2, 'R2.11', 'Erklärte Fälle aus R2.8/R2.9, die ECHTE LÜCKEN sind (Land in der Rohdatei, nicht in der DB)',
+           (SELECT count(*) FROM erklaert e WHERE e.grund LIKE 'ECHTE LÜCKE%'
+               AND NOT EXISTS (SELECT 1 FROM ql JOIN sources s ON s.id = ql.source_id
+                                WHERE s.short_code = e.short_code AND ql.iso_code_3 = e.fall)), NULL, 'Info'
 
     -- ---------- Prüfpunkt 3: Struktur ist fest ----------
     UNION ALL
@@ -305,6 +427,15 @@ pruefungen (punkt, id, pruefung, ist, soll, art) AS (
     SELECT 4, 'R4.8', 'Quellen ohne publisher oder license',
            (SELECT count(*) FROM sources
              WHERE coalesce(trim(publisher), '') = '' OR coalesce(trim(license), '') = ''), NULL, 'Info'
+    UNION ALL
+    SELECT 4, 'R4.9', 'Aktive Codes ohne loader_script',
+           (SELECT count(*) FROM m WHERE coalesce(trim(loader_script), '') = ''), 0, 'Pflicht'
+    UNION ALL
+    SELECT 4, 'R4.10', 'Quellen, die andere obs_status als A nutzen (Werte je Quelle in Teil 2)',
+           (SELECT count(DISTINCT source_id) FROM indicators WHERE obs_status IS DISTINCT FROM 'A'), NULL, 'Info'
+    UNION ALL
+    SELECT 4, 'R4.11', 'Quellen ohne territory_convention',
+           (SELECT count(*) FROM sources WHERE territory_convention IS NULL), NULL, 'Info'
 
     -- ---------- Prüfpunkt 5: Grenzen dokumentiert ----------
     UNION ALL
@@ -328,7 +459,7 @@ SELECT punkt, id, pruefung, ist, soll,
             WHEN ist = soll       THEN 'Pflicht: OK'
             ELSE 'Pflicht: OFFEN' END AS bewertung
 FROM pruefungen
-ORDER BY punkt, id;
+ORDER BY punkt, split_part(id, '.', 2)::int;
 
 
 -- =============================================================================
@@ -489,41 +620,92 @@ WHERE NOT EXISTS (SELECT 1 FROM indicator_metadata x
 ORDER BY 2 LIMIT 40;
 
 \echo ''
-\echo '--- R2.8 Verwechslungspaare (Verdacht; je Treffer Rohdatei prüfen)'
-WITH paare (a, b, hinweis) AS (VALUES
+\echo '--- R2.8 Verwechslungspaare (Soll: jede Zeile hat eine Erklärung; ∅ = unerklärt, Rohdatei prüfen)'
+WITH erklaert (short_code, fall, grund) AS (VALUES :erklaert),
+paare (a, b, hinweis) AS (VALUES
     ('NER','NGA','Niger / Nigeria'), ('COG','COD','Kongo / DR Kongo'), ('PRK','KOR','Nord-/Südkorea'),
     ('SDN','SSD','Sudan / Südsudan'), ('GIN','GNB','Guinea / Guinea-Bissau'), ('GIN','GNQ','Guinea / Äquatorialguinea'),
     ('DMA','DOM','Dominica / Dominik. Rep.'), ('AUT','AUS','Österreich / Australien'), ('SVK','SVN','Slowakei / Slowenien'),
     ('COL','CAN','Kolumbien / Kanada'), ('MNG','MNE','Mongolei / Montenegro'), ('IRN','IRQ','Iran / Irak'),
     ('CHN','TWN','China / Taiwan'), ('MLI','SOM','Mali / Somalia (Somaliland)'), ('SRB','MNE','Serbien / Montenegro'),
-    ('CYP','TUR','Zypern / Türkei (Nordzypern)'), ('NIC','NER','Nicaragua / Niger')),
-ql AS (SELECT DISTINCT i.source_id, c.iso_code_3 FROM indicators i JOIN countries c USING (iso_numeric)),
+    ('CYP','TUR','Zypern / Türkei (Nordzypern)'), ('NIC','NER','Nicaragua / Niger')
+),
+ql AS (SELECT DISTINCT i.source_id, c.iso_code_3 FROM indicators i JOIN countries_heute c USING (iso_numeric)),
 umfang AS (SELECT source_id, count(*) AS n FROM ql GROUP BY 1),
 gross AS (SELECT source_id FROM umfang WHERE n >= 150),
 verbreitung AS (SELECT q.iso_code_3, count(*)::numeric / (SELECT count(*) FROM gross) AS anteil
-                FROM ql q JOIN gross USING (source_id) GROUP BY 1)
-SELECT s.short_code, u.n AS laender, p.hinweis,
-       CASE WHEN qa.source_id IS NULL THEN p.a ELSE p.b END AS fehlt,
-       round(v.anteil * 100) AS fehlt_sonst_in_proz
-FROM umfang u CROSS JOIN paare p
-JOIN sources s ON s.id = u.source_id
-LEFT JOIN ql qa ON qa.source_id = u.source_id AND qa.iso_code_3 = p.a
-LEFT JOIN ql qb ON qb.source_id = u.source_id AND qb.iso_code_3 = p.b
-JOIN verbreitung v ON v.iso_code_3 = CASE WHEN qa.source_id IS NULL THEN p.a ELSE p.b END
-WHERE u.n >= 100 AND (qa.source_id IS NULL) <> (qb.source_id IS NULL) AND v.anteil >= 0.9
-ORDER BY 1, 3 LIMIT 40;
+                FROM ql q JOIN gross USING (source_id) GROUP BY 1),
+fehlt AS (
+    SELECT u.source_id, p.hinweis, CASE WHEN qa.source_id IS NULL THEN p.a ELSE p.b END AS fall, 'Partner fehlt' AS art
+    FROM umfang u CROSS JOIN paare p
+    LEFT JOIN ql qa ON qa.source_id = u.source_id AND qa.iso_code_3 = p.a
+    LEFT JOIN ql qb ON qb.source_id = u.source_id AND qb.iso_code_3 = p.b
+    WHERE u.n >= 100 AND (qa.source_id IS NULL) <> (qb.source_id IS NULL)
+),
+gleich AS (
+    SELECT ia.source_id, p.hinweis, p.hinweis AS fall,
+           sum((ia.value = ib.value)::int) || ' von ' || count(*) || ' Werten gleich' AS art
+    FROM paare p JOIN countries ca ON ca.iso_code_3 = p.a JOIN countries cb ON cb.iso_code_3 = p.b
+    JOIN indicators ia ON ia.iso_numeric = ca.iso_numeric
+    JOIN indicators ib ON ib.iso_numeric = cb.iso_numeric AND ib.source_id = ia.source_id
+                      AND ib.indicator_code = ia.indicator_code AND ib.time_period = ia.time_period
+    GROUP BY 1, 2
+    HAVING count(*) >= 10 AND sum((ia.value = ib.value)::int) >= 0.9 * count(*)
+),
+alle AS (
+    SELECT f.* FROM fehlt f JOIN verbreitung v ON v.iso_code_3 = f.fall AND v.anteil >= 0.9
+    UNION ALL SELECT * FROM gleich
+)
+SELECT s.short_code, a.hinweis, a.fall, a.art, e.grund AS erklaerung
+FROM alle a JOIN sources s ON s.id = a.source_id
+LEFT JOIN erklaert e ON e.short_code = s.short_code AND e.fall = a.fall
+ORDER BY (e.grund IS NOT NULL), 1, 2;
 
 \echo ''
-\echo '--- R2.9 Länder-Lücken je Quelle (ohne Abzug der erklärten Fälle)'
-WITH ql AS (SELECT DISTINCT i.source_id, c.iso_code_3 FROM indicators i JOIN countries c USING (iso_numeric)),
+\echo '--- R2.9 Länder-Lücken (Soll: jede Zeile hat eine Erklärung; ∅ = unerklärt, Rohdatei prüfen)'
+WITH erklaert (short_code, fall, grund) AS (VALUES :erklaert),
+ql AS (SELECT DISTINCT i.source_id, c.iso_code_3 FROM indicators i JOIN countries_heute c USING (iso_numeric)),
 gross AS (SELECT source_id FROM ql GROUP BY 1 HAVING count(*) >= 150),
 verbreitung AS (SELECT q.iso_code_3, count(*)::numeric / (SELECT count(*) FROM gross) AS anteil
                 FROM ql q JOIN gross USING (source_id) GROUP BY 1)
-SELECT s.short_code, count(*) AS fehlen, string_agg(v.iso_code_3, ' ' ORDER BY v.iso_code_3) AS laender
+SELECT s.short_code, count(*) AS fehlen, string_agg(v.iso_code_3, ' ' ORDER BY v.iso_code_3) AS laender, e.grund AS erklaerung
 FROM gross g JOIN sources s ON s.id = g.source_id
 JOIN verbreitung v ON v.anteil >= 0.9
+LEFT JOIN erklaert e ON e.short_code = s.short_code AND e.fall = v.iso_code_3
 WHERE NOT EXISTS (SELECT 1 FROM ql WHERE ql.source_id = g.source_id AND ql.iso_code_3 = v.iso_code_3)
-GROUP BY s.short_code ORDER BY fehlen DESC, 1 LIMIT 40;
+GROUP BY s.short_code, e.grund ORDER BY (e.grund IS NOT NULL), 2 DESC, 1;
+
+\echo ''
+\echo '--- R2.9 Einträge der Liste "erklaert", die kein Fall mehr sind (Info: Eintrag kann raus)'
+WITH erklaert (short_code, fall, grund) AS (VALUES :erklaert)
+SELECT e.short_code, e.fall, e.grund FROM erklaert e
+WHERE length(e.fall) = 3 AND (
+    NOT EXISTS (SELECT 1 FROM sources s WHERE s.short_code = e.short_code)
+    OR EXISTS (SELECT 1 FROM indicators i JOIN sources s ON s.id = i.source_id JOIN countries c USING (iso_numeric)
+               WHERE s.short_code = e.short_code AND c.iso_code_3 = e.fall))
+ORDER BY 1, 2;
+
+\echo ''
+\echo '--- R2.10 Historische Einheiten: Befunde je Prüfung (Details: 2026-12-12_historische_einheiten_check.sql)'
+WITH hist (teil, befunde) AS (  -- R2.10: Prüfungen 2-6 aus 2026-12-12_historische_einheiten_check.sql
+    SELECT '2 Werte außerhalb valid_from..valid_to', count(*) FROM indicators i JOIN countries c USING (iso_numeric)
+     WHERE c.kind = 'historical' AND i.time_period ~ '^[0-9]{4}$'
+       AND (i.time_period::int < c.valid_from OR i.time_period::int > c.valid_to)
+    UNION ALL
+    SELECT '3 Quellen mit historischen Einheiten ohne Gebietskonvention', count(DISTINCT s.id)
+      FROM indicators i JOIN countries c USING (iso_numeric) JOIN sources s ON s.id = i.source_id
+     WHERE c.kind = 'historical' AND s.territory_convention IS NULL
+    UNION ALL
+    SELECT '4 historische Einheit ohne Nachfolger-Eintrag', count(*) FROM countries c
+     WHERE c.kind = 'historical' AND NOT EXISTS (SELECT 1 FROM country_successors n WHERE n.predecessor_iso = c.iso_numeric)
+    UNION ALL
+    SELECT '5 gw_code oder cow_code doppelt',
+           (SELECT count(*) FROM (SELECT 1 FROM countries WHERE gw_code IS NOT NULL GROUP BY gw_code HAVING count(*) > 1) g)
+         + (SELECT count(*) FROM (SELECT 1 FROM countries WHERE cow_code IS NOT NULL GROUP BY cow_code HAVING count(*) > 1) k)
+    UNION ALL
+    SELECT '6 countries_heute enthält Einheiten mit kind <> current', count(*) FROM countries_heute WHERE kind <> 'current'
+)
+SELECT teil, befunde FROM hist ORDER BY 1;
 
 \echo ''
 \echo '--- R3.1 Leere Hierarchie je Quelle'
@@ -593,6 +775,25 @@ FROM sources
 WHERE coalesce(trim(loaded_version), '') = '' OR loaded_at IS NULL
    OR coalesce(trim(publisher), '') = '' OR coalesce(trim(license), '') = ''
 ORDER BY 1;
+
+\echo ''
+\echo '--- R4.9 Aktive Codes ohne loader_script je Quelle'
+SELECT s.short_code, count(*) AS ohne, (SELECT count(*) FROM indicator_metadata a WHERE a.source_id = x.source_id AND a.status = 'active') AS aktiv
+FROM indicator_metadata x LEFT JOIN sources s ON s.id = x.source_id
+WHERE x.status = 'active' AND coalesce(trim(x.loader_script), '') = ''
+GROUP BY s.short_code, x.source_id ORDER BY 2 DESC, 1;
+
+\echo ''
+\echo '--- R4.10 obs_status je Quelle (nur Quellen mit mehr als A)'
+SELECT s.short_code, string_agg(coalesce(o.obs_status::text, '∅') || ' ' || o.werte, ' · ' ORDER BY o.werte DESC) AS werte_je_status
+FROM (SELECT source_id, obs_status, count(*) AS werte FROM indicators GROUP BY 1, 2) o
+JOIN sources s ON s.id = o.source_id
+GROUP BY 1 HAVING bool_or(o.obs_status IS DISTINCT FROM 'A') ORDER BY 1;
+
+\echo ''
+\echo '--- R4.11 Gebietskonvention: gesetzte Quellen'
+SELECT territory_convention, string_agg(short_code, ' ' ORDER BY short_code) AS quellen
+FROM sources WHERE territory_convention IS NOT NULL GROUP BY 1 ORDER BY 1;
 
 \echo ''
 \echo '--- R5 known_issues (alle)'
