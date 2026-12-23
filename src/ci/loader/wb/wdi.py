@@ -39,6 +39,8 @@ P9 Länder nur über das Länder-Modul (art="iso3", Liste listen/WB.csv). Aggreg
    Unbekannter Code → Abbruch mit vollständiger Liste.
 P10 Nicht numerische Werte und nicht jährliche Zeitangaben → Fehler mit Beispiel.
    Werte von genau 0 sind Werte (Fehler der alten Loader: `if iso_code and value`).
+   Ausnahme NULL_HEISST_FEHLT: In sechs Codes liefert die WB 0 statt „kein Wert“ (Befund 23.12.2026).
+   Diese Nullen werden nicht geladen, sondern als null_als_fehlt gezählt und in den Bericht geschrieben.
 P11 Ist ein Code fehlerhaft, wird nichts geschrieben.
 P12/P13 DO UPDATE nur bei echter Änderung, getrennt gezählt (RETURNING xmax = 0).
 P14 Werte, die die WB nicht mehr liefert, bleiben stehen; Liste nach reports/…/nur_in_db.csv.
@@ -94,6 +96,13 @@ AUSGESCHLOSSEN = {
     "WB:RQ.EST": "WGI, nur noch im WDI-Archiv (CI-118); known_issue, eigener Ladeweg nach v1.0",
     "WB:VA.EST": "WGI, nur noch im WDI-Archiv (CI-118); known_issue, eigener Ladeweg nach v1.0",
     "WB:poverty_3_day": "kein WB-API-Code, über OWID bezogen, deprecated (CI-8)",
+}
+
+# Codes, in denen eine exakte 0 „kein Wert“ bedeutet (23.12.2026, geprüft an der DB-Kopie vom 22.12.: alle 278 Nullen
+# dieser Codes sind Lücken, z. B. Venezuela 1991–2011 ohne Landwirtschaft, Industrie und Dienste). Nur diese sechs.
+NULL_HEISST_FEHLT = {
+    "WB:NE.GDI.TOTL.CD", "WB:NE.GDI.TOTL.ZS",
+    "WB:NV.AGR.TOTL.ZS", "WB:NV.IND.MANF.ZS", "WB:NV.IND.TOTL.ZS", "WB:NV.SRV.TOTL.ZS",
 }
 
 
@@ -286,6 +295,9 @@ def parse(roh: dict, aggregate: dict[str, str], z: Zuordnung) -> tuple[dict, Cou
             raise LadeFehler(f"{code}: Wert nicht numerisch: {wert!r} ({iso3} {jahr})")
         if not math.isfinite(float(wert)):
             raise LadeFehler(f"{code}: Wert nicht endlich: {wert!r} ({iso3} {jahr})")
+        if wert == 0 and code in NULL_HEISST_FEHLT:
+            bericht["null_als_fehlt"] += 1
+            continue
         status = (o.get("obs_status") or "").strip().upper() or "A"
         if status not in STATUS_ERLAUBT:
             raise LadeFehler(f"{code}: obs_status {status!r} unbekannt ({iso3} {jahr}), Abbildung klären (#86)")
@@ -380,6 +392,7 @@ def schreibe_bericht(out: Path, datum: str, je_code: list[dict], geaendert: list
           f"- nur Status geändert: {s('nur_status_geaendert'):,}", f"- gleich: {s('gleich'):,}",
           f"- nur in der DB (WB liefert nicht mehr, bleibt stehen, P14): {s('nur_in_db'):,} (nur_in_db.csv)",
           f"- Werte von genau 0 in der Lieferung: {s('werte_null'):,} (alte Loader haben sie teils verworfen)",
+          f"- Nullen, die „kein Wert“ bedeuten, nicht geladen (NULL_HEISST_FEHLT): {s('null_als_fehlt'):,}",
           "", "## Kontrollländer (Werte über alle Codes, Klasse → Anzahl)"]
     for l in KONTROLLLAENDER:
         md.append(f"- {l}: " + ", ".join(f"{k} {v:,}" for (land, k), v in sorted(kontrolle.items()) if land == l))
@@ -467,11 +480,11 @@ def main():
         je_code.append({"indicator_code": code, "api_source": roh["api_source"],
                         "lastupdated": roh["seiten"][0][0].get("lastupdated", ""),
                         **{k: b.get(k, 0) for k in ("zeilen", "laender", "von", "bis", "ohne_wert",
-                                                    "werte_null", "aggregat_zeilen", "laut_liste_verworfen")},
+                                                    "null_als_fehlt", "werte_null", "aggregat_zeilen", "laut_liste_verworfen")},
                         **{k: v.get(k, 0) for k in ("db_vorher", "neu", "wert_geaendert",
                                                     "nur_status_geaendert", "gleich", "nur_in_db")}})
         log.info(f"  {b['zeilen']:,} Werte · {b['laender']} Länder · {b['von']}–{b['bis']} · "
-                 f"Nullwerte {b.get('werte_null', 0)} · Vergleich {dict(v)}")
+                 f"Nullwerte {b.get('werte_null', 0)} · Null als fehlt {b.get('null_als_fehlt', 0)} · Vergleich {dict(v)}")
     try:
         z.pruefe_eindeutig()
     except LaenderFehler as e:

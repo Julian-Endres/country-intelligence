@@ -7,6 +7,10 @@ load_dotenv()
 
 VDEM_FILE = str(rohdatei("vdem", "V-Dem-CY-Full+Others-v16.csv"))
 
+# Fünf Variablen ohne v2x_-Präfix, die am 10.07.2026 per Hand nachgeladen wurden (Parteien, Polarisierung).
+# Ohne diese Liste würde ein Neuladen sie auslassen, obwohl sie als aktive Codes in der DB stehen (22.12.2026).
+ZUSATZ = ["v2xps_party", "v2cacamps", "v2psbars", "v2psparban", "v2psparban_ord"]
+
 
 def main():
     # Erstmal nur Header laden um v2x_ Spalten zu finden
@@ -21,6 +25,11 @@ def main():
     ]
 
     print(f"v2x_ Indikatoren gefunden: {len(key_indicators)}")
+
+    fehlend = [z for z in ZUSATZ if z not in all_cols]
+    if fehlend:
+        raise SystemExit(f"Zusatzvariablen fehlen in der V-Dem-Datei: {fehlend}. Abbruch vor dem Schreiben.")
+    key_indicators += ZUSATZ
 
     conn = psycopg2.connect(
         host=os.getenv("DB_HOST"), database=os.getenv("DB_NAME"),

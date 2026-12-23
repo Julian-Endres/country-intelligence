@@ -104,12 +104,13 @@ def test_echte_lesefunktion_erkennt_dyaden_datei(tmp_path, monkeypatch):
 
 
 def test_igo_liste_verwirft_nur_codes_ohne_land():
-    # Jede Zeile der echten Liste muss ein Verwerfen sein, und kein Schlüssel darf in countries vorkommen.
+    # Jede Zeile der echten Liste muss ein Verwerfen sein, und kein Schlüssel darf ein heutiges Land sein.
+    # Historische Einheiten (BRD 260, DDR 265, seit 12.12.2026 in countries) bleiben verworfen, bis IGO sie lädt.
     from ci.gemeinsam.laender.zuordnung import lade_liste
     import csv
     from ci.gemeinsam.pfade import REPO_ROOT
     cow = {int(r["cow_code"]) for r in csv.DictReader(open(
-        REPO_ROOT / "src/ci/gemeinsam/laender/stamm/countries.csv", encoding="utf-8")) if r["cow_code"]}
+        REPO_ROOT / "src/ci/gemeinsam/laender/stamm/countries.csv", encoding="utf-8")) if r["cow_code"] and r["kind"] != "historical"}
     liste = lade_liste("IGO", "cow")
     assert liste and all(e.aktion == "verwerfen" and e.grund for e in liste)
     assert not {int(e.schluessel) for e in liste} & cow

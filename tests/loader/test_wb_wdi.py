@@ -49,6 +49,16 @@ def test_null_ist_ein_wert_none_nicht():
     assert b["werte_null"] == 1 and b["ohne_wert"] == 1
 
 
+def test_null_heisst_fehlt_nur_in_den_genannten_codes():
+    beob = [obs("BOL", 1991, 0), obs("BOL", 1992, 14.2), obs("DEU", 1991, 0.0)]
+    out, b, _ = W.parse({**roh(beob), "code": "WB:NV.AGR.TOTL.ZS"}, AGG, z())
+    assert out == {("068", "1992"): (14.2, "A")}
+    assert b["null_als_fehlt"] == 2 and b["werte_null"] == 0 and b["ohne_wert"] == 0
+    # Kontrollfall: In jedem anderen Code bleibt die 0 ein Wert
+    out, b, _ = W.parse(roh(beob), AGG, z())
+    assert len(out) == 3 and b["null_als_fehlt"] == 0 and b["werte_null"] == 2
+
+
 def test_aggregate_gezaehlt_auch_ohne_iso3():
     out, b, agg = W.parse(roh([obs("", 2020, 5, land_id="ZH"), obs("WLD", 2020, 7, land_id="1W"),
                                obs("BOL", 2020, 1)]), AGG, z())
