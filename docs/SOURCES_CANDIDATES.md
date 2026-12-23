@@ -4,7 +4,7 @@
 
 ## Summary
 
-132 Quellen: 83 bereit, 29 mit einem offenen Haken, 20 abgeschlossen. Dazu 74 in der Reserve. Offizielle Liste ab Datenbank-Version 1.5.
+140 Quellen: 85 bereit, 32 mit einem offenen Haken, 23 abgeschlossen. Dazu 81 in der Reserve. Offizielle Liste ab Datenbank-Version 1.5.
 
 **Die Regel: Gibt es einen Grund, kommt eine neue Quelle dazu, eine nach der anderen.**
 
@@ -24,7 +24,7 @@ Eine neue Entdeckung bekommt eine Zeile in der Reserve, ohne Recherche.
 | Geld und Handel | 17 | 3 | 1 | 10 |
 | Investment | 5 | 12 | 0 | 17 |
 | Macht und Staat | 16 | 7 | 1 | 11 |
-| Natur und Rohstoffe | 12 | 5 | 0 | 8 |
+| Natur und Rohstoffe | 14 | 8 | 3 | 10 |
 | Menschen und Gesellschaft | 8 | 0 | 4 | 2 |
 | Frauen und Rechte | 10 | 0 | 2 | 0 |
 | Kultur und Werte | 4 | 1 | 4 | 1 |
@@ -32,7 +32,7 @@ Eine neue Entdeckung bekommt eine Zeile in der Reserve, ohne Recherche.
 | Bildung | 4 | 0 | 1 | 0 |
 | Gesundheit | 1 | 1 | 1 | 0 |
 | Geschichte | 0 | 0 | 5 | 3 |
-| Zusammen | 83 | 29 | 20 | 56 |
+| Zusammen | 85 | 32 | 23 | 58 |
 
 **So liest man die Tabellen**
 
@@ -142,11 +142,19 @@ Schon in der Datenbank: OWID CO₂, FAO (Landnutzung), Energy Institute, EIA, Em
 | [**Wasserwirtschaft** (UNEP)](https://unstats.un.org/sdgs/metadata/files/Metadata-06-05-01.pdf) | Umsetzung der Wasserplanung in Prozent | 2023, alle 3 Jahre | 6/6 | [Frei](https://www.sdg6data.org/en/about/terms-of-use) | Bereit | Rechte gelten nur über die SDG-Schnittstelle der UN. | [Abruf](https://unstats.un.org/SDGAPI/v1/sdg/Series/Data?seriesCode=ER_H2O_IWRMD&pageSize=50000) |
 | [**Weltbank-Klimaportal** (CCKP)](https://registry.opendata.aws/wbg-cckp/) | Temperatur und Regen je Land | bis 2025, Fassung Juni 2026 | 6/6 (weltweites Raster) | [Frei](https://registry.opendata.aws/wbg-cckp/) | Bereit | Kann Open-Meteo mit nur 48 Ländern ersetzen. | – |
 | [**Zertifizierter Wald** (FAO)](https://unstats.un.org/sdgs/metadata/files/Metadata-15-02-01.pdf) | Waldfläche mit Zertifikat | bis 2024 | 6/6 | [Frei](https://www.sdg6data.org/en/about/terms-of-use) | Bereit | Rechte gelten nur über die SDG-Schnittstelle der UN. | [Abruf](https://unstats.un.org/SDGAPI/v1/sdg/Series/Data?seriesCode=AG_LND_FRSTCERT&pageSize=10000) |
+| [**Entwaldung durch Waren** (DeDuCE)](https://zenodo.org/records/25410316) | Kleber: Erzeugerland, Ware, Verbraucherland, Hektar Wald | 2005–2024, Fassung Dez. 2026 | 6/6 | [Frei](https://zenodo.org/records/25410316) | Bereit | Modell, keine Messung. Land- und Forstwirtschaft, kein Bergbau. | [Abruf](https://zenodo.org/api/records/25410316) |
+| [**Eingewanderte Arten** (FirstRecords)](https://zenodo.org/records/18759840) | Jahr der ersten Sichtung einer fremden Art je Land | Fassung 4.0, Feb. 2026 | 6/6 | [Frei](https://zenodo.org/records/18759840) | Bereit | In Lateinamerika dünn: Bolivien 20 Einträge, Deutschland 2.276. Dort endet es zwischen 2010 und 2013. | [Abruf](https://zenodo.org/api/records/18759840) |
 | [**Eigentümer von Kraftwerken, Minen, Pipelines** (GEM)](https://globalenergymonitor.org/projects/global-energy-ownership-tracker) | Kleber: Anlage, Eigentümer, Anteil, Land | Nov. 2026 | offen | [Frei](https://www.opensanctions.org/datasets/gem_energy_ownership) | Erst prüfen | Haken: Datei noch nicht geöffnet. Bündelt auch die Besitzer der Kohle- und Erzminen. CC BY 4.0 steht bei OpenSanctions, bei GEM nicht bestätigt. | – |
 | [**Eisenerzminen** (GEM)](https://globalenergymonitor.org/projects/global-iron-ore-mines-tracker) | Kleber: Mine, Besitzer, Land | Sept. 2026 | mind. 5/6 (COL, PER, ARG, BOL, MEX; DEU offen) | [Frei](https://globalenergymonitor.org/creative-commons-license) | Erst prüfen | Haken: Minenliste mit Besitzern noch nicht geöffnet. Gelesen ist die Ländertabelle: Kapazität, nicht Förderung. | [Abruf](https://docs.google.com/spreadsheets/d/1IiwDY4s4zlTDkHBUGQyfzyniUeN6vz0EOUyTU70PyFw/edit?gid=0#gid=0) |
-| [**Handel mit geschützten Arten** (CITES)](https://trade.cites.org/) | Kleber: Ausfuhr-, Einfuhrland, Art | ab 1975, Fassung 2026.1 | 6/6 | [Frei](https://trade.cites.org/cites_trade_guidelines/en-CITES_Trade_Database_Guide.pdf) | Erst prüfen | Haken: Download ist im Test gescheitert. Ohne CITES-Logo verwenden. | [Abruf](https://trade.cites.org/cites_trade/download_db) |
+| [**Handel mit geschützten Arten** (CITES)](https://trade.cites.org/) | Kleber: Ausfuhr-, Einfuhrland, Art | ab 1975, Fassung 2026.1 | 6/6 | [Frei](https://trade.cites.org/cites_trade_guidelines/en-CITES_Trade_Database_Guide.pdf) | Erst prüfen | Haken: Download beim Anbieter ist im Test gescheitert. Eine [freie Kopie](https://zenodo.org/records/5129274) bis 2020 ist gelesen, darin auch Chinas Pandas je Zielland. Ohne CITES-Logo verwenden. | [Abruf](https://trade.cites.org/cites_trade/download_db) |
 | [**Kohleminen** (GEM)](https://globalenergymonitor.org/projects/global-coal-mine-tracker/) | Kleber: Mine, Besitzer, Land | Aug. 2026 | mind. 5/6 (DEU, COL, PER, ARG, MEX; BOL offen) | [Frei](https://api.globalenergymonitor.org/catalog/metadata) | Erst prüfen | Haken: Minenliste mit Besitzern noch nicht geöffnet. Gelesen ist die Ländertabelle zur Förderung. | [Abruf](https://docs.google.com/spreadsheets/d/16LpUIA4PpV-2a7qOHpOy9-BBSxgJ9KVOrin2ggp6B1U/edit?usp=sharing) |
 | [**Rohstoffverträge** (ResourceContracts)](https://resourcecontracts.org/) | Kleber: Staat, Firma, Rohstoff | offen | mind. 2/6 (PER, BOL; DEU fehlt) | [Frei](https://resourcecontracts.org/) | Erst prüfen | Haken: Unklar, ob noch gepflegt. Weitergabe unter gleicher Lizenz. | – |
+| [**Arten, die es nur in einem Land gibt** (Weltbank)](https://datacatalog.worldbank.org/search/dataset/0066034/global_biodiversity_data) | Endemische und bedrohte Arten je Land | 2024 | offen | [Frei](https://datacatalog.worldbank.org/search/dataset/0066034/global_biodiversity_data) | Erst prüfen | Haken: Länderdatei (13 KB) noch nicht geöffnet. Aus GBIF berechnet, gleicht die Meldeverzerrung nur zum Teil aus. | – |
+| [**Getötete Umweltschützer** (Global Witness)](https://globalwitness.org/en/campaigns/land-and-environmental-defenders/in-numbers-lethal-attacks-against-defenders-since-2012/) | Fälle je Land, Jahr und Branche | 2012–2025, jährlich | offen | [Ohne Gewinnzweck](https://globalwitness.org/en/campaigns/land-and-environmental-defenders/in-numbers-lethal-attacks-against-defenders-since-2012/) | Erst prüfen | Haken: Datei noch nicht geöffnet. | – |
+| [**Hilfsgelder für Artenvielfalt** (OECD)](https://ourworldindata.org/grapher/total-oda-for-biodiversity-by-recipient) | Entwicklungshilfe für Artenvielfalt je Empfängerland | 2002–2024 | offen | [Offen](https://ourworldindata.org/grapher/total-oda-for-biodiversity-by-recipient) | Erst prüfen | Haken: Datei nicht geöffnet, Rechte offen. Das Geberland fehlt hier, ob die OECD es je Länderpaar anbietet, ist nicht nachgesehen. | – |
+| [**Feste Länderfakten** (CIA World Factbook)](https://github.com/factbook/factbook.json) | Kleber: Land, Nachbarland, Grenzlänge. Dazu Küstenlänge, höchster Punkt, mittlere Höhe, gemeinsame Flüsse und Seen | letzte Fassung Anfang 2026 | 6/6 | [Frei](https://raw.githubusercontent.com/factbook/factbook.json/master/LICENSE.md) | Abgeschlossen | Die CIA hat das Factbook am 04.02.2026 eingestellt, gelesen ist eine Kopie. Ersetzt die stillgelegte Küstenlänge von SAMAYO (CI-191). Hauptstadt, Koordinaten, Fläche und Binnenstaat haben in `countries` schon eine Spalte. Eigene Ländercodes: `gm` ist Deutschland. Küstenlängen hängen von der Messweise ab. | [Abruf](https://raw.githubusercontent.com/factbook/factbook.json/master/europe/gm.json) |
+| [**Waldverlust durch Minen**](https://zenodo.org/records/7307210) | Waldverlust je Mine, Rohstoff, Land und Jahr | 2001–2019 | 6/6 | [Frei](https://zenodo.org/records/7307210) | Abgeschlossen | Passt zum Thema Gold: Peru 691 km², aber fast alles ohne genannten Rohstoff. Weitergabe unter gleicher Lizenz (ODbL). | [Abruf](https://zenodo.org/api/records/7307210) |
+| [**Zurückgenommener Naturschutz** (PADDDtracker)](https://zenodo.org/records/4974336) | Schutzgebiet, Land, Jahr, Grund (Bergbau, Öl, Straßen) | 1892–2021 | 4/6 (COL, PER, BOL, MEX) | [Frei](https://zenodo.org/records/4974336) | Abgeschlossen | Ungleich erfasst: Kolumbien 259 Fälle, davon 101 wegen Bergbau, Bolivien 2. Im Fokus endet es 2015. Keine Einträge heißt nicht keine Fälle. | [Abruf](https://zenodo.org/api/records/4974336) |
 
 ## Menschen und Gesellschaft
 
@@ -208,7 +216,7 @@ Schon in der Datenbank: Nobelpreise, Weltbank (Internet, Mobilfunk, Luft- und Sc
 
 | Quelle | Inhalt | Stand | Fokus | Rechte | Status | Haken und Hinweis | Daten |
 |---|---|---|---|---|---|---|---|
-| [**Artenfunde je Länderpaar** (GBIF)](https://www.gbif.org/) | Kleber: Fundland, veröffentlichendes Land | täglich | mind. 2/6 (DEU, PER gesehen) | [Ohne Gewinnzweck](https://www.gbif.org/terms) | Bereit | GBIF ist in der DB, neu ist das Länderpaar. Lizenz je Datensatz verschieden. | – |
+| [**Artenfunde je Länderpaar** (GBIF)](https://www.gbif.org/) | Kleber: Fundland, veröffentlichendes Land | täglich | mind. 2/6 (DEU, PER gesehen) | [Ohne Gewinnzweck](https://www.gbif.org/terms) | Bereit | GBIF ist in der DB, neu ist das Länderpaar. Lizenz je Datensatz verschieden, etwa 14 % ohne Gewinnzweck (Stichprobe). Der ganze Bestand (275 GB) lässt sich je Land, Jahr und Art verdichten, dafür sind rund 11 GB zu lesen. | – |
 | [**Forscherumzüge zwischen Ländern**](https://zenodo.org/records/20487917) | Kleber: Herkunft, Zielland | bis 2022, Fassung Mai 2026 | 6/6 | [Frei](https://zenodo.org/records/20487917) | Bereit | – | – |
 | [**Wikipedia-Aufrufe je Land**](https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/concepts/country-data.html) | Kleber: Land und gelesener Artikel | laufend, monatlich | 6/6 | [Frei](https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/documentation/access-policy.html) | Bereit | – | [Abruf](https://wikimedia.org/api/rest_v1/metrics/pageviews/top-by-country/en.wikipedia/all-access/2026/11) |
 | [**Flugverkehr** (ICAO)](https://unstats.un.org/sdgs/metadata/files/Metadata-09-01-02.pdf) | Personenkilometer | 2024, jährlich | 6/6 | [Frei](https://www.sdg6data.org/en/about/terms-of-use) | Bereit | Passagierzahlen hat die DB schon. Rechte gelten nur über die SDG-Schnittstelle der UN. | [Abruf](https://unstats.un.org/SDGAPI/v1/sdg/Series/Data?seriesCode=IS_RDP_PFVOL&pageSize=50000) |
@@ -294,6 +302,13 @@ Brauchbar, aber gerade nicht gebraucht.
 | Natur und Rohstoffe | **WAHIS Tierseuchen** | Nur Web-Export. |
 | Natur und Rohstoffe | **WDPA Schutzgebiete** | Flächenanteile sind über die Weltbank in der DB. |
 | Natur und Rohstoffe | **WorldClim und CHELSA** | Rasterkarte, CCKP zuerst. |
+| Natur und Rohstoffe | **AVONET** (Vogelmerkmale) | Maße und Lebensweise aller Vogelarten. Ohne Land, passt über den Artnamen zu GBIF. |
+| Natur und Rohstoffe | **Flamingos und Lithium** (Atacama) | Zählungen und Wasserentnahme 1985–2018, nur Chile. Für eine Lithium-Geschichte. Seit 1997 zeigen die Rohzahlen keinen klaren Trend, 1989–1996 fehlen. |
+| Natur und Rohstoffe | **GloBI** (wer frisst wen) | Beziehungen zwischen Arten, frei (CC0), 2,4 GB. Kein Länderwert. |
+| Natur und Rohstoffe | **iNaturalist Open Data** | Freie Tierfotos mit Fundort, Abzug 37 GB. Für ein Natur-Abteil, nicht für Ländervergleiche. |
+| Natur und Rohstoffe | **IUU Fishing Risk Index** | Risiko illegaler Fischerei, 152 Küstenländer, 2019 bis 2025. Keine Lizenz genannt. |
+| Natur und Rohstoffe | **Living Planet Database** | Tierbestände über die Zeit. Download nur mit Namen, E-Mail und Zweck. |
+| Natur und Rohstoffe | **Naturverlust im Agrarhandel** | Länderpaare 2000–2020, aber nur 49 Volkswirtschaften, im Fokus nur Deutschland und Mexiko. |
 | Menschen und Gesellschaft | **Generations and Gender Survey** | Einzelbefragungen in wenigen Ländern, Registrierung. |
 | Menschen und Gesellschaft | **IOM DTM Vertreibung** | Nur Krisenländer, Bewegung innerhalb von Ländern. |
 | Menschen und Gesellschaft | **OECD Family Database** | Nur OECD-Länder. |
