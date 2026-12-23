@@ -180,7 +180,7 @@ Schon in der Datenbank: WEF Gender Gap, UNDP.
 
 ## Kultur und Werte
 
-Schon in der Datenbank: World Values Survey, World Happiness Report, Edelman, CAF, Pew (Religionen), UNESCO (Welterbe, Kulturerbe), IMDb, Glottolog, Samayo, Hofstede (defekt).
+Schon in der Datenbank: World Values Survey, World Happiness Report, Edelman, CAF, Pew (Religionen), UNESCO (Welterbe, Kulturerbe), IMDb, Glottolog, Samayo, Hofstede.
 
 | Quelle | Inhalt | Stand | Fokus | Rechte | Status | Haken und Hinweis | Daten |
 |---|---|---|---|---|---|---|---|
