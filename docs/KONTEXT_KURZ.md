@@ -1,6 +1,6 @@
 # Kontext-Kurzfassung – Country Intelligence
 
-<!-- ERZEUGT von scripts/kontext_kurz.py, nicht von Hand ändern. Quelle: docs/ENTSCHEIDUNGEN.md. Quellen-Fingerabdruck: ad36fd766ed5d431 -->
+<!-- ERZEUGT von scripts/kontext_kurz.py, nicht von Hand ändern. Quelle: docs/ENTSCHEIDUNGEN.md. Quellen-Fingerabdruck: dc5709b2434c1435 -->
 
 Pflichtlektüre neben `CLAUDE.md` (automatisch geladen). Hier steht je Entscheidung **Datum, Kernsatz und Backlog-Nummer**. Begründung und Zusammenhang stehen in `docs/ENTSCHEIDUNGEN.md`: bei Widerspruch oder Unklarheit dort nachschlagen (`grep -n` auf Datum oder Stichwort). Abgelöste Einträge fehlen hier. Neue Entscheidungen kommen nur in `docs/ENTSCHEIDUNGEN.md`, danach `python3 scripts/kontext_kurz.py`.
 
@@ -72,6 +72,7 @@ Aus `docs/ARBEITSREGELN.md` nur die genannten Abschnitte lesen (`grep -n '^## ' 
 - 07.06. SIF v2 mit 10 Domains: Education & Innovation und Infrastructure & Technology neu, Communication & Media aufgelöst (Pressefreiheit → Politics, Digitales → Infrastructu...
 - Juli. Tabelle oder Zeitreihe je Quelle bewusst entscheiden:
 - 10.07. Im öffentlichen Repo steht nur die Struktur.
+- 24.12. Bringt eine Quelle zu einem Namen eine eigene Nummer mit, speichern wir sie immer mit; ein großes Namensregister für aktuelle Daten bauen wir vorerst nicht
 
 ## Metadaten und Benennung
 - 09.11. Metadaten v2 (Migration): neue Felder in indicator_metadata, sources, relational_table_metadata; Tabelle known_issues; Sicht indicator_coverage.

@@ -4,7 +4,7 @@
 
 ## Summary
 
-140 Quellen: 85 bereit, 32 mit einem offenen Haken, 23 abgeschlossen. Dazu 81 in der Reserve. Offizielle Liste ab Datenbank-Version 1.5.
+152 Quellen: 88 bereit, 39 mit einem offenen Haken, 25 abgeschlossen. Dazu 97 in der Reserve. Offizielle Liste ab Datenbank-Version 1.5.
 
 **Die Regel: Gibt es einen Grund, kommt eine neue Quelle dazu, eine nach der anderen.**
 
@@ -21,18 +21,18 @@ Eine neue Entdeckung bekommt eine Zeile in der Reserve, ohne Recherche.
 
 | Thema | Bereit | Erst prüfen | Abgeschlossen | Davon Kleber |
 |---|---|---|---|---|
-| Geld und Handel | 17 | 3 | 1 | 10 |
+| Geld und Handel | 18 | 4 | 1 | 12 |
 | Investment | 5 | 12 | 0 | 17 |
 | Macht und Staat | 16 | 7 | 1 | 11 |
 | Natur und Rohstoffe | 14 | 8 | 3 | 10 |
-| Menschen und Gesellschaft | 8 | 0 | 4 | 2 |
+| Menschen und Gesellschaft | 8 | 1 | 4 | 3 |
 | Frauen und Rechte | 10 | 0 | 2 | 0 |
-| Kultur und Werte | 4 | 1 | 4 | 1 |
+| Kultur und Werte | 5 | 1 | 4 | 2 |
 | Technik und Wissen | 6 | 0 | 1 | 4 |
 | Bildung | 4 | 0 | 1 | 0 |
 | Gesundheit | 1 | 1 | 1 | 0 |
-| Geschichte | 0 | 0 | 5 | 3 |
-| Zusammen | 85 | 32 | 23 | 58 |
+| Geschichte | 1 | 5 | 7 | 9 |
+| Zusammen | 88 | 39 | 25 | 68 |
 
 **So liest man die Tabellen**
 
@@ -50,6 +50,7 @@ Schon in der Datenbank: Weltbank, WID, Penn World Table, Comtrade, ILO, Maddison
 | [**Chinas Kredite und Zuschüsse weltweit** (AidData)](https://www.aiddata.org/data/chinas-global-loans-and-grants-dataset-1-0) | Kleber: China, Projekt, Empfänger, Land | 2000–2023, Fassung Nov. 2025 | 6/6 | Frei | Bereit | Neue Fassung statt der alten bis 2021, jetzt mit Deutschland (270 Einträge). | [Abruf](https://docs.aiddata.org/ad4/datasets/AidDatas_CLG_Global_Dataset_v1.0.zip) |
 | [**Dienstleistungshandel je Länderpaar** (WTO, OECD)](https://www.wto.org/english/res_e/statis_e/trade_datasets_e.htm) | Kleber: Land, Land | 2005–2025 | 6/6 | [Ohne Gewinnzweck](https://www.wto.org/english/info_e/copyrights_permissions_e.htm) | Bereit | Ergänzt den Warenhandel in der DB. WTO bei Veröffentlichung informieren. | [Abruf](https://www.wto.org/english/res_e/statis_e/daily_update_e/OECD-WTO_BATIS_data_BPM6-1.zip) |
 | [**Direktinvestitionen** (IWF, früher CDIS)](https://data.imf.org/en/Datasets/DIP) | Kleber: Investorland, Zielland | laufend, jährlich | 6/6 | [Ohne Gewinnzweck](https://www.imf.org/en/about/copyright-and-terms/index.md) | Bereit | Massenabruf per Programm nur mit Erlaubnis des IWF. Peru meldete zuletzt 2013. | [Abruf](https://api.imf.org/external/sdmx/3.0/structure/dataflow/IMF.STA/DIP) |
+| [**Firmen, Besitzer und Nummern** (Wikidata)](https://www.wikidata.org/) | Kleber: Firma, Besitzer, Mutterfirma, Kennnummern anderer Quellen | täglich | mind. 2/6 (DEU, PER gesehen) | [Frei](https://www.wikidata.org/wiki/Wikidata:Licensing) | Bereit | Brücke zwischen Nummern: 54.188 Einträge mit Firmennummer (LEI). Besitzer lückenhaft, in Peru bei 15 von 404 Minen. Nur über Nummern verknüpfen, nie über ähnliche Namen. | [Abruf](https://query.wikidata.org/) |
 | [**Firmenmütter und Töchter** (GLEIF)](https://registry.opendata.aws/lei/) | Kleber: Tochterfirma, Mutterfirma, beide Länder | täglich | 6/6 | [Frei](https://www.gleif.org/en/meta/lei-data-terms-of-use) | Bereit | Nur Firmen mit LEI-Nummer: DEU 261.514, BOL 53. | – |
 | [**Handelsabkommen** (DESTA)](https://www.designoftradeagreements.org/downloads/) | Kleber: Land, Land, Vertrag | 1948–2025, Fassung 2.3 | 6/6 | [Nur eigene Auswertung](https://www.designoftradeagreements.org/downloads/) | Bereit | Abkommen über die Nummer entdoppeln. | [Abruf](https://www.designoftradeagreements.org/media/filer_public/6a/45/6a454835-eef1-44c4-8af2-5557a9552167/desta_list_of_treaties_02_03_dyads.csv) |
 | [**Schulden nach Gläubigerland** (Weltbank)](https://datacatalog.worldbank.org/search/dataset/0038015) | Kleber: Land, Gläubigerland | Nov. 2026, jährlich | offen (DEU nur als Gläubiger, übrige nicht einzeln geprüft) | [Frei](https://datacatalog.worldbank.org/search/dataset/0038015) | Bereit | – | – |
@@ -64,6 +65,7 @@ Schon in der Datenbank: Weltbank, WID, Penn World Table, Comtrade, ILO, Maddison
 | [**Umverteilung durch Steuern** (CEQ)](https://unstats.un.org/sdgs/metadata/files/Metadata-10-04-02.pdf) | Gini vorher und nachher | bis 2025 | 6/6 | [Frei](https://www.sdg6data.org/en/about/terms-of-use) | Bereit | Rechte gelten nur über die SDG-Schnittstelle der UN. | [Abruf](https://unstats.un.org/SDGAPI/v1/sdg/Series/Data?seriesCode=SI_DST_FISP&pageSize=50000) |
 | [**WTO-Mitglieder und Beitrittsjahr**](https://www.wto.org/english/thewto_e/whatis_e/tif_e/org6_e.htm) | Wer dabei ist und seit wann | bis 2024 | 6/6 | [Ohne Gewinnzweck](https://www.wto.org/english/info_e/copyrights_permissions_e.htm) | Bereit | WTO bei Veröffentlichung informieren. | [Abruf](https://www.wto.org/library/news/news_vars_e.js) |
 | [**Zollfreie Einfuhren** (ITC)](https://unstats.un.org/sdgs/metadata/files/Metadata-10-0a-01.pdf) | Anteil der Zolllinien ohne Zoll für ärmere Länder | 2024, jährlich | 6/6 | [Frei](https://www.sdg6data.org/en/about/terms-of-use) | Bereit | Rechte gelten nur über die SDG-Schnittstelle der UN. | [Abruf](https://unstats.un.org/SDGAPI/v1/sdg/Series/Data?seriesCode=TM_TRF_ZERO&pageSize=10000) |
+| [**Nummernbrücken zwischen Firmenlisten** (GLEIF)](https://www.gleif.org/en/lei-data/lei-mapping) | Kleber: Firmennummer (LEI), Wertpapiernummer (ISIN), Bankcode, OpenCorporates, GEM | täglich bis monatlich | offen | Offen | Erst prüfen | Haken: Für diese Dateien ist keine Lizenz genannt. Gelesen ist nur die Datei zu GEM (6.947 Firmen). | – |
 | [**Schiffsverbindungen je Länderpaar** (UNCTAD)](https://unctadstat.unctad.org/insights/theme/56) | Kleber: Land, Land | 1. Quartal 2026, vierteljährlich | offen | [Frei](https://unctadstat.unctad.org/EN/About.html) | Erst prüfen | Haken: Werte für die Fokusländer noch nicht gelesen. Misst, wie gut zwei Länder per Containerschiff verbunden sind. | – |
 | [**WTO-Streitfälle**](https://dsdb.wto.org/Home.aspx) | Kleber: Kläger, Beklagter | laufend | offen | [Ohne Gewinnzweck](https://www.wto.org/english/info_e/copyrights_permissions_e.htm) | Erst prüfen | Haken: Download noch nicht geöffnet. | – |
 | [**Überweisungen je Länderpaar** (CGD)](https://www.cgdev.org/node/3136422) | Kleber: Sendeland, Empfängerland | für 2024, Fassung Okt. 2026 | 6/6 | [Nur eigene Auswertung](https://www.cgdev.org/node/3136422) | Erst prüfen | Haken: Unklar, ob die Tabelle fortgeführt wird. Modell, keine Messung: nie gegen Migration rechnen. | – |
@@ -170,6 +172,7 @@ Schon in der Datenbank: UNHCR (Wert je Land), Weltbank, Henley.
 | [**Soziale Absicherung** (ILO)](https://unstats.un.org/sdgs/metadata/files/Metadata-01-03-01a.pdf) | Anteil der Menschen mit mindestens einer Sozialleistung | 2015 bis 2025, unregelmäßig | 6/6 | [Frei](https://www.sdg6data.org/en/about/terms-of-use) | Bereit | Rechte gelten nur über die SDG-Schnittstelle der UN. Je Land nur einzelne Jahre. | [Abruf](https://unstats.un.org/SDGAPI/v1/sdg/Series/Data?seriesCode=SI_COV_BENFTS&pageSize=10000) |
 | [**Unbezahlte Hausarbeit** (UN)](https://unstats.un.org/sdgs/metadata/files/Metadata-05-04-01.pdf) | Zeit je Geschlecht | bis 2026 | 6/6 | [Frei](https://www.sdg6data.org/en/about/terms-of-use) | Bereit | Rechte gelten nur über die SDG-Schnittstelle der UN. | [Abruf](https://unstats.un.org/SDGAPI/v1/sdg/Series/Data?seriesCode=SL_DOM_TSPD&pageSize=50000) |
 | [**Zensus in den letzten zehn Jahren** (UN)](https://unstats.un.org/sdgs/metadata/files/Metadata-17-19-02a.pdf) | Wer hat gezählt, wer nicht | bis 2024 | 6/6 | [Frei](https://www.sdg6data.org/en/about/terms-of-use) | Bereit | Rechte gelten nur über die SDG-Schnittstelle der UN. | [Abruf](https://unstats.un.org/SDGAPI/v1/sdg/Series/Data?seriesCode=SG_REG_CENSUSN&pageSize=50000) |
+| [**Migration je Länderpaar 1960–2000** (Weltbank)](https://datacatalog.worldbank.org/search/dataset/0039577/global-bilateral-migration-database) | Kleber: Herkunft, Aufnahmeland | 1960–2000, alle 10 Jahre | offen | [Frei](https://datacatalog.worldbank.org/search/dataset/0039577/global-bilateral-migration-database) | Erst prüfen | Haken: Datei noch nicht geöffnet. Könnte die UN-Reihe (ab 1990) nach hinten verlängern. | – |
 | [**Zensus Bolivien 2024, indigene Zugehörigkeit**](https://www.ine.gob.bo/index.php/estadisticas-sociales/autoidentificacion/) | nur Bolivien | 2024 | 1/6 (BOL) | [Ohne Gewinnzweck](https://cpv2024.ine.gob.bo/index.php/aviso-legal-y-terminos-de-uso/) | Abgeschlossen | – | [Abruf](https://nimbus.ine.gob.bo/index.php/s/jPdGBH8J9eDkngi/download) |
 | [**Zensus Kolumbien 2018, Indigene**](https://systema59.dane.gov.co/redcol/CNPV2018/PERSONAS_DEMOGRAFICO_Cuadros%20CNPV_2018_archivos/sheet034.htm) | nur Kolumbien | 2018 | 1/6 (COL) | [Nur eigene Auswertung](https://www.dane.gov.co/index.php/servicios-al-ciudadano/tramites/ayudas-de-navegabilidad/politica-de-uso) | Abgeschlossen | – | – |
 | [**Zensus Mexiko 2020, Indigene**](https://www.inegi.org.mx/programas/ccpv/2020/) | nur Mexiko | 2020 | 1/6 (MEX) | [Frei](https://inegi.org.mx/inegi/terminos.html) | Abgeschlossen | – | [Abruf](https://www.inegi.org.mx/contenidos/saladeprensa/aproposito/2022/EAP_Pueblosind22.pdf) |
@@ -204,6 +207,7 @@ Schon in der Datenbank: World Values Survey, World Happiness Report, Edelman, CA
 | [**Afrobarometer, Runde 10**](https://www.afrobarometer.org/survey-resource/merged-round-10-data-38-countries-2025/) | Meinungen in Afrika | 2025, etwa alle 2 Jahre | 0/6 | [Nur eigene Auswertung](https://www.afrobarometer.org/data/data-usage-and-access-policy/) | Bereit | 38 Länder, nur Afrika. | [Abruf](https://www.afrobarometer.org/wp-content/uploads/2026/10/AB_R10.Merge-Dataset_25Feb26.38ctry.release.sav.zip) |
 | [**Einschränkung der Religion** (Pew)](https://www.pewresearch.org/religion/2026/06/15/religious-restrictions-2023-methodology/) | Druck von Staat und Gesellschaft auf Religion | bis 2023, Fassung Juni 2026 | 6/6 | [Nur eigene Auswertung](https://www.pewresearch.org/about/terms-and-conditions/) | Bereit | – | [Abruf](https://www.pewresearch.org/wp-content/uploads/sites/20/2026/06/pr_26.06.15_restrictions_appendix-e.pdf) |
 | [**Radiosender je Land** (Radio Browser)](https://www.radio-browser.info/) | Zahl der Sender | täglich | 6/6 | [Frei](https://www.radio-browser.info/) | Bereit | – | [Abruf](https://de1.api.radio-browser.info/json/countries?hidebroken=true) |
+| [**Fußball-Länderspiele seit 1872**](https://github.com/martj42/international_results) | Kleber: Mannschaft, Gegner, Austragungsland | 1872 bis Nov. 2026, laufend | 6/6 | [Frei](https://raw.githubusercontent.com/martj42/international_results/master/LICENSE) | Bereit | 50.093 Spiele, nur Männer. Privat gepflegt, keine amtliche Quelle. Alte Staaten brauchen eine Zuordnung. | [Abruf](https://raw.githubusercontent.com/martj42/international_results/master/results.csv) |
 | [**Geraubte Kulturgüter** (UNIDROIT 1995)](https://www.unidroit.org/instruments/cultural-property/1995-convention/status/) | Vertragsstaaten und Erklärungen | Statusliste, Jan. 2025 | 5/6 (ohne DEU) | [Offen](https://www.unidroit.org/instruments/cultural-property/1995-convention/status/) | Erst prüfen | Haken: Keine Nutzungsregel genannt. Zeigt nur Vertragsstaaten, keine Objekte. | – |
 | [**Asian Barometer, Welle 5**](https://asianbarometer.org/content?nid=56) | Meinungen in Asien | 2018–2021 | 0/6 | [Offen](https://asianbarometer.org/content?nid=56) | Abgeschlossen | Zugang nur auf Antrag. | – |
 | [**European Values Study**](https://europeanvaluesstudy.eu/full-release-of-the-evs-2017-integrated-datasets/) | Werte, nur Europa | 2017–2020 | 1/6 (DEU) | [Offen](https://europeanvaluesstudy.eu/full-release-of-the-evs-2017-integrated-datasets/) | Abgeschlossen | 36 Länder in Europa. | – |
@@ -252,11 +256,19 @@ Schon in der Datenbank: Maddison, COW, EPR, COLDAT.
 
 | Quelle | Inhalt | Stand | Fokus | Rechte | Status | Haken und Hinweis | Daten |
 |---|---|---|---|---|---|---|---|
+| [**Berühmte Menschen: Geburts- und Sterbeort** (Pantheon)](https://pantheon.world/data/datasets) | Kleber: Geburtsland, Sterbeland | Fassung 2025 | 6/6 | [Frei](https://pantheon.world/en/data/permissions) | Bereit | 126.582 Personen, davon 48.661 mit beiden Ländern. Nach heutigen Grenzen. Zeigt Ruhm auf Wikipedia, nicht Wanderung insgesamt. Weitergabe unter gleicher Lizenz. | [Abruf](https://storage.googleapis.com/pantheon-public-data/person_2025_update.csv.bz2) |
+| [**Alte Reiche und Staaten** (Cliopatria)](https://zenodo.org/records/13363121) | Welches Reich herrschte wann wo, als Karte | 3400 v. Chr. bis 2024 | 6/6 | [Frei](https://zenodo.org/records/13363121) | Erst prüfen | Haken: Stichprobe mit sechs Städten fand Fehler, zum Beispiel Potosí 1824–1829 bei Großkolumbien. Vor Nutzung je Land prüfen. | [Abruf](https://zenodo.org/api/records/13363121) |
+| [**Botschaften seit 1817** (COW)](https://correlatesofwar.org/?p=226) | Kleber: Entsendeland, Gastland | 1817–2005, meist alle 5 Jahre | offen | [Offen](https://correlatesofwar.org/?p=226) | Erst prüfen | Haken: Datei noch nicht geöffnet. Rechte nicht genannt. | – |
+| [**Gebietsansprüche** (ICOW)](https://paulhensel.org/icowterr.html) | Kleber: Land, Land, umstrittenes Gebiet | 1816–2001 | offen | [Nur eigene Auswertung](https://paulhensel.org/icowterr.html) | Erst prüfen | Haken: Datei noch nicht geöffnet. Ob Boliviens Zugang zum Meer drin ist, ist offen. | – |
+| [**Handel seit 1827** (TRADHIST, CEPII)](https://cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=32) | Kleber: Ausfuhrland, Einfuhrland | 1827–2014 | offen | [Frei](https://cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=32) | Erst prüfen | Haken: Datei noch nicht geöffnet. Schließt die Lücke zwischen RICardo (bis 1938) und BACI (ab 1995). | – |
+| [**Silber der Kolonialzeit** (HGIS de las Indias)](https://dataverse.yale.edu/dataverse/indias-hgis) | Silber je königlicher Kasse, dazu Zwangsarbeit für Potosí und Huancavelica | 1545–1808 | offen | [Offen](https://dataverse.yale.edu/dataverse/indias-hgis) | Erst prüfen | Haken: Nur die Übersicht gelesen, Server war am 24.12. nicht erreichbar, Rechte offen. Passt zu Peru, Bolivien und Gold. | – |
 | [**Handel 1787–1938** (RICardo)](https://github.com/medialab/ricardo_data) | Kleber: Land oder Kolonie, Handelspartner | 1787–1938 | 6/6 | [Frei](https://raw.githubusercontent.com/medialab/ricardo_data/master/README.md) | Abgeschlossen | Wird noch gepflegt. Weitergabe unter gleicher Lizenz. | – |
 | [**Sklavenschiffe über den Atlantik**](https://legacy.slavevoyages.org/blog/downloads-trans-atlantic) | Kleber: Abfahrt, Ziel, Flagge | Fassung 2020 | offen | [Ohne Gewinnzweck](https://legacy-aws.slavevoyages.org/blog/legal) | Abgeschlossen | Die Fakten sind gemeinfrei, geschätzte Werte nur ohne Gewinnzweck. | [Abruf](https://legacy.slavevoyages.org/documents/download/tastdb-exp-2020.sav) |
 | [**World Treaty Index**](https://zenodo.org/records/5159745) | Kleber: Staat, Staat, Vertragsthema | 1900 bis etwa 2003 | mind. 3/6 (DEU, PER, BOL gesehen) | [Nur eigene Auswertung](https://zenodo.org/records/5159745) | Abgeschlossen | Wer die Rechte hält, ist nicht geklärt. | – |
 | [**Historische Grenzen** (CShapes 2.0)](https://icr.ethz.ch/data/cshapes/) | Grenzverlauf je Jahr | 1886–2019 | offen | [Ohne Gewinnzweck](https://icr.ethz.ch/data/cshapes/) | Abgeschlossen | Nur der Anfang der Datei gelesen. | [Abruf](https://icr.ethz.ch/data/cshapes/CShapes-2.0.csv) |
 | [**Staatenliste** (Gleditsch/Ward)](https://raw.githubusercontent.com/andybega/states/master/man/gwstates.Rd) | Beginn und Ende von Staaten | 1816–2011 | 6/6 | [Nur eigene Auswertung](https://raw.githubusercontent.com/andybega/states/master/DESCRIPTION) | Abgeschlossen | Hilfstabelle für alte Staaten. | [Abruf](https://raw.githubusercontent.com/andybega/states/master/data/gwstates.rda) |
+| [**Herkunft der Nutzpflanzen** (Khoury u. a.)](https://zenodo.org/records/5006466) | Kleber: Land, Ursprungsregion der Pflanzen in Anbau und Ernährung | 1961–2011 | 6/6 | [Frei](https://zenodo.org/records/5006466) | Abgeschlossen | Verbindet mit Regionen, nicht mit einzelnen Ländern. | [Abruf](https://zenodo.org/api/records/5006466) |
+| [**Lehnwörter** (WOLD)](https://zenodo.org/records/5139859) | Kleber: Sprache, Sprache, aus der das Wort kommt | 2009, Fassung 2021 | ohne Länder | [Frei](https://zenodo.org/records/5139859) | Abgeschlossen | Nur 41 Sprachen, heutiges Deutsch und Spanisch fehlen als Empfänger. Land nur über Glottolog. | [Abruf](https://zenodo.org/api/records/5139859) |
 
 ## Reserve
 
@@ -266,9 +278,11 @@ Brauchbar, aber gerade nicht gebraucht.
 |---|---|---|
 | Geld und Handel | **Atlas of Economic Complexity** | Aus Comtrade berechnet. Hilft, falls Lücken bei Comtrade bleiben. |
 | Geld und Handel | **Bankenkonzentration** (Weltbank GFDD) | Marktanteil der größten Banken, endet 2021. |
+| Geld und Handel | **Briefkastenfirmen** (ICIJ Offshore Leaks) | 814.344 Firmen mit Beteiligten, Daten bis 2020, frei. Für eine konkrete Frage zu einem Namen. Ein Eintrag beweist kein Fehlverhalten. |
 | Geld und Handel | **Mindestlohn** (ILO) | Gesetzlicher Mindestlohn je Monat. Länder und letztes Jahr noch nicht nachgesehen. |
 | Geld und Handel | **OECD Produktmarktregulierung** (PMR) | Wie stark Staaten Wettbewerb bremsen, 1998 bis 2024, rund 47 Länder, CC BY 4.0. Mexiko und Argentinien ja, Kolumbien und Peru nicht in der Liste. |
 | Geld und Handel | **SEDLAC** | Haushaltsdaten Lateinamerika, Tiefe zur Weltbank-Armut. |
+| Geld und Handel | **Töchter der US-Konzerne** (SEC, aufbereitet von PUDL) | Mutter, Tochter und Land, 1993–2023, frei. Anteil nur bei jeder zehnten Zeile, mit Lesefehlern. GLEIF zuerst. |
 | Geld und Handel | **UN Tourism** (Ankünfte, Beschäftigte) | Bis 2024 frei ladbar, aber Herkunft nur nach Weltregion. Peru und Bolivien enden 2022. |
 | Geld und Handel | **Weltbank B-READY, Marktwettbewerb** | Kolumbien, Peru und Mexiko seit 2024, Deutschland, Argentinien und Bolivien erst mit Ausgabe 2026. Dann neu ansehen. |
 | Geld und Handel | **WIID Ungleichheit** | Dritte Quelle neben WID und SWIID. |
@@ -281,6 +295,7 @@ Brauchbar, aber gerade nicht gebraucht.
 | Macht und Staat | **Media Pluralism Monitor** | Nur EU und Kandidaten. |
 | Macht und Staat | **OONI Netzsperren** | Misst weltweit gesperrte Webseiten, täglich. Riesige Rohmessungen, hoher Aufwand. |
 | Macht und Staat | **ParlGov** | Nur EU und OECD, MARPOR ist da. |
+| Macht und Staat | **OpenSanctions** (Sanktionen und Politiker) | 3.964.165 Einträge, täglich, alle sechs Länder. Nur ohne Gewinnzweck. Stark für Personen in öffentlichen Rollen. |
 | Macht und Staat | **Paths to Power** (Minister-Herkunft) | Politiker und ihr Studienland, 141 Länder. Endet 2021, bei ärmeren Ländern fehlt viel. |
 | Macht und Staat | **UNODC Koka Bolivien** | Ein Land, Methodenbruch 2024. Stark für eine Bolivien-Geschichte. |
 | Macht und Staat | **V-Party** | Endet 2019. Gut für Populismus. |
@@ -295,6 +310,7 @@ Brauchbar, aber gerade nicht gebraucht.
 | Natur und Rohstoffe | **Köppen-Geiger Klimazonen** | Rasterkarte. Gut als feste Ländereigenschaft. |
 | Natur und Rohstoffe | **MapBiomas Bolivia und RAISG** | Landnutzung im Amazonasraum. Für eine Bolivien-Geschichte. |
 | Natur und Rohstoffe | **Meteostat** | Einzelne Wetterstationen. |
+| Natur und Rohstoffe | **Minen weltweit** (ICMM) | 7.270 Minen und Hütten mit Ort und Rohstoff, Nov. 2026, frei. Kein Besitzer. |
 | Natur und Rohstoffe | **NASA Black Marble** (Nachtlicht) | Rasterkarte. Spannend als Gegenprobe zum BIP. |
 | Natur und Rohstoffe | **NOAA IBTrACS Wirbelstürme** | Bahnen statt Länderwerte. |
 | Natur und Rohstoffe | **SENAMHI Wetter Bolivien** | Nur PDF und Excel. |
@@ -345,6 +361,18 @@ Brauchbar, aber gerade nicht gebraucht.
 | Geschichte | **Chronicling America** | US-Zeitungen, nur für eine einzelne Geschichte. |
 | Geschichte | **Clio-Infra** | Historische Reihen bis 500 Jahre zurück, nicht laufend. |
 | Geschichte | **Seshat** | Antike bis heute, lückenhaft, hoher Aufwand. |
+| Geschichte | **Alte DNA** (AADR) | Fundorte alter Menschen, nach Land und Zeit. In Kolumbien und Bolivien je nur 21. |
+| Geschichte | **Cultura** (Wikidata-Personen) | 13 Millionen Personen, an Cliopatria gekoppelt. Sehr groß, Pantheon zuerst. |
+| Geschichte | **Digital Benin** | Wo die Benin-Bronzen heute liegen. Kein Datensatz zum Laden gefunden. |
+| Geschichte | **Epidemien seit 1500** (Marani u. a.) | 549 Einträge, frei. Peru, Bolivien und Kolumbien haben je einen. |
+| Geschichte | **Erfindungen nach Ort** (Hotham) | Aus Wikipedia und Wikidata, von einer Person zusammengestellt. |
+| Geschichte | **Global Macro Database** | Wirtschaft und Staatspleiten teils seit 1086. Nur für Forschung, Lehre und gemeinnützige Organisationen, für dich nur auf Anfrage. |
+| Geschichte | **Global Sanctions Data Base** | Sanktionen je Länderpaar 1950–2025. Nur über ein Formular. |
+| Geschichte | **International Military Intervention** | Eingriffe je Länderpaar 1946–2005, Zugang bei ICPSR nicht geprüft. |
+| Geschichte | **Schiffslogbücher** (CLIWOC) | Fahrten 1750–1850. Vor allem britische und niederländische, dazu spanische Schiffe. |
+| Geschichte | **Sprachfamilien je Land** (Hotham) | Aus Glottolog gezählt, das schon in der Datenbank ist. |
+| Geschichte | **Stadestér** (Städte seit 3000 v. Chr.) | Einwohner von rund 41.000 Städten, frei. Viele Werte sind geschätzt. |
+| Geschichte | **Woher Musiker kommen** (Hotham) | Geburtsorte aus Wikidata. MusicBrainz und Pantheon zuerst. |
 
 ## Zum Zitieren, nicht zum Laden
 
@@ -361,10 +389,10 @@ Brauchbar, aber gerade nicht gebraucht.
 - Schon in der Datenbank oder gleichwertig ersetzt: WHO GISAH und GHED, JMP Wasser und Sanitär, Kindersterblichkeit (UNIGME), Impfquoten (WUENIC), Übergewicht und Diabetes (NCD-RisC), Logistics Performance Index, die Weltbank-Sammlungen HNP, HCI und ESG, Schienendaten der Weltbank, COW-Allianzen, Hafenanbindung je Land (Weltbank, bis 2021), Handel je Länderpaar beim IWF (DOTS), Inglehart-Welzel-Karte.
 - Schon an anderer Stelle in Arbeit: OECD PISA, Weltbank Gender Statistics und EdStats (eigene Recherche), UNESCO UIS, GHSL, OpenAlex und die Einkommensgruppen der Weltbank (sammelt der Server).
 - Verworfen: Olympische Spiele (Entscheidung vom 13.12.), ND-GAIN Klimarisiko (ähnlich dem WorldRiskIndex, den der Server sammelt).
-- Portale und Werkzeuge, keine einzelne Quelle: Quality of Government (Sammelwerk, immer beim Urheber laden), Schnittstellen von IWF, OECD, Eurostat, BIS und UN-SDG, DBnomics, Data Commons, HDX, Gapminder, CEPALSTAT, Wikidata, OpenStreetMap, GeoNames, Natural Earth, geoBoundaries, Catalogue of Life, GDACS, ReliefWeb, Google Trends, Europeana, Fahrplandatenbanken, Stadtportale, datos.gob.bo.
+- Portale und Werkzeuge, keine einzelne Quelle: Quality of Government (Sammelwerk, immer beim Urheber laden), Schnittstellen von IWF, OECD, Eurostat, BIS und UN-SDG, DBnomics, Data Commons, HDX, Gapminder, CEPALSTAT, OpenStreetMap, GeoNames, Natural Earth, geoBoundaries, Catalogue of Life, GDACS, ReliefWeb, Google Trends, Europeana, Fahrplandatenbanken, Stadtportale, datos.gob.bo.
 - Kostenpflichtig oder nur mit Hochschulzugang: Gallup World Poll, Ethnologue, eHRAF, OpenCorporates, Similarweb, data.ai, WAN-IFRA, ProQuest, UITP, UIC.
 - Nutzung untersagt: EM-DAT (abgeleitete Datenbanken verboten, die Lücke bei Katastrophen bleibt), Pariser Abkommen in der UN Treaty Collection, FCPA Clearinghouse.
-- Eingefroren: ICIJ Offshore Leaks (ab 2017 kaum neu), IWF-Auflagen (endet 2019), Konfuzius-Institute bei AidData (endet 2021), TRADHIST (endet 2014), COW-Kriege einzeln (enden 2007, Bürgerkriege 2014; Konflikte ab 1946 kommen von UCDP).
+- Eingefroren: IWF-Auflagen (endet 2019), Konfuzius-Institute bei AidData (endet 2021), TRADHIST (endet 2014), COW-Kriege einzeln (enden 2007, Bürgerkriege 2014; Konflikte ab 1946 kommen von UCDP).
 - Kein Vergleich zwischen Ländern: Trase Soja, DICL, Bahnportale einzelner Länder, Google Open Buildings, eBird und iNaturalist, Gutendex, Open Library, HathiTrust, Smithsonian Folkways, Endangered Languages Project, AILLA, IWGIA, Open Food Facts, USDA FoodData, Slow Food, TasteAtlas, DataReportal, Oxford Internet Institute, Joshua Project, Box Office.
 
 ## Provenance and rules

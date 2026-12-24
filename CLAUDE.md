@@ -50,7 +50,7 @@ PostgreSQL-Datenbank (`country_intelligence`), die Länderdaten aus über 50 int
 | Entscheidungen Julians mit Datum | `docs/ENTSCHEIDUNGEN.md` (Kurzfassung erzeugt: `docs/KONTEXT_KURZ.md`) |
 | Arbeitsregeln mit Anker-Fall | `docs/ARBEITSREGELN.md` |
 | Befehle (gegen den Code geprüft) | `docs/BEFEHLE.md` |
-| Loader-Pflichten P1–P19, Migrationsmuster | `docs/PIPELINE_STANDARD.md` |
+| Loader-Pflichten P1–P20, Migrationsmuster | `docs/PIPELINE_STANDARD.md` |
 | Suchregeln S, Grundsätze G | `reports/suche/pilot/SUCHE_REGELN.md` |
 | Quellen geladen / Kandidaten | `docs/SOURCES_AVAILABLE.md` / `docs/SOURCES_CANDIDATES.md` |
 | Rohdateien | `src/ci/gemeinsam/quellen.csv` (Pfad im Loader nur über `pfade.rohdatei`) |

@@ -67,6 +67,7 @@ Fünf Anbieter hatten Umstellungen mit Fristen zwischen Ende 2025 und Mai 2026 a
 - P17 `indicator_coverage` nach dem Laden auffrischen.
 - P18 `obs_status` wie geliefert (leer → `A`); Flags und Prognosen regelt #86.
 - P19 `time_period`: `static` nur für Eigenschaften ohne Zeitbezug, sonst das Jahr der Ausgabe (Entscheidung Julian 14.11., Spaltenkommentar).
+- P20 **Kennnummern mitspeichern:** Lädt ein Loader Namen (Konfliktparteien, Parteien, Gruppen, Firmen) und liefert die Quelle dazu eine eigene Nummer, kommt die Nummer unverändert in eine eigene Spalte neben den Namen. Fehlt sie bei einer Zeile, bleibt das Feld leer, geraten wird nicht. Ausgenommen sind Ausweis- und Steuernummern von Privatpersonen. Bestehende Loader ziehen nach, wenn sie ohnehin umgebaut werden. (Entscheidung Julian 24.12.; MARPOR `party_id` und EPR `group_id` machen es so, bei UCDP fehlen die Akteursnummern)
 
 ## 3. Muster für Daten-Migrationen (Löschen, Bereinigen)
 
