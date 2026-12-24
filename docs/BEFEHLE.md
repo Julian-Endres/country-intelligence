@@ -54,7 +54,7 @@ Muster seit 24.11.: Die Datei setzt `ON_ERROR_STOP`, öffnet `BEGIN` selbst und 
 - **Vorher lesen und vorhersagen** (`docs/ARBEITSREGELN.md` §14): die Datei in VS Code öffnen, die Lesekarte oben lesen und die erwarteten Kontrollzahlen (vorher, nachher, Differenz) notieren. Nach dem Lauf stehen erwartet, Probe und nachher in der Commit-Nachricht. *Neu 13.12., Pilot an M1–M3 von DB 1.5.*
 - **Probelauf** (zeigt alle Kontrollzahlen, speichert nichts) – Shell: `psql -d country_intelligence -X -f "$M" > "${L}_probe.txt" 2>&1`
 - **Ausführen** (COMMIT) – Shell, erst nach Backup und gelesenem Probelauf: `psql -d country_intelligence -X -v ausfuehren=1 -f "$M" > "$L.txt" 2>&1`
-- Danach: Log lesen, die mitgelieferte Kontrollabfrage laufen lassen, `REFRESH MATERIALIZED VIEW indicator_coverage;`, Readiness-Check.
+- Danach: Log lesen, die mitgelieferte Kontrollabfrage laufen lassen, `REFRESH MATERIALIZED VIEW indicator_coverage;`, Statistik auffrischen (Shell: `psql -d country_intelligence -X -c "ANALYZE;"`, ändert keine Daten), Readiness-Check.
 - *Ältere Migrationen bis 15.11.* stehen mit `-v ON_ERROR_STOP=1 --single-transaction` im Kopf; für die gilt ihr eigener Kopf.
 
 ## 4. Loader (`src/ci/loader/`)

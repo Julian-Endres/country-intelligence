@@ -1,6 +1,6 @@
 # Kontext-Kurzfassung – Country Intelligence
 
-<!-- ERZEUGT von scripts/kontext_kurz.py, nicht von Hand ändern. Quelle: docs/ENTSCHEIDUNGEN.md. Quellen-Fingerabdruck: 101a6318aee3d79d -->
+<!-- ERZEUGT von scripts/kontext_kurz.py, nicht von Hand ändern. Quelle: docs/ENTSCHEIDUNGEN.md. Quellen-Fingerabdruck: 44587ceaba3c2a6e -->
 
 Pflichtlektüre neben `CLAUDE.md` (automatisch geladen). Hier steht je Entscheidung **Datum, Kernsatz und Backlog-Nummer**. Begründung und Zusammenhang stehen in `docs/ENTSCHEIDUNGEN.md`: bei Widerspruch oder Unklarheit dort nachschlagen (`grep -n` auf Datum oder Stichwort). Abgelöste Einträge fehlen hier. Neue Entscheidungen kommen nur in `docs/ENTSCHEIDUNGEN.md`, danach `python3 scripts/kontext_kurz.py`.
 
@@ -38,7 +38,8 @@ Aus `docs/ARBEITSREGELN.md` nur die genannten Abschnitte lesen (`grep -n '^## ' 
 - 22.12. Country Intelligence ist ein subjektives Projekt auf geprüften Fakten, keine Plattform für alle
 - 22.12. Auswahl und Meinung kommen von Julian: Er sagt zuerst, was er denkt, Claude reagiert darauf
 - 22.12. Die Suche-Beta zum 30.12. ist gestrichen, stattdessen werden die Verknüpfungen gepflegt (CI-252, CI-254, CI-256)
-- 22.12. Die erste Veröffentlichung ist die Peru-Seite, Gold folgt danach (CI-263)
+- 22.12. Die erste Veröffentlichung ist die Peru-Seite, Gold folgt danach (CI-263) *[teilweise ersetzt: Teilweise ersetzt durch 24.12.: Gold ist nur noch eine Idee.]*
+- 24.12. Gold is only an idea now, no longer the planned second output; Julian prefers small, quick, finished pieces over carrying big topics along
 - 23.12. Relationale Daten sind das Verbindungsstück des Projekts, gleichrangig neben den Kennzahlen, und der Bereich darf wachsen
 
 ## Arbeitsweise und Doku
@@ -53,6 +54,7 @@ Aus `docs/ARBEITSREGELN.md` nur die genannten Abschnitte lesen (`grep -n '^## ' 
 - 14.11. Reihenfolge strikt einhalten, eins nach dem anderen.
 - 14.11. Lange Rechenschritte laufen als Befehl auf dem Mac (CI-40)
 - 14.11. README.md und PROJECT_CONTEXT.md auf Englisch.
+- 24.12. Alles auf GitHub soll auf Englisch sein; Ergebnisse entstehen zuerst in einer Sprache und werden erst nach der fertigen Fassung übersetzt (CI-260)
 - 15.11. Ausgaben von Prüfläufen und Migrationen nach logs/
 - 28.11. SQL-Rezepte direkt im Chat, mit Erklärung je Baustein.
 - 28.11. Projektordner soll für Julian selbst lesbar sein:
@@ -62,6 +64,7 @@ Aus `docs/ARBEITSREGELN.md` nur die genannten Abschnitte lesen (`grep -n '^## ' 
 - 05.12. Abnahme der Datenkarte über Julians Testfragen, mit und ohne Karte
 - 05.12. SQL-Rezepte in docs/DATENKARTE.md bleiben, als Ausnahme von 10.07. und 28.11.
 - 13.12. Der Backlog liegt in Obsidian und ist dort die einzige Liste offener Arbeit, Notion ist nur noch Archiv (CI-217)
+- 24.12. The backlog uses one number series (CI) and three places (offen/, ideen/, archiv/), and work after DB 1.5 runs in two-week sprints with one theme each (CI-277)
 
 ## Datenmodell und Struktur
 - 15.05. Code-Konvention QUELLE:ORIGINALCODE (z

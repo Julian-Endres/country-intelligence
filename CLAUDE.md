@@ -22,7 +22,7 @@ PostgreSQL-Datenbank (`country_intelligence`), die Länderdaten aus über 50 int
 7. **Nichts still schlucken:** Fehler laut, ein leeres Ergebnis ist ein Befund. Kein `except: pass`, kein stilles `continue`, kein `2>/dev/null`.
 8. **Ein Ort je Wahrheit** (Tabelle unten). Metadaten sofort anlegen.
 9. **Nachprüfen vor „fertig“:** Kontrollzahlen vorher und nachher, Notion nach dem Schreiben neu abrufen, Ausgabedateien wirklich lesen.
-10. **Klar schreiben:** Deutsch, direkt, ehrlich, mit dem Warum. Kurzfassung oben, Herkunft unten.
+10. **Klar schreiben:** direkt, ehrlich, mit dem Warum. Kurzfassung oben, Herkunft unten. **Sprache:** Chat und Backlog Deutsch. Alles Neue im Repo Englisch (Kommentare, Doku, Commit-Texte), Altes beim nächsten Anfassen; Julians Zitate bleiben im Original (Entscheidung 24.12.).
 
 ## Rollen und Rechte
 - **Claude darf:** lesen und suchen, Code und SQL schreiben, Tests und Trockenläufe gegen Test-DBs, lesende Abfragen nur über `scripts/db_lesen.sh` (`ci_agent_readonly`).
@@ -45,7 +45,7 @@ PostgreSQL-Datenbank (`country_intelligence`), die Länderdaten aus über 50 int
 | Was | Wo |
 |---|---|
 | Daten und Metadaten | DB (`indicator_metadata`, `relational_table_metadata`) |
-| Offene Arbeit | Obsidian-Vault `~/Documents/Obsidian/Country Intelligence/backlog/` (`offen/`, `neu/`); Notion ist seit 13.12. nur Archiv (CI-217) |
+| Offene Arbeit | Obsidian-Vault `~/Documents/Obsidian/Country Intelligence/backlog/offen/`, Ideen ohne nächsten Schritt in `ideen/` im selben Vault; Notion ist seit 13.12. nur Archiv (CI-217) |
 | Geprüfte, akzeptierte Daten-Fakten | Tabelle `known_issues` |
 | Entscheidungen Julians mit Datum | `docs/ENTSCHEIDUNGEN.md` (Kurzfassung erzeugt: `docs/KONTEXT_KURZ.md`) |
 | Arbeitsregeln mit Anker-Fall | `docs/ARBEITSREGELN.md` |
