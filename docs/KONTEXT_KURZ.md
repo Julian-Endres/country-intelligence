@@ -1,6 +1,6 @@
 # Kontext-Kurzfassung – Country Intelligence
 
-<!-- ERZEUGT von scripts/kontext_kurz.py, nicht von Hand ändern. Quelle: docs/ENTSCHEIDUNGEN.md. Quellen-Fingerabdruck: ce7623d33fdd034c -->
+<!-- ERZEUGT von scripts/kontext_kurz.py, nicht von Hand ändern. Quelle: docs/ENTSCHEIDUNGEN.md. Quellen-Fingerabdruck: 54c537d1747bd0d5 -->
 
 Pflichtlektüre neben `CLAUDE.md` (automatisch geladen). Hier steht je Entscheidung **Datum, Kernsatz und Backlog-Nummer**. Begründung und Zusammenhang stehen in `docs/ENTSCHEIDUNGEN.md`: bei Widerspruch oder Unklarheit dort nachschlagen (`grep -n` auf Datum oder Stichwort). Abgelöste Einträge fehlen hier. Neue Entscheidungen kommen nur in `docs/ENTSCHEIDUNGEN.md`, danach `python3 scripts/kontext_kurz.py`.
 
@@ -40,6 +40,8 @@ Aus `docs/ARBEITSREGELN.md` nur die genannten Abschnitte lesen (`grep -n '^## ' 
 - 22.12. Die Suche-Beta zum 30.12. ist gestrichen, stattdessen werden die Verknüpfungen gepflegt (CI-252, CI-254, CI-256)
 - 22.12. Die erste Veröffentlichung ist die Peru-Seite, Gold folgt danach (CI-263) *[teilweise ersetzt: Teilweise ersetzt durch 24.12.: Gold ist nur noch eine Idee.]*
 - 24.12. Gold is only an idea now, no longer the planned second output; Julian prefers small, quick, finished pieces over carrying big topics along
+- 24.12. No more tools for the selection layer: Julian works with a one-pager and plain raw-data tables, and ideas carry no deadline (CI-37, CI-252, CI-291, CI-297)
+- 24.12. A private piece only becomes public after a licence check and a fresh check of its values, and every piece shows its known data problems in a small box (CI-263)
 - 23.12. Relationale Daten sind das Verbindungsstück des Projekts, gleichrangig neben den Kennzahlen, und der Bereich darf wachsen
 
 ## Arbeitsweise und Doku

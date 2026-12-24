@@ -54,6 +54,7 @@ Seitenbreite höchstens 1220 px. Umbrüche bei **980 px** (drei Spalten werden u
 | Kacheln | `#bereiche > .bereich > .kachel` (im Skript erzeugt) | Wert, Vergleich, Rang, Abstand |
 | Vorgehen | `ol.schritte` | höchstens vier Schritte |
 | Grenzen | `.card ul.grenzen` | was die Zahlen nicht sagen |
+| So geprüft | noch ohne Klasse, erster Fall ist Peru | kleiner Kasten: bekannte Fehler der gezeigten Kennzahlen aus `known_issues`, in einfachen Worten |
 | Rechenweg | `#rechnung`, `.rb`, `.rz` (aus `Z`) | ein Beispiel, dann alle Gewichte mit Jahr und Länderzahl |
 
 ## Daten in der Seite
@@ -75,3 +76,5 @@ Seitenbreite höchstens 1220 px. Umbrüche bei **980 px** (drei Spalten werden u
 - [ ] Desktop, 800 px und 375 px angesehen, keine Fehler in der Konsole
 - [ ] Überschriften und Ergebnis passen noch zu den Zahlen
 - [ ] Jahre, Länderzahl und Schwelle stehen auf der Seite
+- [ ] Kasten „So geprüft“ nennt die bekannten Fehler der gezeigten Kennzahlen
+- [ ] War das Stück vorher privat: Lizenzen geprüft und alle Werte neu kontrolliert
