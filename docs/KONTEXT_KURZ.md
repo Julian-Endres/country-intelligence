@@ -1,6 +1,6 @@
 # Kontext-Kurzfassung – Country Intelligence
 
-<!-- ERZEUGT von scripts/kontext_kurz.py, nicht von Hand ändern. Quelle: docs/ENTSCHEIDUNGEN.md. Quellen-Fingerabdruck: 54c537d1747bd0d5 -->
+<!-- ERZEUGT von scripts/kontext_kurz.py, nicht von Hand ändern. Quelle: docs/ENTSCHEIDUNGEN.md. Quellen-Fingerabdruck: e30803704f9fabad -->
 
 Pflichtlektüre neben `CLAUDE.md` (automatisch geladen). Hier steht je Entscheidung **Datum, Kernsatz und Backlog-Nummer**. Begründung und Zusammenhang stehen in `docs/ENTSCHEIDUNGEN.md`: bei Widerspruch oder Unklarheit dort nachschlagen (`grep -n` auf Datum oder Stichwort). Abgelöste Einträge fehlen hier. Neue Entscheidungen kommen nur in `docs/ENTSCHEIDUNGEN.md`, danach `python3 scripts/kontext_kurz.py`.
 
@@ -31,9 +31,9 @@ Aus `docs/ARBEITSREGELN.md` nur die genannten Abschnitte lesen (`grep -n '^## ' 
 - 29.11. Neuer Länderfokus: Deutschland ist der Bezugspunkt (macht Projekte für andere nachvollziehbarer), die Lateinamerika-Auswahl Kolumbien, Peru, Argentinien, Bolivien und...
 - 02.12. DB v1.0 erreicht (Julian: „technischer Stand für V1 durch“)
 - 11.12. Thema Gold wird der erste offizielle Output des Projekts *[teilweise ersetzt: Teilweise ersetzt durch 22.12.: Peru erscheint zuerst.]*
-- 13.12. DB 1.5 bis 30.12.: Readiness-Check v7 auf Soll, jeder A-Fehler behoben oder mit Warnung als known_issue dokumentiert, Abschluss mit Tag db-v1.5 (CI-103, CI-110, CI-166, CI-206, CI-243)
+- 13.12. DB 1.5 bis 30.12.: Readiness-Check v7 auf Soll, jeder A-Fehler behoben oder mit Warnung als known_issue dokumentiert, Abschluss mit Tag db-v1.5 (CI-103, CI-110, CI-166, CI-206, CI-243) *[teilweise ersetzt: Teilweise ersetzt durch 25.12.: kein festes Datum mehr, weitere Punkte vor dem Abschluss.]*
 - 15.12. Basislinie DB 1.5 gilt ab dem Lauf vom 15.12. (CI-103, CI-110, CI-166, CI-206, CI-243)
-- 19.12. Gegen Wachstum bis 31.01.2027: DB 1.5 fertig machen, nur gezielt hinzufügen und stabilisieren
+- 19.12. Gegen Wachstum bis 31.01.2027: DB 1.5 fertig machen, nur gezielt hinzufügen und stabilisieren *[teilweise ersetzt: Teilweise ersetzt durch 25.12.: Neue Daten kommen direkt am Anfang von 2.0.]*
 - 19.12. DB 1.5 schließt nach Weihnachten, P3 (Loader-Kleinkorrekturen UNESCO_ICH, HENLEY, MADDISON) geht in den Januar; nach dem 22.12. bleibt die DB bis 28.12. unverändert (CI-175, CI-176, CI-183)
 - 22.12. Country Intelligence ist ein subjektives Projekt auf geprüften Fakten, keine Plattform für alle
 - 22.12. Auswahl und Meinung kommen von Julian: Er sagt zuerst, was er denkt, Claude reagiert darauf
@@ -43,6 +43,13 @@ Aus `docs/ARBEITSREGELN.md` nur die genannten Abschnitte lesen (`grep -n '^## ' 
 - 24.12. No more tools for the selection layer: Julian works with a one-pager and plain raw-data tables, and ideas carry no deadline (CI-37, CI-252, CI-291, CI-297)
 - 24.12. A private piece only becomes public after a licence check and a fresh check of its values, and every piece shows its known data problems in a small box (CI-263)
 - 23.12. Relationale Daten sind das Verbindungsstück des Projekts, gleichrangig neben den Kennzahlen, und der Bereich darf wachsen
+- 25.12. DB 1.5 closes when the tidying is done, without a fixed date; then 2.0 starts and runs roughly until May, with a flexible end (CI-136, CI-196, CI-198, CI-274, CI-279, CI-285, CI-296)
+- 25.12. The motto of 2.0 is „Von der Theorie zur Praxis“, and its core is the argument base: simple questions, facts for and against, and the process is settled by doing it
+- 25.12. The readiness check for 2.0 has two halves, quality and practice (CI-110, CI-237, CI-280, CI-281, CI-282, CI-283, CI-300, CI-301)
+- 25.12. 2.0 starts with the usage review and new data: trade, further sources and UCDP; the refreshed secretary comes early, then the 34 new indicators (CI-11, CI-114, CI-237, CI-272, CI-280, CI-286, CI-287)
+- 25.12. All loaders are brought to the new standard in 2.0; Claude builds them, Julian learns to understand and explain them alongside Python (CI-110)
+- 25.12. Two agents belong to 2.0: first the refreshed secretary, then a source agent that fills publisher, licence and usage; Julian starts every run and approves every transfer (CI-114, CI-301)
+- 25.12. Not in 2.0: server and hosting, exploration combined with search, an interface or downloads for others (CI-26, CI-284)
 
 ## Arbeitsweise und Doku
 - 05.11. Repo-Ordner nur für Code und Repo-Doku; private Dateien liegen außerhalb (Repo ist öffentlich).
@@ -171,7 +178,7 @@ Aus `docs/ARBEITSREGELN.md` nur die genannten Abschnitte lesen (`grep -n '^## ' 
 - 02.12. IGO lädt aus der Länder-Jahr-Datei (CI-186) state_year_formatv3.csv (Codebook 3.0b), nicht aus der Dyaden-Datei, die nur gemeinsame volle Mitgliedschaften kennt (CI-186)
 - 02.12. SAMAYO:coastline_km ist für v1.0 deprecated
 - 02.12. NOBEL und RSF für v1.0 als known_issue (accepted) (CI-168, CI-173)
-- 22.12. WGI bekommt im Januar als erste Quelle einen neuen eigenen Loader (CI-110, CI-118)
+- 22.12. WGI bekommt im Januar als erste Quelle einen neuen eigenen Loader (CI-110, CI-118) *[teilweise ersetzt: Teilweise ersetzt durch 25.12.: Claude baut die Loader, Julian lernt, sie zu erklären.]*
 - 23.12. Elf alte Loader sind bis zum Umbau auf den Standard gesperrt (CI-110, CI-155)
 - 23.12. 442 falsche Nullen werden gelöscht (Julian, Entscheidungskarte: „Ja, diese 442 löschen“) (CI-155)
 - 24.12. Alle 212 Werte von SAMAYO:coastline_km werden gelöscht (CI-191)
