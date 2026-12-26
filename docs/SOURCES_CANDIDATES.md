@@ -1,18 +1,19 @@
 # Quellenkatalog 2.0 (Kandidaten)
 
-**Stand:** 2026-12-23 · Quellen, die noch nicht geladen sind, nach Thema · Gegenstück: `SOURCES_AVAILABLE.md`
+**Stand:** 2026-12-26 · Quellen, die noch nicht geladen sind, nach Thema · Gegenstück: `SOURCES_AVAILABLE.md`
 
 ## Summary
 
-152 Quellen: 88 bereit, 39 mit einem offenen Haken, 25 abgeschlossen. Dazu 97 in der Reserve. Offizielle Liste ab Datenbank-Version 1.5.
+152 Quellen: 88 bereit, 39 mit einem offenen Haken, 25 abgeschlossen. Dazu 98 in der Reserve. Offizielle Liste ab Datenbank-Version 1.5.
 
 **Die Regel: Gibt es einen Grund, kommt eine neue Quelle dazu, eine nach der anderen.**
 
 1. Zuerst steht die Frage. Ohne benannte Frage keine neue Quelle.
-2. Nachsehen, ob die Antwort schon da ist: in der Datenbank (`SOURCES_AVAILABLE.md`) oder bei den Rohdateien. Als Rohdatei sammelt der Server schon: WGI, WorldRiskIndex, UNESCO UIS, Harmonized Learning Outcomes, Global Innovation Index 2026, GHSL (Städte), OpenAlex, Einkommensgruppen der Weltbank. Auf dem Mac liegt außerdem, noch nicht so geladen (Stand 23.12.2026, Pfade unter `data/raw/`):
-   - Je Länderpaar: Handel nach Ware 1995–2024 (BACI, `baci/`), gemeinsame Mitgliedschaft in Organisationen bis 2014 (IGO, `igo/v3/dyadic_formatv3.zip`), Bündnisse bis 2018 (ATOP, `_ungenutzt/atop/`), Visaregeln je Pass und Ziel vom Januar 2025 (`henley/`).
+2. Nachsehen, ob die Antwort schon da ist: in der Datenbank (`SOURCES_AVAILABLE.md`) oder bei den Rohdateien. Als Rohdatei sammelt der Server schon: WGI, WorldRiskIndex, UNESCO UIS, Harmonized Learning Outcomes, Global Innovation Index 2026, GHSL (Städte), OpenAlex, Einkommensgruppen der Weltbank. Auf dem Mac liegt außerdem, noch nicht so geladen (Stand 23.12.2026, ergänzt 26.12., Pfade unter `data/raw/`):
+   - Je Länderpaar: Handel nach Ware 1995–2024 (BACI, `baci/`), gemeinsame Mitgliedschaft in Organisationen bis 2014 (IGO, `igo/v3/dyadic_formatv3.zip`), Bündnisse 1815–2018 mit Art des Vertrags (ATOP, `_ungenutzt/atop/5.1/`, Datei `atop5_1dy.csv`; in der Datenbank steht nur die Zahl und Art je Land), Visaregeln je Pass und Ziel vom Januar 2025 (`henley/`).
    - Je Länderpaar aus den Server-Sammlungen: gemeinsame Forschung (OpenAlex, `openalex/`, Teil `3_kooperation`), Studierende nach Herkunftsland (UNESCO UIS, `unesco_uis/`, Datei `OPRI.zip`), Handel aus der Comtrade-Schnittstelle als Ergänzung zu BACI (`comtrade_api/`).
    - Je Land: die ganze WDI-Datei der Weltbank mit 1.498 Reihen (`wb_wdi/`). Vor einer neuen Weltbank-Quelle dort nachsehen.
+   - Je Partei: frühere Namen, Umbenennungen, Bündnisse und Zusammenschlüsse von 1.412 Parteien in 67 Ländern (MARPOR, `_ungenutzt/marpor/2025a/`). Ergänzt `politics.political_parties`, alle sechs Fokusländer dabei.
 3. Im passenden Thema eine Quelle nehmen, die „Bereit“ ist. Passt keine, dann eine aus „Erst prüfen“, und dort zuerst den Haken klären.
 4. Diese eine Quelle laden und prüfen (`PIPELINE_STANDARD.md`), bis sie in der Datenbank steht. Erst danach kommt die nächste.
 5. Die Zeile hier streichen, die Quelle steht dann in `SOURCES_AVAILABLE.md`.
@@ -294,6 +295,7 @@ Brauchbar, aber gerade nicht gebraucht.
 | Macht und Staat | **Igarapé Homicide Monitor** | Morde je Stadt in Lateinamerika. Pflege offen. |
 | Macht und Staat | **Media Pluralism Monitor** | Nur EU und Kandidaten. |
 | Macht und Staat | **OONI Netzsperren** | Misst weltweit gesperrte Webseiten, täglich. Riesige Rohmessungen, hoher Aufwand. |
+| Macht und Staat | **Putsche seit 1946** ([Center for Systemic Peace](https://systemicpeace.org/inscrdata.html)) | Je Land und Jahr, 1946–2021, alle sechs Fokusländer (Deutschland vor 1990 als Ost und West). Dritte Zählung neben Cline und Powell/Thyne, zählt auch geplante und behauptete Putsche. Nicht weitergeben ohne Erlaubnis. Datei liegt auf dem Mac (`data/raw/_ungenutzt/csp_coups/2021/`). |
 | Macht und Staat | **ParlGov** | Nur EU und OECD, MARPOR ist da. |
 | Macht und Staat | **OpenSanctions** (Sanktionen und Politiker) | 3.964.165 Einträge, täglich, alle sechs Länder. Nur ohne Gewinnzweck. Stark für Personen in öffentlichen Rollen. |
 | Macht und Staat | **Paths to Power** (Minister-Herkunft) | Politiker und ihr Studienland, 141 Länder. Endet 2021, bei ärmeren Ländern fehlt viel. |
@@ -349,7 +351,7 @@ Brauchbar, aber gerade nicht gebraucht.
 | Kultur und Werte | **MusicBrainz** | Musik nach Land, großer Datenbankabzug. |
 | Kultur und Werte | **Native Land Digital** | Gebiete ohne amtliche Grenzen, Hinweis Pflicht. |
 | Kultur und Werte | **PHOIBLE** | Laute je Sprache, sehr speziell. |
-| Kultur und Werte | **Reuters Digital News Report** | Rund 40 Länder, PDF. Die Berichte 2012 bis 2025 liegen schon auf dem Mac. |
+| Kultur und Werte | **Reuters Digital News Report** | Umfrage zu Nachrichten und Vertrauen, jährlich, nur PDF. Ausgabe 2025: 48 Länder und Märkte, ohne Bolivien. Die Berichte 2012 bis 2025 liegen auf dem Mac (`data/raw/_ungenutzt/reuters/2012-2025/`), die [Ausgabe 2026](https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2026/dnr-executive-summary) fehlt dort. |
 | Kultur und Werte | **UNESCO Creative Cities** | Rund 350 Städte, klein. |
 | Kultur und Werte | **WALS Sprachmerkmale** | Je Sprache, Glottolog ist da. |
 | Technik und Wissen | **Eurostat Schiene** | Nur EU. |
@@ -398,6 +400,7 @@ Brauchbar, aber gerade nicht gebraucht.
 ## Provenance and rules
 
 - Zusammengeführt am 23.12.2026 aus drei Listen: der alten Fassung dieser Datei (Stand 10.11.), 82 Quellen-Steckbriefen aus der ChatGPT-Recherche und der Recherche nach Verbindungsquellen vom 23.12. Am selben Abend kamen die Quellenwünsche aus dem Backlog dazu (sechs Quellen, drei in der Reserve).
+- Am 26.12.2026 kamen die vier Rohdaten-Ordner dazu, die beim Aufräumen bleiben (CI-136): Reuters und Putsche seit 1946 in der Reserve, ATOP und MARPOR oben unter Punkt 2, weil beide Quellen schon geladen sind.
 - Die alte Fassung enthielt auch Portale, Hinweise zu Schnittstellen, Python-Pakete und Bahnfakten zu Bolivien. Das alles steht weiter in der Git-Historie dieser Datei.
 - „Echte Werte gelesen“ heißt: Claude oder ChatGPT hat mindestens einen Wert in der Datei, in der Schnittstelle oder auf der Seite des Anbieters gesehen. Vor dem Laden gelten trotzdem alle Prüfungen aus `PIPELINE_STANDARD.md`.
 - Geladene Quellen stehen hier nicht. `python3 scripts/check_sources.py` prüft Aufbau, Eindeutigkeit und diese Trennung.
