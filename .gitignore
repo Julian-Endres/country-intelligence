@@ -29,6 +29,8 @@ Thumbs.db
 !src/ci/loader/comtrade_auftraege.csv
 !src/ci/loader/nachlader_auftraege.csv
 !src/ci/loader/openalex_auftraege.csv
+!src/ci/suche/ROLLEN_AUSNAHMEN.csv
+!src/ci/suche/testfragen/*.csv
 *.html
 
 # Backups (bis Stufe E noch im Repo-Ordner), Lauf-Ausgaben, Belege, Logs

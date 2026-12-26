@@ -1,0 +1,301 @@
+frage,typ,bereich,erwartet_konzepte,erwartet_code,kommentar,gruppe
+Wie schnell wächst die Wirtschaft in den Maghreb-Ländern,F,WIRT,K_WIRTSCHAFTSLEISTUNG,,Gruppe,uebung
+Wie groß ist die Philippinen der Fläche nach,F,UMW,K_GEOGRAFIE,,,klausur
+Hat die Ukraine höhere Schulden als Deutschland,V,WIRT,K_STAATSSCHULDEN,,,uebung
+Wie hoch ist die Inflationsrate von Syrien,F,WIRT,K_INFLATION,,,uebung
+Wie warm ist es in Schweden im Durchschnitt,F,UMW,K_KLIMA_WETTER,,,klausur
+Wie verbreitet ist Zuckerkrankheit in Haiti,F,GES,K_DIABETES,,,uebung
+Womit handelt Äthiopien mit dem Ausland,F,WIRT,K_AUSSENHANDEL,,,klausur
+Wie viel Schulden hat der Staat in Eswatini,F,WIRT,K_STAATSSCHULDEN,,,uebung
+Ist Kolumbien eine echte Demokratie,F,POL,K_DEMOKRATIE,,,klausur
+Gab es in Somalia zuletzt eine Rezession,F,WIRT,K_WIRTSCHAFTSLEISTUNG,,,uebung
+Wer wird nächstes Jahr Fußballweltmeister,L,LUE,,,keine Daten erwartet,uebung
+Wie gut ist das Bildungssystem von der DR Kongo,F,BIL,K_BILDUNG,,,klausur
+Sind die Menschen in den Niederlanden dicker als in Algerien,V,GES,K_UEBERGEWICHT,,,klausur
+Sterben in ärmeren Ländern mehr Kinder,Z,GES,K_ARMUT | K_KINDERSTERBLICHKEIT,,,uebung
+Wie stark steigen die Preise in Saudi-Arabien,F,WIRT,K_INFLATION,,,uebung
+Wie stark ist Libyen vom Außenhandel abhängig,F,WIRT,K_AUSSENHANDEL,,,klausur
+Wie viele Menschen fliehen aus Österreich,F,BEV,K_FLUCHT_HERKUNFT,,,uebung
+Warum ist die Luft in Indien so schlecht,H,UMW,K_LUFTVERSCHMUTZUNG | K_KOHLE | K_INDUSTRIE,,,uebung
+Wie viele Migranten gibt es in Bolivien,F,BEV,K_MIGRATION,,,klausur
+Hat Venezuela mehr Einwohner als China,V,BEV,K_BEVOELKERUNG,,,uebung
+Warum sind einige Länder so abhängig vom Öl,H,WIRT,K_OEL | K_AUSSENHANDEL | K_WIRTSCHAFTSSTRUKTUR,,,klausur
+Wie viel Wasser steht in Japan pro Kopf zur Verfügung,F,UMW,K_WASSER,,,uebung
+Wie ungleich sind die Einkommen in den USA verteilt,F,WIRT,K_UNGLEICHHEIT,,,klausur
+Wie viele Menschen haben in Pakistan Diabetes,F,GES,K_DIABETES,,,uebung
+Wie viel gibt Peru fürs Militär aus,F,POL,K_MILITAER,,,klausur
+Wie viele Menschen sprechen in Mexiko Nahuatl,L,LUE,,,keine Daten erwartet,klausur
+Wie viel Entwicklungshilfe zahlt Nordkorea,F,WIRT,K_ENTWICKLUNGSHILFE,,,uebung
+Wie verschuldet ist Niger,F,WIRT,K_STAATSSCHULDEN,,,klausur
+Wie jung ist die Bevölkerung von Libyen,F,BEV,K_ALTERSSTRUKTUR,,,uebung
+Wie schnell wächst die Bevölkerung von Australien,F,BEV,K_BEVOELKERUNG,,,klausur
+Welche Bodenschätze gibt es in der Mongolei,F,WIRT,K_ROHSTOFFE,,,uebung
+Wie viel erwirtschaftet Großbritannien insgesamt,F,WIRT,K_WIRTSCHAFTSLEISTUNG,,,klausur
+Wie viel geben die NATO-Staaten fürs Militär aus,F,POL,K_MILITAER,,Gruppe,uebung
+Wie viel Strom kommt in China aus erneuerbaren Energien,F,UMW,K_ENERGIEMIX,,,klausur
+Wie gut ist die medizinische Versorgung in Ungarn,F,GES,K_GESUNDHEITSSYSTEM,,,uebung
+Wie viele Stunden arbeitet man in Italien pro Woche,F,WIRT,K_ARBEITSZEIT,,,klausur
+Wie frei sind Journalisten in Kenia,F,POL,K_PRESSEFREIHEIT,,,uebung
+Was ist den Menschen in Vietnam im Leben wichtig,F,KUL,K_WERTE,,,klausur
+Wie hoch ist die Geburtenrate in den arabischen Ländern,F,BEV,K_GEBURTEN,,Gruppe,uebung
+Vertrauen sich die Menschen in Äthiopien mehr als in Georgien,V,KUL,K_VERTRAUEN,,,klausur
+Wie groß ist die Kluft zwischen Arm und Reich in Südkorea,F,WIRT,K_UNGLEICHHEIT,,,klausur
+Leben in Städten die Menschen länger,Z,GES,K_STADT_LAND | K_LEBENSERWARTUNG,,,klausur
+Wie stabil ist der Irak politisch,F,POL,K_FRAGILITAET,,,uebung
+Haben alle Menschen in Paraguay Strom,F,UMW,K_STROMZUGANG,,,klausur
+Gehen Krieg und Hunger zusammen,Z,POL,K_KRIEG | K_UNTERERNAEHRUNG,,,uebung
+Hat Somalia mehr Ärzte als Algerien,V,GES,K_GESUNDHEITSSYSTEM,,,uebung
+Wie ungesund essen die Menschen in Kanada,F,GES,K_UEBERGEWICHT,,,uebung
+Wie gut sind die Bürgerrechte in Afghanistan geschützt,F,POL,K_FREIHEITSRECHTE,,,klausur
+Steigen die Preise in Frankreich schneller als in der Mongolei,V,WIRT,K_INFLATION,,,klausur
+Wie viele Touristen kommen in Indonesien jedes Jahr an,F,WIRT,K_TOURISMUS,,,uebung
+Ist die Ukraine ein beliebtes Reiseziel,F,WIRT,K_TOURISMUS,,,klausur
+Wie wichtig ist der Bergbau in Argentinien,F,WIRT,K_ROHSTOFFE,,,uebung
+Warum leben Japaner so lange,H,GES,K_LEBENSERWARTUNG | K_ERNAEHRUNG | K_GESUNDHEITSSYSTEM,,,uebung
+Wie viele Frauen sterben in Spanien bei der Geburt,F,GES,K_MUETTERGESUNDHEIT,,,klausur
+Fördert Gleichberechtigung das Wachstum,Z,POL,K_GLEICHSTELLUNG | K_WIRTSCHAFTSLEISTUNG,,,klausur
+Wie ordnet Hofstede die Kultur von Australien ein,F,KUL,K_KULTURDIMENSIONEN,,,uebung
+Muss man in der Ukraine Angst vor Überfällen haben,F,POL,K_KRIMINALITAET,,,klausur
+Wie demokratisch sind die Mercosur-Länder,F,POL,K_DEMOKRATIE,,Gruppe,uebung
+"Wo ist die Ungleichheit größer, in den USA oder in der DR Kongo",V,WIRT,K_UNGLEICHHEIT,,,uebung
+Warum ist Wasser im Nahen Osten so knapp,H,UMW,K_WASSER | K_KLIMA_WETTER,,,klausur
+Darf man in Somalia die Regierung kritisieren,F,POL,K_PRESSEFREIHEIT,,,klausur
+Sind die Menschen in Niger glücklicher als in Südkorea,V,KUL,K_GLUECK,,,klausur
+Wie viele Menschen leben in den BRICS-Staaten,F,BEV,K_BEVOELKERUNG,,Gruppe,uebung
+Wie viele Menschen sind in den Andenländern ohne Strom,F,UMW,K_STROMZUGANG,,Gruppe,klausur
+Wächst die Wirtschaft in Venezuela gerade,F,WIRT,K_WIRTSCHAFTSLEISTUNG,,,uebung
+Wie ist das Wetter morgen in Bogotá,L,LUE,,,keine Daten erwartet,uebung
+Wie viele Millionäre leben in Dubai,L,LUE,,,keine Daten erwartet,klausur
+Wie gleichberechtigt sind Frauen in Ecuador,F,POL,K_GLEICHSTELLUNG,,,klausur
+Finden junge Leute in Kolumbien Arbeit,F,WIRT,K_ARBEITSLOSIGKEIT,,,uebung
+Wie viele Menschen sterben in Mali an Malaria,F,GES,K_MALARIA,,,klausur
+Wie sehr vertrauen sich die Menschen in Georgien gegenseitig,F,KUL,K_VERTRAUEN,,,uebung
+Bekommen arme Länder mehr Kinder,Z,BEV,K_ARMUT | K_GEBURTEN,,,uebung
+Dürfen die Menschen in Deutschland frei wählen,F,POL,K_DEMOKRATIE,,,klausur
+Was kostet ein Flug nach Buenos Aires,L,LUE,,,keine Daten erwartet,uebung
+Wie wichtig ist die Landwirtschaft in Österreich,F,WIRT,K_LANDWIRTSCHAFT,,,uebung
+Wie lange lebt man in Israel im Schnitt,F,GES,K_LEBENSERWARTUNG,,,klausur
+In wie viele Länder darf man mit dem Reisepass von Ungarn ohne Visum,F,POL,K_REISEPASS,,,uebung
+Wie wohlhabend ist Tschechien pro Kopf,F,WIRT,K_BIP_KOPF,,,klausur
+Wie viele Cafés gibt es in Wien,L,LUE,,,keine Daten erwartet,klausur
+Wie viele Kinder wachsen in den Niederlanden in Armut auf,F,WIRT,K_ARMUT,,,uebung
+Warum haben Länder wie Singapur so wenig Korruption,H,POL,K_KORRUPTION | K_RECHTSSTAAT,,,uebung
+Wie verbreitet sind Handys in Saudi-Arabien,F,INF,K_INTERNET,,,klausur
+Wie viele Menschen hungern in der Türkei,F,GES,K_UNTERERNAEHRUNG,,,uebung
+Warum werden die Deutschen immer älter,H,BEV,K_ALTERSSTRUKTUR | K_LEBENSERWARTUNG | K_GEBURTEN,,,klausur
+Wie viel CO2 stoßen die G20 aus,F,UMW,K_CO2,,Gruppe,klausur
+Wie viel wird in Tschechien gespendet,F,KUL,K_HILFSBEREITSCHAFT,,,uebung
+Wie verbreitet ist das Rauchen in Deutschland,F,GES,K_TABAK,,,klausur
+Wie viele Kinder gehen in Südkorea nicht zur Schule,F,BIL,K_BILDUNG,,,uebung
+In welchen Bündnissen ist Südafrika Mitglied,F,POL,K_BUENDNISSE,,,klausur
+Wie korrupt ist Somalia,F,POL,K_KORRUPTION,,,uebung
+Führt Ungleichheit zu mehr Kriminalität,Z,POL,K_UNGLEICHHEIT | K_KRIMINALITAET,,,klausur
+Warum bekommen Frauen in Afrika mehr Kinder als in Europa,H,BEV,K_GEBURTEN | K_BILDUNG | K_ARMUT,,,uebung
+Sind die Menschen in Italien religiöser als in Bangladesch,V,KUL,K_RELIGION,,,uebung
+Hat Bangladesch Zugang zum Meer,F,UMW,K_GEOGRAFIE,,,klausur
+Woher kommt der Strom in Niger,F,UMW,K_ENERGIEMIX,,,uebung
+Wie teuer ist ein Haus in Lima,L,LUE,,,keine Daten erwartet,uebung
+Wie sieht die Arbeitslosigkeit in den Golfstaaten aus,F,WIRT,K_ARBEITSLOSIGKEIT,,Gruppe,klausur
+Steigt die Kriminalität mit der Arbeitslosigkeit,Z,POL,K_ARBEITSLOSIGKEIT | K_KRIMINALITAET,,,uebung
+Wie hoch ist die Mietpreisbremse in Berlin,L,LUE,,,keine Daten erwartet,klausur
+Wie viele Weltkulturerbe-Stätten hat Ungarn,F,KUL,K_KULTURERBE,,,uebung
+Wie hoch sind die Steuern in dem Jemen,F,WIRT,K_STEUERN,,,klausur
+Warum ist Haiti das ärmste Land Amerikas,H,WIRT,K_ARMUT | K_FRAGILITAET | K_BIP_KOPF,,,klausur
+Wie hoch ist der Gini-Wert von Vietnam,F,WIRT,K_UNGLEICHHEIT,,,uebung
+Wie demokratisch ist Kasachstan,F,POL,K_DEMOKRATIE,,,klausur
+Kommt man in dem Iran schnell zum Arzt,F,GES,K_GESUNDHEITSSYSTEM,,,uebung
+Wie gut ist die Verkehrsanbindung von Ecuador,F,INF,K_VERKEHR,,,klausur
+Wie groß ist das Vertrauen in die Regierung in Venezuela,F,KUL,K_VERTRAUEN,,,uebung
+Wie stark ist die Industrie in Paraguay,F,WIRT,K_INDUSTRIE,,,klausur
+Wie gut ist die Bildung im Baltikum,F,BIL,K_BILDUNG,,Gruppe,uebung
+Wie viele Menschen haben in Kenia keine Toilette,F,UMW,K_SAUBERES_WASSER,,,klausur
+Wie frei sind Wahlen in Polen,F,POL,K_DEMOKRATIE,,,uebung
+Wie viel Wert legen die Menschen in Indonesien auf Genuss,F,KUL,K_GENUSS,,,klausur
+Wie viele Kämpfe gab es in Chile zuletzt,F,POL,K_KRIEG,,,uebung
+Was ist das BIP pro Einwohner von Uruguay,F,WIRT,K_BIP_KOPF,,,klausur
+Wie unabhängig sind die Gerichte in Pakistan,F,POL,K_RECHTSSTAAT,,,uebung
+Welche Sprachen werden in der Türkei gesprochen,F,KUL,K_SPRACHEN,,,klausur
+Wie arm ist die Sahelzone,F,WIRT,K_ARMUT,,Gruppe,uebung
+Warum wandern so viele Mexikaner in die USA,H,BEV,K_MIGRATION | K_LOEHNE | K_ARMUT,,,uebung
+Wie stark ist die Inflation in Subsahara-Afrika,F,WIRT,K_INFLATION,,Gruppe,klausur
+Gab es in Mali zuletzt große Demonstrationen,F,POL,K_PROTESTE,,,uebung
+Ist die Bevölkerung in China älter als in den Philippinen,V,BEV,K_ALTERSSTRUKTUR,,,klausur
+Wird in Venezuela mehr gegessen als in Tschechien,V,GES,K_ERNAEHRUNG,,,uebung
+Was trägt Ägypten zum Klimawandel bei,F,UMW,K_CO2,,,klausur
+Wie viele Flüchtlinge hat Südkorea aufgenommen,F,BEV,K_FLUCHT_AUFNAHME,,,uebung
+Wie viele Menschen sind in Nigeria durch Gewalt in Konflikten gestorben,F,POL,K_KRIEG,,,klausur
+Wie viele Sprachen gibt es in Israel,F,KUL,K_SPRACHEN,,,uebung
+Wie schlecht ist die Luft in Kuba,F,UMW,K_LUFTVERSCHMUTZUNG,,,klausur
+Wie frei sind die Menschen in der Mongolei,F,POL,K_FREIHEITSRECHTE,,,uebung
+Wie religiös ist China,F,KUL,K_RELIGION,,,klausur
+Wie viele Menschen sind in Chile arbeitsunfähig krank geschrieben,L,LUE,,,keine Daten erwartet,uebung
+Wie weit kommt man mit dem Pass von Niger,F,POL,K_REISEPASS,,,uebung
+Wie verstädtert ist Schweden,F,BEV,K_STADT_LAND,,,klausur
+Wie hoch ist die Arbeitslosenquote von Brasilien,F,WIRT,K_ARBEITSLOSIGKEIT,,,uebung
+"Wo gibt es mehr Armut, in Deutschland oder in Chile",V,WIRT,K_ARMUT,,,klausur
+Warum ist Indien so schnell gewachsen,H,WIRT,K_WIRTSCHAFTSLEISTUNG | K_DIENSTLEISTUNGEN | K_BEVOELKERUNG,,,klausur
+Wie häufig ist Tuberkulose in Ecuador,F,GES,K_TUBERKULOSE,,,klausur
+Wie viele Menschen sind in Australien mit HIV infiziert,F,GES,K_HIV,,,uebung
+Wie glücklich sind die Menschen in Argentinien,F,KUL,K_GLUECK,,,klausur
+Wie schlimm ist die Korruption in Saudi-Arabien,F,POL,K_KORRUPTION,,,uebung
+Haben reiche Länder höhere Staatsschulden,Z,WIRT,K_BIP_KOPF | K_STAATSSCHULDEN,,,klausur
+Hängt der Handel mit Demokratie zusammen,Z,POL,K_AUSSENHANDEL | K_DEMOKRATIE,,,uebung
+Wie sicher ist die Geburt in Nigeria für Babys,F,GES,K_KINDERSTERBLICHKEIT,,,klausur
+Wie hierarchisch denken die Menschen in Äthiopien,F,KUL,K_MACHTDISTANZ,,,uebung
+Wird in Kenia alles teurer,F,WIRT,K_INFLATION,,,klausur
+Wie viele Einwohner hat Ägypten,F,BEV,K_BEVOELKERUNG,,,uebung
+Wie viele Autos gibt es in der Mongolei,F,INF,K_VERKEHR,,,klausur
+Warum kommt Kokain vor allem aus den Anden,H,POL,K_KOKAIN | K_DROGENMARKT,,,uebung
+Wie viele Hunde gibt es in Deutschland,L,LUE,,,keine Daten erwartet,klausur
+Wie verbreitet ist Rauchen auf dem Balkan,F,GES,K_TABAK,,Gruppe,uebung
+Wie viele Kinder bekommt eine Frau in Syrien,F,BEV,K_GEBURTEN,,,klausur
+Wie hoch ist der Mindestlohn in Polen pro Stunde,L,LUE,,,keine Daten erwartet,uebung
+Wie hoch ist das BIP pro Kopf in den G7-Staaten,F,WIRT,K_BIP_KOPF,,Gruppe,uebung
+Wie hoch ist die Lebenserwartung in den OPEC-Ländern,F,GES,K_LEBENSERWARTUNG,,Gruppe,klausur
+Welche Religion herrscht in Paraguay vor,F,KUL,K_RELIGION,,,uebung
+Wie dicht besiedelt ist Israel,F,BEV,K_BEVOELKERUNG,,,klausur
+Nutzt Schweden mehr erneuerbare Energie als China,V,UMW,K_ENERGIEMIX,,,uebung
+Wie viel Drogen werden in dem Iran beschlagnahmt,F,POL,K_DROGENMARKT,,,uebung
+Wie sicher ist die Wasserversorgung in der DR Kongo,F,UMW,K_WASSER,,,klausur
+Wie viel Steuern nimmt Südafrika ein,F,WIRT,K_STEUERN,,,uebung
+Warum ist China zur Fabrik der Welt geworden,H,WIRT,K_INDUSTRIE | K_AUSSENHANDEL | K_LOEHNE,,,klausur
+Wie viele Flüchtlinge nimmt die EU auf,F,BEV,K_FLUCHT_AUFNAHME,,Gruppe,klausur
+Wie viele Soldaten hat Haiti,F,POL,K_MILITAER,,,uebung
+Wie viele Menschen wandern aus Venezuela aus,F,BEV,K_MIGRATION,,,klausur
+Hat man in Nordkorea überall Netz,F,INF,K_INTERNET,,,uebung
+Wie oft wird in Indien protestiert,F,POL,K_PROTESTE,,,klausur
+Wie viele Menschen wohnen in Argentinien in Städten,F,BEV,K_STADT_LAND,,,uebung
+Macht Reichtum glücklich,Z,KUL,K_BIP_KOPF | K_GLUECK,,,klausur
+Wie verbreitet ist Aids in dem Irak,F,GES,K_HIV,,,klausur
+Wie hoch ist die Kindersterblichkeit in Guinea,F,GES,K_KINDERSTERBLICHKEIT,,,uebung
+Wie korrupt sind die Länder Lateinamerikas,F,POL,K_KORRUPTION,,Gruppe,klausur
+Ist die Landwirtschaft in dem Irak wichtiger als in Georgien,V,WIRT,K_LANDWIRTSCHAFT,,,klausur
+Wie viele Haushalte sind in Spanien ans Stromnetz angeschlossen,F,UMW,K_STROMZUGANG,,,uebung
+Gibt es in Algerien gerade einen Krieg,F,POL,K_KRIEG,,,klausur
+Wie viele Jahre gehen die Kinder in Ghana zur Schule,F,BIL,K_BILDUNG,,,uebung
+Beeinflusst Internet den Wohlstand,Z,INF,K_INTERNET | K_BIP_KOPF,,,uebung
+Warum schrumpft die Bevölkerung in Osteuropa,H,BEV,K_GEBURTEN | K_MIGRATION | K_ALTERSSTRUKTUR,,,uebung
+Wie schnell verliert das Geld in Nigeria an Wert,F,WIRT,K_INFLATION,,,klausur
+Spielt die Niederlande eine Rolle im Drogenhandel,F,POL,K_DROGENMARKT,,,uebung
+Wie klimaschädlich ist Georgien,F,UMW,K_CO2,,,klausur
+Wie viele Menschen sind in Frankreich online,F,INF,K_INTERNET,,,uebung
+Wie groß ist die Armee von Tschechien,F,POL,K_MILITAER,,,klausur
+Verbraucht ein reiches Land mehr Energie,Z,UMW,K_BIP_KOPF | K_ENERGIEMIX,,,klausur
+"Gibt es mehr Drogenhandel dort, wo der Staat schwach ist",Z,POL,K_DROGENMARKT | K_FRAGILITAET,,,uebung
+Wie hoch ist die Kriminalität in Kanada,F,POL,K_KRIMINALITAET,,,uebung
+Wie gut geht es den Menschen in Bangladesch finanziell,F,WIRT,K_BIP_KOPF,,,klausur
+Warum sind die Skandinavier so glücklich,H,KUL,K_GLUECK | K_VERTRAUEN | K_UNGLEICHHEIT,,,klausur
+Verschmutzt Industrie die Luft,Z,UMW,K_INDUSTRIE | K_LUFTVERSCHMUTZUNG,,,klausur
+Warum gibt es in der Sahelzone so viele Konflikte,H,POL,K_KRIEG | K_FRAGILITAET | K_KLIMA_WETTER,,,uebung
+"Wo leben die Menschen länger, in Kolumbien oder in Polen",V,GES,K_LEBENSERWARTUNG,,,uebung
+Wie viele Handwerker fehlen in Österreich,L,LUE,,,keine Daten erwartet,klausur
+Wie viele junge Leute studieren in der Türkei,F,BIL,K_BILDUNG,,,uebung
+Macht Demokratie ein Land wohlhabender,Z,POL,K_DEMOKRATIE | K_BIP_KOPF,,,uebung
+Kommen mehr Touristen nach Syrien oder nach Mexiko,V,WIRT,K_TOURISMUS,,,klausur
+Wie sicher ist es in dem Jemen,F,POL,K_KRIMINALITAET,,,klausur
+Wie viele alte Menschen leben in Frankreich,F,BEV,K_ALTERSSTRUKTUR,,,uebung
+Wird in Uruguay viel abgeholzt,F,UMW,K_LANDNUTZUNG,,,klausur
+Ist der Irak reicher als die Türkei,V,WIRT,K_BIP_KOPF,,,uebung
+Warum sind manche Länder so viel reicher als andere,H,WIRT,K_BIP_KOPF | K_BILDUNG | K_RECHTSSTAAT,,,klausur
+Wie alt ist die Bevölkerung von Großbritannien im Durchschnitt,F,BEV,K_ALTERSSTRUKTUR,,,uebung
+Wie grün ist die Energieversorgung von Indonesien,F,UMW,K_ENERGIEMIX,,,klausur
+Fliehen mehr Menschen aus Deutschland als aus Kenia,V,BEV,K_FLUCHT_HERKUNFT,,,klausur
+Warum hat Afghanistan so wenige Schülerinnen,H,BIL,K_BILDUNG | K_GLEICHSTELLUNG,,,uebung
+Wie verbreitet sind Infektionskrankheiten in dem Iran,F,GES,K_INFEKTIONEN,,,uebung
+Wie viele Frauen sitzen in Mexiko im Parlament,F,POL,K_GLEICHSTELLUNG,,,klausur
+Wie viele Menschen leben in Chile in extremer Armut,F,WIRT,K_ARMUT,,,uebung
+Hängt Übergewicht mit Wohlstand zusammen,Z,GES,K_UEBERGEWICHT | K_BIP_KOPF,,,klausur
+Wie hoch ist die Kindersterblichkeit in Südasien,F,GES,K_KINDERSTERBLICHKEIT,,Gruppe,klausur
+Warum ist es in manchen Ländern so gefährlich,H,POL,K_KRIMINALITAET | K_UNGLEICHHEIT | K_FRAGILITAET,,,klausur
+Wie hoch ist die Miete in Madrid,L,LUE,,,keine Daten erwartet,uebung
+Wie viele Erwachsene sind in der Schweiz übergewichtig,F,GES,K_UEBERGEWICHT,,,uebung
+Mit wie vielen Jahren darf man in Polen rechnen,F,GES,K_LEBENSERWARTUNG,,,klausur
+Wie viel kostet ein Bier in Prag,L,LUE,,,keine Daten erwartet,klausur
+Wie dick sind die Menschen in Indien,F,GES,K_UEBERGEWICHT,,,uebung
+Ist Eswatini ein fragiler Staat,F,POL,K_FRAGILITAET,,,klausur
+Wie groß sind die Familien in dem Irak,F,BEV,K_GEBURTEN,,,uebung
+Sind reiche Länder gesünder,Z,GES,K_BIP_KOPF | K_LEBENSERWARTUNG,,,uebung
+Wandern Menschen aus armen Ländern eher aus,Z,BEV,K_ARMUT | K_MIGRATION,,,klausur
+Warum ist Venezuela so arm geworden,H,WIRT,K_INFLATION | K_OEL | K_DEMOKRATIE,,,uebung
+Wie hoch ist die Armutsquote von Ghana,F,WIRT,K_ARMUT,,,klausur
+Wie gewalttätig ist es in Libyen,F,POL,K_KRIEG,,,uebung
+Welche Partei hat in Brasilien die meisten Sitze,L,LUE,,,keine Daten erwartet,uebung
+Können die Menschen in den USA lesen und schreiben,F,BIL,K_BILDUNG,,,klausur
+Bekommen Frauen in Frankreich mehr Kinder als in Israel,V,BEV,K_GEBURTEN,,,uebung
+Wie groß ist der Treibhausgas-Ausstoß von Nordkorea,F,UMW,K_CO2,,,uebung
+Wie viel produziert die EU zusammen,F,WIRT,K_WIRTSCHAFTSLEISTUNG,,Gruppe,klausur
+Hängt Bildung mit Wohlstand zusammen,Z,BIL,K_BILDUNG | K_BIP_KOPF,,,uebung
+"Wer stößt mehr CO2 aus, die Niederlande oder die Mongolei",V,UMW,K_CO2,,,klausur
+Wie viel exportiert Kuba,F,WIRT,K_AUSSENHANDEL,,,uebung
+"Welches Land ist korrupter, Nigeria oder Kenia",V,POL,K_KORRUPTION,,,uebung
+Wie konservativ sind die Menschen in Brasilien,F,KUL,K_WERTE,,,klausur
+"Wo sterben mehr Kinder, in den Philippinen oder in Haiti",V,GES,K_KINDERSTERBLICHKEIT,,,klausur
+Warum ist Norwegen so reich,H,WIRT,K_OEL | K_BIP_KOPF | K_RECHTSSTAAT,,,klausur
+Warum verlassen Menschen dem Jemen,F,BEV,K_MIGRATION,,,uebung
+Wie viel macht die Industrie in Mexiko an der Wirtschaft aus,F,WIRT,K_INDUSTRIE,,,klausur
+Ist es in Russland gefährlicher als in Haiti,V,POL,K_KRIMINALITAET,,,uebung
+Wie hoch ist die Geburtenrate von Vietnam,F,BEV,K_GEBURTEN,,,uebung
+Warum fliehen so viele Menschen aus Syrien,H,BEV,K_KRIEG | K_FLUCHT_HERKUNFT,,,uebung
+Wie zufrieden sind die Leute in Kasachstan mit ihrem Leben,F,KUL,K_GLUECK,,,klausur
+Wie viele Menschen haben in Peru keinen Job,F,WIRT,K_ARBEITSLOSIGKEIT,,,uebung
+Funktioniert der Rechtsstaat in der Schweiz,F,POL,K_RECHTSSTAAT,,,klausur
+Warum sterben in Afrika noch so viele Kinder an Malaria,H,GES,K_MALARIA | K_KINDERSTERBLICHKEIT | K_GESUNDHEITSSYSTEM,,,klausur
+Wie sauber ist die Verwaltung in Russland,F,POL,K_KORRUPTION,,,uebung
+Wie viel Wald gibt es in Italien,F,UMW,K_LANDNUTZUNG,,,klausur
+Wie viele Nobelpreisträger hat Eswatini hervorgebracht,F,KUL,K_NOBELPREIS,,,uebung
+Warum gibt es in Südafrika so viel Ungleichheit,H,WIRT,K_UNGLEICHHEIT | K_ARMUT,,,uebung
+Sind Länder mit viel Militär weniger demokratisch,Z,POL,K_MILITAER | K_DEMOKRATIE,,,klausur
+Wie groß ist die Bevölkerung der ASEAN-Staaten,F,BEV,K_BEVOELKERUNG,,Gruppe,klausur
+Warum sind Länder mit viel Gold oft nicht reich,H,WIRT,K_ROHSTOFFE | K_KORRUPTION | K_BIP_KOPF,,,klausur
+Wie hoch ist der Meeresspiegel an der Küste Perus,L,LUE,,,keine Daten erwartet,klausur
+Wie glücklich sind die Skandinavier,F,KUL,K_GLUECK,,Gruppe,uebung
+Wie voll ist Kuba,F,BEV,K_BEVOELKERUNG,,,klausur
+Wie viel regnet es in Pakistan,F,UMW,K_KLIMA_WETTER,,,uebung
+Trinken religiöse Menschen weniger Alkohol,Z,KUL,K_RELIGIOSITAET | K_ALKOHOL,,,uebung
+Wofür gibt der Staat in Marokko sein Geld aus,F,WIRT,K_STAATSAUSGABEN,,,klausur
+Wie viel Ackerland hat Georgien,F,WIRT,K_LANDWIRTSCHAFT,,,uebung
+Gibt es in Brasilien Pressefreiheit,F,POL,K_PRESSEFREIHEIT,,,klausur
+Wie schwer ist es in Bolivien Arbeit zu finden,F,WIRT,K_ARBEITSLOSIGKEIT,,,uebung
+Ist Russland demokratischer als Uruguay,V,POL,K_DEMOKRATIE,,,klausur
+Wie viele Kinder sind in Bangladesch geimpft,F,GES,K_IMPFUNG,,,klausur
+Wie verbreitet ist Armut in Algerien,F,WIRT,K_ARMUT,,,uebung
+Wie viele Morde gibt es in der Ukraine,F,POL,K_KRIMINALITAET,,,klausur
+Wer ist in Südafrika arm,F,WIRT,K_ARMUT,,,uebung
+Wie hoch ist die Feinstaubbelastung in Deutschland,F,UMW,K_LUFTVERSCHMUTZUNG,,,klausur
+"Wo ist die Arbeitslosigkeit höher, in Österreich oder in Ägypten",V,WIRT,K_ARBEITSLOSIGKEIT,,,uebung
+Ist das Bildungsniveau in Tschechien höher als in Brasilien,V,BIL,K_BILDUNG,,,klausur
+Wie hoch ist die Impfquote in Ägypten,F,GES,K_IMPFUNG,,,uebung
+Wie viele Einwanderer leben in Guinea,F,BEV,K_MIGRATION,,,klausur
+Wer sind die wichtigsten Handelspartner von Bolivien,F,WIRT,K_AUSSENHANDEL,,,uebung
+Wie hoch ist die Lebenserwartung in der DR Kongo,F,GES,K_LEBENSERWARTUNG,,,klausur
+Sind die Menschen in dem Irak häufiger online als in Israel,V,INF,K_INTERNET,,,uebung
+Sind gebildete Frauen seltener Mutter von vielen Kindern,Z,BEV,K_BILDUNG | K_GEBURTEN,,,klausur
+Gibt die Mongolei mehr Geld fürs Militär aus als Georgien,V,POL,K_MILITAER,,,klausur
+Wie groß ist die Wirtschaft von Polen,F,WIRT,K_WIRTSCHAFTSLEISTUNG,,,uebung
+Wie viele Ärzte gibt es in Italien,F,GES,K_GESUNDHEITSSYSTEM,,,klausur
+Haben die Menschen in der Schweiz sauberes Trinkwasser,F,UMW,K_SAUBERES_WASSER,,,uebung
+Ist Wasser in Kasachstan knapper als in Vietnam,V,UMW,K_WASSER,,,uebung
+Wie viel Entwicklungshilfe bekommt Japan,F,WIRT,K_ENTWICKLUNGSHILFE,,,klausur
+Wie hoch ist die Suizidrate in Kasachstan,F,GES,K_SUIZID,,,uebung
+Wie viel Alkohol trinken die Menschen in Schweden,F,GES,K_ALKOHOL,,,klausur
+Wie viele Menschen rauchen in den Niederlanden,F,GES,K_TABAK,,,uebung
+Haben Länder mit weniger Korruption mehr Wachstum,Z,POL,K_KORRUPTION | K_WIRTSCHAFTSLEISTUNG,,,uebung
+Welche ansteckenden Krankheiten gibt es in Frankreich,F,GES,K_INFEKTIONEN,,,klausur
+Wie wichtig ist Gemeinschaft gegenüber dem Einzelnen in Mexiko,F,KUL,K_INDIVIDUALISMUS,,,uebung
+Warum haben Russland und die Ukraine Krieg,H,POL,K_KRIEG | K_MILITAER,,,uebung
+Zahlt man in Chile Bestechungsgeld,F,POL,K_KORRUPTION,,,klausur
+Wie stimmt Marokko in den Vereinten Nationen ab,F,POL,K_UN_ABSTIMMUNG,,,uebung
+Gibt es in Afghanistan Wasserknappheit,F,UMW,K_WASSER,,,klausur
+Sind rohstoffreiche Länder ärmer,Z,WIRT,K_ROHSTOFFE | K_BIP_KOPF,,,klausur
+Gibt es in Marokko Mangelernährung bei Kindern,F,GES,K_UNTERERNAEHRUNG,,,uebung
+Wie viel CO2 stößt Äthiopien aus,F,UMW,K_CO2,,,klausur
+Ist die Presse in Marokko freier als in Ungarn,V,POL,K_PRESSEFREIHEIT,,,klausur
+Wie hoch sind die Löhne in Spanien,F,WIRT,K_LOEHNE,,,uebung
+Wie alt werden die Menschen in China,F,GES,K_LEBENSERWARTUNG,,,klausur
+Wie viel verdient ein Durchschnittsmensch in den Philippinen im Jahr,F,WIRT,K_BIP_KOPF,,,uebung
+Wie viel investieren ausländische Firmen in Indien,F,WIRT,K_INVESTITIONEN,,,klausur
+Sind Länder mit freier Presse weniger korrupt,Z,POL,K_PRESSEFREIHEIT | K_KORRUPTION,,,uebung
+Wie viele Kinder sterben in Kanada vor ihrem fünften Geburtstag,F,GES,K_KINDERSTERBLICHKEIT,,,uebung
+Wie viel Geld fließt in Kolumbien ins Gesundheitswesen,F,GES,K_GESUNDHEITSSYSTEM,,,klausur
+Gibt es in Russland noch Malaria,F,GES,K_MALARIA,,,uebung
+Wie hoch sind die Staatsschulden von Afghanistan,F,WIRT,K_STAATSSCHULDEN,,,klausur

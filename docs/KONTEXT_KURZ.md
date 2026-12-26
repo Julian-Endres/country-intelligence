@@ -1,6 +1,6 @@
 # Kontext-Kurzfassung – Country Intelligence
 
-<!-- ERZEUGT von scripts/kontext_kurz.py, nicht von Hand ändern. Quelle: docs/ENTSCHEIDUNGEN.md. Quellen-Fingerabdruck: f33908e2d858d245 -->
+<!-- ERZEUGT von scripts/kontext_kurz.py, nicht von Hand ändern. Quelle: docs/ENTSCHEIDUNGEN.md. Quellen-Fingerabdruck: 31ea2a17ed14b94d -->
 
 Pflichtlektüre neben `CLAUDE.md` (automatisch geladen). Hier steht je Entscheidung **Datum, Kernsatz und Backlog-Nummer**. Begründung und Zusammenhang stehen in `docs/ENTSCHEIDUNGEN.md`: bei Widerspruch oder Unklarheit dort nachschlagen (`grep -n` auf Datum oder Stichwort). Abgelöste Einträge fehlen hier. Neue Entscheidungen kommen nur in `docs/ENTSCHEIDUNGEN.md`, danach `python3 scripts/kontext_kurz.py`.
 
@@ -14,6 +14,7 @@ Aus `docs/ARBEITSREGELN.md` nur die genannten Abschnitte lesen (`grep -n '^## ' 
 | Migration, Löschen, Backup | §4 Erst lesen, dann schreiben, §5 Ursache statt Symptom, §8 Datenarbeit | `docs/PIPELINE_STANDARD.md`, `docs/BEFEHLE.md` |
 | Loader, neue Quelle, Länderzuordnung | §8 Datenarbeit, §5 Ursache statt Symptom, §7 Nichts still schlucken | `docs/PIPELINE_STANDARD.md`, `src/ci/gemeinsam/laender/README.md` |
 | Datenprüfung, Analyse, Zusammenhänge | §2 Belegte Zahlen und Ehrlichkeit, §3 Prüfen statt vermuten, §8 Datenarbeit | `docs/DATENKARTE.md`, dann eine Datei in `docs/datenkarte/`; `docs/SOURCES_AVAILABLE.md` (Stand per Abfrage prüfen) |
+| Suche, Begriffsebene | §3 Prüfen statt vermuten, §7 Nichts still schlucken | `src/ci/suche/README.md`, `docs/SUCHE_REGELN.md`, `docs/ROLLEN_REGELN.md` |
 | Notion (Backlog, Datensatz-Seiten) | §10 Notion | Notion-Regeln in `CLAUDE.md` |
 | Skripte, Terminal, Befehle für Julian | §11 Terminal und Technik | `docs/BEFEHLE.md` |
 | Verbrauch, Modellwahl, Session-Planung | §13 Verbrauch | `docs/VERBRAUCH.md` |
@@ -134,6 +135,7 @@ Aus `docs/ARBEITSREGELN.md` nur die genannten Abschnitte lesen (`grep -n '^## ' 
 - 11.12. „Amerika“ meint in der Suche den Doppelkontinent, nie nur die USA (CI-26)
 - 11.12. Einwohnerbezeichnungen und „arme/reiche Länder“ gehören in die Suche (CI-256)
 - 11.12. Die Pilot-Suche liest die Tabellen search_*, die CSVs sind nur noch Arbeitskopie zum Simulieren (CI-26)
+- 26.12. Rules, code and test questions of the search move into the repo (CI-26)
 - 12.12. UNGAIP-Codes ohne %: UNGAIP:Q5FP und UNGAIP:Q95FP statt der Spaltennamen Q5%FP und Q95%FP
 - 23.12. Die Datenherkunft (data_origin) bleibt vorerst liegen, Julian geht sie gesondert an
 - 23.12. Namen, Einheiten und Beschreibungen aus Codex-Lauf 14 werden im Januar per Metadaten-Migration korrigiert

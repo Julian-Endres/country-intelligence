@@ -1,0 +1,16 @@
+konzept_id,indicator_code,grund
+K_BIP_KOPF,WB:NY.GDP.PCAP.PP.CD,Weltbank empfiehlt PPP für Wohlstandsvergleiche zwischen Ländern (Pilot-Hinweis); bleibt einziger haupt pro Kopf
+K_EINKOMMENSUNGLEICHHEIT,WB:SI.POV.GINI,Bekanntester Gini (Haushaltsbefragungen)
+K_DEMOKRATIE,VDEM:v2x_polyarchy,"Längste Abdeckung, Referenz im Pilot Demokratie x Wohlstand; FH und POLITY5 als Varianten"
+K_KORRUPTION,TI:CPI,"Bekanntester Korruptionsindex, Testfrage erwartet ihn"
+K_MIGRATION,WB:SM.POP.NETM,Wanderung insgesamt
+K_BILDUNG,UNDP:eys,Erwartete Schuljahre (Zukunft)
+K_BILDUNG,UNDP:mys,Mittlere Schuljahre (Bestand); anderer Aspekt als eys
+K_ALTERSSTRUKTUR,WB:SP.POP.65UP.TO.ZS,Altes Ende der Pyramide
+K_ALTERSSTRUKTUR,WB:SP.POP.0014.TO.ZS,Junges Ende der Pyramide; zusammen mit 65+ das Bild
+K_WERTE,WVS:tradagg,Erste Inglehart-Welzel-Achse
+K_WERTE,WVS:survsagg,Zweite Inglehart-Welzel-Achse
+K_RELIGIONSZUGEHOERIGKEIT,PEW_REL:christians,Parallele Gruppen ohne Gesamtmaß (D3: bewusst nicht weiter geteilt)
+K_RELIGIONSZUGEHOERIGKEIT,PEW_REL:muslims,Parallele Gruppen ohne Gesamtmaß (D3: bewusst nicht weiter geteilt)
+K_KRIEG,UCDP:ged_deaths_total,Standard der Konfliktforschung für Tote; ACLED-Ereignisse als Variante
+K_RELIGIONSZUGEHOERIGKEIT,PEW_REL:unaffiliated,Parallele Gruppen ohne Gesamtmaß; Konfessionslose als dritte große Gruppe

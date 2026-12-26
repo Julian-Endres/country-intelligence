@@ -1,0 +1,71 @@
+frage,erwartet_region,erwartet_meldung,art,kommentar
+Wie hoch ist die Inflation in Argentinien,ARG,,land,Grundfall
+Wie reich sind die Kolumbianer im Schnitt,COL,,einwohner,Einwohnerbezeichnung statt Landname (514er Frage 1)
+Wie hoch ist Perus Staatsverschuldung,PER,,beugung,Genitiv-s
+Wie viele Menschen leben in den Niederlanden,NLD,,beugung,Dativ-n
+Wie groß ist die Armut in den Vereinigten Staaten,USA,,beugung,Mehrwort mit Beugung
+Wie hoch ist die Lebenserwartung in den USA,USA,,land,Kürzel
+Wie viel CO2 stößt Deutschland aus,DEU,,land,Grundfall
+Wie korrupt ist die Türkei,TUR,,land,Artikel
+Wie viele Menschen leben in der Elfenbeinküste,CIV,,land,deutscher Name
+Wie hoch ist die Arbeitslosigkeit in Tschechien,CZE,,land,Grundfall
+Wie frei ist die Presse in Weißrussland,BLR,,variante,alter Name
+Wie frei ist die Presse in Belarus,BLR,,land,Grundfall
+Wie viele Einwohner hat Myanmar,MMR,,land,Grundfall
+Wie viele Einwohner hat Birma,MMR,,variante,alter Name
+Wie hoch ist das BIP von Großbritannien,GBR,,land,Grundfall
+Wie arm ist Niger,NER,,verwechslung,nicht Nigeria
+Wie arm ist Nigeria,NGA,,verwechslung,nicht Niger
+Wie viele Flüchtlinge kommen aus dem Sudan,SDN,,verwechslung,nicht Südsudan
+Wie viele Flüchtlinge kommen aus dem Südsudan,SSD,,verwechslung,nicht Sudan
+Wie hoch ist die Kindersterblichkeit in Guinea-Bissau,GNB,,verwechslung,nicht Guinea
+Wie hoch ist die Kindersterblichkeit in Guinea,GIN,,verwechslung,nicht Guinea-Bissau
+Wie demokratisch ist Nordkorea,PRK,,verwechslung,Grundfall
+Wie viel exportiert Südkorea,KOR,,verwechslung,Grundfall
+Wie demokratisch ist die Demokratische Republik Kongo,COD,,verwechslung,Inhaltswort im Namen
+Wie stabil ist Kongo-Brazzaville,COG,,verwechslung,Variante
+Wie viele Touristen besuchen die Dominikanische Republik,DOM,,verwechslung,nicht Dominica
+Wie groß ist Dominica,DMA,,verwechslung,nicht Dominikanische Republik
+Wie viel Wein trinkt man in Georgien,GEO,,land,Grundfall
+Wie hoch sind die Löhne in Saudi-Arabien,SAU,,land,Bindestrich
+Wie hoch ist die Mordrate in El Salvador,SLV,,land,Mehrwort
+Wie reich ist Osttimor,TLS,,land,Grundfall
+Wie viele Menschen leben in Swasiland,SWZ,,variante,alter Name
+Wie hoch ist die Lebenserwartung auf den Kapverden,CPV,,beugung,Plural mit Artikel
+Wie viel verdient man in Hongkong,HKG,,land,Sondergebiet
+Ist Taiwan eine Demokratie,TWN,,land,Sondergebiet
+Wie viele Menschen leben im Kosovo,,unbekannt:kosovo,sonderfall,Nicht-Land (Länder-Modul); erst Meldung bis Julian entscheidet
+Vergleiche Bolivien und Peru bei der Armut,BOL PER,,mehrere,zwei Länder
+Ist Mexiko reicher als Kolumbien,COL MEX,,mehrere,zwei Länder
+Wer hat mehr Einwohner Indien oder China,CHN IND,,mehrere,zwei Länder
+Wie viele Soldaten hat die Türkei in Syrien,SYR TUR,,mehrere,zwei Länder
+Wie hoch ist die Arbeitslosigkeit in der EU,EU,,gruppe,Kürzel
+Wie viel geben die NATO-Staaten für Militär aus,NATO,,gruppe,Gruppe mit -Staaten (S10)
+Wie stark wachsen die BRICS,BRICS,,gruppe,Kürzel
+Wie trocken ist die Sahelzone,Sahelzone,,gruppe,Grundfall
+Wie demokratisch sind die Länder im Nahen Osten,Naher Osten,,beugung,Adjektiv gebeugt
+Wie reich ist Skandinavien,Skandinavien,,gruppe,Grundfall
+Wie entwickelt ist Subsahara-Afrika,Subsahara-Afrika,,gruppe,Bindestrich
+Wie viel Öl fördern die Golfstaaten,Golfstaaten,,gruppe,Grundfall
+Wie hoch ist die Inflation in Lateinamerika,Lateinamerika,,gruppe,Auswahl 29.11.
+Wie korrupt sind die Balkanstaaten,Balkan,,gruppe,Zusammensetzung
+Wie demokratisch ist Korea,,mehrdeutig:korea,mehrdeutig,Nord- oder Südkorea
+Wie viele Menschen leben im Kongo,,mehrdeutig:kongo,mehrdeutig,zwei Kongos
+Wie reich ist Amerika,Amerika,,gruppe,"Julian 11.12.: Amerika ist der Doppelkontinent (Erwartung geändert, vorher mehrdeutig)"
+Wie hoch ist die Arbeitslosigkeit in Bayern,,unbekannt:bayern,unbekannt,Bundesland
+Wie schmutzig ist die Luft in Bogotá,,unbekannt:bogota,unbekannt,Stadt
+Wie reich ist Katalonien,,unbekannt:katalonien,unbekannt,Region
+Wie viele Menschen leben in Texas,,unbekannt:texas,unbekannt,Bundesstaat
+Wie hoch ist die Inflation in Atlantis,,unbekannt:atlantis,unbekannt,kein Ort
+Wie hoch ist die Lebenserwartung weltweit,,,kein_ort,keine Meldung
+Welche Länder haben die höchste Mordrate,,,kein_ort,keine Meldung
+Wie viel Geld fließt in Bildung,,,kein_ort,Nomen nach in ist kein Ort
+Wie viele Menschen leben in Armut,,,kein_ort,Nomen nach in ist kein Ort
+Wie viele Kinder gehen in die Schule,,,kein_ort,Nomen nach in ist kein Ort
+Wie viel Strom kommt aus Kohle,,,kein_ort,Nomen nach aus ist kein Ort
+Wo ist die Luft am schlechtesten,,,kein_ort,keine Meldung
+Wie viele Menschen in Indien haben Zugang zu Strom,IND,,land,Grundfall
+Wie hoch ist die Inflation in Chile,CHL,,land,Grundfall
+Was exportiert Mali,MLI,,verwechslung,nicht Somalia
+Wie sicher ist Somalia,SOM,,verwechslung,nicht Mali
+Wie viel Kaffee kommt aus Brasilien,BRA,,land,Grundfall

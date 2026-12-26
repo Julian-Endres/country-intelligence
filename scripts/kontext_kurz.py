@@ -33,6 +33,7 @@ ZUORDNUNG = [
     ("Migration, Löschen, Backup", [4, 5, 8], "`docs/PIPELINE_STANDARD.md`, `docs/BEFEHLE.md`"),
     ("Loader, neue Quelle, Länderzuordnung", [8, 5, 7], "`docs/PIPELINE_STANDARD.md`, `src/ci/gemeinsam/laender/README.md`"),
     ("Datenprüfung, Analyse, Zusammenhänge", [2, 3, 8], "`docs/DATENKARTE.md`, dann eine Datei in `docs/datenkarte/`; `docs/SOURCES_AVAILABLE.md` (Stand per Abfrage prüfen)"),
+    ("Suche, Begriffsebene", [3, 7], "`src/ci/suche/README.md`, `docs/SUCHE_REGELN.md`, `docs/ROLLEN_REGELN.md`"),
     ("Notion (Backlog, Datensatz-Seiten)", [10], "Notion-Regeln in `CLAUDE.md`"),
     ("Skripte, Terminal, Befehle für Julian", [11], "`docs/BEFEHLE.md`"),
     ("Verbrauch, Modellwahl, Session-Planung", [13], "`docs/VERBRAUCH.md`"),

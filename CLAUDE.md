@@ -51,7 +51,7 @@ PostgreSQL-Datenbank (`country_intelligence`), die Länderdaten aus über 50 int
 | Arbeitsregeln mit Anker-Fall | `docs/ARBEITSREGELN.md` |
 | Befehle (gegen den Code geprüft) | `docs/BEFEHLE.md` |
 | Loader-Pflichten P1–P20, Migrationsmuster | `docs/PIPELINE_STANDARD.md` |
-| Suchregeln S, Grundsätze G | `reports/suche/pilot/SUCHE_REGELN.md` |
+| Suchregeln S, Grundsätze G | `docs/SUCHE_REGELN.md` |
 | Quellen geladen / Kandidaten | `docs/SOURCES_AVAILABLE.md` / `docs/SOURCES_CANDIDATES.md` |
 | Rohdateien | `src/ci/gemeinsam/quellen.csv` (Pfad im Loader nur über `pfade.rohdatei`) |
 | Länder | `src/ci/gemeinsam/laender/README.md` |

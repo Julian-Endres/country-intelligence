@@ -1,5 +1,5 @@
 -- Suchstruktur V1 lesend als ein JSON-Dokument (11.12.2026). Wahrheit sind die Tabellen search_*.
--- Aufruf: reports/suche/pilot/db_stand.py (über scripts/db_lesen.sh), von Hand: scripts/db_lesen.sh -f <diese Datei>
+-- Aufruf: python3 -m ci.suche.db_stand (über scripts/db_lesen.sh), von Hand: scripts/db_lesen.sh -f <diese Datei>
 -- Spaltennamen entsprechen den Dateien der Pilot-Suche. ORDER BY ctid hält die Ladereihenfolge,
 -- die Suche entscheidet bei Gleichstand nach Reihenfolge.
 SELECT jsonb_build_object(

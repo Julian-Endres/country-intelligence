@@ -1,0 +1,102 @@
+frage,erwartet_konzept,erwartet_haupt,kommentar
+Wie reich sind die Kolumbianer im Schnitt,K_BIP_KOPF,WB:NY.GDP.PCAP.PP.CD,
+Was verdient man in Peru so pro Kopf,K_BIP_KOPF,WB:NY.GDP.PCAP.PP.CD,
+Wie schnell wächst die Wirtschaft in Mexiko,K_WIRTSCHAFTSLEISTUNG,WB:NY.GDP.MKTP.KD.ZG,
+Steckt Argentinien in einer Rezession,K_WIRTSCHAFTSLEISTUNG,WB:NY.GDP.MKTP.KD.ZG,
+Wie groß ist die Wirtschaft von Deutschland insgesamt,K_WIRTSCHAFTSLEISTUNG,WB:NY.GDP.MKTP.CD,
+Wie stark steigen die Preise in Bolivien,K_INFLATION,WB:FP.CPI.TOTL.ZG,
+Wie viel ist der argentinische Peso wert,K_INFLATION,WB:PA.NUS.FCRF,Wechselkurs ist verwandt
+Wie hoch sind die Staatsschulden von Argentinien,K_STAATSFINANZEN,WB:GC.DOD.TOTL.GD.ZS,
+Wie viel Steuern nimmt Kolumbien ein,K_STAATSFINANZEN,WB:GC.TAX.TOTL.GD.ZS,Variante
+Wie viel exportiert Peru,K_AUSSENHANDEL,WB:TX.VAL.MRCH.CD.WT,
+Hat Mexiko eine positive Handelsbilanz,K_AUSSENHANDEL,WB:BN.CAB.XOKA.GD.ZS,Leistungsbilanz ist Variante
+Wie viel ausländisches Geld wird in Bolivien investiert,K_INVESTITIONEN,WB:BX.KLT.DINV.CD.WD,
+Wie produktiv ist die deutsche Wirtschaft,K_PRODUKTIVITAET,PWT:ctfp,
+Wie wichtig ist die Landwirtschaft in Bolivien,K_LANDWIRTSCHAFT,WB:NV.AGR.TOTL.ZS,
+Hat Mexiko viel Industrie,K_INDUSTRIE,WB:NV.IND.TOTL.ZS,
+Wie viele arbeiten in Kolumbien im Dienstleistungssektor,K_DIENSTLEISTUNGEN,WB:SL.SRV.EMPL.ZS,Beschäftigung statt Wertschöpfung -> Variante
+Wie hoch ist die Arbeitslosigkeit in Peru,K_ARBEITSLOSIGKEIT,ILO:SDG_0852_SEX_AGE_RT,
+Finden junge Leute in Argentinien Arbeit,K_ARBEITSLOSIGKEIT,WB:SL.UEM.1524.ZS,Jugendarbeitslosigkeit ist teil
+Wie viele Menschen arbeiten schwarz in Bolivien,K_BESCHAEFTIGUNG,ILO:SDG_0831_SEX_ECO_RT,informell ist teil
+Wie lange arbeiten die Deutschen pro Woche,K_ARBEITSZEIT_LOHN,ILO:HOW_TEMP_SEX_ECO_NB,
+Wie viele Touristen besuchen Mexiko,K_TOURISMUS,WB:ST.INT.ARVL,
+Wie viel Entwicklungshilfe bekommt Bolivien,K_ENTWICKLUNGSHILFE,WB:DT.ODA.ODAT.GN.ZS,
+Wie stark lebt Peru vom Bergbau,K_ROHSTOFFE,WB:NY.GDP.MINR.RT.ZS,Mineralrenten Variante
+Wie viel Öl fördert Mexiko,K_OEL,EI:oil_production,
+Wie viel Gas hat Bolivien,K_GAS,EI:gas_production,
+Wie viel Kohle baut Kolumbien ab,K_KOHLE,EI:coal_production,
+Wie arm sind die Menschen in Bolivien,K_ARMUT,WB:SI.POV.DDAY,
+Wie viele leben unter der Armutsgrenze in Kolumbien,K_ARMUT,WB:SI.POV.DDAY,
+Wie ungleich sind die Einkommen in Mexiko,K_EINKOMMENSUNGLEICHHEIT,WB:SI.POV.GINI,
+Wie viel besitzt das reichste Prozent in Deutschland,K_VERMOEGENSUNGLEICHHEIT,WID:shwealj992:p99p100,Anteil top 1% ist teil
+Wie viele Menschen leben in Peru,K_BEVOELKERUNG,WB:SP.POP.TOTL,
+Wächst die Bevölkerung in Bolivien noch,K_BEVOELKERUNG,WB:SP.POP.GROW,teil
+Wie alt ist die Bevölkerung in Deutschland,K_ALTERSSTRUKTUR,WB:SP.POP.65UP.TO.ZS,
+Wie viele Kinder bekommt eine Frau in Mexiko im Schnitt,K_GEBURTEN,WB:SP.DYN.TFRT.IN,
+Wie viele Teenager werden in Kolumbien schwanger,K_GEBURTEN,WB:SP.ADO.TFRT,teil
+Wie viele Menschen leben in Argentinien in Städten,K_STADT_LAND,WB:SP.URB.TOTL.IN.ZS,
+Wie viele leben in Slums in Peru,K_STADT_LAND,WB:EN.POP.SLUM.UR.ZS,verwandt
+Wie viele Migranten leben in Deutschland,K_MIGRATION,WB:SM.POP.TOTL.ZS,
+Wie viele Flüchtlinge hat Kolumbien aufgenommen,K_FLUCHT_AUFNAHME,UNHCR:refugees_asylum,
+Wie viele Menschen sind aus Venezuela geflohen,K_FLUCHT_HERKUNFT,UNHCR:refugees_origin,
+Wie viel Geld schicken Migranten nach Mexiko,K_MIGRATION,WB:BX.TRF.PWKR.CD.DT,Rücküberweisungen verwandt
+Wie lange leben die Menschen in Bolivien,K_LEBENSERWARTUNG,WB:SP.DYN.LE00.IN,
+Leben Frauen in Peru länger als Männer,K_LEBENSERWARTUNG,WB:SP.DYN.LE00.FE.IN,teil
+Wie viele Kinder sterben vor dem fünften Geburtstag in Bolivien,K_KINDERSTERBLICHKEIT,WHO:MDG_0000000007,
+Wie gefährlich ist eine Geburt für Mütter in Bolivien,K_MUETTERGESUNDHEIT,WB:SH.STA.MMRT,
+Wie verbreitet ist HIV in Afrika,K_HIV,WB:SH.DYN.AIDS.ZS,
+Wo gibt es noch Malaria,K_MALARIA,WB:SH.MLR.INCD.P3,
+Wie viele Masernfälle gab es in Deutschland,K_KINDERKRANKHEITEN,WHO:WHS3_62,
+Wie viele Kinder sind in Peru gegen Masern geimpft,K_IMPFUNG,WB:SH.IMM.MEAS,
+Wie viele Menschen haben Diabetes in Mexiko,K_CHRONISCHE_KRANKHEITEN,WHO:NCD_DIABETES_PREVALENCE_AGESTD,Variante
+Wie viel gibt Kolumbien für Gesundheit aus,K_GESUNDHEITSSYSTEM,WB:SH.XPD.CHEX.GD.ZS,
+Gibt es genug Ärzte in Bolivien,K_GESUNDHEITSSYSTEM,WB:SH.MED.PHYS.ZS,teil
+Wie viele Mexikaner sind fettleibig,K_UEBERGEWICHT,WHO:NCD_BMI_30A,
+Wie viele Kinder sind in Bolivien unterernährt,K_UNTERERNAEHRUNG,WB:SH.STA.STNT.ME.ZS,
+Wie viel trinken die Deutschen,K_ALKOHOL,WHO:alcohol_per_capita,
+Wie viele rauchen in Argentinien,K_TABAK,WHO:tobacco_prevalence,
+Bewegen sich die Leute in Mexiko genug,K_BEWEGUNG,WHO:NCD_PAA,
+Wie hoch ist die Selbstmordrate in Deutschland,K_SUIZID,WB:SH.STA.SUIC.P5,
+Wie viele Kalorien hat ein Peruaner am Tag zur Verfügung,K_ERNAEHRUNG,FAO_FOOD:kcal_per_capita,
+Wie viel Fleisch essen die Argentinier,K_ERNAEHRUNG,FAO_FOOD_GRP:meat,teil
+Haben die Menschen in Bolivien sauberes Trinkwasser,K_TRINKWASSER,WB:SH.H2O.BASW.ZS,
+Wie viele haben in Peru eine Toilette,K_SANITAER,WB:SH.STA.BASS.ZS,
+Wie entwickelt ist Kolumbien,K_ENTWICKLUNG,UNDP:hdi,
+Wie lange gehen Kinder in Mexiko zur Schule,K_BILDUNG,UNDP:eys,
+Wie viele Nobelpreisträger hat Deutschland,K_NOBELPREIS,NOBEL:total,
+Wie demokratisch ist Bolivien,K_DEMOKRATIE,VDEM:v2x_polyarchy,
+Sind die Wahlen in Mexiko fair,K_DEMOKRATIE,VDEM:v2x_electoral_integrity,teil
+Wie korrupt ist die Regierung in Argentinien,K_KORRUPTION,VDEM:v2x_execorr,
+Funktioniert die Justiz in Kolumbien,K_RECHTSSTAAT,WB:RL.EST,
+Wie gut regiert Peru,K_REGIERUNGSQUALITAET,WB:GE.EST,
+Wie frei darf man in Bolivien seine Meinung sagen,K_FREIHEITSRECHTE,VDEM:v2x_freexp,teil
+Wie frei ist die Presse in Kolumbien,K_PRESSEFREIHEIT,RSF:press_freedom,
+Wie fragil ist der Staat in Mexiko,K_FRAGILITAET,FSI:total,
+Wie gleichberechtigt sind Frauen in Bolivien,K_GLEICHSTELLUNG,WEF_GGGI:gggi_ggi,
+Wie viele Frauen sitzen im Parlament in Mexiko,K_GLEICHSTELLUNG,WB:SG.GEN.PARL.ZS,teil
+Wie viel gibt Kolumbien fürs Militär aus,K_MILITAER,SIPRI:milex_gdp,
+Wie viele Menschen sterben in Kolumbien im bewaffneten Konflikt,K_KRIEG,UCDP:ged_deaths_total,
+Wie oft wird in Peru demonstriert,K_PROTESTE,ACLED:demonstration_events,
+Wie hoch ist die Mordrate in Mexiko,K_KRIMINALITAET,UNODC:homicide_rate,
+Wie stark ist die Mafia in Kolumbien,K_KRIMINALITAET,GITOC:mafia,teil
+Wie viele Menschen sitzen in Argentinien im Gefängnis,K_KRIMINALITAET,UNODC:prison_rate,verwandt
+Wie groß ist der Kokainhandel in Peru,K_KOKAIN,GITOC:cocaine,
+Wo gibt es am meisten Menschenhandel,K_KRIMINALITAET,GITOC:human_trafficking,teil
+Wie viel CO2 stößt Deutschland aus,K_CO2,OWID_CO2:co2,
+Wie viel CO2 pro Kopf verursacht ein Mexikaner,K_CO2,OWID_CO2:co2_per_capita,
+Wie schmutzig ist die Luft in Peru,K_LUFTVERSCHMUTZUNG,WB:EN.ATM.PM25.MC.M3,
+Wie viel Wald gibt es noch in Kolumbien,K_LANDNUTZUNG,WB:AG.LND.FRST.ZS,
+Wie viel Fläche hat Bolivien,K_GEOGRAFIE,WB:AG.LND.TOTL.K2,
+Hat Bolivien keinen Zugang zum Meer,K_GEOGRAFIE,SAMAYO:landlocked,teil
+Wie viel Wasser hat Mexiko zur Verfügung,K_WASSER,WB:ER.H2O.INTR.PC,Variante
+Wie viel Strom kommt in Deutschland aus Windkraft,K_STROMMIX,EMBER:wind_share_elec,teil
+Wie viel Atomstrom produziert Argentinien,K_STROMMIX,EMBER:nuclear_share_elec,teil
+Wie viele Menschen in Bolivien haben Strom,K_STROMZUGANG,WB:EG.ELC.ACCS.ZS,
+Wie viele Menschen in Peru nutzen das Internet,K_INTERNET,WB:IT.NET.USER.ZS,
+Wie gut sind die Häfen in Kolumbien,K_VERKEHR,WB:IS.SHP.GCNW.XQ,Variante; Hafenumschlag fehlt
+Wie glücklich sind die Mexikaner,K_GLUECK,WHR:life_evaluation,
+Wie sehr vertrauen die Argentinier ihren Mitmenschen,K_VERTRAUEN,WVS:A165,
+Wie wichtig ist den Bolivianern Religion,K_RELIGIOSITAET,WVS:A006,
+Wie viele Muslime leben in Deutschland,K_RELIGIONSZUGEHOERIGKEIT,PEW_REL:muslims,
+Wie individualistisch sind die Deutschen,K_INDIVIDUALISMUS,HOFSTEDE:idv,
+Mit wem stimmt Bolivien in der UN gegen die USA,K_UN_USA,UNVOTE:agree_usa,

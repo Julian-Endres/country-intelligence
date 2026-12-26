@@ -67,7 +67,7 @@ This replaces the July plan ("Sprint 2: visualization layer" and the v1.0 defini
 | Sources loaded / not loaded | `docs/SOURCES_AVAILABLE.md` / `docs/SOURCES_CANDIDATES.md` |
 | Data map (generated from the database, never by hand) | `docs/DATENKARTE.md`, one file per domain in `docs/datenkarte/` (German) |
 | Short summary of the decisions (generated) | `docs/KONTEXT_KURZ.md` (German) |
-| Search structure | Tables `search_*` in the database; rules and test sets in `reports/suche/` (not in git) |
+| Search structure | Tables `search_*` in the database; code, test questions and guide in `src/ci/suche/`; rules in `docs/SUCHE_REGELN.md` and `docs/ROLLEN_REGELN.md` (German) |
 | Design of analysis pages | `docs/DESIGN_ANALYSESEITEN.md` (German) |
 | Analyses | `reports/analysen/` (not in git) |
 | Home server (roles, limits; no addresses) | `docs/SERVER.md` (German) |

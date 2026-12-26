@@ -1,0 +1,29 @@
+frage,erwartet_thema,muss_enthalten,erwartet_region,herkunft
+Wie ist Uruguay so reich geworden,T_AUFSTIEG,WB:NY.GDP.PCAP.PP.CD | UNDP:eys,Uruguay,eingestellt
+Ich möchte ein bisschen was zur Geschichte Zentralasiens wissen. Was sind die Stans?,T_ZENTRALASIEN,history.ethnic_groups,Stans | Zentralasien,eingestellt
+"Wo auf der Erde gibt es gerade am meisten seltene Erden, was macht das mit der Umgebung",T_SELTENE_ERDEN,trade.trade_products,,eingestellt
+Wie ist die finanzielle Verknüpftheit von China und Afrika,T_HANDEL_CHINA_AFRIKA,trade.trade_partners,China | Afrika,eingestellt
+Was für Auswüchse hat illegaler Bergbau in Südamerika und wohin geht das Geld und Gold,T_GOLD,trade.trade_products | GITOC:criminal_markets,Südamerika,eingestellt
+Welche Trends in Sachen Kriminalität in Europa kann ich datentechnisch darstellen,T_KRIMINALITAET,UNODC:homicide_rate,Europa,eingestellt
+Wer profitiert vom Hafenhandel am meisten?,T_HAFEN,trade.trade_partners,,eingestellt
+Wie haben sich die Essgewohnheiten in Asien in den letzten 20 Jahren geändert,T_ESSEN,FAO_FOOD_GRP:meat,Asien,eingestellt
+"Wo gibt es Trends, die zeigen welche Industrie gerade hidden entsteht",T_VERSTECKTE_INDUSTRIE,trade.trade_products,,eingestellt
+Wer kifft am meisten in Afrika,T_CANNABIS,GITOC:cannabis,Afrika,eingestellt
+Wie hat sich Chile entwickelt,T_AUFSTIEG,WB:SP.DYN.LE00.IN,Chile,eingestellt
+Macht Demokratie die Länder reicher,T_DEMO_WOHLSTAND,VDEM:v2x_polyarchy | MADDISON:gdppc,,eingestellt
+Wie gesund ist Argentinien,T_GESUNDHEIT,WB:SP.DYN.LE00.IN,Argentinien,eingestellt
+Wie gebildet sind die Peruaner,konzept,UNDP:eys,,eingestellt
+Wie viele Menschen sind arm?,konzept,WB:SI.POV.DDAY,,eingestellt
+Wer verpestet am meisten die Luft?,konzept,OWID_CO2:co2,,eingestellt
+Wie lange leben die Leute in Deutschland,konzept,WB:SP.DYN.LE00.IN,Deutschland,eingestellt
+Was handelt Kolumbien mit Gold,T_GOLD,trade.trade_products,Kolumbien,eingestellt
+Wie wohlhabend ist ein Land?,konzept,WB:NY.GDP.PCAP.CD,,eingestellt
+Wie hoch ist die Staatsverschuldung in Mexiko,konzept,WB:GC.DOD.TOTL.GD.ZS,Mexiko,eingestellt
+Wo wird am meisten Kokain gehandelt,konzept,GITOC:cocaine,,neutral
+Wie korrupt ist Mexiko,konzept,TI:CPI,Mexiko,neutral
+Wie viel Fleisch essen die Deutschen,T_ESSEN,FAO_FOOD_GRP:meat,,neutral
+Putsche in Südamerika,T_PUTSCHE,politics.coups,Südamerika,neutral
+Exporte von Kupfer aus Peru,T_ROHSTOFFHANDEL,trade.trade_products,Peru,neutral
+Wie ungleich sind die Einkommen in Bolivien,konzept,WB:SI.POV.GINI,Bolivien,neutral
+Wie viele Flüchtlinge nimmt Deutschland auf,konzept,UNHCR:refugees_asylum,Deutschland,neutral
+Wie viel Kohle verbrennt China,konzept,OWID_CO2:coal_co2,China,neutral

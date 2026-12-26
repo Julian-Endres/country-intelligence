@@ -1,0 +1,21 @@
+frage,erwartet_konzept,erwartet_haupt,kommentar
+Wie reich ist Bolivien eigentlich im Vergleich zu Deutschland,K_BIP_KOPF,WB:NY.GDP.PCAP.PP.CD,Wohlstandsvergleich -> PPP
+Wo sind die Menschen am glücklichsten,K_GLUECK,WHR:life_evaluation,
+Wie schlimm ist die Inflation gerade in Argentinien,K_INFLATION,WB:FP.CPI.TOTL.ZG,
+Wer sind die größten Waffenkäufer,K_MILITAER,SIPRI:milex_gdp,Lücke: Waffenimporte fehlen; Militärausgaben nur nah dran
+Welche Länder sind am demokratischsten,K_DEMOKRATIE,VDEM:v2x_polyarchy,
+Wie korrupt ist Peru,K_KORRUPTION,TI:CPI,
+Wie ungleich ist das Vermögen in Kolumbien verteilt,K_UNGLEICHHEIT,WID:ghwealj992:p0p100,Vermögen statt Einkommen
+Wie viele Leute sind in Mexiko arbeitslos,K_ARBEITSLOSIGKEIT,ILO:SDG_0852_SEX_AGE_RT,
+Wo sterben am meisten Menschen an Tuberkulose,K_INFEKTIONEN,WB:SH.TBS.INCD,
+Wie dick sind die Mexikaner,K_UEBERGEWICHT,WHO:NCD_BMI_30A,
+Welche Länder hängen am Öl,K_ROHSTOFFE,WB:NY.GDP.TOTL.RT.ZS,Ölrenten wären genauer (Variante)
+Wie viel Regenwald hat Bolivien noch,K_LANDNUTZUNG,WB:AG.LND.FRST.ZS,
+Wem vertrauen die Leute in Lateinamerika,K_VERTRAUEN,WVS:A165,
+Wie alt werden die Menschen in Peru,K_LEBENSERWARTUNG,WB:SP.DYN.LE00.IN,
+Wie viele Babys sterben in Bolivien,K_KINDERSTERBLICHKEIT,WHO:MDG_0000000007,
+Wo gibt es die meisten Morde,K_KRIMINALITAET,UNODC:homicide_rate,
+Wie stark hält Mexiko in der UN zu den USA,K_UN_ABSTIMMUNG,UNVOTE:agree_usa,
+Wie viel Strom kommt in Deutschland aus Kohle,K_ENERGIEMIX,EI:renewables_share_energy,haupt zeigt Erneuerbare; Kohleanteil ist teil -> Rollenschwäche erwartet
+Wie viele Flüchtlinge kommen aus Venezuela,K_MIGRATION,UNHCR:refugees_origin,refugees_origin ist seit D2 Variante
+Wie gut sind die Schulen in Argentinien,K_BILDUNG,UNDP:eys,Lücke: Schulqualität (PISA) fehlt; Schuljahre nur nah dran
