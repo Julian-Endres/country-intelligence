@@ -16,7 +16,7 @@ Regeln (Neufassung 15.11.2026, Backlog #1, Pipeline-Standard #110 Fall 2 „Date
 -------------------------------------------------------------------------------
 - NUR der Bericht 2025 (Jahre 2000, 2008, 2016, 2025). GHI-Werte sind nur innerhalb eines
   Berichts vergleichbar, jeder Bericht rechnet die Referenzjahre neu (Entscheidung Julian 15.11.,
-  Begründung des Herausgebers). Ältere Berichte liegen in data/raw/_ungenutzt/ghi/, werden nicht geladen.
+  Begründung des Herausgebers). Older reports are not loaded (raw files removed 2026-12-26, CI-136).
 - "<5" (niedriger Hunger, kein Wert veröffentlicht) → 2.5 mit obs_status 'E' (Schätzung,
   Mitte von 0–5). "—" = keine Daten → kein Wert. Alles andere Nicht-Numerische → Abbruch.
 - Länder über das Länder-Modul (seit 29.11.2026, CI-188 Stufe C): exakter Name oder die Liste

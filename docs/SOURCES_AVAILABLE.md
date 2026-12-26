@@ -68,12 +68,6 @@ Relational tables:
 |---|---|---|---|---|---|---|
 | `GBIF` | GBIF – species occurrences | `biodiversity.species_occurrences` | 2,490 | – | ⚠️ experimental (#15) | – (entfernt 29.11.2026, GBIF wird neu aufgesetzt) |
 
-Lost:
-
-| Code | Source | Status | Loader |
-|---|---|---|---|
-| `NDGAIN` | ND-GAIN Country Index | ❌ data lost, loader still exists (#93) | `ndgain.py` |
-
 ## 07 · Politics, Governance & Law
 
 | Code | Source | Codes | Values | Countries | Period | Also in | Status | Loader |

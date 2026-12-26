@@ -117,7 +117,7 @@ R = [
  ("10", "DDR", "Diplometrics Diplomatic Representation 1960–2024", ["international.diplomatic_representation"], "1960–2024",
   "⚠️ Czechoslovakia and Yugoslavia mapped to Czechia and Serbia (known issue)", "ddr.py"),
 ]
-LOST = [("06", "NDGAIN", "ND-GAIN Country Index", "❌ data lost, loader still exists (#93)", "ndgain.py")]
+LOST = []  # ND-GAIN rejected (CI-93), loader and raw files removed 2026-12-26 (CI-136)
 
 rel_codes = {r[1] for r in R}
 missing = set(src) - set(A) - rel_codes   # sources that exist only as relational tables are listed under R

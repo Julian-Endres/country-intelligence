@@ -1,6 +1,6 @@
 # Kontext-Kurzfassung – Country Intelligence
 
-<!-- ERZEUGT von scripts/kontext_kurz.py, nicht von Hand ändern. Quelle: docs/ENTSCHEIDUNGEN.md. Quellen-Fingerabdruck: e30803704f9fabad -->
+<!-- ERZEUGT von scripts/kontext_kurz.py, nicht von Hand ändern. Quelle: docs/ENTSCHEIDUNGEN.md. Quellen-Fingerabdruck: f33908e2d858d245 -->
 
 Pflichtlektüre neben `CLAUDE.md` (automatisch geladen). Hier steht je Entscheidung **Datum, Kernsatz und Backlog-Nummer**. Begründung und Zusammenhang stehen in `docs/ENTSCHEIDUNGEN.md`: bei Widerspruch oder Unklarheit dort nachschlagen (`grep -n` auf Datum oder Stichwort). Abgelöste Einträge fehlen hier. Neue Entscheidungen kommen nur in `docs/ENTSCHEIDUNGEN.md`, danach `python3 scripts/kontext_kurz.py`.
 
@@ -191,6 +191,8 @@ Aus `docs/ARBEITSREGELN.md` nur die genannten Abschnitte lesen (`grep -n '^## ' 
 - 14.11. Backup über Drive für Desktop, wöchentlich Sonntag 20:00 per launchd (scripts/backup_drive.sh, scripts/launchd/de.julian.ci-backup.plist), das Skript löscht nichts... (CI-138)
 - 08.12. launchd-Jobs halten den Mac wach (Julian)
 - 14.11. Zielstruktur Rohdaten (#135, noch nicht umgesetzt): Ablage flach nach Quelle data/raw/<kürzel>/<version oder datum>/, Belege in data/reference/<kürzel>/, Ungenutzt... (CI-135)
+- 26.12. Of the 15 folders with unused raw data, 11 are deleted and 4 stay (CI-136)
+- 26.12. The repo cut and the removal of duplicate raw files happen before DB 1.5 closes (CI-274)
 
 ## Sekretär-Agent
 - 05.11. Agenten-Architektur: drei Rollen in einem Gerüst (scripts/agent/): Sekretär (Hygiene), Quellen-Pfleger (neue Versionen), Unterstützer (neue Quellen, lädt nie selbst)
