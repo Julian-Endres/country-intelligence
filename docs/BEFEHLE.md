@@ -96,7 +96,7 @@ Ablauf: **Lauf → Auto-Prüfung → `review.py` (Julian) → `apply.py` (Julian
 - `python3 -m ci.agent.beschreibung <lauf>` – nur `description` eines Laufs neu formulieren; `… --uebernehmen` übernimmt sie.
 - `python3 -m ci.agent.helpers.leitfaden_notion <lauf>` – Leitfaden in Notion-Format umwandeln.
 - **Serien** (mehrere Läufe nacheinander, nie zwei parallel): `caffeinate -i bash scripts/serien/serie_<datum>.sh`. Jede Serie beschreibt im Kopf, was sie tut; Log in `logs/sekretaer_serie_<datum>.log`. Vorlage mit den Bausteinen: `src/ci/agent/README.md`, Abschnitt „Serien (Vorlage)“ (die alten sechs Serien-Skripte sind seit 29.11.2026 entfernt).
-- Helfer, nur lesend: `python3 -m ci.loader.wb.abgleich` (WB-Werte gegen API; `--von 2015 --bis 2024 --limit --neu`), `python3 -m ci.loader.who.dims_check [CODE …]` (WHO-Dimensionen je Code).
+- Helfer, nur lesend: `python3 -m ci.loader.wb.abgleich` (WB-Werte gegen API; `--von 2015 --bis 2024 --limit --neu`).
 
 ## 6. Quellenverzeichnis
 - `python3 scripts/check_sources.py` – prüft `docs/SOURCES_AVAILABLE.md` und `SOURCES_CANDIDATES.md` (Aufbau, Eindeutigkeit); `--db` gleicht zusätzlich mit der DB ab (nur lesend).

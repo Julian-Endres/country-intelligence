@@ -420,7 +420,6 @@ country-intelligence/
 git clone https://github.com/Julian-Endres/country-intelligence
 cd country-intelligence
 python3 -m venv venv && source venv/bin/activate
-pip install -r requirements.txt
 pip install -e ".[dev]"   # installs the "ci" package (python3 -m ci.…)
 
 # 2. Database (schema as of the last dump)

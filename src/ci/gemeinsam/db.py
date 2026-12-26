@@ -1,10 +1,8 @@
 """
-Datenbank-Verbindungen für apply.py und die API.
+Write connection for apply.py.
 
-Beide melden sich mit DB_USER / DB_PASSWORD aus .env an (Julians eigener Zugang,
-mit Schreibrechten).
-  connect_write()   nur für apply.py, das Julian selbst nach seiner Prüfung startet
-  get_connection()  für die API (ci.api), die damit bisher nur liest
+Logs in with DB_USER / DB_PASSWORD from .env (Julian's own account, with write access).
+  connect_write()   only for apply.py, which Julian starts himself after his review
 
 Die Agenten importieren dieses Modul nie: Sie arbeiten nur mit tools.py
 (ci_agent_readonly).
@@ -34,13 +32,3 @@ def connect_write():
     )
     conn.autocommit = False
     return conn
-
-
-def get_connection():
-    return psycopg2.connect(
-        host=os.getenv("DB_HOST"),
-        database=os.getenv("DB_NAME"),
-        user=os.getenv("DB_USER"),
-        password=os.getenv("DB_PASSWORD"),
-        port=os.getenv("DB_PORT"),
-    )

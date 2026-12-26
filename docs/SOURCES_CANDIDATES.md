@@ -10,7 +10,7 @@
 
 1. Zuerst steht die Frage. Ohne benannte Frage keine neue Quelle.
 2. Nachsehen, ob die Antwort schon da ist: in der Datenbank (`SOURCES_AVAILABLE.md`) oder bei den Rohdateien. Als Rohdatei sammelt der Server schon: WGI, WorldRiskIndex, UNESCO UIS, Harmonized Learning Outcomes, Global Innovation Index 2026, GHSL (Städte), OpenAlex, Einkommensgruppen der Weltbank. Auf dem Mac liegt außerdem, noch nicht so geladen (Stand 23.12.2026, Pfade unter `data/raw/`):
-   - Je Länderpaar: Handel nach Ware 1995–2024 (BACI, `baci/`), gemeinsame Mitgliedschaft in Organisationen bis 2014 (IGO, `igo/v3/dyadic_formatv3.csv`), Bündnisse bis 2018 (ATOP, `_ungenutzt/atop/`), Visaregeln je Pass und Ziel vom Januar 2025 (`henley/`).
+   - Je Länderpaar: Handel nach Ware 1995–2024 (BACI, `baci/`), gemeinsame Mitgliedschaft in Organisationen bis 2014 (IGO, `igo/v3/dyadic_formatv3.zip`), Bündnisse bis 2018 (ATOP, `_ungenutzt/atop/`), Visaregeln je Pass und Ziel vom Januar 2025 (`henley/`).
    - Je Länderpaar aus den Server-Sammlungen: gemeinsame Forschung (OpenAlex, `openalex/`, Teil `3_kooperation`), Studierende nach Herkunftsland (UNESCO UIS, `unesco_uis/`, Datei `OPRI.zip`), Handel aus der Comtrade-Schnittstelle als Ergänzung zu BACI (`comtrade_api/`).
    - Je Land: die ganze WDI-Datei der Weltbank mit 1.498 Reihen (`wb_wdi/`). Vor einer neuen Weltbank-Quelle dort nachsehen.
 3. Im passenden Thema eine Quelle nehmen, die „Bereit“ ist. Passt keine, dann eine aus „Erst prüfen“, und dort zuerst den Haken klären.

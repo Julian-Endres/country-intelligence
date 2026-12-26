@@ -18,7 +18,7 @@ Status: ✅ usable · ⚠️ usable with a known issue · ❌ not usable
 
 | Code | Source | Codes | Values | Countries | Period | Also in | Status | Loader |
 |---|---|---|---|---|---|---|---|---|
-| `WHO` | World Health Organization | 28 | 180,469 | 229 | 1931–2025 | 06 | ⚠️ 2 codes without data (#63), zero values in adolescent birth rate (#92) | `who/who.py`, `who/quickwins.py` |
+| `WHO` | World Health Organization | 28 | 180,469 | 229 | 1931–2025 | 06 | ⚠️ 2 codes without data (#63), zero values in adolescent birth rate (#92) | `who/who.py` |
 | `FAO_FOOD_GRP` | FAOSTAT Food Balance Sheets – Food Groups | 26 | 68,821 | 185 | 2010–2024 | – | ✅ | `fao_food_grp.py` |
 | `UNDP` | UN Development Programme | 19 | 37,409 | 195 | 1990–2024 | 03, 04, 08 | ⚠️ NaN values in MPI (#85) | `undp.py` |
 | `FAO_FOOD` | FAOSTAT Food Balance Sheets | 3 | 8,064 | 185 | 2010–2024 | – | ✅ | `fao_food.py` |

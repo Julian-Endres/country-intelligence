@@ -1,6 +1,5 @@
 # Paket "ci": der Code des Projekts (CI-188, Stufe B). Installieren im venv: pip install -e ".[dev]"
 # Hier stehen nur Pakete, die der Code direkt importiert (Stand 29.11.2026, per AST-Zählung).
-# requirements.txt (pip freeze, exakte Versionen) bleibt bis zur Abnahme von B1 als Sicherung.
 [build-system]
 requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
@@ -13,7 +12,6 @@ dependencies = [
     "claude-agent-sdk~=0.2.178",   # Sekretär (agent/)
     "country_converter~=1.3",      # Länder-Zuordnung (13 gesperrte Loader, CI-172)
     "countrycode~=0.6",            # Länder-Zuordnung
-    "fastapi~=0.136",              # API
     "numpy~=2.4",
     "openpyxl~=3.1",
     "owid-catalog~=1.2",           # fuzzy_laender_audit.py (import owid.catalog)
@@ -23,7 +21,6 @@ dependencies = [
     "pypdfium2~=5.8",
     "python-dotenv~=1.2",          # import dotenv
     "requests~=2.33",
-    "uvicorn~=0.46",               # startet die API; wird nicht importiert, aber gebraucht
     "xlrd~=2.0",
 ]
 
