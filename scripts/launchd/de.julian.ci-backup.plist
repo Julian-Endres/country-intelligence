@@ -22,7 +22,8 @@
     <key>PATH</key>
     <string>/opt/homebrew/opt/postgresql@18/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
     <key>CI_DRIVE</key>
-    <string>/Users/julianendres/Library/CloudStorage/GoogleDrive-julian7.e@googlemail.com/Meine Ablage/CountryIntelligence</string>
+    <!-- Placeholder on purpose (public repo). Fill in only in the copy under ~/Library/LaunchAgents. -->
+    <string>/Users/YOUR_USER/Library/CloudStorage/GoogleDrive-YOUR_ACCOUNT/Meine Ablage/CountryIntelligence</string>
   </dict>
   <key>StartCalendarInterval</key>
   <dict>

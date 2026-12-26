@@ -37,8 +37,9 @@ Land-Jahr genau eine), iso3c/Countryname (nur zur Kontrolle der COW-Zuordnung).
 Regeln
 ------
 - Länder NUR über src/ci/gemeinsam/laender/zuordnung.py (art="cow"): exakter COW-Code aus countries oder Liste
-  src/ci/gemeinsam/laender/listen/UNGAIP.csv (BRD 260, DDR 265, ČSSR 315, Nord-/Südjemen 678/680 verworfen,
-  Regel 15.11., wie IGO). COW 345 (Jugoslawien/Serbien und Montenegro/Serbien) und 365 (Sowjetunion/Russland)
+  src/ci/gemeinsam/laender/listen/UNGAIP.csv. West Germany (COW 260 -> 280) and East Germany (265 -> 278) are loaded
+  as historical units since 2026-12-12; only Czechoslovakia (315) and North/South Yemen (678/680) are still rejected
+  (rule of 2026-11-15). COW 345 (Jugoslawien/Serbien und Montenegro/Serbien) und 365 (Sowjetunion/Russland)
   sind in der Quelle je EINE Einheit und behalten ihre ganze Reihe (wie IGO, Entscheidung 02.12.).
   Unbekannter Code → Abbruch mit Liste.
 - iso3c der Datei wird gegen countries.iso_code_3 des zugeordneten Landes verglichen; Abweichungen stehen
